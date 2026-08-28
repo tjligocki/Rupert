@@ -1,15 +1,10 @@
-This is BibTeX, Version 0.99d (TeX Live 2016/MacPorts 2016_5)
-Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: Huber-Ligocki.aux
-I couldn't open style file apsrev.bst
----line 47 of file Huber-Ligocki.aux
- : \bibstyle{apsrev
- :                 }
-I'm skipping whatever remains of this command
-I found no style file---while reading file Huber-Ligocki.aux
+I found no \bibstyle command---while reading file Huber-Ligocki.aux
 You've used 7 entries,
             0 wiz_defined-function locations,
-            92 strings with 584 characters,
+            91 strings with 578 characters,
 and the built_in function-call counts, 0 in all, are:
 = -- 0
 > -- 0
@@ -48,4 +43,4 @@ warning$ -- 0
 while$ -- 0
 width$ -- 0
 write$ -- 0
-(There were 2 error messages)
+(There was 1 error message)

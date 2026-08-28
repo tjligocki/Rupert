@@ -1,0 +1,4 @@
+#!/bin/tcsh -f
+
+grep % result*out \
+| sed -e 's/.out:/ /' -e 's/_/ /g' -e 's/[us] / /g' -e 's/^result //'

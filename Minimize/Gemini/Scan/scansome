@@ -1,0 +1,20 @@
+#!/bin/tcsh -f
+
+set nmin=$1
+set nmax=$2
+
+set mmin=$3
+set mmax=$4
+
+set n=$nmin
+while ($n <= $nmax)
+  set nn=`echo $n | awk '{printf("%03d",$1)}'`
+  set m=$mmin
+  while ($m <= $mmax && $m <= $n)
+    set mm=`echo $m | awk '{printf("%03d",$1)}'`
+    echo $m $n
+    (time python3 ../rupert_06.py -m $m -n $n) >&! result_${mm}_${nn}.out
+    @ m++
+  end
+  @ n++
+end
