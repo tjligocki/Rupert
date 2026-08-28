@@ -1,10 +1,16 @@
 import argparse
 import time
 import numpy as np
-from scipy.linalg import expm, qr, solve
+from scipy.linalg import expm, qr
+from scipy.optimize import linprog
 
 
-class RobustRiemannianOptimizer:
+class RiemannianSLPOptimizer:
+    """Exact Non-Smooth Riemannian Trust-Region Solver on O(n).
+
+    Directly minimizes mu(m, n) = max_i ||M_{i, 1:m}||_1 without any smoothing
+    bias.
+    """
 
     def __init__(self, n: int, m: int):
         if not (1 <= m <= n):
@@ -12,13 +18,12 @@ class RobustRiemannianOptimizer:
         self.n = n
         self.m = m
 
-        # Active rotation pairs in so(n) that rotate the first m columns
-        self.active_pairs = []
+        # Indexing for skew-symmetric Lie algebra basis elements (p < q)
+        self.pairs = []
         for p in range(n):
             for q in range(p + 1, n):
-                if p < m:
-                    self.active_pairs.append((p, q))
-        self.d_st = len(self.active_pairs)
+                self.pairs.append((p, q))
+        self.num_rot = len(self.pairs)
 
     def exact_row_sums(self, M: np.ndarray) -> np.ndarray:
         return np.sum(np.abs(M[:, : self.m]), axis=1)
@@ -26,257 +31,165 @@ class RobustRiemannianOptimizer:
     def exact_cost(self, M: np.ndarray) -> float:
         return float(np.max(self.exact_row_sums(M)))
 
-    # -------------------------------------------------------------
-    # Stage 1: Smoothed First-Order Riemannian Descent
-    # -------------------------------------------------------------
-    def _smoothed_eval(self, M: np.ndarray, beta: float, eps: float):
-        M_sub = M[:, : self.m]
-        abs_s = np.sqrt(M_sub**2 + eps**2)
-        r = np.sum(abs_s, axis=1)
+    def solve_trust_region_subproblem(
+        self, M: np.ndarray, delta: float
+    ) -> tuple[np.ndarray, float]:
+        """Solves the exact linearized L1/L_inf trust-region subproblem on so(n).
 
-        max_r = np.max(r)
-        shift_r = r - max_r
-        exp_shift = np.exp(beta * shift_r)
-        sum_exp = np.sum(exp_shift)
-        f_val = max_r + np.log(sum_exp) / beta
+        Variables: x = [mu (1), omega (num_rot), u (n * m)] Total variables K =
+        1 + num_rot + n * m
+        """
+        n, m, num_rot = self.n, self.m, self.num_rot
+        K = 1 + num_rot + n * m
 
-        w = exp_shift / sum_exp
-        G = np.zeros((self.n, self.n), dtype=np.float64)
-        G[:, : self.m] = w[:, None] * (M_sub / abs_s)
-        return f_val, G, w
+        # Objective: minimize mu
+        c = np.zeros(K)
+        c[0] = 1.0
 
-    def _cayley_retraction(
-        self, M: np.ndarray, Omega: np.ndarray, alpha: float
-    ) -> np.ndarray:
-        W = (0.5 * alpha) * Omega
-        I = np.eye(self.n)
-        return M @ solve(I + W, I - W)
+        # Constraints:
+        # 1. (M Omega)_{ij} - u_{ij} <= -M_{ij}
+        # 2. -(M Omega)_{ij} - u_{ij} <= M_{ij}
+        # 3. sum_{j=1}^m u_{ij} - mu <= 0
+        num_constraints = 2 * (n * m) + n
+        A_ub = np.zeros((num_constraints, K))
+        b_ub = np.zeros(num_constraints)
 
-    def stage1_descent(
-        self, M0: np.ndarray, max_stages: int = 4, inner_iters: int = 1200
-    ) -> tuple[np.ndarray, np.ndarray, float]:
-        Q, R = qr(M0)
+        row_cnt = 0
+        for i in range(n):
+            for j in range(m):
+                # (M Omega)_{ij} coefficients
+                u_idx = 1 + num_rot + (i * m + j)
+
+                # Upper bound: (M Omega)_{ij} - u_{ij} <= -M_{ij}
+                A_ub[row_cnt, u_idx] = -1.0
+                for rot_idx, (p, q) in enumerate(self.pairs):
+                    coeff = 0.0
+                    if q == j:
+                        coeff += M[i, p]
+                    if p == j:
+                        coeff -= M[i, q]
+                    A_ub[row_cnt, 1 + rot_idx] = coeff
+                b_ub[row_cnt] = -M[i, j]
+                row_cnt += 1
+
+                # Lower bound: -(M Omega)_{ij} - u_{ij} <= M_{ij}
+                A_ub[row_cnt, u_idx] = -1.0
+                for rot_idx, (p, q) in enumerate(self.pairs):
+                    coeff = 0.0
+                    if q == j:
+                        coeff += M[i, p]
+                    if p == j:
+                        coeff -= M[i, q]
+                    A_ub[row_cnt, 1 + rot_idx] = -coeff
+                b_ub[row_cnt] = M[i, j]
+                row_cnt += 1
+
+        # Row sum constraints: sum_j u_{ij} - mu <= 0
+        for i in range(n):
+            A_ub[row_cnt, 0] = -1.0  # -mu
+            for j in range(m):
+                u_idx = 1 + num_rot + (i * m + j)
+                A_ub[row_cnt, u_idx] = 1.0
+            b_ub[row_cnt] = 0.0
+            row_cnt += 1
+
+        # Bounds on variables
+        bounds = [(0, None)]  # mu >= 0
+        for _ in range(num_rot):
+            bounds.append((-delta, delta))  # -delta <= omega_pq <= delta
+        for _ in range(n * m):
+            bounds.append((0, None))  # u_ij >= 0
+
+        res = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
+        if not res.success:
+            return np.zeros((n, n)), self.exact_cost(M)
+
+        omega_vec = res.x[1 : 1 + num_rot]
+        pred_mu = res.x[0]
+
+        Omega = np.zeros((n, n))
+        for idx, (p, q) in enumerate(self.pairs):
+            Omega[p, q] = omega_vec[idx]
+            Omega[q, p] = -omega_vec[idx]
+
+        return Omega, pred_mu
+
+    def optimize_local(
+        self, M_init: np.ndarray, max_iters: int = 150, tol: float = 1e-15
+    ) -> tuple[np.ndarray, float]:
+        Q, R = qr(M_init)
         M = Q @ np.diag(np.sign(np.diag(R)))
 
-        betas = np.logspace(1.5, 3.5, max_stages)
-        epss = np.logspace(-2.0, -5.0, max_stages)
-
-        w = np.ones(self.n) / self.n
-        for beta, eps in zip(betas, epss):
-            alpha = 1.0
-            for _ in range(inner_iters):
-                f_val, G, w = self._smoothed_eval(M, beta, eps)
-                MtG = M.T @ G
-                Omega = 0.5 * (MtG - MtG.T)
-                grad_norm = np.linalg.norm(Omega, "fro")
-
-                if grad_norm < 1e-6:
-                    break
-
-                step_size = alpha
-                descent = -(grad_norm**2)
-                while step_size > 1e-14:
-                    M_trial = self._cayley_retraction(M, Omega, step_size)
-                    f_trial, _, _ = self._smoothed_eval(M_trial, beta, eps)
-                    if f_trial <= f_val + 1e-4 * step_size * descent:
-                        M = M_trial
-                        alpha = min(step_size * 1.2, 1.0)
-                        break
-                    step_size *= 0.5
-                else:
-                    break
-
-        return M, w, self.exact_cost(M)
-
-    # -------------------------------------------------------------
-    # Stage 2: Exact Damped Riemannian Newton-Raphson
-    # -------------------------------------------------------------
-    def _evaluate_system(
-        self, M: np.ndarray, w: np.ndarray, mu: float, S_full: np.ndarray
-    ):
-        # 1. Row sums: R1_i = (M S^T)_{i,i} - mu
-        R1 = np.sum(S_full * M, axis=1) - mu
-
-        # 2. Stationarity: R2 = skew(M^T diag(w) S_full)
-        H = M.T @ (w[:, None] * S_full)
-        R2 = np.zeros(self.d_st, dtype=np.float64)
-        for idx, (a, b) in enumerate(self.active_pairs):
-            R2[idx] = H[a, b] - H[b, a]
-
-        # 3. Weights normalization: R3 = sum(w) - 1
-        R3 = np.array([np.sum(w) - 1.0])
-
-        F = np.concatenate([R1, R2, R3])
-        return F, H
-
-    def stage2_newton(
-        self,
-        M_init: np.ndarray,
-        w_init: np.ndarray,
-        max_iters: int = 50,
-        tol: float = 1e-13,
-    ) -> tuple[np.ndarray, float, np.ndarray, float]:
-        M = M_init.copy()
-        w = np.maximum(w_init.copy(), 1e-4)
-        w /= np.sum(w)
-
-        # Fix discrete subgradient signs
-        S_full = np.zeros((self.n, self.n), dtype=np.float64)
-        for i in range(self.n):
-            for j in range(self.m):
-                S_full[i, j] = 1.0 if M[i, j] >= 0 else -1.0
-
-        mu = float(np.mean(np.sum(S_full[:, : self.m] * M[:, : self.m], axis=1)))
-        total_dim = self.d_st + self.n + 1
-
-        F, H = self._evaluate_system(M, w, mu, S_full)
-        res_norm = float(np.linalg.norm(F))
+        delta = 0.5
+        f_cur = self.exact_cost(M)
 
         for _ in range(max_iters):
-            if res_norm < tol:
+            Omega, pred_mu = self.solve_trust_region_subproblem(M, delta)
+            step_norm = np.max(np.abs(Omega))
+
+            if step_norm < tol or delta < 1e-16:
                 break
 
-            # Assemble Exact Analytical Jacobian
-            J = np.zeros((total_dim, total_dim), dtype=np.float64)
+            M_trial = M @ expm(Omega)
+            # Ensure numerical orthogonality
+            Q_t, R_t = qr(M_trial)
+            M_trial = Q_t @ np.diag(np.sign(np.diag(R_t)))
 
-            # Block 1: d(R1)
-            for i in range(self.n):
-                for col_idx, (p, q) in enumerate(self.active_pairs):
-                    val = 0.0
-                    if q < self.m:
-                        val += S_full[i, q] * M[i, p]
-                    if p < self.m:
-                        val -= S_full[i, p] * M[i, q]
-                    J[i, col_idx] = val
-                J[i, self.d_st + self.n] = -1.0  # d(R1)/d(mu)
+            f_trial = self.exact_cost(M_trial)
+            act_red = f_cur - f_trial
+            pred_red = f_cur - pred_mu
 
-            # Block 2: d(R2)
-            row_offset = self.n
-            for idx, (a, b) in enumerate(self.active_pairs):
-                eq_row = row_offset + idx
+            # Trust-region ratio test
+            if pred_red > 1e-16:
+                ratio = act_red / pred_red
+            else:
+                ratio = 1.0 if act_red >= 0 else -1.0
 
-                # d(R2)/d(w_i)
-                for i in range(self.n):
-                    J[eq_row, self.d_st + i] = (
-                        M[i, a] * S_full[i, b] - M[i, b] * S_full[i, a]
-                    )
+            if ratio > 0.1:  # Accept step
+                M = M_trial
+                f_cur = f_trial
+                if ratio > 0.75 and step_norm > 0.8 * delta:
+                    delta = min(delta * 2.0, 1.0)
+            else:  # Reject step and shrink trust region
+                delta *= 0.25
 
-                # d(R2)/d(omega_pq) = - (delta_ap H_qb - delta_aq H_pb) + (delta_bp H_qa - delta_bq H_pa)
-                for col_idx, (p, q) in enumerate(self.active_pairs):
-                    val = 0.0
-                    if a == p:
-                        val -= H[q, b]
-                    if a == q:
-                        val += H[p, b]
-                    if b == p:
-                        val += H[q, a]
-                    if b == q:
-                        val -= H[p, a]
-                    J[eq_row, col_idx] = val
+        return M, f_cur
 
-            # Block 3: d(R3)
-            J[self.n + self.d_st, self.d_st : self.d_st + self.n] = 1.0
-
-            # Solve linear Newton step
-            try:
-                delta = solve(J, -F)
-            except np.linalg.LinAlgError:
-                delta, _, _, _ = np.linalg.lstsq(J, -F, rcond=1e-14)
-
-            d_omega = delta[: self.d_st]
-            d_w = delta[self.d_st : self.d_st + self.n]
-            d_mu = delta[self.d_st + self.n]
-
-            # Damped Line Search (Armijo on residual norm)
-            step_size = 1.0
-            best_res = res_norm
-            best_M, best_w, best_mu = M, w, mu
-
-            Omega_step = np.zeros((self.n, self.n), dtype=np.float64)
-            for (p, q), val in zip(self.active_pairs, d_omega):
-                Omega_step[p, q] = val
-                Omega_step[q, p] = -val
-
-            while step_size > 1e-6:
-                M_trial = M @ expm(step_size * Omega_step)
-                w_trial = w + step_size * d_w
-                mu_trial = mu + step_size * d_mu
-
-                F_trial, _ = self._evaluate_system(
-                    M_trial, w_trial, mu_trial, S_full
-                )
-                trial_res = float(np.linalg.norm(F_trial))
-
-                if trial_res < best_res:
-                    best_res = trial_res
-                    best_M = M_trial
-                    best_w = w_trial
-                    best_mu = mu_trial
-                    break
-                step_size *= 0.5
-
-            if step_size <= 1e-6:
-                # Local basin line search stalled
-                break
-
-            M, w, mu, res_norm = best_M, best_w, best_mu, best_res
-
-        # Cleanup projection on O(n)
-        Q, R = qr(M)
-        M = Q @ np.diag(np.sign(np.diag(R)))
-        mu = self.exact_cost(M)
-
-        return M, mu, w, res_norm
-
-    # -------------------------------------------------------------
-    # Full Optimization with Multi-Start Basin Search
-    # -------------------------------------------------------------
-    def optimize_global(self, num_restarts: int = 30) -> dict:
-        best_overall = None
+    def optimize_global(self, num_restarts: int = 50) -> dict:
+        best_M = None
         min_mu = float("inf")
 
-        # Generate diversified starting seeds
-        candidates = []
         for k in range(num_restarts):
             if k == 0:
-                # Symmetric balanced start (Householder frame)
+                # Balanced Householder reflection start
                 u = np.ones((self.n, 1)) / np.sqrt(self.n)
-                M_init = np.eye(self.n) - 2.0 * (u @ u.T)
+                M0 = np.eye(self.n) - 2.0 * (u @ u.T)
             else:
                 X = np.random.randn(self.n, self.n)
-                Q, _ = qr(X)
-                M_init = Q
+                Q, R = qr(X)
+                M0 = Q @ np.diag(np.sign(np.diag(R)))
 
-            M_s1, w_s1, c_s1 = self.stage1_descent(M_init)
-            candidates.append((c_s1, M_s1, w_s1))
-
-        # Sort candidates and polish top candidates with Stage 2 Newton
-        candidates.sort(key=lambda x: x[0])
-
-        for _, M_s1, w_s1 in candidates[: min(8, len(candidates))]:
-            M_opt, mu_opt, w_opt, res = self.stage2_newton(M_s1, w_s1)
+            M_opt, mu_opt = self.optimize_local(M0)
             if mu_opt < min_mu:
                 min_mu = mu_opt
-                l_opt = 1.0 / mu_opt if mu_opt > 0 else np.inf
-                row_sums = self.exact_row_sums(M_opt)
-                active_rows = np.where(row_sums >= mu_opt - 1e-9)[0]
+                best_M = M_opt
 
-                best_overall = {
-                    "M_optimal": M_opt,
-                    "mu": mu_opt,
-                    "l": l_opt,
-                    "row_sums": row_sums,
-                    "active_rows": active_rows,
-                    "newton_residual": res,
-                    "weights": w_opt,
-                }
+        l_val = 1.0 / min_mu if min_mu > 0 else np.inf
+        row_sums = self.exact_row_sums(best_M)
+        active_rows = np.where(row_sums >= min_mu - 1e-9)[0]
 
-        return best_overall
+        return {
+            "M_optimal": best_M,
+            "mu": min_mu,
+            "l": l_val,
+            "row_sums": row_sums,
+            "active_rows": active_rows,
+        }
 
 
 def parse_arguments():
     parser = argparse.ArgumentParser(
-        description="Robust multi-start solver for global minimum of mu(m, n) on O(n)."
+        description="Exact Non-Smooth Riemannian SLP Solver for mu(m, n) and l(m, n)."
     )
     parser.add_argument(
         "-m", type=int, required=True, help="Number of active columns (m)"
@@ -288,15 +201,15 @@ def parse_arguments():
         "-r",
         "--restarts",
         type=int,
-        default=30,
-        help="Number of random restarts for global basin search (default: 30)",
+        default=50,
+        help="Number of random restarts (default: 50)",
     )
     parser.add_argument(
         "-s",
         "--seed",
         type=int,
         default=None,
-        help="Random seed (default: derived from time.time())",
+        help="Random seed (default: current time)",
     )
     return parser.parse_args()
 
@@ -318,10 +231,10 @@ if __name__ == "__main__":
     print(f"Random Seed: {seed} (from {seed_source})")
     print("-" * 65)
 
-    optimizer = RobustRiemannianOptimizer(n=args.n, m=args.m)
+    optimizer = RiemannianSLPOptimizer(n=args.n, m=args.m)
     result = optimizer.optimize_global(num_restarts=args.restarts)
 
-    print("Final High-Precision Global Matrix M:")
+    print("Final Global Optimal Matrix M:")
     print(result["M_optimal"])
     print("-" * 65)
 
@@ -331,16 +244,13 @@ if __name__ == "__main__":
 
     mu_val = result["mu"]
     l_val = result["l"]
-    deficit_2 = (1.0 / (l_val**2)) - 1.0  # (mu^2 - 1)
     inv_l2 = 1.0 / (l_val**2)
+    deficit_2 = (1.0 / (l_val**2)) - 1.0
 
     print(f"mu({args.m}, {args.n}) (exact min max row L1) : {mu_val:.16f}")
     print(f"l({args.m}, {args.n})  (1 / mu)                 : {l_val:.16f}")
-    print(f"1 / l(m,n)^2                            : {1.0/(l_val**2):.16f}")
+    print(f"1 / l({args.m}, {args.n})^2                     : {inv_l2:.16f}")
     print(f"1 / l(m,n)^2 - 1 (Deficit)              : {deficit_2:.16e}")
     print(
         f"Active Rows Count                       : {len(result['active_rows'])} / {args.n}"
-    )
-    print(
-        f"Stage 2 Newton Residual                 : {result['newton_residual']:.3e}"
     )
