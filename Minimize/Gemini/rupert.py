@@ -1,5 +1,4 @@
 import argparse
-import sys
 import time
 import numpy as np
 from scipy.linalg import solve
@@ -148,6 +147,7 @@ if __name__ == "__main__":
         seed_source = "command-line argument"
 
     np.random.seed(seed)
+    np.set_printoptions(precision=8, suppress=True, linewidth=120)
 
     print(f"Parameters : m = {args.m}, n = {args.n}")
     print(f"Random Seed: {seed} (from {seed_source})")
@@ -155,7 +155,12 @@ if __name__ == "__main__":
 
     # Initialize random starting matrix in O(n)
     X = np.random.randn(args.n, args.n)
-    Q0, _ = np.linalg.qr(X)
+    Q, R = np.linalg.qr(X)
+    Q0 = Q @ np.diag(np.sign(np.diag(R)))
+
+    print("Initial Orthogonal Matrix Q0:")
+    print(Q0)
+    print("-" * 50)
 
     optimizer = RiemannianLocalOptimizer(n=args.n, m=args.m)
     result = optimizer.optimize(Q0)
