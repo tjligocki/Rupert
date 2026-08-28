@@ -165,6 +165,15 @@ if __name__ == "__main__":
     optimizer = RiemannianLocalOptimizer(n=args.n, m=args.m)
     result = optimizer.optimize(Q0)
 
+    print("Final Optimized Orthogonal Matrix M:")
+    print(result["M_optimal"])
+    print("-" * 50)
+
+    row_l1s = optimizer.exact_row_sums(result["M_optimal"])
+    print("Row L1 sums across first m columns:")
+    print(row_l1s)
+    print("-" * 50)
+
     print(f"mu({args.m}, {args.n}) (min max row L1) : {result['mu']:.15f}")
     print(f"l({args.m}, {args.n})  (1 / mu)            : {result['l']:.15f}")
     print(f"1 / l^2 - 1                        : {(result['mu']**2) - 1.0:.15e}")
