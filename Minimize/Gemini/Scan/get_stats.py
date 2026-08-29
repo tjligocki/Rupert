@@ -1,5 +1,4 @@
 import argparse
-import glob
 import re
 import sys
 
@@ -7,7 +6,6 @@ def parse_output_file(filepath):
     """Parses a single optimization output file to extract m, n, l, and runtime."""
     m, n, l_val, runtime = None, None, None, None
     
-    # Regular expressions to match the specific output lines
     re_params = re.compile(r"Parameters\s*:\s*m\s*=\s*(\d+),\s*n\s*=\s*(\d+)")
     re_lval   = re.compile(r"l\(\d+,\s*\d+\)\s+\(1 / mu\)\s*:\s+([0-9\.]+)")
     re_time   = re.compile(r"Total Elapsed Time\s*:\s+([0-9\.]+)\s*s")
@@ -35,7 +33,6 @@ def parse_output_file(filepath):
         print(f"Error reading {filepath}: {e}", file=sys.stderr)
         return None
 
-    # Only return if we successfully parsed all required fields
     if m is not None and n is not None and l_val is not None and runtime is not None:
         return (m, n, l_val, runtime)
     else:
@@ -60,33 +57,38 @@ def main():
     
     args = parser.parse_args()
 
-    results = []
+    # Dictionary to keep the best result for each (m, n) pair
+    best_results = {}
     
     for filepath in args.input_files:
         data = parse_output_file(filepath)
         if data:
-            results.append(data)
+            m, n, l_val, runtime = data
+            # If pair is new, or if current file has a larger l_val, update dictionary
+            if (m, n) not in best_results or l_val > best_results[(m, n)][2]:
+                best_results[(m, n)] = data
             
     # Sort results primarily by m, then by n
-    results.sort(key=lambda x: (x[0], x[1]))
+    results = sorted(best_results.values(), key=lambda x: (x[0], x[1]))
 
     with open(args.output, 'w') as out_f:
-        # Optional Header
-        header = f"{'m':>3} {'n':>3} {'l(m,n)':>22} {'l(m,n)^2':>22} {'runtime (s)':>12}"
-        out_f.write(header + "\n")
-        out_f.write("-" * len(header) + "\n")
+        # Header using centered alignment (^3, ^22, etc.) matching data column widths
+        header = f"{'m':^3} {'n':^3} {'l(m,n)':^22} {'l(m,n)^2':^22} {'runtime (s)':^12}"
+        out_f.write(header + "\n\n")
         
+        prev_m = None
         for m, n, l_val, runtime in results:
+            # Insert a blank line when 'm' changes
+            if prev_m is not None and m != prev_m:
+                out_f.write("\n")
+            prev_m = m
+            
             l_squared = l_val ** 2
             
-            # Formatting:
-            # >3d      : 3-character wide integer, right justified
-            # >22.16f  : 22-character wide float, 16 decimal places, right justified
-            # >12.3f   : 12-character wide float, 3 decimal places, right justified
             line = f"{m:>3d} {n:>3d} {l_val:>22.16f} {l_squared:>22.16f} {runtime:>12.3f}"
             out_f.write(line + "\n")
             
-    print(f"Successfully compiled {len(results)} files into '{args.output}'.")
+    print(f"Successfully compiled {len(results)} unique (m,n) pairs into '{args.output}'.")
 
 if __name__ == "__main__":
     main()
