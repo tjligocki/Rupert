@@ -1,7 +1,0 @@
-#!/bin/tcsh -f
-
-foreach i (Try01 Try02 Try03 Try04 Try05)
-  cd $i
-  ../gettime > temp.dat
-  cd ..
-end
