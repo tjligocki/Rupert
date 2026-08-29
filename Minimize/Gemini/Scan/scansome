@@ -13,7 +13,7 @@ while ($n <= $nmax)
   while ($m <= $mmax && $m <= $n)
     set mm=`echo $m | awk '{printf("%03d",$1)}'`
     echo $m $n
-    (time python3 ../rupert_06.py -m $m -n $n) >&! result_${mm}_${nn}.out
+    (time python3 ../rupert.py -m $m -n $n) >&! result_${mm}_${nn}.out
     @ m++
   end
   @ n++
