@@ -1,6 +1,12 @@
-Parameters : m = 5, n = 5, restarts = 50
-Random Seed: 983330087 (from time.time())
+Parameters   : m = 5, n = 5, restarts = 50
+Random Seed  : 1288077317 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
 -----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
 Final Global Optimal Matrix M:
 [[ 0.  0. -0.  0. -1.]
  [-1.  0. -0. -0.  0.]
@@ -16,4 +22,28 @@ l(5, 5)  (1 / mu)                 : 1.0000000000000000
 1 / l(5, 5)^2                     : 1.0000000000000000
 1 / l(m,n)^2 - 1 (Deficit)              : 0.0000000000000000e+00
 Active Rows Count                       : 5 / 5
-0.747u 0.071s 0:00.83 97.5%	0+0k 0+0io 45pf+0w
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 50 / 50
+Total Elapsed Time                      : 0.470 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 327
+  Trust-Region Steps Accepted           : 277
+  Trust-Region Steps Rejected           : 0
+  Step Rejection Rate                   : 0.0%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 327
+  Total LP Iterations (nit)             : 8957
+  Average LP Iterations / Call          : 27.4
+  Total Time in linprog                 : 0.420 s
+  Average Time / linprog Call           : 0.0013 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.004 s
+  Total Time in QR Projections          : 0.006 s
+0.785u 0.081s 0:00.85 101.1%	0+0k 0+0io 45pf+0w

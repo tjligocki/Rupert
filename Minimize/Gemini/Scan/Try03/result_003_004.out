@@ -1,11 +1,17 @@
-Parameters : m = 3, n = 4, restarts = 50
-Random Seed: 983299018 (from time.time())
+Parameters   : m = 3, n = 4, restarts = 50
+Random Seed  : 1288048999 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
 -----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
 Final Global Optimal Matrix M:
-[[ 0.992620110798  0.             -0.              0.121265475878]
- [ 0.082123926867 -0.707106781187  0.203389402744 -0.672226458485]
- [-0.034880322702  0.              0.957739788096  0.285513329611]
- [-0.082123926867 -0.707106781187 -0.203389402744  0.672226458485]]
+[[ 0.             -0.             -0.992620110798 -0.121265475878]
+ [-0.957739788096  0.             -0.034880322702  0.285513329611]
+ [ 0.203389402744 -0.707106781187 -0.082123926867  0.672226458485]
+ [-0.203389402744 -0.707106781187  0.082123926867 -0.672226458485]]
 -----------------------------------------------------------------
 Row L1 sums across first m columns:
 [0.992620110798 0.992620110798 0.992620110798 0.992620110798]
@@ -15,4 +21,28 @@ l(3, 4)  (1 / mu)                 : 1.0074347568842794
 1 / l(3, 4)^2                     : 0.9852946843601813
 1 / l(m,n)^2 - 1 (Deficit)              : -1.4705315639818695e-02
 Active Rows Count                       : 4 / 4
-1.088u 0.067s 0:01.13 100.8%	0+0k 0+0io 45pf+0w
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 50 / 50
+Total Elapsed Time                      : 0.772 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 729
+  Trust-Region Steps Accepted           : 479
+  Trust-Region Steps Rejected           : 200
+  Step Rejection Rate                   : 27.4%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 729
+  Total LP Iterations (nit)             : 8494
+  Average LP Iterations / Call          : 11.7
+  Total Time in linprog                 : 0.714 s
+  Average Time / linprog Call           : 0.0010 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.007 s
+  Total Time in QR Projections          : 0.011 s
+1.084u 0.074s 0:01.14 100.8%	0+0k 0+0io 45pf+0w

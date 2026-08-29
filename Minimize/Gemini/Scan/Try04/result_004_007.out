@@ -1,6 +1,12 @@
-Parameters : m = 4, n = 7, restarts = 50
-Random Seed: 983317609 (from time.time())
+Parameters   : m = 4, n = 7, restarts = 50
+Random Seed  : 1288070185 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
 -----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
 Final Global Optimal Matrix M:
 [[ 0.707106781187 -0.             -0.184699031259 -0.              0.637593270043  0.241360399553 -0.03326029728 ]
  [ 0.              0.707106781187 -0.184699031259  0.             -0.255384461437  0.475767063484 -0.417505384411]
@@ -18,4 +24,28 @@ l(4, 7)  (1 / mu)                 : 1.1213203435596324
 1 / l(4, 7)^2                     : 0.7953176071117929
 1 / l(m,n)^2 - 1 (Deficit)              : -2.0468239288820711e-01
 Active Rows Count                       : 7 / 7
-4.854u 0.096s 0:04.92 100.4%	0+0k 0+0io 45pf+0w
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 50 / 50
+Total Elapsed Time                      : 5.098 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 3174
+  Trust-Region Steps Accepted           : 1760
+  Trust-Region Steps Rejected           : 1364
+  Step Rejection Rate                   : 43.0%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 3174
+  Total LP Iterations (nit)             : 84596
+  Average LP Iterations / Call          : 26.7
+  Total Time in linprog                 : 4.346 s
+  Average Time / linprog Call           : 0.0014 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.047 s
+  Total Time in QR Projections          : 0.060 s
+5.360u 0.102s 0:05.47 99.8%	0+0k 0+0io 45pf+0w

@@ -1,0 +1,50 @@
+Parameters   : m = 6, n = 6, restarts = 50
+Random Seed  : 1302219441 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
+-----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
+Final Global Optimal Matrix M:
+[[ 1. -0. -0.  0.  0. -0.]
+ [ 0. -0. -0.  0. -0.  1.]
+ [-0.  0.  0. -0.  1.  0.]
+ [ 0. -0.  1. -0.  0.  0.]
+ [ 0.  0. -0. -1. -0.  0.]
+ [ 0.  1.  0.  0. -0. -0.]]
+-----------------------------------------------------------------
+Row L1 sums across first m columns:
+[1. 1. 1. 1. 1. 1.]
+-----------------------------------------------------------------
+mu(6, 6) (exact min max row L1) : 1.0000000000000000
+l(6, 6)  (1 / mu)                 : 1.0000000000000000
+1 / l(6, 6)^2                     : 1.0000000000000000
+1 / l(m,n)^2 - 1 (Deficit)              : 0.0000000000000000e+00
+Active Rows Count                       : 6 / 6
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 50 / 50
+Total Elapsed Time                      : 0.606 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 346
+  Trust-Region Steps Accepted           : 296
+  Trust-Region Steps Rejected           : 0
+  Step Rejection Rate                   : 0.0%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 346
+  Total LP Iterations (nit)             : 15276
+  Average LP Iterations / Call          : 44.2
+  Total Time in linprog                 : 0.525 s
+  Average Time / linprog Call           : 0.0015 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.004 s
+  Total Time in QR Projections          : 0.006 s
+0.927u 0.096s 0:01.10 91.8%	0+0k 0+0io 109pf+0w
