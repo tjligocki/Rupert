@@ -200,7 +200,7 @@ GridDistance = 0.0
 ## Last datafile plotted: "temp.dat"
 ## Last plot command
 
-stats "temp.dat" nooutput
+stats "stats.dat" skip 2 nooutput
 
 plot \
   for [i=0:STATS_blank] "stats.dat" skip 2 using 2:5 \
