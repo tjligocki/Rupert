@@ -200,10 +200,10 @@ GridDistance = 0.0
 ## Last datafile plotted: "temp.dat"
 ## Last plot command
 
-stats "stats.dat" skip 2 nooutput
+stats "stats01.dat" skip 2 nooutput
 
 plot \
-  for [i=0:STATS_blank] "stats.dat" skip 2 using 2:5 \
+  for [i=0:STATS_blank] "stats01.dat" skip 2 using 2:5 \
     every :::i::i title sprintf("m = %d",i+1) with linespoints lw 2 pt 7, \
   x**3/2500 lw 3 lc rgb "#000000" title "n^3"
 
