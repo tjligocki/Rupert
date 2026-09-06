@@ -1,0 +1,46 @@
+Parameters   : m = 1, n = 3, restarts = 6
+Random Seed  : 1773646134 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
+-----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
+Final Global Optimal Matrix M:
+[[-0.57735026919   0.247958981135 -0.777935093913]
+ [-0.57735026919  -0.797691044391  0.174228770197]
+ [-0.57735026919   0.549732063257  0.603706323716]]
+-----------------------------------------------------------------
+Row L1 sums across first m columns:
+[0.57735026919 0.57735026919 0.57735026919]
+-----------------------------------------------------------------
+mu(1, 3) (exact min max row L1) : 0.5773502691896278
+l(1, 3)  (1 / mu)                 : 1.7320508075688710
+1 / l(1, 3)^2                     : 0.3333333333333358
+1 / l(m,n)^2 - 1 (Deficit)              : -6.6666666666666430e-01
+Active Rows Count                       : 3 / 3
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 6 / 6
+Total Elapsed Time                      : 0.368 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 393
+  Trust-Region Steps Accepted           : 226
+  Trust-Region Steps Rejected           : 161
+  Step Rejection Rate                   : 41.0%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 393
+  Total LP Iterations (nit)             : 925
+  Average LP Iterations / Call          : 2.4
+  Total Time in linprog                 : 0.347 s
+  Average Time / linprog Call           : 0.0009 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.005 s
+  Total Time in QR Projections          : 0.007 s

@@ -1,0 +1,48 @@
+Parameters   : m = 4, n = 5, restarts = 6
+Random Seed  : 1773648424 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
+-----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
+Final Global Optimal Matrix M:
+[[ 0.066988779541  0.197397494985 -0.707106781187 -0.027668201507  0.675115696021]
+ [-0.995121327678  0.              0.             -0.004039929542  0.098575971562]
+ [-0.              0.             -0.              0.999161257221  0.040948529513]
+ [ 0.066988779541  0.197397494985  0.707106781187 -0.027668201507  0.675115696021]
+ [ 0.027541787001 -0.960243957516 -0.             -0.011375512703  0.277567270644]]
+-----------------------------------------------------------------
+Row L1 sums across first m columns:
+[0.999161257221 0.999161257221 0.999161257221 0.999161257221 0.999161257221]
+-----------------------------------------------------------------
+mu(4, 5) (exact min max row L1) : 0.9991612572206455
+l(4, 5)  (1 / mu)                 : 1.0008394468593464
+1 / l(4, 5)^2                     : 0.9983232179307407
+1 / l(m,n)^2 - 1 (Deficit)              : -1.6767820692592528e-03
+Active Rows Count                       : 5 / 5
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 6 / 6
+Total Elapsed Time                      : 0.173 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 123
+  Trust-Region Steps Accepted           : 67
+  Trust-Region Steps Rejected           : 50
+  Step Rejection Rate                   : 40.7%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 123
+  Total LP Iterations (nit)             : 2183
+  Average LP Iterations / Call          : 17.7
+  Total Time in linprog                 : 0.156 s
+  Average Time / linprog Call           : 0.0013 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.002 s
+  Total Time in QR Projections          : 0.003 s

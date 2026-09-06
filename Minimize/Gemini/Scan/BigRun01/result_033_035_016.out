@@ -1,0 +1,5 @@
+Parameters   : m = 33, n = 35, restarts = 16
+Random Seed  : 1967849248 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
+-----------------------------------------------------------------

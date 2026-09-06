@@ -1,0 +1,47 @@
+Parameters   : m = 2, n = 4, restarts = 6
+Random Seed  : 1773647035 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
+-----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
+Final Global Optimal Matrix M:
+[[-0.              0.707106781187  0.29622857696   0.642065907982]
+ [-0.707106781187  0.             -0.642065907982  0.29622857696 ]
+ [ 0.              0.707106781187 -0.29622857696  -0.642065907982]
+ [-0.707106781187  0.              0.642065907982 -0.29622857696 ]]
+-----------------------------------------------------------------
+Row L1 sums across first m columns:
+[0.707106781187 0.707106781187 0.707106781187 0.707106781187]
+-----------------------------------------------------------------
+mu(2, 4) (exact min max row L1) : 0.7071067811865500
+l(2, 4)  (1 / mu)                 : 1.4142135623730900
+1 / l(2, 4)^2                     : 0.5000000000000036
+1 / l(m,n)^2 - 1 (Deficit)              : -4.9999999999999645e-01
+Active Rows Count                       : 4 / 4
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 6 / 6
+Total Elapsed Time                      : 0.382 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 376
+  Trust-Region Steps Accepted           : 219
+  Trust-Region Steps Rejected           : 151
+  Step Rejection Rate                   : 40.2%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 376
+  Total LP Iterations (nit)             : 2890
+  Average LP Iterations / Call          : 7.7
+  Total Time in linprog                 : 0.355 s
+  Average Time / linprog Call           : 0.0009 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.004 s
+  Total Time in QR Projections          : 0.006 s

@@ -1,0 +1,68 @@
+Parameters   : m = 11, n = 12, restarts = 7
+Random Seed  : 1773699113 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
+-----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
+Final Global Optimal Matrix M:
+[[ 0.              1.              0.              0.              0.              0.             -0.             -0.             -0.
+  -0.             -0.             -0.            ]
+ [-0.             -0.             -1.             -0.              0.             -0.              0.             -0.             -0.
+   0.             -0.              0.000000214705]
+ [-0.              0.             -0.             -0.              0.              0.              0.              1.             -0.
+  -0.             -0.             -0.            ]
+ [ 1.             -0.              0.             -0.              0.              0.              0.              0.             -0.
+   0.             -0.              0.000000196073]
+ [-0.             -0.             -0.              0.              0.              1.             -0.             -0.             -0.
+  -0.              0.              0.            ]
+ [ 0.             -0.             -0.             -0.             -0.             -0.             -1.              0.              0.
+   0.              0.              0.            ]
+ [ 0.             -0.             -0.              1.              0.             -0.             -0.              0.              0.
+  -0.              0.              0.            ]
+ [ 0.             -0.             -0.             -0.              0.             -0.             -0.              0.              0.
+  -1.              0.              0.            ]
+ [-0.000000196073  0.              0.000000214705 -0.              0.             -0.              0.              0.             -0.000003955684
+   0.             -0.00000361662   0.999999999986]
+ [ 0.             -0.             -0.              0.             -0.             -0.             -0.             -0.             -0.999999999992
+  -0.              0.000000000007 -0.000003955684]
+ [ 0.             -0.             -0.              0.             -0.              0.             -0.             -0.              0.000000000007
+  -0.             -0.999999999993 -0.00000361662 ]
+ [ 0.              0.             -0.              0.             -1.              0.              0.              0.              0.
+  -0.              0.              0.            ]]
+-----------------------------------------------------------------
+Row L1 sums across first m columns:
+[1.             1.000000000001 1.             1.000000000001 1.             1.             1.             1.             0.000007983082 1.
+ 1.000000000001 1.            ]
+-----------------------------------------------------------------
+mu(11, 12) (exact min max row L1) : 1.0000000000013658
+l(11, 12)  (1 / mu)                 : 0.9999999999986342
+1 / l(11, 12)^2                     : 1.0000000000027316
+1 / l(m,n)^2 - 1 (Deficit)              : 2.7315927297877352e-12
+Active Rows Count                       : 11 / 12
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 7 / 7
+Total Elapsed Time                      : 2.178 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 309
+  Trust-Region Steps Accepted           : 119
+  Trust-Region Steps Rejected           : 183
+  Step Rejection Rate                   : 59.2%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 309
+  Total LP Iterations (nit)             : 32661
+  Average LP Iterations / Call          : 105.7
+  Total Time in linprog                 : 1.490 s
+  Average Time / linprog Call           : 0.0048 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.008 s
+  Total Time in QR Projections          : 0.009 s

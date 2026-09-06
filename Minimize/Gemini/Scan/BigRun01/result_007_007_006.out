@@ -1,0 +1,50 @@
+Parameters   : m = 7, n = 7, restarts = 6
+Random Seed  : 1773654042 (from time.time())
+Anti-Degen   : lp_maxiter = 5000, kick_size = 1.0e-08
+Profiling    : Disabled
+-----------------------------------------------------------------
+
+=================================================================
+FINAL OPTIMIZATION SUMMARY
+=================================================================
+Final Global Optimal Matrix M:
+[[ 0.  0. -0.  0.  0. -1. -0.]
+ [ 0. -0. -1. -0.  0.  0.  0.]
+ [-1.  0. -0.  0.  0.  0. -0.]
+ [-0. -0. -0.  0. -1. -0. -0.]
+ [-0. -1. -0. -0.  0. -0.  0.]
+ [-0.  0.  0. -1. -0. -0. -0.]
+ [-0.  0.  0. -0. -0. -0.  1.]]
+-----------------------------------------------------------------
+Row L1 sums across first m columns:
+[1. 1. 1. 1. 1. 1. 1.]
+-----------------------------------------------------------------
+mu(7, 7) (exact min max row L1) : 1.0000000000000000
+l(7, 7)  (1 / mu)                 : 1.0000000000000000
+1 / l(7, 7)^2                     : 1.0000000000000000
+1 / l(m,n)^2 - 1 (Deficit)              : 0.0000000000000000e+00
+Active Rows Count                       : 7 / 7
+
+=================================================================
+TELEMETRY & PERFORMANCE DIAGNOSTICS
+=================================================================
+Completed Restarts                      : 6 / 6
+Total Elapsed Time                      : 0.109 s
+
+Outer Trust-Region Loop Metrics:
+  Total Local Iterations                : 42
+  Trust-Region Steps Accepted           : 36
+  Trust-Region Steps Rejected           : 0
+  Step Rejection Rate                   : 0.0%
+  Degeneracy Escape Kicks Applied       : 0
+
+Inner LP Solver (HiGHS) Metrics:
+  Total linprog Calls                   : 42
+  Total LP Iterations (nit)             : 2895
+  Average LP Iterations / Call          : 68.9
+  Total Time in linprog                 : 0.092 s
+  Average Time / linprog Call           : 0.0022 s
+
+Manifold Operation Metrics:
+  Total Time in Matrix Expm             : 0.001 s
+  Total Time in QR Projections          : 0.001 s
