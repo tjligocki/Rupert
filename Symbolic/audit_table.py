@@ -34,8 +34,12 @@ Checks performed:
       [I5] Exact Analytic Witness Lower Bounds (all m >= 2):
            * Immediate K_{1, m-1} Hub-Star (r = m - 1, q >= 1);
            * Delayed Inverted K_{1, m-1} Hub-Star (r = 1, q >= 2m - 3);
-           * Exact m = 5, r in {2, 3}, q >= 3 Path-P5 bridge crystals;
-           * Exact m = 7, r in {2, 3, 4, 5} Double-Hub & Spider S(2,2,2) crystals.
+           * Universal k-Leg Spider S(2,...,2) (m = 2k + 1, r = k, q >= 3);
+           * Universal Inverted k-Leg Spider (m = 2k + 1, r = k + 1, q >= 2k - 1);
+           * Universal Double-Hub (m = 2k + 1, r = 2, q >= 2k - 1);
+           * Universal Inverted Double-Hub (m = 2k + 1, r = 2k - 1, q >= 3);
+           * Universal Odd-(m, 2m - 2) quadratic/rational family (odd m >= 5, r = m - 2, q >= 1);
+           * Plus all direct sums over divisors d | gcd(m, n).
 """
 
 import argparse
@@ -89,24 +93,135 @@ def _newton_poly_root_dec(coeffs_asc, x0_str, iters=18):
     return x
 
 
-# Precompute exact m=5, r=3 Path-P5 surplus: Delta^4 - 44 D^3 - 1386 D^2 - 12108 D + 1777 = 0
-_M5_R3_DELTA = _newton_poly_root_dec([1777, -12108, -1386, -44, 1], "0.144365851456")
-# Precompute exact m=5, r=2 Path-P5 surplus: 22 + 16*sqrt(2) - 4*sqrt(62 + 44*sqrt(2))
-_SQRT2 = Decimal(2).sqrt()
-_SQRT3 = Decimal(3).sqrt()
-_M5_R2_DELTA = Decimal(22) + Decimal(16) * _SQRT2 - Decimal(4) * (Decimal(62) + Decimal(44) * _SQRT2).sqrt()
+def _solve_monotone_root_dec(fn, dfn, lo, hi, tol=Decimal("1e-210")):
+    """
+    Safeguarded Newton-bisection for a unique root of smooth fn(x) = 0 on
+    [lo, hi] with fn(lo) < 0 < fn(hi) at full 220-digit Decimal precision.
+    """
+    x = (lo + hi) / Decimal(2)
+    for _ in range(80):
+        fx = fn(x)
+        if abs(fx) <= tol or (hi - lo) <= tol:
+            break
+        if fx < 0:
+            lo = x
+        else:
+            hi = x
+        dfx = dfn(x)
+        if dfx != 0:
+            cand = x - fx / dfx
+            if lo < cand < hi:
+                x = cand
+                continue
+        x = (lo + hi) / Decimal(2)
+    return x
 
-# Precompute exact m=7, r in {2, 3, 4, 5} 12-bridge symmetric tree surpluses (220-digit Decimal):
-#   r = 2 (q >= 5, Double-Hub): 81 D^4 - 2376 D^3 + 9304 D^2 - 1056 D + 16 = 0
-_M7_R2_DELTA = (
-    Decimal(66) + Decimal(32) * _SQRT2 - (Decimal(6368) + Decimal(4224) * _SQRT2).sqrt()
-) / Decimal(9)
-#   r = 3 (q >= 3, Spider S(2,2,2)): D^4 - 180 D^3 + 1206 D^2 - 1620 D + 81 = 0
-_M7_R3_DELTA = Decimal(45) + Decimal(24) * _SQRT3 - (Decimal(3744) + Decimal(2160) * _SQRT3).sqrt()
-#   r = 4 (q >= 5, Inverted Spider S(2,2,2)): D^4 - 112 D^3 - 3360 D^2 - 64768 D + 8704 = 0
-_M7_R4_DELTA = _newton_poly_root_dec([8704, -64768, -3360, -112, 1], "0.13345920")
-#   r = 5 (q >= 3, Inverted Double-Hub): 81 D^4 - 540 D^3 - 3962 D^2 - 43868 D + 9649 = 0
-_M7_R5_DELTA = _newton_poly_root_dec([9649, -43868, -3962, -540, 81], "0.21563626")
+
+_SQRT2 = Decimal(2).sqrt()
+_INV_SPIDER_CACHE = {}
+_INV_DHUB_CACHE = {}
+
+
+def _spider_delta_dec(k):
+    """
+    Exact surplus Delta(k) for the Universal k-Leg Spider S(2,...,2) at
+    m = 2k + 1, r = k, q >= 3 (k >= 1):
+      a(k) = 1 + sqrt(k) - sqrt(k + 1/2 + 2*sqrt(k)),  Delta = 2*k*a(k)^2.
+    """
+    sk = Decimal(k).sqrt()
+    a = Decimal(1) + sk - (Decimal(k) + Decimal("0.5") + Decimal(2) * sk).sqrt()
+    return Decimal(2 * k) * a * a
+
+
+def _double_hub_delta_dec(k):
+    """
+    Exact surplus Delta(k) for the Universal Symmetric Double-Hub at
+    m = 2k + 1, r = 2, q >= 2k - 1 (k >= 2):
+      (k - 3/2)*Delta - 2*((k - 1)*sqrt(2) + 1)*sqrt(Delta) + 1 = 0.
+    """
+    B = Decimal(2) * (Decimal(k - 1) * _SQRT2 + Decimal(1))
+    C = Decimal(2 * k - 3) / Decimal(2)
+    sD = (B - (B * B - Decimal(4) * C).sqrt()) / (Decimal(2) * C)
+    return sD * sD
+
+
+def _inv_spider_delta_dec(k):
+    """
+    Exact surplus Delta(k) for the Universal Inverted k-Leg Spider at
+    m = 2k + 1, r = k + 1, q >= 2k - 1 (k >= 1):
+      2*sqrt(2k*(2k - 1 + D)) + 2k*sqrt(2*(1 + D)) - (7k - 1) - D = 0.
+    Strictly concave with F(0) < 0 < F(1); cached by k.
+    """
+    if k in _INV_SPIDER_CACHE:
+        return _INV_SPIDER_CACHE[k]
+    kd = Decimal(k)
+    two_k = Decimal(2 * k)
+    c_off = Decimal(2 * k - 1)
+    c_lin = Decimal(7 * k - 1)
+
+    def fn(d):
+        return (
+            Decimal(2) * (two_k * (c_off + d)).sqrt()
+            + two_k * (Decimal(2) * (Decimal(1) + d)).sqrt()
+            - c_lin
+            - d
+        )
+
+    def dfn(d):
+        return (
+            two_k / (two_k * (c_off + d)).sqrt()
+            + two_k / (Decimal(2) * (Decimal(1) + d)).sqrt()
+            - Decimal(1)
+        )
+
+    root = _solve_monotone_root_dec(fn, dfn, Decimal(0), Decimal(1))
+    _INV_SPIDER_CACHE[k] = root
+    return root
+
+
+def _inv_double_hub_delta_dec(k):
+    """
+    Exact surplus Delta(k) for the Universal Inverted Double-Hub at
+    m = 2k + 1, r = 2k - 1 = m - 2, q >= 3 (k >= 2):
+      4*(k - 1)*sqrt(2*(1 + D)) + 4*sqrt(3 + D) - (6k + 1) - (2k - 3)*D = 0.
+    Strictly concave with G(0) < 0 < G(1); cached by k.
+    """
+    if k in _INV_DHUB_CACHE:
+        return _INV_DHUB_CACHE[k]
+    c_k1 = Decimal(4 * (k - 1))
+    c_0 = Decimal(6 * k + 1)
+    c_d = Decimal(2 * k - 3)
+
+    def fn(d):
+        return (
+            c_k1 * (Decimal(2) * (Decimal(1) + d)).sqrt()
+            + Decimal(4) * (Decimal(3) + d).sqrt()
+            - c_0
+            - c_d * d
+        )
+
+    def dfn(d):
+        return (
+            c_k1 / (Decimal(2) * (Decimal(1) + d)).sqrt()
+            + Decimal(2) / (Decimal(3) + d).sqrt()
+            - c_d
+        )
+
+    root = _solve_monotone_root_dec(fn, dfn, Decimal(0), Decimal(1))
+    _INV_DHUB_CACHE[k] = root
+    return root
+
+
+def _odd_2m_minus_2_delta_dec(m0):
+    """
+    Exact surplus Delta = lambda(m0, 2*m0 - 2) - 1 for odd m0 >= 5
+    (r0 = m0 - 2, valid for all q0 >= 1 by Lemma 1 peeling; exact rational
+    whenever m0 = s^2 + s + 1):
+      lambda = 2 * ((sqrt(4*m0 - 3) + 2) / (sqrt(4*m0 - 3) + 4))^2.
+    """
+    s = Decimal(4 * m0 - 3).sqrt()
+    ratio = (s + Decimal(2)) / (s + Decimal(4))
+    return Decimal(2) * ratio * ratio - Decimal(1)
 
 
 def analytic_witness_lower_bound(m, n):
@@ -142,7 +257,7 @@ def analytic_witness_lower_bound(m, n):
         q0, r0 = divmod(n0, m0)
         suffix = f"^{d}" if d > 1 else ""
 
-        # Universal immediate Hub-Star K_{1, m0-1}: r0 == m0 - 1, q0 >= 1
+        # 1. Universal immediate Hub-Star K_{1, m0-1}: r0 == m0 - 1, q0 >= 1
         if r0 == m0 - 1 and q0 >= 1:
             if m0 == 2:
                 delta = Decimal(1) / Decimal(8)
@@ -152,7 +267,7 @@ def analytic_witness_lower_bound(m, n):
                 delta = num / den
             _consider(Decimal(q0) + delta, f"HubStar({m0},r={r0}){suffix}")
 
-        # Universal delayed Inverted Hub-Star K_{1, m0-1}: r0 == 1, q0 >= 2*m0 - 3
+        # 2. Universal delayed Inverted Hub-Star K_{1, m0-1}: r0 == 1, q0 >= 2*m0 - 3
         if r0 == 1 and q0 >= 2 * m0 - 3:
             if m0 == 2:
                 delta = Decimal(1) / Decimal(8)
@@ -165,23 +280,29 @@ def analytic_witness_lower_bound(m, n):
                 delta = num / den
             _consider(Decimal(q0) + delta, f"InvHubStar({m0},r=1){suffix}")
 
-        # Exact m0 = 5 Path-P5 crystals for r0 in {2, 3}, q0 >= 3
-        if m0 == 5 and q0 >= 3:
-            if r0 == 2:
-                _consider(Decimal(q0) + _M5_R2_DELTA, f"PathP5(5,r=2){suffix}")
-            elif r0 == 3:
-                _consider(Decimal(q0) + _M5_R3_DELTA, f"PathP5(5,r=3){suffix}")
+        # 3-7. Universal odd-dimension (m0 = 2k + 1 >= 5) bridge-tree & rational families
+        if (m0 >= 5) and (m0 % 2 == 1):
+            k = (m0 - 1) // 2
 
-        # Exact m0 = 7 Double-Hub & Spider S(2,2,2) crystals for r0 in {2, 3, 4, 5}
-        if m0 == 7:
-            if r0 == 2 and q0 >= 5:
-                _consider(Decimal(q0) + _M7_R2_DELTA, f"DoubleHub(7,r=2){suffix}")
-            elif r0 == 3 and q0 >= 3:
-                _consider(Decimal(q0) + _M7_R3_DELTA, f"SpiderS222(7,r=3){suffix}")
-            elif r0 == 4 and q0 >= 5:
-                _consider(Decimal(q0) + _M7_R4_DELTA, f"InvSpiderS222(7,r=4){suffix}")
-            elif r0 == 5 and q0 >= 3:
-                _consider(Decimal(q0) + _M7_R5_DELTA, f"InvDoubleHub(7,r=5){suffix}")
+            # Universal k-Leg Spider S(2,...,2): r0 == k, q0 >= 3
+            if r0 == k and q0 >= 3:
+                _consider(Decimal(q0) + _spider_delta_dec(k), f"Spider({m0},r={r0}){suffix}")
+
+            # Universal Inverted k-Leg Spider: r0 == k + 1, q0 >= 2k - 1
+            if r0 == k + 1 and q0 >= 2 * k - 1:
+                _consider(Decimal(q0) + _inv_spider_delta_dec(k), f"InvSpider({m0},r={r0}){suffix}")
+
+            # Universal Symmetric Double-Hub: r0 == 2, q0 >= 2k - 1
+            if r0 == 2 and q0 >= 2 * k - 1:
+                _consider(Decimal(q0) + _double_hub_delta_dec(k), f"DoubleHub({m0},r=2){suffix}")
+
+            # Universal Inverted Double-Hub: r0 == m0 - 2 == 2k - 1, q0 >= 3
+            if r0 == m0 - 2 and q0 >= 3:
+                _consider(Decimal(q0) + _inv_double_hub_delta_dec(k), f"InvDoubleHub({m0},r={r0}){suffix}")
+
+            # Universal Odd-(m0, 2*m0 - 2) quadratic/rational family: r0 == m0 - 2, q0 >= 1
+            if r0 == m0 - 2 and q0 >= 1:
+                _consider(Decimal(q0) + _odd_2m_minus_2_delta_dec(m0), f"Odd2m2({m0},r={r0}){suffix}")
 
     return best_lam, best_lbl
 
@@ -630,10 +751,7 @@ def diagnose_discrepancy(old_rec, new_rec, global_rec=None):
 
 
 # ---------------------------------------------------------------------------
-# Four Exact Mathematical Invariants + Analytic Witness Audit
-# ---------------------------------------------------------------------------
-
-def audit_table_invariants(table, table_name, tol_l=Decimal("1e-8"), m_filter=None):
+def audit_table_invariants(table, table_name, tol_l=Decimal("1e-8"), m_filter=None, n_max=None):
     """
     Run all exact mathematical invariant checks on `table` (dict[(m, n)] -> rec).
     Returns a dict of violation lists keyed by invariant code.
@@ -649,7 +767,10 @@ def audit_table_invariants(table, table_name, tol_l=Decimal("1e-8"), m_filter=No
     }
 
     keys_all = sorted(table.keys())
-    keys = [k for k in keys_all if (m_filter is None or k[0] in m_filter)]
+    keys = [
+        k for k in keys_all
+        if (m_filter is None or k[0] in m_filter) and (n_max is None or k[1] <= n_max)
+    ]
     by_m = defaultdict(list)
     for m, n in keys:
         by_m[m].append(n)
@@ -756,6 +877,8 @@ def audit_table_invariants(table, table_name, tol_l=Decimal("1e-8"), m_filter=No
             if n_back < m:
                 break
             if m_filter is not None and m not in m_filter:
+                continue
+            if n_max is not None and n_back > n_max:
                 continue
             if (m, n_back) not in table:
                 continue
@@ -1099,6 +1222,14 @@ def main():
         help="Optional list of m values to restrict invariant & comparison reporting.",
     )
     parser.add_argument(
+        "--m-range", type=int, nargs=2, metavar=("M_MIN", "M_MAX"), default=None,
+        help="Optional inclusive range [M_MIN, M_MAX] of m values to audit.",
+    )
+    parser.add_argument(
+        "--n-max", type=int, default=None,
+        help="Optional upper bound n <= N_MAX for invariant & comparison reporting.",
+    )
+    parser.add_argument(
         "--max-violations", type=int, default=25,
         help="Max violations printed per invariant category (default: 25).",
     )
@@ -1118,7 +1249,11 @@ def main():
 
     sig_tol_dec = _dec(args.sig_tol)
     inv_tol_dec = _dec(args.inv_tol)
-    m_filter = set(args.m_filter) if args.m_filter else None
+    m_filter = None
+    if args.m_filter or args.m_range:
+        m_filter = set(args.m_filter or [])
+        if args.m_range:
+            m_filter.update(range(args.m_range[0], args.m_range[1] + 1))
 
     hist_tbl = load_results_combined(args.results)
     global_tbl = load_workspace_dir(args.global_dir, "Global")
@@ -1174,6 +1309,8 @@ def main():
         overlap = sorted(set(hist_tbl.keys()) & set(new_tbl.keys()))
         if m_filter is not None:
             overlap = [k for k in overlap if k[0] in m_filter]
+        if args.n_max is not None:
+            overlap = [k for k in overlap if k[1] <= args.n_max]
         for k in overlap:
             m, n = k
             q, r = divmod(n, m)
@@ -1209,13 +1346,21 @@ def main():
     # Run invariant audits
     audits = []
     if local_tbl:
-        audits.append(audit_table_invariants(local_tbl, f"Local ({args.local_dir})", inv_tol_dec, m_filter))
+        audits.append(
+            audit_table_invariants(local_tbl, f"Local ({args.local_dir})", inv_tol_dec, m_filter, args.n_max)
+        )
     if global_tbl:
-        audits.append(audit_table_invariants(global_tbl, f"Global ({args.global_dir})", inv_tol_dec, m_filter))
+        audits.append(
+            audit_table_invariants(global_tbl, f"Global ({args.global_dir})", inv_tol_dec, m_filter, args.n_max)
+        )
     if hist_tbl:
-        audits.append(audit_table_invariants(hist_tbl, f"ResultsCombined ({args.results})", inv_tol_dec, m_filter))
+        audits.append(
+            audit_table_invariants(hist_tbl, f"ResultsCombined ({args.results})", inv_tol_dec, m_filter, args.n_max)
+        )
     if merged_tbl:
-        audits.append(audit_table_invariants(merged_tbl, "Merged Best-of-All-Sources", inv_tol_dec, m_filter))
+        audits.append(
+            audit_table_invariants(merged_tbl, "Merged Best-of-All-Sources", inv_tol_dec, m_filter, args.n_max)
+        )
 
     # Assemble text report
     report_parts = [
@@ -1227,7 +1372,8 @@ def main():
         f"  Loaded Local/          : {len(local_tbl):4d} entries ({args.local_dir})\n"
         f"  Merged unique (m, n)   : {len(merged_tbl):4d} entries\n"
         f"  Tolerances             : sig_tol={args.sig_tol:.1e}, inv_tol={args.inv_tol:.1e}"
-        + (f" | m_filter={sorted(m_filter)}" if m_filter else ""),
+        + (f" | m_filter={min(m_filter)}..{max(m_filter)} ({len(m_filter)})" if m_filter else "")
+        + (f" | n_max={args.n_max}" if args.n_max is not None else ""),
         "",
     ]
 
