@@ -3,18 +3,20 @@ Local Discovery & Certification Card: (m=9, n=25) [q=2, r=7]
 ========================================================================
 Run directory : Local/rupert_009_025
 Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: Odd2m2(9,r=7)) | Flags: SEEDED_ANALYTIC
+Basin hits    : 20/64
+Floor check   : hist(9,25)=2.2666442780
 Inactive |J|  : 0
-Row nnz       : 1:11 2:10 3:4
+Row nnz       : 1:10 2:13 3:2
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=18, rank=18
+Reduced cone  : vars=17, rank=17
 KKT / Gamma   : satisfied=True, rank=9, PD=False
-Stage timing  : {'seed': 0.001, 'ideal': 1.02, 'cert': 1.995}
+Stage timing  : {'find': 11.03, 'ideal': 1.43, 'cert': 4.35}
 
-lambda = f(m,n)^2 = 2.2632784453024023115220681880837859389479138699081
-delta  = lam - q  = 0.263278445302402
-M      = 1/f(m,n) = 0.66470815400192592074975617629355232844031271257519
-Residuals         : stiefel=4.1531e-129, poly_k=None
+lambda = f(m,n)^2 = 2.2666442780170536916956628574663528456251281787803
+delta  = lam - q  = 0.266644278017054
+M      = 1/f(m,n) = 0.66421444450092157400893932335650523312648061888484
+Residuals         : stiefel=2.00208e-146, poly_k=None
 
 Notes:
-  - Constructed via seed_crystals.py (Odd2m2(9,r=7)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+  - Triggers: BELOW_HIST | target_floor=hist(9,25)=2.2666442780
+  - Adaptive stop at R=64/512 (hits=20/64, best_lam=2.266644278017, rem=['converged'])
