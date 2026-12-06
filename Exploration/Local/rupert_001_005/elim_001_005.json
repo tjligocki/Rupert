@@ -1,0 +1,133 @@
+{
+  "m": 1,
+  "n": 5,
+  "status": "EXACT_ALGEBRAIC_UNVERIFIED",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "backend": {
+    "name": "msolve",
+    "version": "univariate_exact_gcd",
+    "univariate_shortcut": true,
+    "wall_seconds": 0.0159
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-1",
+      "0",
+      "5"
+    ],
+    "expr_sympy": "5*M**2 - 1",
+    "expr_mathematica": "5*M^2 - 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 1,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-5",
+      "1"
+    ],
+    "expr_sympy": "k - 5",
+    "expr_mathematica": "k - 5"
+  },
+  "root_isolation": {
+    "M_interval": [
+      "0.447213595499957939281834634",
+      "0.447213595499957939281834834"
+    ],
+    "lambda_interval": [
+      "4.9999999999999999999999999",
+      "5.0000000000000000000000001"
+    ],
+    "M_decimal_str": "0.44721359549995793928183473374625525",
+    "lambda_decimal_str": "5.0"
+  },
+  "active_rows": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "inactive_rows": [],
+  "zero_entries": [],
+  "sign_matrix": [
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "geometry": {
+    "dim_stiefel": 4,
+    "num_active_rows": 5,
+    "num_zeros": 0,
+    "stiefel_identically_zero_pairs": [],
+    "primal_jacobian": {
+      "num_vars": 1,
+      "num_eqs": 1,
+      "rank": 1,
+      "nullity": 0,
+      "min_sv": 4.472135954999582,
+      "max_sv": 4.472135954999582,
+      "singular_values": [
+        4.472135954999582
+      ],
+      "max_poly_residual": 1.3322676295501878e-15
+    },
+    "kkt_jacobian": null,
+    "regime": "RIGID_VERTEX"
+  },
+  "ideal": {
+    "type": "PRIMAL_VERTEX",
+    "variables": [
+      "M"
+    ],
+    "target_variable": "M",
+    "linear_substitutions": {
+      "x_0_0": "M",
+      "x_1_0": "M",
+      "x_2_0": "M",
+      "x_3_0": "M",
+      "x_4_0": "M"
+    },
+    "matrix_symbolic": [
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ]
+    ],
+    "polynomials": [
+      "5*M**2 - 1"
+    ],
+    "initial_values": {
+      "M": 0.44721359549995826
+    }
+  }
+}

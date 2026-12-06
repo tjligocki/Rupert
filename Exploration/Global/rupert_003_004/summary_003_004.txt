@@ -1,0 +1,33 @@
+========================================================================
+Generalized Prince Rupert Global Run: (m=3, n=4) [003_004]
+========================================================================
+Run directory : test_runs/rupert_003_004
+Engine        : path_a_v51
+Status        : EXACT_GLOBAL_PROVEN
+Total wall    : 8.82s
+Strata loaded : 13 / 13
+Stratum states: {'STAGE_A_WINNING_VERTEX': 1, 'STAGE_A_EXCLUDED_VERTEX': 3, 'STAGE_B_PATH_A_EXCLUDED': 9, 'STAGE_C_EXCLUDED': 0}
+Candidates    : total=6, certified=1, pruned=5, rejected=0, inconclusive=0
+
+--- Global Optimum ---
+lambda = f(m,n)^2 = 1.01492478937848709177270270046824688708651359949564017548271839568564513050434174160495026939889221246689
+M      = 1/f(m,n) = 0.992620110797772106763772129235685331874200107621597195342902797242356697866707233517354247299884099432023
+M exact box       = ['0.9926201107977721067637721292356853318742001076216', '0.9926201107977721067637721292356853318742001076216']
+
+P_lambda(k) [deg 4, irred=True]:
+  SymPy      : 4*k**4 - 28*k**3 - 7*k**2 + 16*k + 16
+  Mathematica: 4*k^4 - 28*k^3 - 7*k^2 + 16*k + 16
+  coeffs_asc : ['16', '16', '-7', '-28', '4']
+
+P_M(M)      [deg 8, irred=True]:
+  SymPy      : 16*M**8 + 16*M**6 - 7*M**4 - 28*M**2 + 4
+  Mathematica: 16*M^8 + 16*M^6 - 7*M^4 - 28*M^2 + 4
+  coeffs_asc : ['4', '0', '-28', '0', '-7', '0', '16', '0', '16']
+
+Optimal solutions: 1 (1 distinct magnitude orbit(s))
+
+  [Optimal Solution 0] stratum_id=2, solution_id=0, cert=REGIME_A_RIGID_VERTEX_EXACT_KKT, stiefel_res=9.18459624081e-141, poly_k_res=8.39734513446e-140
+    [ 0.99262011079777210676, 0.0, 0.0 ]
+    [ 0.03488032270157625561, -0.9577397880961958511, 0.0 ]
+    [ 0.08212392686681674601, 0.20338940274440783635, -0.7071067811865475244 ]
+    [ 0.08212392686681674601, 0.20338940274440783635, 0.70710678118654752440 ]

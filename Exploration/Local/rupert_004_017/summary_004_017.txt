@@ -1,0 +1,28 @@
+========================================================================
+Local Discovery & Certification Card: (m=4, n=17) [q=4, r=1]
+========================================================================
+Run directory : Local/rupert_004_017
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : 26/800 | Flags: RUGGED
+Peeling floor : 4.012139813752 (from (4,13)+1)
+Inactive |J|  : 0
+Row nnz       : 1:12 2:3 3:2
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+KKT / Gamma   : satisfied=True, rank=4, PD=True
+Stage timing  : {'find': 21.315, 'ideal': 0.834, 'elim': 0.934, 'cert': 2.043}
+
+lambda = f(m,n)^2 = 4.0136041075200820931950148602679876636287321955537
+delta  = lam - q  = 0.013604107520082
+M      = 1/f(m,n) = 0.49915190596088500752253322577690956617450561758214
+Residuals         : stiefel=7.45834e-155, poly_k=0.0
+
+P_lambda(k) [deg 6, irred=True]:
+  SymPy      : 1024*k**6 - 36928*k**5 + 529121*k**4 - 3898328*k**3 + 15696472*k**2 - 32931936*k + 28242192
+  Mathematica: 1024*k^6 - 36928*k^5 + 529121*k^4 - 3898328*k^3 + 15696472*k^2 - 32931936*k + 28242192
+
+P_M(M)      [deg 12, irred=True]:
+  SymPy      : 28242192*M**12 - 32931936*M**10 + 15696472*M**8 - 3898328*M**6 + 529121*M**4 - 36928*M**2 + 1024
+  Mathematica: 28242192*M^12 - 32931936*M^10 + 15696472*M^8 - 3898328*M^6 + 529121*M^4 - 36928*M^2 + 1024
+
+Notes:
+  - Adaptive batches: R=100(hits=1,lam=4.013604108)->[low_hits(1<5),rugged(10cl,1.0%)] ; R=200(hits=5,lam=4.013604108)->[rugged(12cl,2.5%)] ; R=400(hits=11,lam=4.013604108)->[rugged(12cl,2.8%)] ; R=800(hits=26,lam=4.013604108)->[rugged(12cl,3.2%)]

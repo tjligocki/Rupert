@@ -1,0 +1,237 @@
+{
+  "m": 1,
+  "n": 18,
+  "status": "EXACT_ALGEBRAIC_UNVERIFIED",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "backend": {
+    "name": "msolve",
+    "version": "univariate_exact_gcd",
+    "univariate_shortcut": true,
+    "wall_seconds": 0.017
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-1",
+      "0",
+      "18"
+    ],
+    "expr_sympy": "18*M**2 - 1",
+    "expr_mathematica": "18*M^2 - 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 1,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-18",
+      "1"
+    ],
+    "expr_sympy": "k - 18",
+    "expr_mathematica": "k - 18"
+  },
+  "root_isolation": {
+    "M_interval": [
+      "0.235702260395515841466948021",
+      "0.235702260395515841466948221"
+    ],
+    "lambda_interval": [
+      "17.9999999999999999999999999",
+      "18.0000000000000000000000001"
+    ],
+    "M_decimal_str": "0.23570226039551584146694812070161635",
+    "lambda_decimal_str": "18.0"
+  },
+  "active_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "inactive_rows": [],
+  "zero_entries": [],
+  "sign_matrix": [
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "geometry": {
+    "dim_stiefel": 17,
+    "num_active_rows": 18,
+    "num_zeros": 0,
+    "stiefel_identically_zero_pairs": [],
+    "primal_jacobian": {
+      "num_vars": 1,
+      "num_eqs": 1,
+      "rank": 1,
+      "nullity": 0,
+      "min_sv": 8.485281374238582,
+      "max_sv": 8.485281374238582,
+      "singular_values": [
+        8.485281374238582
+      ],
+      "max_poly_residual": 2.886579864025407e-15
+    },
+    "kkt_jacobian": null,
+    "regime": "RIGID_VERTEX"
+  },
+  "ideal": {
+    "type": "PRIMAL_VERTEX",
+    "variables": [
+      "M"
+    ],
+    "target_variable": "M",
+    "linear_substitutions": {
+      "x_0_0": "M",
+      "x_1_0": "M",
+      "x_2_0": "M",
+      "x_3_0": "M",
+      "x_4_0": "M",
+      "x_5_0": "M",
+      "x_6_0": "M",
+      "x_7_0": "M",
+      "x_8_0": "M",
+      "x_9_0": "M",
+      "x_10_0": "M",
+      "x_11_0": "M",
+      "x_12_0": "M",
+      "x_13_0": "M",
+      "x_14_0": "M",
+      "x_15_0": "M",
+      "x_16_0": "M",
+      "x_17_0": "M"
+    },
+    "matrix_symbolic": [
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ]
+    ],
+    "polynomials": [
+      "18*M**2 - 1"
+    ],
+    "initial_values": {
+      "M": 0.23570226039551617
+    }
+  }
+}

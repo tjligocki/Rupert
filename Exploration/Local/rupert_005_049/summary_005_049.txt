@@ -1,0 +1,20 @@
+========================================================================
+Local Discovery & Certification Card: (m=5, n=49) [q=9, r=4]
+========================================================================
+Run directory : Local/rupert_005_049
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 14/200 | Flags: none
+Peeling floor : 9.300197635406 (from (5,44)+1)
+Inactive |J|  : 0
+Row nnz       : 1:41 2:8
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+KKT / Gamma   : satisfied=True, rank=5, PD=True
+Stage timing  : {'find': 340.504, 'ideal': 1.15, 'elim': 120.114, 'cert': 183.273}
+
+lambda = f(m,n)^2 = 9.3001976354058850382232057382820279700270620983776
+delta  = lam - q  = 0.300197635405885
+M      = 1/f(m,n) = 0.32790943368930327160360245154973407824818026217769
+Residuals         : stiefel=1.58958e-117, poly_k=None
+
+Notes:
+  - eliminate.py (msolve) timed out after 120.0s.

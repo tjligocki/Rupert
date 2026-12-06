@@ -1,0 +1,20 @@
+========================================================================
+Local Discovery & Certification Card: (m=7, n=44) [q=6, r=2]
+========================================================================
+Run directory : Local/rupert_007_044
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 0/3200 (seeded: DoubleHub(7,r=2)) | Flags: SEEDED_ANALYTIC
+Inactive |J|  : 0
+Row nnz       : 1:32 2:12
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+KKT / Gamma   : satisfied=True, rank=7, PD=True
+Stage timing  : {'construct': 0.001, 'ideal': 0.961, 'cert': 89.36}
+
+lambda = f(m,n)^2 = 6.0179898372251249342555213363144404477059922205608
+delta  = lam - q  = 0.017989837225125
+M      = 1/f(m,n) = 0.40763763662559195498920141481822249955912490383245
+Residuals         : stiefel=5.90417e-130, poly_k=None
+
+Notes:
+  - Constructed via certify_m7_cleanup.py (DoubleHub(7,r=2)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+  - Analytic shift polynomial: P_Delta(D) = 81*D^4 - 2376*D^3 + 9304*D^2 - 1056*D + 16 = 0.

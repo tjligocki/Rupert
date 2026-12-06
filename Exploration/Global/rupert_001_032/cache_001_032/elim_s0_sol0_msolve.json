@@ -1,0 +1,345 @@
+{
+  "m": 1,
+  "n": 32,
+  "status": "EXACT_ALGEBRAIC_UNVERIFIED",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": [],
+    "global_bounds_used": true,
+    "all_active_assumed": false,
+    "max_inactive_used": 0,
+    "min_col_nnz_used": 32,
+    "m3_kernel_lock_filter_used": false
+  },
+  "backend": {
+    "name": "msolve",
+    "version": "univariate_exact_gcd",
+    "univariate_shortcut": true,
+    "wall_seconds": 0.0183
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-1",
+      "0",
+      "32"
+    ],
+    "expr_sympy": "32*M**2 - 1",
+    "expr_mathematica": "32*M^2 - 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 1,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-32",
+      "1"
+    ],
+    "expr_sympy": "k - 32",
+    "expr_mathematica": "k - 32"
+  },
+  "root_isolation": {
+    "M_interval": [
+      "0.176776695296636881100210991",
+      "0.176776695296636881100211191"
+    ],
+    "lambda_interval": [
+      "31.9999999999999999999999999",
+      "32.0000000000000000000000001"
+    ],
+    "M_decimal_str": "0.17677669529663688110021109052621226",
+    "lambda_decimal_str": "32.0"
+  },
+  "active_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "inactive_rows": [],
+  "zero_entries": [],
+  "sign_matrix": [
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "geometry": {
+    "dim_stiefel": 31,
+    "num_active_rows": 32,
+    "num_zeros": 0,
+    "stiefel_identically_zero_pairs": [],
+    "escalation_trace": [
+      "PRIMAL_VERTEX(vars=1,eqs=1,dim=0)"
+    ],
+    "solver_backend": "msolve",
+    "isolation_bits": 128
+  },
+  "ideal": {
+    "type": "PRIMAL_VERTEX",
+    "variables": [
+      "M"
+    ],
+    "target_variable": "M",
+    "linear_substitutions": {
+      "x_0_0": "M",
+      "x_1_0": "M",
+      "x_2_0": "M",
+      "x_3_0": "M",
+      "x_4_0": "M",
+      "x_5_0": "M",
+      "x_6_0": "M",
+      "x_7_0": "M",
+      "x_8_0": "M",
+      "x_9_0": "M",
+      "x_10_0": "M",
+      "x_11_0": "M",
+      "x_12_0": "M",
+      "x_13_0": "M",
+      "x_14_0": "M",
+      "x_15_0": "M",
+      "x_16_0": "M",
+      "x_17_0": "M",
+      "x_18_0": "M",
+      "x_19_0": "M",
+      "x_20_0": "M",
+      "x_21_0": "M",
+      "x_22_0": "M",
+      "x_23_0": "M",
+      "x_24_0": "M",
+      "x_25_0": "M",
+      "x_26_0": "M",
+      "x_27_0": "M",
+      "x_28_0": "M",
+      "x_29_0": "M",
+      "x_30_0": "M",
+      "x_31_0": "M"
+    },
+    "matrix_symbolic": [
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ]
+    ],
+    "polynomials": [
+      "32*M**2 - 1"
+    ],
+    "initial_values": {
+      "M": 0.1767766952966369
+    }
+  }
+}

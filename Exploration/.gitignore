@@ -1,0 +1,39 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS Finder & AppleDouble sidecar files
+.DS_Store
+._*
+
+# Editor & backup files
+*~
+*.bak
+*.save01
+*.swp
+
+# LaTeX intermediate build artifacts (keeps .tex and final .pdf)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+
+# Historical scratch archive & transient run outputs
+Archive/
+temp*
+*.out
+
+# Heavy regenerable Global/ intermediates (avoids GitHub's 100 MB file limit;
+# keeps Global/m3_126_cores/ and final Global/rupert_*/global_*.json certificates)
+Global/logs/
+Global/rupert_*/solved_*/
+Global/rupert_003_011/strata_*.json
+Global/rupert_003_012/strata_*.json
+Global/rupert_003_013/strata_*.json
+Global/rupert_003_014/strata_*.json

@@ -1,0 +1,25 @@
+========================================================================
+Local Discovery & Certification Card: (m=4, n=26) [q=6, r=2]
+========================================================================
+Run directory : Local/rupert_004_026
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : 89/100 | Flags: none
+Peeling floor : 6.125000000000 (from (4,22)+1)
+Inactive |J|  : 0
+Row nnz       : 1:22 2:4
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+KKT / Gamma   : satisfied=True, rank=4, PD=True
+Stage timing  : {'find': 6.279, 'ideal': 0.74, 'elim': 0.394, 'cert': 4.203}
+
+lambda = f(m,n)^2 = 6.125
+delta  = lam - q  = 0.125000000000000
+M      = 1/f(m,n) = 0.4040610178208842996576253497741994510199062501077
+Residuals         : stiefel=1.93564e-117, poly_k=6.86742e-116
+
+P_lambda(k) [deg 1, irred=True]:
+  SymPy      : 8*k - 49
+  Mathematica: 8*k - 49
+
+P_M(M)      [deg 2, irred=True]:
+  SymPy      : 49*M**2 - 8
+  Mathematica: 49*M^2 - 8

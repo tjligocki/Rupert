@@ -1,0 +1,356 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[english, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{english}
+
+\babelfont{rm}{Noto Sans}
+
+% --- MATHEMATICAL & FORMATTING PACKAGES ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks, pdftitle={Milestone 3: Complete Rank-2 Elimination and Exact 126-Core Reduction for m=3}]{hyperref}
+
+% --- COLORS & TYPOGRAPHY ---
+\definecolor{accent}{RGB}{24, 62, 108}
+\definecolor{rulegray}{RGB}{190, 200, 212}
+
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.3em, topsep=0.3em}
+\setlist[itemize]{leftmargin=1.6em, itemsep=0.3em, topsep=0.3em}
+
+% --- THEOREM ENVIRONMENTS ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{\textcolor{accent}{\textbf{Milestone 3: Complete Analytic Elimination of $\operatorname{rank}(\Gamma) = 2$ ($q \ge 5$) and Exact $126$-Core Reduction for $m = 3$}}}
+\author{Generalized Prince Rupert Problem --- Analytic Crystallization Program}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Continuing from Milestone 2 (which proved unconditional pure-row peeling for $n \ge 24$, eliminated $\operatorname{rank}(\Gamma) = 1$, and established global pair non-degeneracy for $\operatorname{rank}(\Gamma) = 3$ at $q \ge 5$), we eliminate the entire remaining $\operatorname{rank}(\Gamma) = 2$ irreducible-core stratum for all $q \ge 5$ purely analytically. Specifically, we prove that: (i) when $\operatorname{rank}(\Gamma) = 2$ and $|\operatorname{supp}(\ker \Gamma)| = 3$, no $2$-nonzero type can be pair-degenerate and every boundary $2$-nonzero type collapses onto the $3$-nonzero KKT line, sharpening Case~2.3 unconditionally to $q \le 4$; and (ii) both $|\operatorname{supp}(\ker \Gamma)| = 2$ boundary subcases (Subcases~2.2b(i) and~2.2b(ii)) are excluded for all $q \ge 5$ via exact orthogonality, exact defect identities, and elementary integer-quadratic inequalities. Consequently, \emph{every} irreducible ($p_2 = 0$) global maximizer for $q \ge 5$, $r \in \{1, 2\}$ must have $\operatorname{rank}(\Gamma) = 3$, global pair non-degeneracy on all three column pairs, and multiplicity $\in \{0, 1\}$ on every mixed sign type. Carrying out the exact $B_2$-orbit classification reduces the complete all-$n$ ($n \ge 3$) crystallization conjecture for $m = 3$ to exactly \textbf{$126$ canonical irreducible-core strata} across $q \in \{5, 6, 7\}$, all strictly separated from the degenerate locus in $\Gamma$-space.
+\end{abstract}
+
+\vspace{0.2em}
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+\vspace{0.2em}
+
+\section{Standing Setup and Summary of Milestone 3}
+
+We retain the notation and established results of Milestones 1, 2A, and 2B. For $n = 3q + r$ ($q \ge 5$, $r \in \{1, 2\}$), let $\hat{U}^* \in \Omega^*$ be a lexicographically $(n_{\mathrm{3nz}}, n_{\mathrm{2nz}})$-minimal global maximizer of $(3, n)$ with $p_2(\hat{U}^*) = 0$ (an irreducible core), achieving $\lambda^* = q + \Delta$ with
+\[
+  \Delta \ge c_1 = 15 - 4\sqrt{14} > \frac{1}{30} \quad (r = 1),
+  \qquad
+  \Delta \ge c_2 = 10 - 4\sqrt{6} > \frac{1}{5} \quad (r = 2),
+\]
+where the strict rational lower bound $c_2 > \frac{1}{5}$ is immediate from $10 - 4\sqrt{6} > \frac{1}{5} \iff 49 > 20\sqrt{6} \iff 2401 > 2400$. By Universal Theorem B, $\hat{U}^*$ is strictly all-active ($\|\hat{u}_i^*\|_1 = 1$ for all $i$), its Gram matrix $H := (\hat{U}^*)^T \hat{U}^* = \lambda^* I_3$ satisfies $q < \lambda^* \le q + r/3 < q + 1$ (hence $p_0, p_1 \le q$ and $|M_2(\hat{U}^*)| \ge q + 1$), and its total $\ell_2$-defect is $D := \sum_{i=1}^n \delta(\hat{u}_i^*) = n - 3\lambda^* = r - 3\Delta$, where $\delta(\hat{u}_i^*) := 1 - \|\hat{u}_i^*\|_2^2$. Moreover, $\hat{U}^*$ satisfies the normalized Theorem~1 KKT system
+\begin{equation}
+  \label{eq:kkt_m3}
+  \Gamma \hat{u}_i^* = \tilde{\mu}_i s_i,
+  \qquad
+  \Gamma \in \mathcal{S}^3,
+  \qquad
+  \operatorname{tr}(\Gamma) = 1,
+  \qquad
+  \tilde{\mu}_i \ge 0,
+  \qquad
+  s_i \in \partial \|\hat{u}_i^*\|_1
+  \qquad (1 \le i \le n).
+\end{equation}
+For any active row $\hat{u}_i$ with coordinate magnitudes $(a_i, b_i, c_i) := (|\hat{u}_{i,0}|, |\hat{u}_{i,1}|, |\hat{u}_{i,2}|)$ satisfying $a_i + b_i + c_i = 1$, expanding $(a_i + b_i + c_i)^2 = 1$ yields the exact cyclic defect identities
+\begin{equation}
+  \label{eq:exact_defect}
+  \delta(\hat{u}_i) = 2 a_i b_i + 2 c_i(1 - c_i)
+                    = 2 a_i c_i + 2 b_i(1 - b_i)
+                    = 2 b_i c_i + 2 a_i(1 - a_i).
+\end{equation}
+
+After Milestone 2B, only four $\operatorname{rank}(\Gamma) = 2$ subcases remained potentially alive for $q \ge 5$: Subcases~2.2b(i), 2.2b(ii), 2.3c, and~2.3d. Sections~\ref{sec:case23}--\ref{sec:case22b} eliminate all four purely analytically, yielding the main structural theorem of Milestone 3:
+
+\begin{theorem}[Generic Rank-3 Core Reduction for All $q \ge 5$]
+\label{thm:rank3_only}
+Let $n = 3q + r$ with $q \ge 5$ and $r \in \{1, 2\}$, and let $\hat{U}^* \in \Omega^*$ be a lexicographically $(n_{\mathrm{3nz}}, n_{\mathrm{2nz}})$-minimal global maximizer of $(3, n)$ with $p_2(\hat{U}^*) = 0$. Then:
+\begin{enumerate}
+  \item $q \in \{5, 6, 7\}$ ($n \in \{16, 17, 19, 20, 22, 23\}$);
+  \item $\operatorname{rank}(\Gamma) = 3$ ($\det(\Gamma) \neq 0$);
+  \item $\Gamma$ is globally pair-non-degenerate ($D_{pq}(\sigma) := \Gamma_{pp} - 2\sigma \Gamma_{pq} + \Gamma_{qq} \neq 0$) on all three column pairs $\{0, 1\}, \{0, 2\}, \{1, 2\}$ and both signs $\sigma \in \{\pm 1\}$; and
+  \item every one of the $10$ mixed sign types in $\{-1, 0, +1\}^3$ (modulo overall row sign) occurs in $\hat{U}^*$ with multiplicity at most $1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Analytic Elimination of Case~2.3 ($|\operatorname{supp}(w)| = 3$) for All $q \ge 5$}
+\label{sec:case23}
+
+\begin{lemma}[No Pair Degeneracy When $\operatorname{rank}(\Gamma) = 2$ and $|\operatorname{supp}(\ker \Gamma)| = 3$]
+\label{lem:no_pair_deg_supp3}
+Suppose $\Gamma \in \mathcal{S}^3$ has $\operatorname{rank}(\Gamma) = 2$ with $\ker(\Gamma) = \operatorname{span}(w)$. If any $2$-nonzero type $(\{p, q\}, \sigma)$ satisfies the pair-degeneracy identity $\Gamma_{pp} = \Gamma_{qq} = \sigma \Gamma_{pq} = a > 0$ (Part~2A, Lemma~2(2)), then $e_p - \sigma e_q \in \ker(\Gamma)$, and consequently $|\operatorname{supp}(w)| = 2$.
+\end{lemma}
+
+\begin{proof}
+Let $r$ be the unique index in $\{0, 1, 2\} \setminus \{p, q\}$. Ordering rows and columns as $(r, p, q)$, $\Gamma$ takes the form
+\[
+  \Gamma = \begin{pmatrix} c & b & d \\ b & a & \sigma a \\ d & \sigma a & a \end{pmatrix},
+  \qquad a > 0,\;\; \sigma \in \{+1, -1\}.
+\]
+Subtracting $\sigma$ times row~$3$ from row~$2$ replaces row~$2$ by $(b - \sigma d,\, 0,\, 0)$ without changing $\det(\Gamma)$. Expanding along this modified row~$2$ yields
+\[
+  \det(\Gamma) = -(b - \sigma d) \det \begin{pmatrix} b & d \\ \sigma a & a \end{pmatrix} = -a (b - \sigma d)^2.
+\]
+Since $\operatorname{rank}(\Gamma) = 2$, $\det(\Gamma) = 0$; since $a > 0$, this forces $b = \sigma d$. Evaluating $\Gamma(e_p - \sigma e_q)$ directly gives $(b - \sigma d,\, a - \sigma^2 a,\, \sigma a - \sigma a)^T = (0, 0, 0)^T$. Thus $e_p - \sigma e_q \in \ker(\Gamma) \setminus \{0\}$. Because $\dim \ker(\Gamma) = 1$, $w$ is a nonzero scalar multiple of $e_p - \sigma e_q$, so $|\operatorname{supp}(w)| = 2$.
+\end{proof}
+
+\begin{proposition}[Complete Exclusion of Case~2.3 for All $q \ge 5$]
+\label{prop:case23_sharp}
+In Milestone~2B, Proposition~1, every irreducible core ($p_2 = 0$) with $\operatorname{rank}(\Gamma) = 2$ and $|\operatorname{supp}(\ker \Gamma)| = 3$ satisfies $|M_2(\hat{U}^*)| \le 5$, and hence $q \le 4$.
+\end{proposition}
+
+\begin{proof}
+Flipping column signs in $B_3$, assume $\ker(\Gamma) = \operatorname{span}(w)$ with $w_0, w_1, w_2 > 0$. By Lemma~\ref{lem:no_pair_deg_supp3}, \emph{no} $2$-nonzero type can be pair-degenerate, so by Part~2A, Lemma~2(1), every $2$-nonzero type in $M_2^+$ occurs with multiplicity at most $1$. By Part~2B, Lemma~2(1), $|M_2^0| \le 1$. Recounting all four subcases of Case~2.3 from Milestone~2B, Proposition~1:
+\begin{itemize}
+  \item \textbf{Subcases~2.3a and~2.3b (no boundary equality among $w_0, w_1, w_2$):} Zero $3$-nonzero types and at most two $2$-nonzero types survive in $M_2^+$, giving $|M_2(\hat{U}^*)| \le 1 + 1 + 1 = 3$ and $q \le 2$.
+
+  \item \textbf{Subcase~2.3c ($w_2 = w_0 + w_1$):} Among $3$-nonzero types, only $\tau_2 := (+1, +1, -1)$ satisfies $w^T \tau = 0$. Among $2$-nonzero types touching column~$2$, only $(+1, 0, -1)$ and $(0, +1, -1)$ survive. Moreover, the orthogonality condition $w^T s_i = 0$ forces:
+  \begin{align*}
+    (+1, 0, -1): &\quad w_0 + w_1 s_{i,1} - w_2 = w_1 (s_{i,1} - 1) = 0 \implies s_{i,1} = +1 \implies s_i = \tau_2, \\
+    (0, +1, -1): &\quad w_0 s_{i,0} + w_1 - w_2 = w_0 (s_{i,0} - 1) = 0 \implies s_{i,0} = +1 \implies s_i = \tau_2.
+  \end{align*}
+  Because every row $i \in M_2^+$ of type $\tau_2$, $(+1, 0, -1)$, or $(0, +1, -1)$ (normalized so $\hat{u}_{i,2}^* < 0$) satisfies both $\Gamma \hat{u}_i^* = \tilde{\mu}_i \tau_2$ and $\tau_2^T \hat{u}_i^* = \|\hat{u}_i^*\|_1 = 1$, and because $\Gamma|_{w^\perp} : w^\perp \to w^\perp$ is an isomorphism with $w^T \tau_2 = 0$, every such row has the unique multiplier $\tilde{\mu}_i = 1 / (\tau_2^T z_{\tau_2})$ (where $z_{\tau_2} \in w^\perp$, $\Gamma z_{\tau_2} = \tau_2$) and lies on the single affine segment $L_{\tau_2} \cap \overline{\Delta_{\tau_2}}$, where $L_{\tau_2} := \{\tilde{\mu} z_{\tau_2} + t w : t \in \mathbb{R}\}$.
+
+  If $\tau_2$ occurs with multiplicity $\le 1$, then $\{\tau_2,\, (+1, 0, -1),\, (0, +1, -1)\}$ has combined multiplicity $\le 1 + 1 + 1 = 3$. If $\tau_2$ occurs with multiplicity $2$, then $L_{\tau_2}$ meets $\Delta_{\tau_2}^\circ$, so any rows of types $(+1, 0, -1)$ and $(0, +1, -1)$ must be the two distinct endpoints $q_0, q_1 \in L_{\tau_2} \cap \partial \Delta_{\tau_2}$ (having $\hat{u}_1 = 0$ and $\hat{u}_0 = 0$, respectively). By Part~2B, Lemma~1 (Endpoint-Pair 1D Moment-Fiber Lemma), both endpoints cannot occur together with two interior rows of $\tau_2$, capping the combined multiplicity of $\{\tau_2,\, (+1, 0, -1),\, (0, +1, -1)\}$ at $2 + 1 = 3$. Hence $|M_2(\hat{U}^*)| \le 1 + 3 = 4$ and $q \le 3$.
+
+  \item \textbf{Subcase~2.3d ($w_0 = w_1 + w_2$, or symmetrically $w_1 = w_0 + w_2$):} Among $3$-nonzero types, only $\tau_0 := (-1, +1, +1)$ satisfies $w^T \tau = 0$. Among $2$-nonzero types touching column~$2$, $(+1, 0, +1)$ is eliminated ($w_0 + w_2 > w_1$), leaving $(0, +1, -1)$ (multiplicity $\le 1$) together with $(-1, 0, +1)$ and $(0, +1, +1)$. For the latter two types, $w^T s_i = 0$ uniquely forces $s_i = \tau_0$:
+  \begin{align*}
+    (-1, 0, +1): &\quad -w_0 + w_1 s_{i,1} + w_2 = w_1 (s_{i,1} - 1) = 0 \implies s_{i,1} = +1 \implies s_i = \tau_0, \\
+    (0, +1, +1): &\quad w_0 s_{i,0} + w_1 + w_2 = w_0 (s_{i,0} + 1) = 0 \implies s_{i,0} = -1 \implies s_i = \tau_0.
+  \end{align*}
+  By the exact same $L_{\tau_0} \cap \overline{\Delta_{\tau_0}}$ argument and Part~2B, Lemma~1, the combined multiplicity of $\{\tau_0,\, (-1, 0, +1),\, (0, +1, +1)\}$ is at most $3$. Combining with $|M_2^0| \le 1$ and multiplicity $\le 1$ on $(0, +1, -1)$ gives $|M_2(\hat{U}^*)| \le 1 + 1 + 3 = 5$, and hence $q \le 4$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Analytic Elimination of Subcase~2.2b ($|\operatorname{supp}(w)| = 2$, $w_a = w_b$) for All $q \ge 5$}
+\label{sec:case22b}
+
+Recall from Milestone~2B, Proposition~1, that in Subcase~2.2b we have $w = e_a + e_b$ with complementary column $c$ ($w_c = 0$), and in column order $(a, b, c)$,
+\[
+  \Gamma = \begin{pmatrix} \gamma & -\gamma & \delta \\ -\gamma & \gamma & -\delta \\ \delta & -\delta & 1 - 2\gamma \end{pmatrix},
+  \qquad
+  \Delta_0 := \gamma(1 - 2\gamma) - \delta^2 \neq 0.
+\]
+All four $2$-nonzero types touching column~$c$ are non-degenerate (each multiplicity $\le 1$), and all mixed rows touching column~$c$ partition into the two families
+\[
+  \mathcal{F}_+ := \{e_a + e_c,\; e_b - e_c,\; e_a - e_b + e_c\},
+  \qquad
+  \mathcal{F}_- := \{e_a - e_c,\; e_b + e_c,\; e_a - e_b - e_c\},
+\]
+whose combined multiplicities satisfy $k_+ := |\mathcal{F}_+ \cap \hat{U}^*| \le 3$ and $k_- := |\mathcal{F}_- \cap \hat{U}^*| \le 3$ (by Part~2B, Lemma~1). Moreover, for every row in $\mathcal{F}_+$ (resp.\ $\mathcal{F}_-$), the KKT equations $(\Gamma \hat{u})_a = (\Gamma \hat{u})_c$ (resp.\ $(\Gamma \hat{u})_a = -(\Gamma \hat{u})_c$) uniquely fix its column-$c$ magnitude $|\hat{u}_{i,c}|$ to a common value $z_+ \in (0, 1)$ (resp.\ $z_- \in (0, 1)$), because
+\[
+  (\gamma - \delta) = (1 - \gamma - 2\delta)\, z_+,
+  \qquad
+  (\gamma + \delta) = (1 - \gamma + 2\delta)\, z_-,
+\]
+where neither pair of coefficients can vanish simultaneously (as $\gamma = \pm\delta$ and $1 - \gamma \mp 2\delta = 0$ force $\gamma = |\delta| = \frac{1}{3}$ and $\Delta_0 = 0$). Finally, for every row $i$ with $\tilde{\mu}_i > 0$, $w^T s_i = 0$ gives $s_{i,a} + s_{i,b} = 0$, which implies
+\begin{equation}
+  \label{eq:sab_neg}
+  \hat{u}_{i,a}^* \hat{u}_{i,b}^* \le 0 \qquad (\forall\, i \text{ with } \tilde{\mu}_i > 0),
+\end{equation}
+while the unique possible row with $\tilde{\mu}_i = 0$ is $i_0 = \pm\frac{1}{2}(e_a + e_b)$ (multiplicity $\le 1$ by Milestone~1, Corollary~1), which satisfies $\hat{u}_{i_0,a}^* \hat{u}_{i_0,b}^* = +\frac{1}{4}$ and $\delta(\hat{u}_{i_0}^*) = \frac{1}{2}$.
+
+\begin{proposition}[Complete Exclusion of Subcase~2.2b(i) for All $q \ge 5$]
+\label{prop:case22bi}
+No irreducible core ($p_2 = 0$) with $q \ge 5$ and $r \in \{1, 2\}$ can satisfy Subcase~2.2b(i) ($c = 2$, $w = (1, 1, 0)^T$).
+\end{proposition}
+
+\begin{proof}
+Here $(a, b, c) = (0, 1, 2)$, so $w_2 = 0$, $M_2^0 = \emptyset$, and $M_2(\hat{U}^*)$ consists solely of the $k_+ \le 3$ rows in $\mathcal{F}_+$ and $k_- \le 3$ rows in $\mathcal{F}_-$. Since $|M_2(\hat{U}^*)| \ge q + 1 \ge 6$, we must have $q = 5$ and $k_+ = k_- = 3$.
+
+Because each of the two $2$-nonzero types in $\mathcal{F}_+$ has multiplicity at most $1$, $k_+ = 3$ forces $\hat{U}^*$ to contain at least one $3$-nonzero row of type $\tau^{(+)} = e_0 - e_1 + e_2$, which has $\hat{u}_{i,0}^* \hat{u}_{i,1}^* < 0$ strictly. By~\eqref{eq:sab_neg}, every row with $\tilde{\mu}_i > 0$ has $\hat{u}_{i,0}^* \hat{u}_{i,1}^* \le 0$, so the orthogonality equation $H_{01} = 0$ forces the unique $\tilde{\mu} = 0$ row $i_0 = \pm\frac{1}{2}(e_0 + e_1)$ to occur with multiplicity $1$, and forces
+\[
+  \sum_{i \neq i_0} a_i b_i = \frac{1}{4}.
+\]
+Summing the exact defect identity $\delta(\hat{u}_i^*) = 2 a_i b_i + 2 c_i(1 - c_i)$ from~\eqref{eq:exact_defect} over all $n$ rows (noting $c_i = 0$ outside $M_2$, $c_i = z_+$ on $\mathcal{F}_+$, and $c_i = z_-$ on $\mathcal{F}_-$) gives
+\begin{equation}
+  \label{eq:22bi_D}
+  D = \frac{1}{2} + 2\sum_{i \neq i_0} a_i b_i + 6 z_+(1 - z_+) + 6 z_-(1 - z_-)
+    = 1 + 6 z_+(1 - z_+) + 6 z_-(1 - z_-).
+\end{equation}
+\begin{itemize}
+  \item \textbf{If $r = 1$:} $D = 1 - 3\Delta < 1$, directly contradicting~\eqref{eq:22bi_D} since $z_+, z_- \in (0, 1)$.
+  \item \textbf{If $r = 2$:} Every row $i \in \mathcal{F}_+$ (normalized with $\hat{u}_{i,2}^* = +z_+$) satisfies $\hat{u}_{i,0}^* \ge 0$, $\hat{u}_{i,1}^* \le 0$, and $\hat{u}_{i,0}^* - \hat{u}_{i,1}^* = 1 - z_+$, contributing $+z_+(1 - z_+)$ to $H_{02} - H_{12}$. Symmetrically, every row $i \in \mathcal{F}_-$ contributes $-z_-(1 - z_-)$ to $H_{02} - H_{12}$, while rows outside $M_2$ contribute $0$. Hence
+  \[
+    0 = H_{02} - H_{12} = 3 z_+(1 - z_+) - 3 z_-(1 - z_-) \implies z_+(1 - z_+) = z_-(1 - z_-).
+  \]
+  Meanwhile $3(z_+^2 + z_-^2) = H_{22} = \lambda^* = 5 + \Delta > 5$ gives $z_+^2 + z_-^2 > \frac{5}{3}$, which with $z_+, z_- \in (0, 1)$ forces $z_+^2 > \frac{2}{3} > \frac{1}{4}$ and $z_-^2 > \frac{2}{3} > \frac{1}{4}$, so $z_+, z_- \in (\frac{1}{2}, 1)$. Because $z \mapsto z(1 - z)$ is strictly decreasing on $(\frac{1}{2}, 1)$, we conclude $z_+ = z_- =: z = \sqrt{(5 + \Delta)/6}$. Substituting into~\eqref{eq:22bi_D} with $D = 2 - 3\Delta$ yields
+  \[
+    2 - 3\Delta = 1 + 12 z(1 - z) = 1 + 2\sqrt{30 + 6\Delta} - 2(5 + \Delta)
+    \iff 2\sqrt{30 + 6\Delta} = 11 - \Delta.
+  \]
+  Squaring both sides gives $120 + 24\Delta = 121 - 22\Delta + \Delta^2$, i.e., $P(\Delta) := \Delta^2 - 46\Delta + 1 = 0$. Since $P$ is convex with $P(\frac{1}{5}) = -\frac{204}{25} < 0$ and $P(1) = -44 < 0$, no $\Delta \in [\frac{1}{5}, 1]$ satisfies $P(\Delta) = 0$, contradicting $\Delta \ge c_2 > \frac{1}{5}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Complete Exclusion of Subcase~2.2b(ii) for All $q \ge 5$]
+\label{prop:case22bii}
+No irreducible core ($p_2 = 0$) with $q \ge 5$ and $r \in \{1, 2\}$ can satisfy Subcase~2.2b(ii) ($2 \in \operatorname{supp}(w)$; after swapping $0 \leftrightarrow 1$, $w = (1, 0, 1)^T$).
+\end{proposition}
+
+\begin{proof}
+Here $(a, b, c) = (2, 0, 1)$, so $w = (1, 0, 1)^T$. Every row of $\hat{U}^*$ belongs to one of six pairwise disjoint classes:
+\begin{itemize}
+  \item $i_0 = \pm\frac{1}{2}(e_0 + e_2)$ (multiplicity $m_0 \in \{0, 1\}$, the unique row with $\tilde{\mu} = 0$);
+  \item $p_0$ pure rows $\pm e_0$ and $p_1$ pure rows $\pm e_1$ (with $p_0, p_1 \le q$ and $p_2 = 0$);
+  \item $m_{02} \le 2$ rows of type $e_2 - e_0$ (with $b_i = 0$);
+  \item $k_+ \le 3$ rows in $\mathcal{F}_+ = \{e_2 + e_1,\; e_0 - e_1,\; e_2 - e_0 + e_1\}$ (all having common $b_i = z_+ \in (0, 1)$);
+  \item $k_- \le 3$ rows in $\mathcal{F}_- = \{e_2 - e_1,\; e_0 + e_1,\; e_2 - e_0 - e_1\}$ (all having common $b_i = z_- \in (0, 1)$).
+\end{itemize}
+By~\eqref{eq:sab_neg}, every row $i \neq i_0$ satisfies $\hat{u}_{i,0}^* \hat{u}_{i,2}^* \le 0$. If $m_0 = 0$, then $H_{02} = 0$ eliminates all rows of types $e_2 - e_0$, $e_2 - e_0 + e_1$, and $e_2 - e_0 - e_1$, leaving only $e_2 + e_1$ and $e_2 - e_1$ in $M_2$, so $|M_2| \le 2$, contradicting $|M_2| \ge q + 1 \ge 6$. Thus $m_0 = 1$, and $H_{02} = 0$ forces $\sum_{i \neq i_0} a_i c_i = \frac{1}{4}$.
+
+Summing the exact defect identity $\delta(\hat{u}_i^*) = 2 a_i c_i + 2 b_i(1 - b_i)$ from~\eqref{eq:exact_defect} over all $n$ rows gives
+\begin{equation}
+  \label{eq:22bii_D}
+  D = \frac{1}{2} + 2\sum_{i \neq i_0} a_i c_i + 2 k_+ z_+(1 - z_+) + 2 k_- z_-(1 - z_-)
+    = 1 + 2 L - 2 S,
+\end{equation}
+where $L := k_+ z_+ + k_- z_- \ge 0$ and $S := k_+ z_+^2 + k_- z_-^2 \ge 0$.
+\begin{itemize}
+  \item \textbf{If $r = 1$:} $D = 1 - 3\Delta < 1$, contradicting~\eqref{eq:22bii_D} since $z_+(1 - z_+), z_-(1 - z_-) > 0$.
+  \item \textbf{If $r = 2$:} Put $d := q - p_1 \in \mathbb{Z}_{\ge 0}$. From $H_{11} = \lambda^* = q + \Delta$, we obtain
+  \[
+    S = k_+ z_+^2 + k_- z_-^2 = \lambda^* - p_1 = d + \Delta.
+  \]
+  Substituting $D = 2 - 3\Delta$ and $S = d + \Delta$ into~\eqref{eq:22bii_D} solves explicitly for $L$:
+  \[
+    2 - 3\Delta = 1 + 2 L - 2(d + \Delta) \implies L = d + \frac{1 - \Delta}{2} > 0.
+  \]
+  Meanwhile, counting all $n = 3q + 2$ rows with $p_0 \le q$ and $p_1 = q - d$ yields
+  \[
+    3q + 2 = p_0 + p_1 + 1 + m_{02} + k_+ + k_- \le 2q - d + 1 + m_{02} + k_+ + k_-
+    \implies m_{02} + k_+ + k_- \ge q + d + 1.
+  \]
+  Since $m_{02} \le 2$, $k_+ \le 3$, and $k_- \le 3$, we have $q + d + 1 \le 8$; for $q \ge 5$, this restricts $d \in \{0, 1, 2\}$. Checking each value using $L^2 = k_+^2 z_+^2 + k_-^2 z_-^2 + 2 k_+ k_- z_+ z_-$:
+  \begin{enumerate}
+    \item[$d = 0$:] Because $k_+, k_- \in \mathbb{Z}_{\ge 0}$, $k_+^2 \ge k_+$ and $k_-^2 \ge k_-$, so $L^2 \ge S$ unconditionally. Thus
+    \[
+      \left(\frac{1 - \Delta}{2}\right)^2 \ge \Delta \iff P_0(\Delta) := \Delta^2 - 6\Delta + 1 \ge 0.
+    \]
+    Since $P_0$ is convex with $P_0(\frac{1}{5}) = -\frac{4}{25} < 0$ and $P_0(1) = -4 < 0$, no $\Delta \in [\frac{1}{5}, 1]$ satisfies $P_0(\Delta) \ge 0$, contradicting $\Delta \ge c_2 > \frac{1}{5}$.
+
+    \item[$d = 1$:] Here $k_+ + k_- \ge q + 2 - m_{02} \ge 5 + 2 - 2 = 5$. Since $k_+, k_- \le 3$, this forces $\min(k_+, k_-) \ge 2$, and hence $L^2 \ge \min(k_+, k_-)\, S \ge 2 S$. Thus
+    \[
+      \left(\frac{3 - \Delta}{2}\right)^2 \ge 2(1 + \Delta) \iff P_1(\Delta) := \Delta^2 - 14\Delta + 1 \ge 0.
+    \]
+    Since $P_1(\frac{1}{5}) = -\frac{44}{25} < 0$ and $P_1(1) = -12 < 0$, no $\Delta \in [\frac{1}{5}, 1]$ satisfies $P_1(\Delta) \ge 0$, a contradiction.
+
+    \item[$d = 2$:] Here $k_+ + k_- \ge q + 3 - m_{02} \ge 5 + 3 - 2 = 6$, forcing $k_+ = k_- = 3$ and hence $L^2 \ge 3 S$. Thus
+    \[
+      \left(\frac{5 - \Delta}{2}\right)^2 \ge 3(2 + \Delta) \iff P_2(\Delta) := \Delta^2 - 22\Delta + 1 \ge 0.
+    \]
+    Since $P_2(\frac{1}{5}) = -\frac{84}{25} < 0$ and $P_2(1) = -20 < 0$, no $\Delta \in [\frac{1}{5}, 1]$ satisfies $P_2(\Delta) \ge 0$, a contradiction. \qedhere
+  \end{enumerate}
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank3_only}]
+By Milestone~2B, Theorem~1, any irreducible core ($p_2 = 0$) satisfies $q \le 7$, so $q \in \{5, 6, 7\}$. By Part~2A, Proposition~1, $\operatorname{rank}(\Gamma) \neq 1$. Combining Milestone~2B, Proposition~1 (which eliminates Case~2.1 and caps Subcase~2.2a at $q \le 3$) with Propositions~\ref{prop:case23_sharp}, \ref{prop:case22bi}, and~\ref{prop:case22bii} eliminates $\operatorname{rank}(\Gamma) = 2$ completely for all $q \ge 5$. Hence $\operatorname{rank}(\Gamma) = 3$. Global pair non-degeneracy on all three column pairs and multiplicity $\le 1$ on every mixed sign type then follow immediately from Part~2A, Proposition~2 and Part~2B, Corollary~1.
+\end{proof}
+
+\section{Exact Classification of the $126$ Residual Irreducible-Core Strata}
+\label{sec:manifest}
+
+By Theorem~\ref{thm:rank3_only}, modulo the hyperoctahedral symmetry group $B_2$ of order $8$ fixing column~$2$ (generated by column swap $s : 0 \leftrightarrow 1$, column-$0$ negation $n_0$, and column-$1$ negation $n_1$, acting modulo overall row sign), every surviving irreducible-core stratum for $q \in \{5, 6, 7\}$ is completely specified by:
+\begin{itemize}
+  \item a subset $M_2 \subseteq T_2 \cup T_3$ of the $8$ mixed sign types touching column~$2$ ($T_2 := \{a_+ = (1,0,1),\, a_- = (1,0,-1),\, b_+ = (0,1,1),\, b_- = (0,1,-1)\}$, $T_3 := \{\tau_1 = (1,1,1),\, \tau_2 = (1,1,-1),\, \tau_3 = (1,-1,1),\, \tau_4 = (1,-1,-1)\}$) with $q + 1 \le |M_2| \le 8$;
+  \item a subset $S_{01} \subseteq \{c_+ = (1,1,0),\, c_- = (1,-1,0)\}$ of size $k_{01} := |S_{01}| \in \{0, 1, 2\}$; and
+  \item pure-row counts $p_0, p_1 \in \{0, 1, \dots, q\}$ (with $p_2 = 0$) satisfying $p_0 + p_1 + k_{01} + |M_2| = 3q + r$.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete $B_2$-orbit classification of column-$2$ mixed subsets $M_2 \subseteq T_2 \cup T_3$ of sizes $|M_2| \in \{6, 7, 8\}$.}
+\label{tab:m2_orbits}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}c c c l l X@{}}
+\toprule
+$|M_2|$ & Orbit & Size & Omitted from $T_2 \cup T_3$ & $\operatorname{Stab}_{B_2}(M_2)$ & Induced equivalence on $(p_0, p_1)$ and $S_{01}$ \\
+\midrule
+$8$ & \texttt{8}   & $1$ & $\emptyset$ & $B_2$ (ord.\ $8$) & Unordered $\{p_0, p_1\}$; $c_+ \sim c_-$ \\
+\addlinespace[0.3em]
+$7$ & \texttt{7A}  & $4$ & $\{b_-\}$ & $\{e, n_0\}$ (ord.\ $2$) & Ordered $(p_0, p_1)$; $c_+ \sim c_-$ \\
+$7$ & \texttt{7B}  & $4$ & $\{\tau_1\}$ & $\{e, s\}$ (ord.\ $2$) & Unordered $\{p_0, p_1\}$; $c_+ \not\sim c_-$ \\
+\addlinespace[0.3em]
+$6$ & \texttt{6.1} & $2$ & $\{b_+, b_-\}$ & $\{e, n_0, n_1, n_{01}\}$ (ord.\ $4$) & Ordered $(p_0, p_1)$; $c_+ \sim c_-$ \\
+$6$ & \texttt{6.2} & $4$ & $\{a_+, b_+\}$ & $\{e, s\}$ (ord.\ $2$) & Unordered $\{p_0, p_1\}$; $c_+ \not\sim c_-$ \\
+$6$ & \texttt{6.3} & $8$ & $\{a_+, \tau_1\}$ & $\{e\}$ (ord.\ $1$) & Ordered $(p_0, p_1)$; $c_+ \not\sim c_-$ \\
+$6$ & \texttt{6.4} & $8$ & $\{a_+, \tau_2\}$ & $\{e\}$ (ord.\ $1$) & Ordered $(p_0, p_1)$; $c_+ \not\sim c_-$ \\
+$6$ & \texttt{6.5} & $2$ & $\{\tau_1, \tau_2\}$ & $\{e, s, n_{01}, s n_{01}\}$ (ord.\ $4$) & Unordered $\{p_0, p_1\}$; $c_+ \not\sim c_-$; \textbf{sign-orthog.\ forces $c_+ \in S_{01}$} \\
+$6$ & \texttt{6.6} & $4$ & $\{\tau_1, \tau_3\}$ & $\{e, n_1\}$ (ord.\ $2$) & Ordered $(p_0, p_1)$; $c_+ \sim c_-$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:m2_orbits} classifies all $B_2$-orbits of $M_2$ of sizes $8$, $7$, and $6$ (checking orbit sums: $1 = \binom{8}{0}$, $4 + 4 = 8 = \binom{8}{1}$, and $2 + 4 + 8 + 8 + 2 + 4 = 28 = \binom{8}{2}$). On pairs $\{0, 2\}$ and $\{1, 2\}$, omitting at most $2$ of $8$ types always leaves at least one positive and one negative sign product; on pair $\{0, 1\}$, the sole orbit losing all positive-product rows in $M_2$ is \texttt{6.5} (leaving only $\tau_3, \tau_4$), where sign-orthogonality $H_{01} = 0$ forces $c_+ \in S_{01}$ (eliminating $k_{01} = 0$ and the $S_{01} = \{c_-\}$ choice at $k_{01} = 1$). Every remaining configuration satisfies column-support lower bounds ($\ge q + 1$ nonzeros per column) and bipartite connectivity.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact canonical irreducible-core stratum counts across all six residual cases $q \in \{5, 6, 7\}$, $r \in \{1, 2\}$ after Theorem~\ref{thm:rank3_only} and $\{0, 1\}$ sign-orthogonality.}
+\label{tab:126_counts}
+\footnotesize
+\begin{tabular}{@{}ccccccr@{}}
+\toprule
+$q$ & $(3, n)$ & Cutoff $\lambda_{\mathrm{cut}} = q + c_r$ & $|M_2| = 8$ & $|M_2| = 7$ & $|M_2| = 6$ & Total Strata \\
+\midrule
+$7$ & $(3, 23)$ & $17 - 4\sqrt{6} \approx 7.202041$ & $2$ & --- & --- & \textbf{2} \\
+$7$ & $(3, 22)$ & $22 - 4\sqrt{14} \approx 7.033370$ & $4$ & --- & --- & \textbf{4} \\
+$6$ & $(3, 20)$ & $16 - 4\sqrt{6} \approx 6.202041$ & $4$ & $6$ & --- & \textbf{10} \\
+$6$ & $(3, 19)$ & $21 - 4\sqrt{14} \approx 6.033370$ & $5$ & $11$ & --- & \textbf{16} \\
+$5$ & $(3, 17)$ & $15 - 4\sqrt{6} \approx 5.202041$ & $5$ & $11$ & $19$ & \textbf{35} \\
+$5$ & $(3, 16)$ & $20 - 4\sqrt{14} \approx 5.033370$ & $7$ & $16$ & $36$ & \textbf{59} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Combined Residual Manifest ($q \in \{5, 6, 7\}$)}} & \textbf{27} & \textbf{44} & \textbf{55} & \textbf{126} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Zero-Degeneracy Certification Protocol for Closing All $m = 3$, $n \ge 3$}
+\label{sec:protocol}
+
+By Theorem~\ref{thm:rank3_only} and Table~\ref{tab:126_counts}, certifying that none of the $126$ canonical irreducible-core strata admits a strictly interior, globally pair-non-degenerate $\operatorname{rank}(\Gamma) = 3$ KKT point with $\lambda \ge q + c_r$ completes the unconditional proof of $m = 3$ crystallization for \emph{every} integer $n \ge 3$.
+
+Two structural properties make certifying these $126$ strata dramatically easier than general $(3, n)$ enumeration:
+\begin{enumerate}
+  \item \textbf{Zero degenerate-locus obligation and multiplicity $\le 1$:} Because Theorem~\ref{thm:rank3_only} already rules out $\operatorname{rank}(\Gamma) \le 2$ and all pair degeneracies $D_{pq}(\sigma) = 0$ for $q \ge 5$, \emph{only} the generic open locus ($\det(\Gamma) \neq 0$, $D_{pq}(\sigma) \neq 0$ for every present $2$-nonzero type) requires exclusion. In the audited Path~A v5.1 engine (\texttt{path\_a\_iv.py}), every present mixed type has multiplicity $1$, so all $2$-nonzero and $3$-nonzero KKT rows are uniquely determined rational functions of $\Gamma$ (no corner-combination blowup).
+  \item \textbf{Strict $\Gamma$-space separation from boundary crystallized optima:} Although the closure of certain $126$-manifest strata contains the peeled crystallized optimum on its boundary (for instance, at $(3, 22)$, perturbing the $4$ pure rows $\pm e_2$ into the four $3$-nonzero types enters the $(p_0 = 7, p_1 = 7, k_{01} = 0;\, |M_2| = 8)$ stratum), those boundary optima cannot be approached along the $\det(\Gamma) \neq 0$ KKT locus. Indeed, a $3$-nonzero KKT solution $\hat{u}_i = (\Gamma^{-1} \tau_i) / (\tau_i^T \Gamma^{-1} \tau_i)$ approaches $\pm e_2$ only as $\Gamma e_2$ becomes parallel to $\tau_i$; since $\Gamma e_2 \neq 0$ (as $\det(\Gamma) \neq 0$) is a single vector in $\mathbb{R}^3$, it cannot simultaneously be parallel to two or more distinct $3$-nonzero sign vectors $\tau_i \in T_3$.
+\end{enumerate}
+
+Consequently, the complete verification protocol for Milestone 4 consists of:
+\begin{enumerate}
+  \item \textbf{Manifest generation:} Emit the exact $126$ canonical strata across $(3, 16)$, $(3, 17)$, $(3, 19)$, $(3, 20)$, $(3, 22)$, and $(3, 23)$ with SHA-256 hashes and exact outward-rounded IEEE-754 cutoffs $\lambda_{\mathrm{cut}}(q, r) := \operatorname{nextafter}(q + c_r, -\infty)$.
+  \item \textbf{Generic Path A v5.1 exclusion + exact $B$-space \texttt{msolve} fallback:} Run \texttt{path\_a\_iv.py} on all $126$ strata, discarding any box provably satisfying $\det(\Gamma) = 0$ or $D_{pq}(\sigma) = 0$; any surviving stratum is routed directly to exact $256$-bit rational $B = \Gamma^{-1}$ \texttt{msolve} solving (Stage~C generic solver), with no degenerate-locus pass required.
+  \item \textbf{Independent audit:} Verify all $126$ exclusion certificates alongside the existing $3 \le n \le 14$ global certificates (\texttt{verify\_certs.py}), establishing:
+  \[
+    \lambda^*(3, 3q) = q \;\; (q \ge 1),
+    \qquad
+    \lambda^*(3, 3q + 1) = q + 15 - 4\sqrt{14} \;\; (q \ge 3),
+    \qquad
+    \lambda^*(3, 3q + 2) = q + 10 - 4\sqrt{6} \;\; (q \ge 1)
+  \]
+  unconditionally for every integer $n \ge 3$.
+\end{enumerate}
+
+\end{document}

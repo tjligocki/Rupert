@@ -1,0 +1,164 @@
+{
+  "m": 1,
+  "n": 15,
+  "q": 15,
+  "r": 0,
+  "status": "EXACT_GLOBAL_PROVEN",
+  "global_proof_complete": true,
+  "global_proof_blockers": [],
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": [],
+    "global_bounds_used": true,
+    "all_active_assumed": false,
+    "max_inactive_used": 0,
+    "min_col_nnz_used": 15,
+    "m3_kernel_lock_filter_used": false
+  },
+  "coverage": {
+    "manifest_file": "test_runs/rupert_001_015/strata_001_015.json",
+    "manifest_total_strata": 1,
+    "loaded_unique_strata": 1,
+    "duplicate_stratum_ids": [],
+    "missing_stratum_ids": [],
+    "stratum_status_counts": {
+      "SOLVED_WITH_CANDIDATES": 1
+    },
+    "unresolved_strata": []
+  },
+  "candidate_summary": {
+    "total_surviving_from_strata": 1,
+    "certified_local_optima": 1,
+    "pruned_suboptimal_exact": 0,
+    "rejected_nonoptimal": 0,
+    "inconclusive_or_error": 0,
+    "elim_backend": "msolve",
+    "certify_dps": 100,
+    "wall_seconds": 1.0985
+  },
+  "global_optimum": {
+    "poly_M": {
+      "variable": "M",
+      "degree": 2,
+      "irreducible": true,
+      "coeffs_asc": [
+        "-1",
+        "0",
+        "15"
+      ],
+      "expr_sympy": "15*M**2 - 1",
+      "expr_mathematica": "15*M^2 - 1"
+    },
+    "poly_lambda": {
+      "variable": "k",
+      "degree": 1,
+      "irreducible": true,
+      "coeffs_asc": [
+        "-15",
+        "1"
+      ],
+      "expr_sympy": "k - 15",
+      "expr_mathematica": "k - 15"
+    },
+    "M_exact_str": "0.25819888974716112567861769331882664072219478035277",
+    "lambda_exact_str": "15.0",
+    "M_box_exact": [
+      "478358222121267947828880540769108331448273670230513307845803371155942130561747/1852673427797059126777135760139006525652319754650249024631321344126610074238976",
+      "119589555530316986957220135192277082862068417557628326961450842788985532640437/463168356949264781694283940034751631413079938662562256157830336031652518559744"
+    ],
+    "num_optimal_solutions": 1,
+    "num_distinct_magnitude_orbits": 1,
+    "solutions": [
+      {
+        "stratum_id": 0,
+        "solution_id": 0,
+        "canonical_hash": "aaa2df1450718d477b0de6d72a4c7cc12713d5980d34045dcde9597d884d59cd",
+        "M_box_exact": [
+          "478358222121267947828880540769108331448273670230513307845803371155942130561747/1852673427797059126777135760139006525652319754650249024631321344126610074238976",
+          "119589555530316986957220135192277082862068417557628326961450842788985532640437/463168356949264781694283940034751631413079938662562256157830336031652518559744"
+        ],
+        "M_exact_str": "0.25819888974716112567861769331882664072219478035277",
+        "lambda_exact_str": "15.0",
+        "poly_M": {
+          "variable": "M",
+          "degree": 2,
+          "irreducible": true,
+          "coeffs_asc": [
+            "-1",
+            "0",
+            "15"
+          ],
+          "expr_sympy": "15*M**2 - 1",
+          "expr_mathematica": "15*M^2 - 1"
+        },
+        "poly_lambda": {
+          "variable": "k",
+          "degree": 1,
+          "irreducible": true,
+          "coeffs_asc": [
+            "-15",
+            "1"
+          ],
+          "expr_sympy": "k - 15",
+          "expr_mathematica": "k - 15"
+        },
+        "certification_type": "REGIME_A_SHARP_VERTEX",
+        "stiefel_max_residual": "9.68481e-131",
+        "minpoly_lambda_residual": "1.45272e-129",
+        "U_exact_str": [
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ],
+          [
+            "0.25819888974716112567861769331882664072219478035277"
+          ]
+        ],
+        "distinct_matrix_representative": true
+      }
+    ]
+  },
+  "suboptimal_certified_local_minima": [],
+  "pruned_suboptimal": [],
+  "rejected_candidates": [],
+  "inconclusive_candidates": [],
+  "pipeline_errors": []
+}

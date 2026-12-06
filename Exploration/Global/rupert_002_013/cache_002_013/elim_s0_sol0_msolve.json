@@ -1,0 +1,272 @@
+{
+  "m": 2,
+  "n": 13,
+  "status": "EXACT_ALGEBRAIC_UNVERIFIED",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": [],
+    "global_bounds_used": true,
+    "all_active_assumed": false,
+    "max_inactive_used": 0,
+    "min_col_nnz_used": 7,
+    "m3_kernel_lock_filter_used": false
+  },
+  "backend": {
+    "name": "msolve",
+    "version": "0.11.0",
+    "threads": 8,
+    "used_separating_form": true,
+    "rur_sign_convention": "negative",
+    "wall_seconds": 0.0513
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-8",
+      "0",
+      "49"
+    ],
+    "expr_sympy": "49*M**2 - 8",
+    "expr_mathematica": "49*M^2 - 8"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 1,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-49",
+      "8"
+    ],
+    "expr_sympy": "8*k - 49",
+    "expr_mathematica": "8*k - 49"
+  },
+  "root_isolation": {
+    "M_interval": [
+      "0.40406101782088429965762525",
+      "0.40406101782088429965762545"
+    ],
+    "lambda_interval": [
+      "6.1249999999999999999999999",
+      "6.1250000000000000000000001"
+    ],
+    "M_decimal_str": "0.40406101782088429965762534977419945",
+    "lambda_decimal_str": "6.125"
+  },
+  "active_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "inactive_rows": [],
+  "zero_entries": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      1
+    ]
+  ],
+  "sign_matrix": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "geometry": {
+    "dim_stiefel": 23,
+    "num_active_rows": 13,
+    "num_zeros": 11,
+    "stiefel_identically_zero_pairs": [],
+    "escalation_trace": [
+      "PRIMAL_VERTEX(vars=3,eqs=3,dim=0)"
+    ],
+    "solver_backend": "msolve",
+    "isolation_bits": 128
+  },
+  "ideal": {
+    "type": "PRIMAL_VERTEX",
+    "variables": [
+      "x_11_0",
+      "x_12_0",
+      "M"
+    ],
+    "target_variable": "M",
+    "linear_substitutions": {
+      "x_0_1": "M",
+      "x_1_1": "M",
+      "x_2_1": "M",
+      "x_3_1": "M",
+      "x_4_1": "M",
+      "x_5_0": "M",
+      "x_6_0": "M",
+      "x_7_0": "M",
+      "x_8_0": "M",
+      "x_9_0": "M",
+      "x_10_0": "M",
+      "x_11_1": "M - x_11_0",
+      "x_12_1": "M - x_12_0"
+    },
+    "matrix_symbolic": [
+      [
+        "0",
+        "M"
+      ],
+      [
+        "0",
+        "M"
+      ],
+      [
+        "0",
+        "M"
+      ],
+      [
+        "0",
+        "M"
+      ],
+      [
+        "0",
+        "M"
+      ],
+      [
+        "M",
+        "0"
+      ],
+      [
+        "M",
+        "0"
+      ],
+      [
+        "M",
+        "0"
+      ],
+      [
+        "M",
+        "0"
+      ],
+      [
+        "M",
+        "0"
+      ],
+      [
+        "M",
+        "0"
+      ],
+      [
+        "x_11_0",
+        "-M + x_11_0"
+      ],
+      [
+        "x_12_0",
+        "M - x_12_0"
+      ]
+    ],
+    "polynomials": [
+      "6*M**2 + x_11_0**2 + x_12_0**2 - 1",
+      "-M*x_11_0 + M*x_12_0 + x_11_0**2 - x_12_0**2",
+      "7*M**2 - 2*M*x_11_0 - 2*M*x_12_0 + x_11_0**2 + x_12_0**2 - 1"
+    ],
+    "initial_values": {
+      "x_11_0": 0.10101525445522108,
+      "x_12_0": 0.10101525445522108,
+      "M": 0.4040610178208843
+    }
+  }
+}

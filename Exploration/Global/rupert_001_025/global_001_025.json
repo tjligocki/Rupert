@@ -1,0 +1,192 @@
+{
+  "m": 1,
+  "n": 25,
+  "q": 25,
+  "r": 0,
+  "status": "EXACT_GLOBAL_PROVEN",
+  "global_proof_complete": true,
+  "global_proof_blockers": [],
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": [],
+    "global_bounds_used": true,
+    "all_active_assumed": false,
+    "max_inactive_used": 0,
+    "min_col_nnz_used": 25,
+    "m3_kernel_lock_filter_used": false
+  },
+  "coverage": {
+    "manifest_file": "test_runs/rupert_001_025/strata_001_025.json",
+    "manifest_total_strata": 1,
+    "loaded_unique_strata": 1,
+    "duplicate_stratum_ids": [],
+    "missing_stratum_ids": [],
+    "stratum_status_counts": {
+      "SOLVED_WITH_CANDIDATES": 1
+    },
+    "unresolved_strata": []
+  },
+  "candidate_summary": {
+    "total_surviving_from_strata": 1,
+    "certified_local_optima": 1,
+    "pruned_suboptimal_exact": 0,
+    "rejected_nonoptimal": 0,
+    "inconclusive_or_error": 0,
+    "elim_backend": "msolve",
+    "certify_dps": 100,
+    "wall_seconds": 1.1692
+  },
+  "global_optimum": {
+    "poly_M": {
+      "variable": "M",
+      "degree": 1,
+      "irreducible": true,
+      "coeffs_asc": [
+        "-1",
+        "5"
+      ],
+      "expr_sympy": "5*M - 1",
+      "expr_mathematica": "5*M - 1"
+    },
+    "poly_lambda": {
+      "variable": "k",
+      "degree": 1,
+      "irreducible": true,
+      "coeffs_asc": [
+        "-25",
+        "1"
+      ],
+      "expr_sympy": "k - 25",
+      "expr_mathematica": "k - 25"
+    },
+    "M_exact_str": "0.2",
+    "lambda_exact_str": "25.0",
+    "M_box_exact": [
+      "23158417847463239084714197001737581570653996933128112807891516801582625927987/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "46316835694926478169428394003475163141307993866256225615783033603165251855975/231584178474632390847141970017375815706539969331281128078915168015826259279872"
+    ],
+    "num_optimal_solutions": 1,
+    "num_distinct_magnitude_orbits": 1,
+    "solutions": [
+      {
+        "stratum_id": 0,
+        "solution_id": 0,
+        "canonical_hash": "753d4a27e2d2c353e755a6a141b46d28430bb03a55dd62a60b502e4654ec3459",
+        "M_box_exact": [
+          "23158417847463239084714197001737581570653996933128112807891516801582625927987/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "46316835694926478169428394003475163141307993866256225615783033603165251855975/231584178474632390847141970017375815706539969331281128078915168015826259279872"
+        ],
+        "M_exact_str": "0.2",
+        "lambda_exact_str": "25.0",
+        "poly_M": {
+          "variable": "M",
+          "degree": 1,
+          "irreducible": true,
+          "coeffs_asc": [
+            "-1",
+            "5"
+          ],
+          "expr_sympy": "5*M - 1",
+          "expr_mathematica": "5*M - 1"
+        },
+        "poly_lambda": {
+          "variable": "k",
+          "degree": 1,
+          "irreducible": true,
+          "coeffs_asc": [
+            "-25",
+            "1"
+          ],
+          "expr_sympy": "k - 25",
+          "expr_mathematica": "k - 25"
+        },
+        "certification_type": "REGIME_A_SHARP_VERTEX",
+        "stiefel_max_residual": "0.0",
+        "minpoly_lambda_residual": "2.5026e-147",
+        "U_exact_str": [
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ],
+          [
+            "0.2"
+          ]
+        ],
+        "distinct_matrix_representative": true
+      }
+    ]
+  },
+  "suboptimal_certified_local_minima": [],
+  "pruned_suboptimal": [],
+  "rejected_candidates": [],
+  "inconclusive_candidates": [],
+  "pipeline_errors": []
+}
