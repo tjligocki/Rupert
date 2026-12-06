@@ -1,0 +1,246 @@
+{
+  "m": 1,
+  "n": 22,
+  "status": "NUMERICAL_ONLY",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "tolerances": {
+    "tol_zero": 1e-06,
+    "tol_active": 1e-06,
+    "tol_rank": 1e-07,
+    "tol_degen": 1e-05
+  },
+  "M_float": 0.21320071635561083,
+  "lambda_float": 21.99999999999992,
+  "ortho_residual": 2.220446049250313e-16,
+  "active_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "inactive_rows": [],
+  "zero_entries": [],
+  "sign_matrix": [
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "theorem_A": {
+    "passed": true,
+    "zero_rows": [],
+    "num_inactive": 0,
+    "inactive_rank": 0,
+    "inactive_min_sv": null,
+    "reason": "All rows active."
+  },
+  "geometry": {
+    "dim_stiefel": 21,
+    "num_active_rows": 22,
+    "num_zeros": 0,
+    "stiefel_identically_zero_pairs": [],
+    "primal_jacobian": {
+      "num_vars": 1,
+      "num_eqs": 1,
+      "rank": 1,
+      "nullity": 0,
+      "min_sv": 9.380831519646877,
+      "max_sv": 9.380831519646877,
+      "singular_values": [
+        9.380831519646877
+      ],
+      "max_poly_residual": 3.774758283725532e-15
+    },
+    "kkt_jacobian": null,
+    "regime": "RIGID_VERTEX"
+  },
+  "ideal": {
+    "type": "PRIMAL_VERTEX",
+    "variables": [
+      "M"
+    ],
+    "target_variable": "M",
+    "linear_substitutions": {
+      "x_0_0": "M",
+      "x_1_0": "M",
+      "x_2_0": "M",
+      "x_3_0": "M",
+      "x_4_0": "M",
+      "x_5_0": "M",
+      "x_6_0": "M",
+      "x_7_0": "M",
+      "x_8_0": "M",
+      "x_9_0": "M",
+      "x_10_0": "M",
+      "x_11_0": "M",
+      "x_12_0": "M",
+      "x_13_0": "M",
+      "x_14_0": "M",
+      "x_15_0": "M",
+      "x_16_0": "M",
+      "x_17_0": "M",
+      "x_18_0": "M",
+      "x_19_0": "M",
+      "x_20_0": "M",
+      "x_21_0": "M"
+    },
+    "matrix_symbolic": [
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ]
+    ],
+    "polynomials": [
+      "22*M**2 - 1"
+    ],
+    "initial_values": {
+      "M": 0.21320071635561083
+    }
+  },
+  "exported_files": {}
+}

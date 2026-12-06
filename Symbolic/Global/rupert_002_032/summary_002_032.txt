@@ -1,0 +1,61 @@
+========================================================================
+Generalized Prince Rupert Global Run: (m=2, n=32) [002_032]
+========================================================================
+Run directory : test_runs/rupert_002_032
+Engine        : symbolic
+Status        : EXACT_GLOBAL_PROVEN
+Total wall    : 2.90s
+Strata loaded : 1189 / 1189
+Stratum states: {'EXCLUDED_TRACE_IDENTITY': 1188, 'SOLVED_WITH_CANDIDATES': 1}
+Candidates    : total=1, certified=1, pruned=0, rejected=0, inconclusive=0
+
+--- Global Optimum ---
+lambda = f(m,n)^2 = 16.0
+M      = 1/f(m,n) = 0.25
+M exact box       = ['1/4', '1/4']
+
+P_lambda(k) [deg 1, irred=True]:
+  SymPy      : k - 16
+  Mathematica: k - 16
+  coeffs_asc : ['-16', '1']
+
+P_M(M)      [deg 1, irred=True]:
+  SymPy      : 4*M - 1
+  Mathematica: 4*M - 1
+  coeffs_asc : ['-1', '4']
+
+Optimal solutions: 1 (1 distinct magnitude orbit(s))
+
+  [Optimal Solution 0] stratum_id=0, solution_id=0, cert=REGIME_A_SHARP_VERTEX, stiefel_res=0.0, poly_k_res=0.0
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0, 0.25 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]
+    [ 0.25, 0 ]

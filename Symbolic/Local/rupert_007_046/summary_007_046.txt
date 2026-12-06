@@ -1,0 +1,21 @@
+========================================================================
+Local Discovery & Certification Card: (m=7, n=46) [q=6, r=4]
+========================================================================
+Run directory : Local/rupert_007_046
+Status        : CERT_ERROR (local_certified=False)
+Basin hits    : 3/3200 | Flags: RUGGED
+Peeling floor : 6.133459237376 (from (7,39)+1)
+Inactive |J|  : 0
+Row nnz       : 1:34 2:12
+Ideal / Cert  : PRIMAL_VERTEX / None
+KKT / Gamma   : satisfied=None, rank=None, PD=None
+Stage timing  : {'find': 2451.601, 'ideal': 1.187, 'cert': 300.102}
+
+lambda = f(m,n)^2 = 6.133459237375933
+delta  = lam - q  = 0.133459237375933
+M      = 1/f(m,n) = 0.403782282177258
+Residuals         : stiefel=None, poly_k=None
+
+Notes:
+  - Adaptive batches: R=400(hits=1,lam=6.133459237)->[low_hits(1<2),rugged(10cl,0.2%)] ; R=800(hits=1,lam=6.133459237)->[low_hits(1<2),rugged(16cl,0.1%)] ; R=1600(hits=2,lam=6.133459237)->[rugged(19cl,0.1%)] ; R=3200(hits=3,lam=6.133459237)->[rugged(20cl,0.1%)]
+  - certify.py failed (rc=-1, timeout=True): 

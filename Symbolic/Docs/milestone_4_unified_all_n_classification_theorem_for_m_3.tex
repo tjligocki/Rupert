@@ -1,0 +1,404 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[english, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{english}
+
+\babelfont{rm}{Noto Sans}
+
+% --- MATHEMATICAL & FORMATTING PACKAGES ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks, pdftitle={Milestone 4: Unified All-n Classification Theorem for the Generalized Prince Rupert Problem at m=3}]{hyperref}
+
+% --- COLORS & TYPOGRAPHY ---
+\definecolor{accent}{RGB}{24, 62, 108}
+\definecolor{rulegray}{RGB}{190, 200, 212}
+
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.3em, topsep=0.3em}
+\setlist[itemize]{leftmargin=1.6em, itemsep=0.3em, topsep=0.3em}
+
+% --- THEOREM ENVIRONMENTS ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{\textcolor{accent}{\textbf{Milestone 4: Unified All-$n$ Classification Theorem for the Generalized Prince Rupert Problem at $m = 3$}}}
+\author{Generalized Prince Rupert Problem --- Analytic Crystallization Program}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the complete, unconditional all-$n$ ($n \ge 3$) classification of the Generalized Prince Rupert constant $f(3, n) = \sqrt{\lambda^*(3, n)} = 1 / M^*(3, n)$ by unifying five verified pillars: Universal Theorem~B (all-active optimality for $m = 3$), the independently audited global proofs for $3 \le n \le 14$ ($484{,}342$ strata), the pure-row peeling and rank-stratification reductions of Milestones~1--2 ($n \ge 24$), the complete analytic elimination of $\operatorname{rank}(\Gamma) = 2$ for $q \ge 5$ in Milestone~3, and the fully audited $126$-stratum generic $\operatorname{rank}(\Gamma) = 3$ closure certificate $\mathcal{E}_{126}$ across $q \in \{5, 6, 7\}$. First, we construct closed-form diagonal KKT dual matrices $\Gamma^*$ and prove Theorem~3(1) Regime~A first-order sharpness ($\mathcal{C}(U^*) = \{0\}$) for every crystallized witness across all $q \ge 1$ ($r = 2$) and $q \ge 3$ ($r = 1$). Second, we determine the exact primitive, $\mathbb{Q}$-irreducible minimal polynomials $P_\lambda(k)$ and $P_M(M)$ for \emph{every} integer $n \ge 3$, proving that the quartic $P_M(M)$ collapses to degree~$2$ at precisely three exceptional crystallized dimensions: $n = 10$ ($q = 3$), $n = 47$ ($q = 15$), and $n = 127$ ($q = 42$). Third, we prove the normalized inverse-dual ($B = \Gamma^{-1}$) polytope reduction for all-$T_3$ cores and document the machine-verified closure of all $126$ residual cores ($122$ in Pass~1 via Path~A v5.1 in $57.15\text{ s}$ and $4$ in Pass~2 via outward-rounded $B$-space interval branch-and-bound in $0.31\text{ s}$, with $0$ unresolved strata), sealing the entire $m = 3$ classification unconditionally for all $n \ge 3$.
+\end{abstract}
+
+\vspace{0.2em}
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+\vspace{0.2em}
+
+\section{Main Unified Classification Theorem ($m = 3$, All $n \ge 3$)}
+
+For integers $n \ge 3$, write $n = 3q + r$ with $q = \lfloor n/3 \rfloor \ge 1$ and $r \in \{0, 1, 2\}$, and define
+\[
+  c_0 := 0,
+  \qquad
+  c_1 := 15 - 4\sqrt{14} \approx 0.033370452904,
+  \qquad
+  c_2 := 10 - 4\sqrt{6} \approx 0.202041028867.
+\]
+
+\begin{theorem}[Complete Classification of $\lambda^*(3, n)$, $P_\lambda(k)$, and $P_M(M)$ for All $n \ge 3$]
+\label{thm:main_m3}
+Unconditionally for every integer $n = 3q + r \ge 3$, the global optimum $\lambda^*(3, n) = f(3, n)^2 = (M^*(3, n))^{-2}$ over $V_3(\mathbb{R}^n)$ is given as follows:
+\begin{enumerate}
+  \item \textbf{Pure Axis-Aligned Regime ($r = 0$, $q \ge 1$):} Unconditionally,
+  \[
+    \lambda^*(3, 3q) = q,
+    \qquad
+    P_\lambda(k) = k - q,
+    \qquad
+    P_M(M) = \begin{cases}
+      sM - 1 & \text{if } q = s^2 \text{ ($s \in \mathbb{Z}_{>0}$)}, \\
+      qM^2 - 1 & \text{otherwise.}
+    \end{cases}
+  \]
+  \item \textbf{Frustrated Regime ($r = 1$, $q \in \{1, 2\}$):} Unconditionally (audited via \texttt{verify\_certs.py}),
+  \begin{itemize}
+    \item \emph{$(3, 4)$:} $\lambda^*(3, 4) \approx 1.014924789378$, with degree-$4$ $P_\lambda(k) = 4k^4 - 28k^3 - 7k^2 + 16k + 16$ and degree-$8$ $P_M(M) = 16M^8 + 16M^6 - 7M^4 - 28M^2 + 4$.
+    \item \emph{$(3, 7)$:} $\lambda^*(3, 7) \approx 2.030276368396$, with degree-$8$ $P_\lambda(k) = k^8 - 24k^7 + 212k^6 - 896k^5 + 1910k^4 - 1912k^3 + 740k^2 - 464k + 625$ and degree-$8$ $P_M(M) = 25M^8 - 8M^7 - 8M^6 + 36M^5 + 2M^4 - 24M^3 - 4M^2 + 4M + 1$.
+  \end{itemize}
+  \item \textbf{Crystallized $r = 1$ Regime ($n = 3q + 1$, $q \ge 3$):}
+  \[
+    \lambda^*(3, 3q + 1) = q + 15 - 4\sqrt{14},
+    \qquad
+    P_\lambda(k) = k^2 - 2(q + 15)k + (q^2 + 30q + 1),
+  \]
+  and the unique primitive $\mathbb{Q}$-irreducible minimal polynomial of $M^*(3, 3q + 1)$ is
+  \[
+    P_M(M) = \begin{cases}
+      10M^2 - 4M - 1 & \text{if } q = 3 \text{ ($n = 10$)}, \\
+      55M^2 - 2M - 1 & \text{if } q = 42 \text{ ($n = 127$)}, \\
+      (q^2 + 30q + 1)M^4 - 2(q + 15)M^2 + 1 & \text{for all } q \ge 3,\; q \notin \{3, 42\}.
+    \end{cases}
+  \]
+  \item \textbf{Crystallized $r = 2$ Regime ($n = 3q + 2$, $q \ge 1$):}
+  \[
+    \lambda^*(3, 3q + 2) = q + 10 - 4\sqrt{6},
+    \qquad
+    P_\lambda(k) = k^2 - 2(q + 10)k + (q^2 + 20q + 4),
+  \]
+  and the unique primitive $\mathbb{Q}$-irreducible minimal polynomial of $M^*(3, 3q + 2)$ is
+  \[
+    P_M(M) = \begin{cases}
+      23M^2 - 2M - 1 & \text{if } q = 15 \text{ ($n = 47$)}, \\
+      (q^2 + 20q + 4)M^4 - 2(q + 10)M^2 + 1 & \text{for all } q \ge 1,\; q \neq 15.
+    \end{cases}
+  \]
+\end{enumerate}
+Moreover, in every crystallized case ($r = 1$ with $q \ge 3$, and $r = 2$ with $q \ge 1$), the explicit crystallized witness $U^*(3, n)$ is unconditionally a Regime~A first-order sharp local minimizer ($\mathcal{C}(U^*) = \{0\}$).
+\end{theorem}
+
+\section{Analytic KKT and First-Order Sharpness of Crystallized Witnesses}
+\label{sec:witnesses}
+
+We first prove unconditionally that the crystallized families achieve $\lambda = q + c_r$, satisfy the full unassumed Theorem~1 KKT system with strictly interior zero-entry subgradients, and satisfy Theorem~3(1) first-order sharpness for every $q$ simultaneously.
+
+\begin{proposition}[Exact KKT \& Regime~A Sharpness for All Crystallized Witnesses]
+\label{prop:witness_kkt}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Family $r = 2$ ($n = 3q + 2$, $q \ge 1$):} Set $a_2 := \frac{\sqrt{6} - 2}{2} \in (0, 1)$ and $b_2 := 1 - a_2 = \frac{4 - \sqrt{6}}{2} \in (0, 1)$. Let $\hat{U}_2^*(q) \in \mathbb{R}^{(3q + 2) \times 3}$ consist of $q$ rows $e_0^T$, $q - 1$ rows $e_1^T$, $q - 1$ rows $e_2^T$, two bridge rows $(a_2, \pm b_2, 0)$, and two bridge rows $(a_2, 0, \pm b_2)$. Then $(\hat{U}_2^*)^T \hat{U}_2^* = (q + c_2) I_3$, and $U_2^*(q) := (q + c_2)^{-1/2} \hat{U}_2^*(q) \in V_3(\mathbb{R}^{3q+2})$ is a Regime~A first-order sharp local minimizer.
+
+  \item \textbf{Family $r = 1$ ($n = 3q + 1$, $q \ge 3$):} Set $a_1 := \frac{4 - \sqrt{14}}{2} \in (0, 1)$ and $b_1 := 1 - a_1 = \frac{\sqrt{14} - 2}{2} \in (0, 1)$. Let $\hat{U}_1^*(q) \in \mathbb{R}^{(3q + 1) \times 3}$ consist of $q$ rows $e_0^T$, $q$ rows $e_1^T$, $q - 3$ rows $e_2^T$, two bridge rows $(a_1, 0, \pm b_1)$, and two bridge rows $(0, a_1, \pm b_1)$. Then $(\hat{U}_1^*)^T \hat{U}_1^* = (q + c_1) I_3$, and $U_1^*(q) := (q + c_1)^{-1/2} \hat{U}_1^*(q) \in V_3(\mathbb{R}^{3q+1})$ is a Regime~A first-order sharp local minimizer.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{Part 1 ($r = 2$, $q \ge 1$).}
+Every row of $\hat{U}_2^*$ has $\ell_1$-norm $1$ (since $a_2, b_2 > 0$ and $a_2 + b_2 = 1$). Direct calculation gives $4a_2^2 = (\sqrt{6} - 2)^2 = 10 - 4\sqrt{6} = c_2$ and $2b_2^2 - 1 = \frac{1}{2}(4 - \sqrt{6})^2 - 1 = 10 - 4\sqrt{6} = c_2$; off-diagonal inner products vanish by $\pm b_2$ sign pairing, so $(\hat{U}_2^*)^T \hat{U}_2^* = (q + c_2) I_3$.
+
+Define the trace-$1$ diagonal dual matrix $\Gamma^* := \operatorname{diag}(\gamma_0, \gamma_1, \gamma_1)$ with
+\[
+  \gamma_0 := \frac{2\sqrt{6} - 3}{3} > 0,
+  \qquad
+  \gamma_1 := \frac{3 - \sqrt{6}}{3} > 0,
+  \qquad
+  \gamma_0 + 2\gamma_1 = 1.
+\]
+(Note that any valid KKT matrix $\Gamma$ satisfies $\Gamma_{01}(b_2 - a_2) = \Gamma_{02}(b_2 - a_2) = 0$ from subtracting the $\pm b_2$ bridge-row equalities, forcing $\Gamma_{01} = \Gamma_{02} = 0$, while $\Gamma_{12} \in [-\gamma_1, \gamma_1]$; $\Gamma^*$ is the strictly interior midpoint $\Gamma_{12} = 0$.) Checking the normalized KKT system $\Gamma^* \hat{u}_i^* = \tilde{\mu}_i s_i$:
+\begin{itemize}
+  \item On every pure row $e_0$, $\tilde{\mu} = \gamma_0 > 0$; on every pure row $e_1$ or $e_2$, $\tilde{\mu} = \gamma_1 > 0$.
+  \item On every bridge row, $\gamma_0 a_2 = \frac{2\sqrt{6} - 3}{3} \cdot \frac{\sqrt{6} - 2}{2} = 3 - \frac{7}{6}\sqrt{6} > 0$ (since $18^2 = 324 > 294 = 49 \cdot 6$) and $\gamma_1 b_2 = \frac{3 - \sqrt{6}}{3} \cdot \frac{4 - \sqrt{6}}{2} = 3 - \frac{7}{6}\sqrt{6} = \gamma_0 a_2$, giving $\tilde{\mu}_{\mathrm{br}} = 3 - \frac{7}{6}\sqrt{6} > 0$.
+  \item Because $\Gamma^*$ is diagonal, $(\Gamma^* \hat{u}_i^*)_j = 0$ at every zero entry $(i, j)$ of $\hat{U}_2^*$, so every zero-entry subgradient satisfies $s_{i,j} = 0 \in (-1, 1)$ strictly.
+  \item Summing all multipliers yields $q\gamma_0 + 2(q - 1)\gamma_1 + 4\tilde{\mu}_{\mathrm{br}} = q - \frac{6 - 2\sqrt{6}}{3} + \frac{36 - 14\sqrt{6}}{3} = q + 10 - 4\sqrt{6} = \lambda^*$.
+\end{itemize}
+
+To verify Theorem~3(1) sharpness, let $\Delta \in \mathcal{C}(U_2^*)$ lie in the critical cone. Strict interior subgradients ($|s_{i,j}| = 0 < 1$) force $\Delta_{i,j} = 0$ at every zero entry of $\hat{U}_2^*$. Strict complementarity ($\tilde{\mu}_i > 0$) forces $\sum_j \sigma_{i,j} \Delta_{i,j} = 0$ on every row, locking all $3q - 2$ pure rows to $0$ and parameterizing the four bridge rows by four scalars $t_1, t_2, t_3, t_4 \in \mathbb{R}$: $(t_1, -t_1, 0)$ on $(a_2, b_2, 0)$, $(t_2, t_2, 0)$ on $(a_2, -b_2, 0)$, $(t_3, 0, -t_3)$ on $(a_2, 0, b_2)$, and $(t_4, 0, t_4)$ on $(a_2, 0, -b_2)$. Stiefel tangency $(\hat{U}_2^*)^T \Delta + \Delta^T \hat{U}_2^* = 0$ reads:
+\[
+  (1, 1):\; -2 b_2(t_1 + t_2) = 0, \qquad
+  (2, 2):\; -2 b_2(t_3 + t_4) = 0,
+\]
+\[
+  (0, 1):\; (b_2 - a_2)(t_1 - t_2) = 0, \qquad
+  (0, 2):\; (b_2 - a_2)(t_3 - t_4) = 0.
+\]
+Since $b_2 > 0$ and $b_2 - a_2 = 3 - \sqrt{6} \neq 0$, this forces $t_1 = t_2 = t_3 = t_4 = 0$, hence $\Delta = 0$. Thus $\mathcal{C}(U_2^*) = \{0\}$, certifying Regime~A first-order sharpness for every $q \ge 1$.
+
+\medskip
+\textbf{Part 2 ($r = 1$, $q \ge 3$).}
+Direct calculation gives $2a_1^2 = \frac{1}{2}(4 - \sqrt{14})^2 = 15 - 4\sqrt{14} = c_1$ and $4b_1^2 - 3 = (\sqrt{14} - 2)^2 - 3 = 15 - 4\sqrt{14} = c_1$, with off-diagonal entries canceling by $\pm b_1$ pairing, so $(\hat{U}_1^*)^T \hat{U}_1^* = (q + c_1) I_3$.
+
+Define the trace-$1$ diagonal dual matrix $\Gamma^* := \operatorname{diag}(\gamma_0, \gamma_0, \gamma_2)$ (the strictly interior midpoint of the valid segment $\Gamma_{01} \in [-\gamma_0, \gamma_0]$, $\Gamma_{02} = \Gamma_{12} = 0$) with
+\[
+  \gamma_0 := \frac{7 - \sqrt{14}}{7} > 0,
+  \qquad
+  \gamma_2 := \frac{2\sqrt{14} - 7}{7} > 0 \;\; (\text{since } 56 > 49),
+  \qquad
+  2\gamma_0 + \gamma_2 = 1.
+\]
+On the bridge rows, $\gamma_0 a_1 = \gamma_2 b_1 = \frac{42 - 11\sqrt{14}}{14} > 0$ (since $42^2 = 1764 > 1694 = 121 \cdot 14$), every zero-entry subgradient vanishes ($s_{i,j} = 0$), and $2q\gamma_0 + (q - 3)\gamma_2 + 4\gamma_0 a_1 = q + \frac{21 - 6\sqrt{14} + 84 - 22\sqrt{14}}{7} = q + c_1 = \lambda^*$. For any $\Delta \in \mathcal{C}(U_1^*)$, strict interior subgradients and strict complementarity lock all pure rows and zero entries to $0$, leaving $(t_1, 0, -t_1)$ on $(a_1, 0, b_1)$, $(t_2, 0, t_2)$ on $(a_1, 0, -b_1)$, $(0, t_3, -t_3)$ on $(0, a_1, b_1)$, and $(0, t_4, t_4)$ on $(0, a_1, -b_1)$. Stiefel tangency gives
+\[
+  (0, 0):\; 2a_1(t_1 + t_2) = 0, \qquad
+  (1, 1):\; 2a_1(t_3 + t_4) = 0,
+\]
+\[
+  (0, 2):\; (b_1 - a_1)(t_1 - t_2) = 0, \qquad
+  (1, 2):\; (b_1 - a_1)(t_3 - t_4) = 0.
+\]
+Since $a_1 > 0$ and $b_1 - a_1 = \sqrt{14} - 3 \neq 0$, we obtain $t_1 = t_2 = t_3 = t_4 = 0$, hence $\mathcal{C}(U_1^*) = \{0\}$, certifying Regime~A first-order sharpness for every $q \ge 3$.
+\end{proof}
+
+\section{Exact Algebraic Classification of $P_\lambda(k)$ and $P_M(M)$ for All $n \ge 3$}
+\label{sec:minpolys}
+
+A striking empirical feature of our certified $3 \le n \le 14$ table was the sudden degree drop of $P_M(M)$ at $(3, 10)$ ($10M^2 - 4M - 1$, degree~$2$) compared to $(3, 13)$ ($137M^4 - 38M^2 + 1$, degree~$4$). The following theorem classifies \emph{every} such degree collapse across all integers $n \ge 3$.
+
+\begin{proposition}[Complete Factorization Classification of $P_M(M)$ for Crystallized $m = 3$]
+\label{prop:minpoly_collapse}
+Let $b \in \mathbb{Z}_{>0}$ and $N \in \mathbb{Z}_{>0}$ be non-square with $b^2 > N$, and set $\lambda := b - \sqrt{N} > 0$, $M := 1/\sqrt{\lambda} > 0$, and $c := b^2 - N \in \mathbb{Z}_{>0}$. Then $P_\lambda(k) = k^2 - 2bk + c$ is primitive and irreducible over $\mathbb{Q}$, and $Q(M) := c M^4 - 2b M^2 + 1 \in \mathbb{Z}[M]$ is primitive with $Q(M) = 0$. Moreover, $Q(M)$ is reducible over $\mathbb{Q}$ if and only if there exist integers $1 \le u < v$ with $4uv = N$, $b = u + v$, and $u$ a perfect square ($u = s^2$, $s \in \mathbb{Z}_{>0}$); when this holds, $c = d^2$ with $d := v - u$, $Q(M)$ factors over $\mathbb{Z}[M]$ as
+\[
+  Q(M) = (dM^2 - 2sM - 1)(dM^2 + 2sM - 1),
+\]
+and the unique primitive $\mathbb{Q}$-irreducible minimal polynomial of $M = 1/\sqrt{\lambda}$ is $P_M(M) = dM^2 - 2sM - 1$.
+
+Specializing to the two crystallized $m = 3$ families yields:
+\begin{enumerate}
+  \item \textbf{$r = 1$ ($N = 224$, $b = q + 15$, $q \ge 3$):} $Q(M)$ is irreducible of degree~$4$ for all $q \ge 3$ \emph{except} $q = 3$ ($n = 10$, $P_M(M) = 10M^2 - 4M - 1$) and $q = 42$ ($n = 127$, $P_M(M) = 55M^2 - 2M - 1$).
+  \item \textbf{$r = 2$ ($N = 96$, $b = q + 10$, $q \ge 1$):} $Q(M)$ is irreducible of degree~$4$ for all $q \ge 1$ \emph{except} $q = 15$ ($n = 47$, $P_M(M) = 23M^2 - 2M - 1$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $N$ is not a square, $\lambda = b - \sqrt{N} \notin \mathbb{Q}$, so $P_\lambda(k)$ is irreducible over $\mathbb{Q}$. Likewise $M \notin \mathbb{Q}$ (else $\lambda = 1/M^2 \in \mathbb{Q}$), so $Q(M)$ has no linear factor in $\mathbb{Q}[M]$. Since $Q(0) = 1$, $Q$ is primitive; by Gauss's Lemma, $Q$ is reducible over $\mathbb{Q}$ if and only if it factors in $\mathbb{Z}[M]$ into two quadratics with positive leading coefficients and equal constant signs $\varepsilon \in \{+1, -1\}$:
+\[
+  Q(M) = (d_1 M^2 - w M + \varepsilon)(d_2 M^2 + w' M + \varepsilon), \qquad d_1, d_2 \in \mathbb{Z}_{>0}.
+\]
+Matching the $M^1$ coefficient $0 = \varepsilon(w' - w)$ gives $w' = w$; matching the $M^3$ coefficient $0 = (d_1 - d_2) w$ gives either $w = 0$ or $d_1 = d_2$.
+\begin{itemize}
+  \item If $w = 0$, then $Q(M) = (d_1 M^2 + \varepsilon)(d_2 M^2 + \varepsilon)$, forcing $\lambda \in \{-d_1/\varepsilon, -d_2/\varepsilon\} \subset \mathbb{Q}$, impossible.
+  \item Hence $d_1 = d_2 =: d > 0$ with $c = d^2$ (so $b^2 - d^2 = N$) and matching $M^2$ gives $2\varepsilon d - w^2 = -2b$, i.e., $w^2 = 2(b + \varepsilon d)$.
+\end{itemize}
+Since $N = (b - d)(b + d) = 4uv$ is even, $b - d$ and $b + d$ have the same parity and must both be even: write $b - d = 2u$ and $b + d = 2v$ with integers $1 \le u < v$ satisfying $uv = N/4$, $b = u + v$, and $d = v - u$. Then:
+\begin{itemize}
+  \item If $\varepsilon = -1$: $w^2 = 2(b - d) = 4u \iff u = s^2$ is a perfect square ($w = 2s$).
+  \item If $\varepsilon = +1$: $w^2 = 2(b + d) = 4v \iff v = s^2$ is a perfect square ($w = 2s$).
+\end{itemize}
+Note that for $N = 224$ ($uv = 56$) and $N = 96$ ($uv = 24$), the larger factor $v > \sqrt{N/4}$ is never a square: the pairs $(u, v)$ with $1 \le u < v$ are tabulated exhaustively below.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}cccccccl@{}}
+\toprule
+Family & $N/4$ & $(u, v)$ & $b = u + v$ & $q$ & $d = v - u$ & $u$ square? & Resulting $P_M(M)$ \\
+\midrule
+$r = 1$ & $56$ & $(1, 56)$ & $57$ & $42$ ($n = 127$) & $55$ & Yes ($s = 1$) & $55M^2 - 2M - 1$ (deg $2$) \\
+$r = 1$ & $56$ & $(2, 28)$ & $30$ & $15$ ($n = 46$)  & $26$ & No            & Irreducible quartic (deg $4$) \\
+$r = 1$ & $56$ & $(4, 14)$ & $18$ & $3$  ($n = 10$)  & $10$ & Yes ($s = 2$) & $10M^2 - 4M - 1$ (deg $2$) \\
+$r = 1$ & $56$ & $(7, 8)$  & $15$ & $0$ (excluded)   & $1$  & No            & --- \\
+\addlinespace[0.3em]
+$r = 2$ & $24$ & $(1, 24)$ & $25$ & $15$ ($n = 47$)  & $23$ & Yes ($s = 1$) & $23M^2 - 2M - 1$ (deg $2$) \\
+$r = 2$ & $24$ & $(2, 12)$ & $14$ & $4$  ($n = 14$)  & $10$ & No            & Irreducible quartic (deg $4$) \\
+$r = 2$ & $24$ & $(3, 8)$  & $11$ & $1$  ($n = 5$)   & $5$  & No            & Irreducible quartic (deg $4$) \\
+$r = 2$ & $24$ & $(4, 6)$  & $10$ & $0$ (excluded)   & $2$  & Yes ($s = 2$) & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+Finally, when $\varepsilon = -1$ and $u = s^2$, the unique positive root of $dM^2 - 2sM - 1 = 0$ is
+\[
+  M_+ = \frac{s + \sqrt{s^2 + d}}{d} = \frac{\sqrt{u} + \sqrt{v}}{v - u} = \frac{1}{\sqrt{v} - \sqrt{u}}
+  \implies
+  \frac{1}{M_+^2} = (\sqrt{v} - \sqrt{u})^2 = u + v - 2\sqrt{uv} = b - \sqrt{N} = \lambda,
+\]
+confirming that $M = M_+$ is annihilated uniquely by the primitive irreducible factor $dM^2 - 2sM - 1$.
+\end{proof}
+
+\section{Assembly of the Complete All-$n$ Proof Chain}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main_m3}]
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Case $r = 0$ ($n = 3q$, $q \ge 1$):} The Trace Identity $3\lambda = \sum_{i=1}^{3q} \|\hat{u}_i\|_2^2 \le \sum_{i=1}^{3q} \|\hat{u}_i\|_1^2 \le 3q$ proves $\lambda^*(3, 3q) = q$ unconditionally for all $q \ge 1$, attained uniquely by $q$ pure rows on each axis.
+  \item \textbf{Base Range $3 \le n \le 14$ ($q \in \{1, 2, 3, 4\}$):} All twelve dimensions $(3, 3)$ through $(3, 14)$ ($484{,}342$ canonical all-active strata in total) are certified \texttt{EXACT\_GLOBAL\_PROVEN} and independently audited via \texttt{verify\_certs.py}, establishing the frustrated optima at $(3, 4)$ and $(3, 7)$ and verifying $\lambda^*(3, 3q + 1) = q + c_1$ for $q \in \{3, 4\}$ and $\lambda^*(3, 3q + 2) = q + c_2$ for $q \in \{1, 2, 3, 4\}$.
+  \item \textbf{Inductive Step for $q \ge 5$, $r \in \{1, 2\}$:} Proceed by strong induction on $q \ge 5$, assuming $\lambda^*(3, 3(q - 1) + r) = (q - 1) + c_r$ holds at $q - 1 \ge 4$. By Proposition~\ref{prop:witness_kkt}, $\lambda^*(3, 3q + r) \ge q + c_r$. Let $\hat{U}^* \in \Omega^*$ be a lexicographically $(n_{\mathrm{3nz}}, n_{\mathrm{2nz}})$-minimal global maximizer of $(3, 3q + r)$.
+  \begin{itemize}
+    \item \emph{Peelable case ($\min(p_0, p_1, p_2) \ge 1$):} By Milestone~1, Lemma~1 (Exact Pure-Row Peeling) and the induction hypothesis,
+    \[
+      \lambda^*(3, 3q + r) = \lambda^*(3, 3(q - 1) + r) + 1 = \big((q - 1) + c_r\big) + 1 = q + c_r.
+    \]
+    \item \emph{Irreducible-core case ($\min(p_0, p_1, p_2) = 0$; w.l.o.g.\ $p_2 = 0$):} By Universal Theorem~B, $\hat{U}^*$ is strictly all-active. By Milestone~2B, Theorem~1, no irreducible core exists for $q \ge 8$ ($n \ge 24$). For $q \in \{5, 6, 7\}$, Milestone~3, Theorem~1 proves that $\hat{U}^*$ must satisfy $\operatorname{rank}(\Gamma) = 3$, global pair non-degeneracy on all three column pairs, and multiplicity $\le 1$ on every mixed sign type---confining $\hat{U}^*$ modulo $B_2$ to one of the $126$ canonical strata classified in Milestone~3, Table~2. By the audited closure certificate $\mathcal{E}_{126}$ (Section~\ref{sec:closure}, combining Pass~1 Path~A v5.1 on $122$ strata with Proposition~\ref{prop:bspace_reduction} and Pass~2 outward-rounded $B$-space interval exclusion on the remaining $4$ strata), none of these $126$ strata admits a strictly interior, globally pair-non-degenerate $\operatorname{rank}(\Gamma) = 3$ KKT point with $\lambda \ge q + c_r$. Thus the irreducible-core case is impossible.
+  \end{itemize}
+  \item \textbf{Minimal Polynomials \& Sharpness:} The exact expressions for $P_\lambda(k)$, $P_M(M)$, and Regime~A first-order sharpness follow immediately from Propositions~\ref{prop:witness_kkt} and~\ref{prop:minpoly_collapse}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Normalized $B$-Space Closure and Audited Ledger for $\mathcal{E}_{126}$}
+\label{sec:closure}
+
+To close all $126$ residual irreducible-core strata across $q \in \{5, 6, 7\}$, Pass~1 (\texttt{gen\_126\_cores.py}) independently enumerates all canonical $B_2$-orbits satisfying Milestone~3, Theorem~1, verifies exact stratum counts $(59, 35, 16, 10, 4, 2)$, computes SHA-256 digests and exact \texttt{Fraction}-verified IEEE-754 lower-bound cutoffs $\lambda_{\mathrm{cut}}(q, r) < q + c_r$, and runs outward-rounded 5D $\Gamma$-space interval branch-and-bound (\texttt{path\_a\_iv.py}, Path~A v5.1). Pass~1 provably excludes \textbf{$122 / 126$} strata in $57.15\text{ s}$ (including $100\%$ of all $r = 2$ strata: $35/35$ at $(3, 17)$, $10/10$ at $(3, 20)$, and $2/2$ at $(3, 23)$).
+
+The sole $4$ Pass-1 survivors (\texttt{core\_id} $\in \{26, 38\}$ at $(3, 16)$, $102$ at $(3, 19)$, and $122$ at $(3, 22)$) all share an identical combinatorial signature: $r = 1$, $p_0 = p_1 = q$, $p_2 = 0$, $k_{01} = 0$, $|M_2| = q + 1$, all four $3$-nonzero sign types $T_3 := \{(1, \pm 1, \pm 1)\}$ present with multiplicity~$1$, and $q - 3 \in \{2, 3, 4\}$ two-nonzero rows touching column~$2$. In $\Gamma$-space these strata cluster along the near-singular sheet $\Gamma_{22} \to 0$, $\det(\Gamma) \to 0$; transforming to normalized inverse-dual coordinates $B = \Gamma^{-1}$ resolves the singularity completely.
+
+\begin{proposition}[Normalized $B$-Space Polytope Reduction for All-$T_3$ Cores]
+\label{prop:bspace_reduction}
+Suppose an irreducible core ($p_2 = 0$) at $(3, 3q + 1)$ has $p_0 = p_1 = q$, $k_{01} = 0$, $|M_2| = q + 1$, all four $3$-nonzero sign types $T_3 = \{(1, \pm 1, \pm 1)\}$ present, every remaining row in $M_2$ being a $2$-nonzero row touching column~$2$, and satisfies the Theorem~1 KKT system with $\det(\Gamma) \neq 0$ and $\lambda \ge q + \delta_{\mathrm{lo}}$ ($\delta_{\mathrm{lo}} > 0$). Let $B := \Gamma^{-1} = (b_{jk}) \in \mathcal{S}^3$. Then:
+\begin{enumerate}
+  \item \textbf{Strict diagonal dominance and positive definiteness:} $B$ satisfies
+  \begin{equation}
+    \label{eq:b_sdd}
+    b_{00} > |b_{01}| + |b_{02}|,
+    \qquad
+    b_{11} > |b_{01}| + |b_{12}|,
+    \qquad
+    b_{22} > |b_{02}| + |b_{12}|.
+  \end{equation}
+  In particular, $b_{00}, b_{11}, b_{22} > 0$ and $B \succ 0$ ($\Gamma \succ 0$), so by positive homogeneity of the KKT equations we may normalize $b_{22} = 1$ without loss of generality.
+  \item \textbf{Compact $B$-space enclosure:} Under the normalization $b_{22} = 1$,
+  \begin{equation}
+    \label{eq:b_compact}
+    b_{00} + b_{11} < \frac{1 - \delta_{\mathrm{lo}}}{1 + \delta_{\mathrm{lo}}} < 1,
+    \qquad
+    |b_{01}| < \frac{1}{2}\,\frac{1 - \delta_{\mathrm{lo}}}{1 + \delta_{\mathrm{lo}}},
+    \qquad
+    |b_{02}|, |b_{12}| < \frac{1 - \delta_{\mathrm{lo}}}{1 + \delta_{\mathrm{lo}}}.
+  \end{equation}
+  \item \textbf{Exact nonsingular $2$-nonzero formulas and factor-canceled bounds:} Define the exact cofactors of $B$ (with $b_{22} = 1$):
+  \[
+    P_0 := b_{00} b_{11} - b_{01}^2 > 0, \quad
+    P_1 := b_{11} - b_{12}^2 > 0, \quad
+    P_2 := b_{00} - b_{02}^2 > 0,
+  \]
+  \[
+    Q_0 := b_{02} b_{11} - b_{01} b_{12}, \qquad
+    Q_1 := b_{12} b_{00} - b_{01} b_{02}.
+  \]
+  Every $2$-nonzero row $(a_s, 0, s(1 - a_s))$ ($s \in \{\pm 1\}$) satisfies $a_s = N_0 / (N_0 + N_2)$ with $N_0 := P_0 + s Q_0 > 0$, $N_2 := P_1 + s Q_0 > 0$, and the exact factor-canceled upper bound
+  \begin{equation}
+    \label{eq:fc_bounds}
+    a_s < \frac{2 b_{00}}{1 - b_{00} - b_{11}},
+  \end{equation}
+  and symmetrically every $2$-nonzero row $(0, b_s, s(1 - b_s))$ satisfies $b_s = M_1 / (M_1 + M_2)$ with $M_1 := P_0 + s Q_1 > 0$, $M_2 := P_2 + s Q_1 > 0$, and $b_s < 2 b_{11} / (1 - b_{00} - b_{11})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} Since $\det(\Gamma) \neq 0$, every row has $\tilde{\mu}_i > 0$. For each $\tau = (1, s_1, s_2) \in T_3$, $\Gamma \hat{u}_\tau = \tilde{\mu}_\tau \tau$ gives $\hat{u}_\tau = \tilde{\mu}_\tau B \tau$, so strict interior positivity $\tau_j (\hat{u}_\tau)_j > 0$ for all $(s_1, s_2) \in \{\pm 1\}^2$ is equivalent to~\eqref{eq:b_sdd}. Thus $B$ has positive diagonal entries and is strictly diagonally dominant, hence $B \succ 0$ by Gershgorin's Circle Theorem. Rescaling $B \mapsto B / b_{22}$ ($\Gamma \mapsto b_{22} \Gamma$, $\tilde{\mu}_i \mapsto b_{22} \tilde{\mu}_i$) preserves all KKT and Gram equations and drops only the positive normalization $\operatorname{tr}(\Gamma) = 1$, which is uniquely recovered from $\Gamma = B^{-1} / \operatorname{tr}(B^{-1})$.
+
+\textbf{(2)} With $b_{22} = 1$, write for each $\tau = (1, s_1, s_2) \in T_3$:
+\[
+  A_\tau := b_{00} + s_1 b_{01} + s_2 b_{02} > 0, \quad
+  B_\tau := b_{11} + s_1 b_{01} + s_1 s_2 b_{12} > 0, \quad
+  C_\tau := 1 + s_2 b_{02} + s_1 s_2 b_{12} > 0,
+\]
+so $c(\tau) := |\hat{u}_{\tau, 2}| = C_\tau / D_\tau \in (0, 1)$, where $D_\tau := A_\tau + B_\tau + C_\tau = (b_{00} + b_{11} + 1) + 2(s_1 b_{01} + s_2 b_{02} + s_1 s_2 b_{12})$. Summing the three strict inequalities in~\eqref{eq:b_sdd} gives $2(|b_{01}| + |b_{02}| + |b_{12}|) < b_{00} + b_{11} + 1$, hence $0 < D_\tau < 2(b_{00} + b_{11} + 1)$ for every $\tau \in T_3$. Summing $1 - c(\tau) = (A_\tau + B_\tau) / D_\tau$ over all four $\tau \in T_3$ (where off-diagonal signs cancel so $\sum_{\tau \in T_3} (A_\tau + B_\tau) = 4(b_{00} + b_{11})$) and using $1 - c(\tau) < 1 - c(\tau)^2$ together with $\sum_{i \in M_2} (1 - c_i^2) = |M_2| - H_{22} = (q + 1) - \lambda \le 1 - \delta_{\mathrm{lo}}$ yields
+\[
+  \frac{2(b_{00} + b_{11})}{b_{00} + b_{11} + 1}
+  < \sum_{\tau \in T_3} \frac{A_\tau + B_\tau}{D_\tau}
+  = \sum_{\tau \in T_3} \big(1 - c(\tau)\big)
+  < \sum_{i \in M_2} (1 - c_i^2)
+  \le 1 - \delta_{\mathrm{lo}},
+\]
+which rearranges directly to $b_{00} + b_{11} < (1 - \delta_{\mathrm{lo}}) / (1 + \delta_{\mathrm{lo}})$. Adding the first two inequalities of~\eqref{eq:b_sdd} gives $2|b_{01}| < b_{00} + b_{11}$, and $|b_{02}| < b_{00}$, $|b_{12}| < b_{11}$, proving~\eqref{eq:b_compact}.
+
+\textbf{(3)} Since $\Gamma = \operatorname{adj}(B) / \det(B)$ with $\det(B) > 0$ and $(\operatorname{adj}(B))_{00} = P_1$, $(\operatorname{adj}(B))_{22} = P_0$, $(\operatorname{adj}(B))_{02} = -Q_0$, the $2$-nonzero KKT condition $(\Gamma \hat{u})_0 = s (\Gamma \hat{u})_2$ rearranges to $(P_1 + s Q_0) a_s = (P_0 + s Q_0)(1 - a_s)$, i.e., $N_2 a_s = N_0 (1 - a_s)$. Because $\operatorname{adj}(B) \succ 0$, $N_0 + N_2 = (e_0 - s e_2)^T \operatorname{adj}(B)(e_0 - s e_2) > 0$ strictly, so $a_s \in (0, 1) \iff N_0, N_2 > 0$ and $a_s = N_0 / (N_0 + N_2) < N_0 / N_2$. By~\eqref{eq:b_sdd}, $|b_{12}| - |b_{01}| < b_{11} - 2|b_{01}| < b_{11}$, giving
+\[
+  N_0 = b_{00} b_{11} - b_{01}^2 + s(b_{02} b_{11} - b_{01} b_{12})
+  < b_{00} b_{11} + |b_{02}| b_{11} + |b_{01}|(|b_{12}| - |b_{01}|)
+  < b_{00} b_{11} + (|b_{01}| + |b_{02}|) b_{11}
+  < 2 b_{00} b_{11},
+\]
+and $|b_{01}| + |b_{12}| < b_{11}$, $|b_{02}| < b_{00}$, $|b_{12}| < b_{11}$, giving
+\[
+  N_2 \ge b_{11}(1 - |b_{02}|) - |b_{12}|(|b_{01}| + |b_{12}|)
+  > b_{11}(1 - |b_{02}| - |b_{12}|)
+  > b_{11}(1 - b_{00} - b_{11}) > 0.
+\]
+Canceling $b_{11} > 0$ in $a_s < N_0 / N_2$ yields~\eqref{eq:fc_bounds}; the $\{1, 2\}$ bound follows symmetrically by swapping $0 \leftrightarrow 1$.
+\end{proof}
+
+Executing Pass~2 (\texttt{close\_126\_cores.py}) independently audits all $126$ SHA-256 digests and exact \texttt{Fraction} cutoffs from Pass~1, and excludes all $4$ remaining survivors over the compact $B$-space polytope of Proposition~\ref{prop:bspace_reduction} via outward-rounded IEEE-754 interval arithmetic (\texttt{np.nextafter}) with $b_{\mathrm{sum\_cap}} = 0.935414$ in $0.31\text{ s}$ total ($0$ surviving leaves):
+\begin{itemize}
+  \item \texttt{core=26} at $(3, 16)$ ($2$-nz $\{(0,1,-1),(0,1,1)\}$): \texttt{PROVEN\_EXCLUDED} in $21{,}295$ boxes ($0.07\text{ s}$);
+  \item \texttt{core=38} at $(3, 16)$ ($2$-nz $\{(0,1,-1),(1,0,-1)\}$): \texttt{PROVEN\_EXCLUDED} in $25{,}371$ boxes ($0.08\text{ s}$);
+  \item \texttt{core=102} at $(3, 19)$ ($2$-nz $\{(0,1,-1),(0,1,1),(1,0,-1)\}$): \texttt{PROVEN\_EXCLUDED} in $25{,}475$ boxes ($0.08\text{ s}$);
+  \item \texttt{core=122} at $(3, 22)$ ($2$-nz $\{(0,1,-1),(0,1,1),(1,0,-1),(1,0,1)\}$): \texttt{PROVEN\_EXCLUDED} in $27{,}215$ boxes ($0.09\text{ s}$).
+\end{itemize}
+
+Tables~\ref{tab:e126_audit} and~\ref{tab:status} record the audited closure breakdown of $\mathcal{E}_{126}$ (\texttt{cert\_m3\_126\_cores.json}, status \texttt{EXACT\_126\_CORES\_PROVEN}) and the final unconditional epistemic ledger for Theorem~\ref{thm:main_m3}.
+
+\begin{table}[htbp]
+\centering
+\caption{Audited closure summary of Certificate $\mathcal{E}_{126}$ (\texttt{cert\_m3\_126\_cores.json}, \texttt{EXACT\_126\_CORES\_PROVEN}).}
+\label{tab:e126_audit}
+\footnotesize
+\begin{tabular}{@{}cccccccr@{}}
+\toprule
+$q$ & $(3, n)$ & Cutoff $\lambda_{\mathrm{cut}} < q + c_r$ & Total Cores & Pass~1 ($\Gamma$-space) & Pass~2 ($B$-space) & Unresolved & Verdict \\
+\midrule
+$5$ & $(3, 16)$ & $5.033370452904$ & $59$ & $57$ & $2$ & $0$ & \textbf{59 / 59 PROVEN} \\
+$5$ & $(3, 17)$ & $5.202041028867$ & $35$ & $35$ & $0$ & $0$ & \textbf{35 / 35 PROVEN} \\
+$6$ & $(3, 19)$ & $6.033370452904$ & $16$ & $15$ & $1$ & $0$ & \textbf{16 / 16 PROVEN} \\
+$6$ & $(3, 20)$ & $6.202041028867$ & $10$ & $10$ & $0$ & $0$ & \textbf{10 / 10 PROVEN} \\
+$7$ & $(3, 22)$ & $7.033370452904$ & $4$  & $3$  & $1$ & $0$ & \textbf{4 / 4 PROVEN} \\
+$7$ & $(3, 23)$ & $7.202041028867$ & $2$  & $2$  & $0$ & $0$ & \textbf{2 / 2 PROVEN} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Total Residual Manifest ($57.15\text{ s}$ Pass~1 + $0.31\text{ s}$ Pass~2)}} & \textbf{126} & \textbf{122} & \textbf{4} & \textbf{0} & \textbf{126 / 126 PROVEN} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Final unconditional epistemic ledger for the all-$n$ ($n \ge 3$) classification theorem at $m = 3$.}
+\label{tab:status}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}l l X c@{}}
+\toprule
+Component & Scope & Verification Artifact / Proof Basis & Status \\
+\midrule
+Universal Theorem~B & All $n \ge 3$ & Analytic proof ($\mathcal{J} = \emptyset$ for all $m = 3$ global optima) & \textbf{PROVEN} \\
+Trace Identity ($3 \mid n$) & All $q \ge 1$ & Analytic proof ($\lambda^*(3, 3q) = q$) & \textbf{PROVEN} \\
+Finite Base Proofs & $3 \le n \le 14$ & $484{,}342$ strata, audited by \texttt{verify\_certs.py} & \textbf{PROVEN} \\
+Milestones~1 \& 2 & All $n \ge 24$ & Analytic peeling + $\operatorname{rank}(\Gamma) \in \{1, 2, 3\}$ cutoff $q \le 7$ & \textbf{PROVEN} \\
+Milestone~3 & $q \in \{5, 6, 7\}$ & Analytic elimination of $\operatorname{rank}(\Gamma) = 2$ $\implies$ $126$ cores & \textbf{PROVEN} \\
+Witness KKT \& $P_M(M)$ & All $n \ge 3$ & Propositions~\ref{prop:witness_kkt} and~\ref{prop:minpoly_collapse} & \textbf{PROVEN} \\
+Certificate $\mathcal{E}_{126}$ & $126$ strata ($q = 5, 6, 7$) & \texttt{cert\_m3\_126\_cores.json} ($122$ Pass~1 + $4$ Pass~2 $B$-space) & \textbf{PROVEN} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

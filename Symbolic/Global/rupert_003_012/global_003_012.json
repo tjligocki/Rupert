@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "m": 3,
+  "n": 12,
+  "status": "EXACT_GLOBAL_PROVEN",
+  "engine": "path_a_v51",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "manifest": {
+    "path": "test_runs/rupert_003_012/strata_003_012.json",
+    "sha256": "045ca6860abc129b43a00541ba663f8c372ad8bd4c23507dc1f1e7213decf3c1",
+    "total_strata": 62344,
+    "inactive_policy": "Universal Theorem B (|J|=0 unconditionally proven for all m=3, n >= 3)"
+  },
+  "coverage": {
+    "manifest_total_strata": 62344,
+    "loaded_unique_strata": 62344,
+    "stratum_status_counts": {
+      "STAGE_A_WINNING_VERTEX": 1,
+      "STAGE_A_EXCLUDED_VERTEX": 18,
+      "STAGE_B_PATH_A_EXCLUDED": 62325,
+      "STAGE_C_EXCLUDED": 0
+    }
+  },
+  "candidate_summary": {
+    "total_surviving_from_strata": 3,
+    "certified_local_optima": 1,
+    "pruned_suboptimal_exact": 2,
+    "rejected_nonoptimal": 0,
+    "inconclusive_or_error": 0
+  },
+  "global_optimum": {
+    "lambda_exact_str": "4.0",
+    "M_exact_str": "0.5",
+    "M_box_exact": [
+      "0.5",
+      "0.5"
+    ],
+    "lambda_box_exact": [
+      "4/1",
+      "4/1"
+    ],
+    "poly_lambda": {
+      "degree": 1,
+      "irreducible": true,
+      "coeffs_asc": [
+        "-4",
+        "1"
+      ],
+      "expr_sympy": "k - 4",
+      "expr_mathematica": "k - 4"
+    },
+    "poly_M": {
+      "degree": 1,
+      "irreducible": true,
+      "coeffs_asc": [
+        "-1",
+        "2"
+      ],
+      "expr_sympy": "2*M - 1",
+      "expr_mathematica": "2*M - 1"
+    },
+    "num_optimal_solutions": 1,
+    "num_distinct_magnitude_orbits": 1,
+    "solutions": [
+      {
+        "stratum_id": 0,
+        "solution_id": 0,
+        "certification_type": "REGIME_A_RIGID_VERTEX_EXACT_KKT",
+        "stiefel_max_residual": "0.0",
+        "minpoly_lambda_residual": "0.0",
+        "U_exact_str": [
+          [
+            "0.0",
+            "0.0",
+            "0.5"
+          ],
+          [
+            "0.0",
+            "0.0",
+            "0.5"
+          ],
+          [
+            "0.0",
+            "0.0",
+            "0.5"
+          ],
+          [
+            "0.0",
+            "0.0",
+            "0.5"
+          ],
+          [
+            "0.0",
+            "0.5",
+            "0.0"
+          ],
+          [
+            "0.0",
+            "0.5",
+            "0.0"
+          ],
+          [
+            "0.0",
+            "0.5",
+            "0.0"
+          ],
+          [
+            "0.0",
+            "0.5",
+            "0.0"
+          ],
+          [
+            "0.5",
+            "0.0",
+            "0.0"
+          ],
+          [
+            "0.5",
+            "0.0",
+            "0.0"
+          ],
+          [
+            "0.5",
+            "0.0",
+            "0.0"
+          ],
+          [
+            "0.5",
+            "0.0",
+            "0.0"
+          ]
+        ]
+      }
+    ]
+  },
+  "suboptimal_certified_local_minima": [],
+  "global_proof_blockers": [],
+  "winning_stratum_id": 0,
+  "winning_minimal_polynomial": {
+    "variable": "lambda",
+    "definition": "lambda = 1 / M^2",
+    "degree": 1,
+    "coeffs_asc": [
+      "-4",
+      "1"
+    ],
+    "extraction_method": "msolve_block_elimination_exact_factor_bracket",
+    "isolating_interval_fraction": [
+      "4/1",
+      "4/1"
+    ],
+    "derivative_nonzero_on_interval": true
+  },
+  "witness_100digits": {
+    "regime": "RIGID_VERTEX",
+    "precision_dps": 140,
+    "lambda_str": "4.0",
+    "M_str": "0.5",
+    "U_str": [
+      [
+        "0.0",
+        "0.0",
+        "0.5"
+      ],
+      [
+        "0.0",
+        "0.0",
+        "0.5"
+      ],
+      [
+        "0.0",
+        "0.0",
+        "0.5"
+      ],
+      [
+        "0.0",
+        "0.0",
+        "0.5"
+      ],
+      [
+        "0.0",
+        "0.5",
+        "0.0"
+      ],
+      [
+        "0.0",
+        "0.5",
+        "0.0"
+      ],
+      [
+        "0.0",
+        "0.5",
+        "0.0"
+      ],
+      [
+        "0.0",
+        "0.5",
+        "0.0"
+      ],
+      [
+        "0.5",
+        "0.0",
+        "0.0"
+      ],
+      [
+        "0.5",
+        "0.0",
+        "0.0"
+      ],
+      [
+        "0.5",
+        "0.0",
+        "0.0"
+      ],
+      [
+        "0.5",
+        "0.0",
+        "0.0"
+      ]
+    ],
+    "Gamma_str": [
+      [
+        "0.333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "0.0",
+        "0.0"
+      ],
+      [
+        "0.0",
+        "0.333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "0.0"
+      ],
+      [
+        "0.0",
+        "0.0",
+        "0.333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+      ]
+    ],
+    "mu_str": [
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "0.0833333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+    ],
+    "residuals": {
+      "stiefel_inf": "0.0",
+      "row_l1_inf": "0.0",
+      "minpoly_abs": "0.0",
+      "kkt_stationarity_inf": "0.0",
+      "kkt_dual_violation": "0.0",
+      "mu_sum_err": "2.62417035452e-141"
+    }
+  },
+  "stage_a_vertices": {
+    "count": 19,
+    "records": [
+      {
+        "sid": 0,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 1,
+        "straddling_count": 0,
+        "excluded_non_interior": 0
+      },
+      {
+        "sid": 1,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 2
+      },
+      {
+        "sid": 2,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 1
+      },
+      {
+        "sid": 3,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 3
+      },
+      {
+        "sid": 4,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 1
+      },
+      {
+        "sid": 5,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 6
+      },
+      {
+        "sid": 6,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 1,
+        "straddling_count": 0,
+        "excluded_non_interior": 3
+      },
+      {
+        "sid": 7,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 1,
+        "straddling_count": 0,
+        "excluded_non_interior": 9
+      },
+      {
+        "sid": 8,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 12
+      },
+      {
+        "sid": 9,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 2
+      },
+      {
+        "sid": 10,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 10
+      },
+      {
+        "sid": 11,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 6
+      },
+      {
+        "sid": 12,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 8
+      },
+      {
+        "sid": 13,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 7
+      },
+      {
+        "sid": 14,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 3
+      },
+      {
+        "sid": 15,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 8
+      },
+      {
+        "sid": 16,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 6
+      },
+      {
+        "sid": 17,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 8
+      },
+      {
+        "sid": 18,
+        "status": "OK",
+        "dim": 0,
+        "precision_bits": 256,
+        "interior_count": 0,
+        "straddling_count": 0,
+        "excluded_non_interior": 3
+      }
+    ],
+    "non_winning_interior_solutions": [
+      {
+        "sid": 6,
+        "kind": "STRICT_INTERIOR",
+        "lam_lo": "39513459888910757061128988575341529389513789159231028389161559343870536463608531726435455333733062407271663577474893427932131242793546188283982701676457006664168465438535507560951467934303590051990438936351407304862755247009864439468963488369302873055570123963898843569073144622191480863323844874206670803349/11235582092889474423308157442431404585112356118389416079589380072358292237843810195794279832650471001320007117491962084853674360550901038905802964414967132773610493339054092829768888725077880882465817684505312860552384417646403930092119569408801702322709406917786643639996702871154982269052209770601514008576",
+        "lam_hi": "39513459888910757061128988575341529389513789159231028389161559343870536463608531726435455333733062407271663577474893427932131242793546188283982701803082076002350115639799859370949542382889796221718826311570290579881942890823955287933896970766985733618709354666130830763367064603180298067327714132439854376245/11235582092889474423308157442431404585112356118389416079589380072358292237843810195794279832650471001320007117491962084853674360550901038905802964414967132773610493339054092829768888725077880882465817684505312860552384417646403930092119569408801702322709406917786643639996702871154982269052209770601514008576"
+      },
+      {
+        "sid": 7,
+        "kind": "STRICT_INTERIOR",
+        "lam_lo": "602387079694440196342041613625130513011924203478703484901723543823021019781774910187081618236012624722425470553608221047884700832826942194441385568803358736615501185118692409007889108440681863133841782022147990190768684430017917087678912774903737937087712894850257096339666414760439532135706503911449051667849/179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+        "lam_hi": "602387079694440196342041613625130513011924203478703484901723543823021019781774910187081618236012624722425470553608221047884700832826942194441385569545632027708146120994968846050102096849243500945237960043281391361357435867423978758889872573104784131295948744866641897394803451058634511376752355140269858391421/179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216"
+      }
+    ],
+    "strict_separation_verified": true
+  },
+  "stage_b_path_a": {
+    "engine": "Exact Trace Identity (3 | n)",
+    "exact_trace_closure": true,
+    "compactness_bound": "||Gamma||_F <= 3 (exact Theorem 1 bound for m=3)",
+    "lam_cut_float64": 3.9999999999999996,
+    "lam_cut_hex": "0x1.fffffffffffffp+1",
+    "lam_cut_fraction": "9007199254740991/2251799813685248",
+    "total_non_vertex_strata": 62325,
+    "proven_excluded": 62325,
+    "survivors_sent_to_stage_c": [],
+    "total_boxes_evaluated": 0,
+    "total_corner_refuted_leaves": 0,
+    "max_queue_boxes": 0,
+    "wall_s": 0.2799
+  },
+  "stage_c_survivors": [],
+  "timing": {
+    "total_wall_s": 1.5527,
+    "workers": 8,
+    "threads": 8
+  }
+}

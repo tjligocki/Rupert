@@ -1,0 +1,204 @@
+{
+  "m": 6,
+  "n": 10,
+  "status": "EXACT_LOCAL_CERTIFIED",
+  "local_optimality_certified": true,
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "precision_dps": 100,
+  "wall_seconds": 1.0204,
+  "backend": {
+    "name": "msolve",
+    "version": "0.11.0",
+    "threads": 8,
+    "saturation_used": "none",
+    "used_separating_form": true,
+    "rur_sign_convention": "negative",
+    "recovery_method": "exact_number_field_krylov",
+    "rur_total_degree": 108,
+    "matched_factor_degrees": [
+      4
+    ],
+    "wall_seconds": 0.4944
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 4,
+    "irreducible": true,
+    "coeffs_asc": [
+      "1",
+      "0",
+      "-22",
+      "0",
+      "25"
+    ],
+    "expr_sympy": "25*M**4 - 22*M**2 + 1",
+    "expr_mathematica": "25*M^4 - 22*M^2 + 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "25",
+      "-22",
+      "1"
+    ],
+    "expr_sympy": "k**2 - 22*k + 25",
+    "expr_mathematica": "k^2 - 22*k + 25"
+  },
+  "primal_verification": {
+    "passed": true,
+    "newton_max_residual": "2.5683e-120",
+    "stiefel_max_residual": "2.5683e-120",
+    "active_l1_max_residual": "0.0",
+    "minpoly_M_residual": "1.76052e-119",
+    "minpoly_lambda_residual": "2.54377e-119",
+    "sign_consistency": true,
+    "min_inactive_slack": null,
+    "M_exact_str": "0.91209558646301347822616475798505370481642980091286",
+    "lambda_exact_str": "1.2020410288672876072108637011764344321362100773733",
+    "U_exact_str": [
+      [
+        "0",
+        "0.91209558646301347822616475798505370481642980091286",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0.91209558646301347822616475798505370481642980091286",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0.20498880527646595382532039588020466553159386322438",
+        "0",
+        "0",
+        "-0.70710678118654752440084436210484903928483593768847",
+        "0"
+      ],
+      [
+        "0",
+        "0.20498880527646595382532039588020466553159386322438",
+        "0",
+        "0",
+        "0.70710678118654752440084436210484903928483593768847",
+        "0"
+      ],
+      [
+        "0",
+        "0.20498880527646595382532039588020466553159386322438",
+        "-0.70710678118654752440084436210484903928483593768847",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0.20498880527646595382532039588020466553159386322438",
+        "0.70710678118654752440084436210484903928483593768847",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0.20498880527646595382532039588020466553159386322438",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.70710678118654752440084436210484903928483593768847"
+      ],
+      [
+        "0.20498880527646595382532039588020466553159386322438",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-0.70710678118654752440084436210484903928483593768847"
+      ],
+      [
+        "0.20498880527646595382532039588020466553159386322438",
+        "0",
+        "0",
+        "0.70710678118654752440084436210484903928483593768847",
+        "0",
+        "0"
+      ],
+      [
+        "0.20498880527646595382532039588020466553159386322438",
+        "0",
+        "0",
+        "-0.70710678118654752440084436210484903928483593768847",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "theorem_A": {
+    "passed": true,
+    "zero_rows": [],
+    "num_inactive": 0,
+    "inactive_rank": 0,
+    "reason": "All rows active."
+  },
+  "theorem1_kkt": {
+    "satisfied": true,
+    "unique_multiplier": false,
+    "kkt_linear_system_rank": 19,
+    "kkt_num_unknowns": 31,
+    "kkt_eq_max_residual": "1.65262e-149",
+    "trace_Gamma_residual": "1.07993e-120",
+    "stationarity_max_residual": "4.8879e-150",
+    "Gamma_eigs_float": [
+      0.0917517095,
+      0.0917517095,
+      0.0917517095,
+      0.0917517095,
+      0.3164965809,
+      0.3164965809
+    ],
+    "Gamma_rank": 6,
+    "Gamma_positive_definite": true,
+    "mu_min_active_float": 0.059175170953613694,
+    "mu_float": [
+      0.2632993161855452,
+      0.26329931618554525,
+      0.059175170953613694,
+      0.059175170953613694,
+      0.059175170953613694,
+      0.059175170953613694,
+      0.0591751709536137,
+      0.0591751709536137,
+      0.0591751709536137,
+      0.0591751709536137
+    ],
+    "max_zero_subgrad_abs_float": 5.5144105484600635e-120,
+    "strict_complementarity_rows": true,
+    "strict_subgradient_interior_zeros": true
+  },
+  "theorem2_3_second_order": {
+    "critical_cone_dim": 0,
+    "linear_subspace_nullity": 0,
+    "critical_cone_matrix_rank": 60,
+    "critical_cone_min_sv_float": 0.3202014959823045,
+    "certification_type": "REGIME_A_SHARP_VERTEX",
+    "sonc_passed": true,
+    "sosc_passed": true,
+    "reason": "Forced linear constraints on C(V) have full column rank n*m; C(V) = {0} (Theorem 3(1))."
+  },
+  "global_bounds": {
+    "proven_lower_bound_lambda": "1.2020410288672876072108637011764344321362100773733",
+    "trivial_trace_upper_bound": "1.6666666666666666666666666666666666666666666666667",
+    "non_global_witness": null,
+    "stage06_global_proof_ref": null
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "m": 1,
+  "n": 7,
+  "q": 7,
+  "r": 0,
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": [],
+    "global_bounds_used": true,
+    "all_active_assumed": false,
+    "max_inactive_used": 0,
+    "min_col_nnz_used": 7,
+    "m3_kernel_lock_filter_used": false
+  },
+  "enum_meta": {
+    "wall_seconds": 0.0001,
+    "total_canonical_strata": 1,
+    "all_active_strata": 1,
+    "vertex_candidate_strata": 1,
+    "kkt_required_strata": 0,
+    "combinatorial_dof_histogram": {
+      "0": 1
+    },
+    "inactive_combos_checked": 1,
+    "inactive_combos_pruned_thm_a": 0,
+    "inactive_combos_pruned_m3_kl": 0,
+    "dfs_branches_pruned_m3_kl": 0,
+    "dfs_leaves_reached": 1,
+    "pruned_subset_support": 0,
+    "pruned_connected_components": 0
+  },
+  "strata": [
+    {
+      "m": 1,
+      "n": 7,
+      "canonical_hash": "bc4a53a99d43f4d65169b3bdfcb85f9b11a21eeb84c17fd56ebdeb041b2efcb8",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "inactive_rows": [],
+      "zero_entries": [],
+      "sign_matrix": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 6,
+        "num_active_rows": 7,
+        "num_inactive_rows": 0,
+        "num_zeros": 0,
+        "primal_vars_after_l1": 1,
+        "nontrivial_stiefel_eqs": 1,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 0
+    }
+  ]
+}

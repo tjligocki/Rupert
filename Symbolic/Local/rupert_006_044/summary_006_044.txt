@@ -1,0 +1,28 @@
+========================================================================
+Local Discovery & Certification Card: (m=6, n=44) [q=7, r=2]
+========================================================================
+Run directory : Local/rupert_006_044
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : 44/3200 | Flags: RUGGED
+Peeling floor : 7.033370452904 (from (6,38)+1)
+Inactive |J|  : 0
+Row nnz       : 1:36 2:8
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+KKT / Gamma   : satisfied=True, rank=6, PD=True
+Stage timing  : {'find': 4599.823, 'ideal': 1.194, 'elim': 7.254, 'cert': 199.016}
+
+lambda = f(m,n)^2 = 7.0333704529042344576650050707338027929759207688851
+delta  = lam - q  = 0.033370452904235
+M      = 1/f(m,n) = 0.37706676386537542530441440879355528348279283609694
+Residuals         : stiefel=9.7758e-150, poly_k=0.0
+
+P_lambda(k) [deg 2, irred=True]:
+  SymPy      : k**2 - 44*k + 260
+  Mathematica: k^2 - 44*k + 260
+
+P_M(M)      [deg 4, irred=True]:
+  SymPy      : 260*M**4 - 44*M**2 + 1
+  Mathematica: 260*M^4 - 44*M^2 + 1
+
+Notes:
+  - Adaptive batches: R=400(hits=9,lam=7.033370453)->[rugged(10cl,2.2%)] ; R=800(hits=12,lam=7.033370453)->[rugged(16cl,1.5%)] ; R=1600(hits=20,lam=7.033370453)->[rugged(19cl,1.2%)] ; R=3200(hits=44,lam=7.033370453)->[rugged(19cl,1.4%)]

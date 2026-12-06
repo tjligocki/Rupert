@@ -1,0 +1,301 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks, pdftitle={The Generalized Rupert Problem: m=2}]{hyperref}
+
+\definecolor{accent}{RGB}{24, 62, 108}
+\definecolor{rulegray}{RGB}{190, 200, 212}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.35em, topsep=0.35em}
+\setlist[itemize]{leftmargin=1.6em, itemsep=0.3em, topsep=0.3em}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{accent} The Generalized Rupert Problem: $m=2$}
+\end{center}
+\vspace{-0.4em}
+{\color{accent}\noindent\rule{\linewidth}{1.2pt}}
+\vspace{0.4em}
+
+\noindent\textbf{Theorem ($m = 2$, arbitrary $n \ge 2$).}
+\emph{Write $n = 2q + r$ with $q = \lfloor n/2 \rfloor \ge 1$ and $r \in \{0, 1\}$. The global minimum of $M(U) = \max_{0 \le i \le n-1} \|u_i\|_1$ on the Stiefel manifold $V_2(\mathbb{R}^n) = \{U \in \mathbb{R}^{n \times 2} : U^T U = I_2\}$ depends only on the parity of $n$:}
+
+\begin{enumerate}
+  \item \textbf{\emph{Even $n = 2q$ ($r = 0$):}}
+  \[
+    M^* = \frac{1}{\sqrt{q}} = \sqrt{\frac{2}{n}}, \qquad \lambda(2, 2q) = \frac{1}{(M^*)^2} = q = \frac{n}{2}, \qquad f(2, 2q) = \sqrt{q}.
+  \]
+  \emph{The primitive irreducible minimal polynomials over $\mathbb{Q}$ with positive leading coefficients are}
+  \[
+    P_\lambda(k) = k - q \quad (\deg = 1), \qquad
+    P_M(M) = \begin{cases}
+      sM - 1 & \text{if } q = s^2 \text{ for } s \in \mathbb{Z}_{>0} \; (\deg = 1), \\
+      qM^2 - 1 & \text{if } q \text{ is not a perfect square} \; (\deg = 2).
+    \end{cases}
+  \]
+  \emph{Up to $B_n \times B_2$, the unique global minimizer consists of $q$ pure rows $(M^*, 0)$ and $q$ pure rows $(0, M^*)$, and it is a first-order sharp local minimizer with global defect $D(U^*) = 0$.}
+
+  \item \textbf{\emph{Odd $n = 2q + 1$ ($r = 1$):}}
+  \[
+    M^* = \sqrt{\frac{8}{8q + 1}} = \sqrt{\frac{8}{4n - 3}}, \qquad \lambda(2, 2q + 1) = q + \frac{1}{8} = \frac{8q + 1}{8} = \frac{4n - 3}{8}, \qquad f(2, 2q + 1) = \sqrt{\frac{4n - 3}{8}}.
+  \]
+  \emph{The primitive irreducible minimal polynomials over $\mathbb{Q}$ with positive leading coefficients are}
+  \[
+    P_\lambda(k) = 8k - (8q + 1) = 8k - (4n - 3) \quad (\deg = 1),
+  \]
+  \[
+    P_M(M) = (8q + 1)M^2 - 8 = (4n - 3)M^2 - 8 \quad (\deg = 2,\ \text{irreducible for all } q \ge 1).
+  \]
+  \emph{Up to $B_n \times B_2$, the unique global minimizer consists of $q$ pure rows $(M^*, 0)$, $q - 1$ pure rows $(0, M^*)$, and two mixed rows $\big(\tfrac{M^*}{4}, \tfrac{3M^*}{4}\big)$ and $\big(\tfrac{M^*}{4}, -\tfrac{3M^*}{4}\big)$. It is a first-order sharp local minimizer with unique KKT multiplier $\Gamma = \operatorname{diag}\!\big(\tfrac{3}{4}, \tfrac{1}{4}\big)$ and constant global defect $D(U^*) = \tfrac{3}{4}$.}
+\end{enumerate}
+
+\medskip
+Below is the proof structured stage-by-stage to mirror the exact zero-empirical-data algorithm implemented by \texttt{enum\_strata.py} $\to$ \texttt{solve\_stratum.py} $\to$ \texttt{eliminate.py} $\to$ \texttt{certify.py} $\to$ \texttt{select\_global.py}.
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 1: Exact Stratum Enumeration (\texttt{enum\_strata.py})}}
+
+Partition $V_2(\mathbb{R}^n)$ by active rows $\mathcal{I} = \{i : \|u_i\|_1 = M\}$, strictly inactive rows $\mathcal{J} = \{0, \dots, n-1\} \setminus \mathcal{I}$, and sign matrix $\sigma \in \{-1, 0, +1\}^{n \times 2}$.
+
+\begin{enumerate}
+  \item \textbf{Row-type generation:} Excluding the zero row $(0, 0)$ (forbidden by Theorem A), the set of nonzero sign vectors in $\{-1, 0, +1\}^2$ with first nonzero entry $+1$ has cardinality $(3^2 - 1)/2 = 4$:
+  \[
+    e_0 = (+1, 0), \qquad e_1 = (0, +1), \qquad r_+ = (+1, +1), \qquad r_- = (+1, -1).
+  \]
+
+  \item \textbf{Elimination of inactive rows (Theorem B for $m = 2$):} By Theorem A, $|\mathcal{J}| \le m - 1 = 1$. Suppose for contradiction that a global minimizer $U$ has $|\mathcal{J}| = 1$, say row $0 \in \mathcal{J}$ with $u_0 \neq 0$ and $\|u_0\|_1 < M$. By Theorem 1, there exists $\Gamma \in \mathcal{S}^2$ with $\operatorname{tr}(\Gamma) = 1$ such that $\Gamma u_0 = 0$ (Kernel Lock) and $\Gamma u_i = \lambda \mu_i s_i$ for all $i \in \mathcal{I}$. Since $\Gamma \in \mathcal{S}^2$ has $\ker(\Gamma) = \operatorname{span}(u_0)$ and $\operatorname{tr}(\Gamma) = 1$, it must have rank $1$:
+  \[
+    \Gamma = w w^T, \qquad \|w\|_2 = 1, \qquad w \perp u_0.
+  \]
+  Let $\hat{v} = u_0 / \|u_0\|_2$, so $\{w, \hat{v}\}$ is an orthonormal basis of $\mathbb{R}^2$. For every $i \in \mathcal{I}$ with $w^T u_i \neq 0$, the stationarity equation $(w^T u_i) w = \lambda \mu_i s_i$ forces $\mu_i > 0$, $\|s_i\|_\infty = 1$, and taking both the inner product with $u_i$ (giving $(w^T u_i)^2 = \lambda \mu_i M$) and the $\ell_\infty$-norm (giving $|w^T u_i| \|w\|_\infty = \lambda \mu_i$) yields $|w^T u_i| = M \|w\|_\infty$. Let $p = |\{i \in \mathcal{I} : w^T u_i \neq 0\}| \le n - 1$; since $1 = \|U w\|_2^2 = p M^2 \|w\|_\infty^2$, we have $p \ge 1$. Two cases exhaust $w = (w_0, w_1)^T$:
+  \begin{itemize}
+    \item \textbf{$|w_0| \neq |w_1|$ (without loss of generality $|w_0| > |w_1|$):} Every active row with $w^T u_i \neq 0$ has $s_i = \pm (1, w_1/w_0)^T$, so $|s_{i,1}| = |w_1/w_0| < 1$, forcing $u_{i,1} = 0$ and $u_i = (\pm M, 0)^T$. Meanwhile every row with $w^T u_i = 0$ contributes $0$ to $(U w)^T (U \hat{v})$. Hence
+    \[
+      0 = (U w)^T (U \hat{v}) = \sum_{i : w^T u_i \neq 0} (w^T u_i)(\hat{v}^T u_i) = \pm p M^2 w_0 w_1,
+    \]
+    forcing $w_0 w_1 = 0$ (so $w = (\pm 1, 0)^T$ and $\hat{v} = (0, \pm 1)^T$). Thus $p$ rows are $(\pm M, 0)$ (giving $1 = p M^2$) and the remaining $n - p$ rows are $(0, c_i)$ with $|c_0| < M$ and $|c_i| \le M$ (giving $1 < (n - p) M^2$). Hence $p < n - p$, so $p \le \lfloor (n-1)/2 \rfloor$ and $\lambda = 1/M^2 = p \le q$ (strictly $\le q - 1$ if $n = 2q$).
+    \item \textbf{$|w_0| = |w_1| = 1/\sqrt{2}$:} Then $\|w\|_\infty^2 = \frac{1}{2}$, so $1 = p M^2 / 2$ yields $\lambda = p/2 \le (n - 1)/2 \le q$ (strictly $\le q - \frac{1}{2}$ if $n = 2q$).
+  \end{itemize}
+  In both cases any stationary point with $|\mathcal{J}| = 1$ satisfies $\lambda \le q$ (strictly $< q$ when $n = 2q$), whereas Stage 2 exhibits feasible matrices with $\lambda = q$ (for $n = 2q$) and $\lambda = q + \frac{1}{8} > q$ (for $n = 2q + 1$). Consequently, every global minimizer has $\mathcal{J} = \emptyset$ and $\mathcal{I} = \{0, \dots, n-1\}$.
+
+  \item \textbf{Canonical strata modulo $B_n \times B_2$:} With $\mathcal{J} = \emptyset$, any stratum is determined by its row-type multiplicities $(p_0, p_1, k_+, k_-)$ for $(e_0, e_1, r_+, r_-)$, summing to $p_0 + p_1 + k_+ + k_- = n$. Let $k = k_+ + k_-$ be the number of mixed rows.
+  \begin{itemize}
+    \item \textbf{Symmetry reduction ($B_2$):} Swapping columns exchanges $p_0 \leftrightarrow p_1$; negating column $1$ (and re-normalizing row signs) exchanges $k_+ \leftrightarrow k_-$. Modulo $B_n \times B_2$, every stratum has a unique canonical representative satisfying
+    \[
+      p_0 \ge p_1 \ge 0, \qquad k_+ \ge k_- \ge 0.
+    \]
+    \item \textbf{Sign-orthogonality:} On the unique column pair $(0, 1)$, the entrywise sign products are $0$ on pure rows, $+1$ on $r_+$, and $-1$ on $r_-$. Thus either $k_+ = k_- = 0$ or $k_+ \ge k_- \ge 1$.
+    \item \textbf{Global column-support bound:} Since $\lambda(2, 2q) = q$ and $\lambda(2, 2q+1) > q$, each column must contain at least $q + r$ nonzeros: $p_1 + k \ge q + r$ (which also guarantees $p_0 + k \ge q + r$).
+    \item \textbf{Combinatorial degrees of freedom:} After eliminating one entry per active row, each pure row contributes $0$ free variables and each mixed row contributes $1$, giving \texttt{primal\_vars\_after\_l1} $= k + 1$. When $k = 0$, $G_{0,1} \equiv 0$ is dropped, leaving $2$ Stiefel equations (\texttt{combinatorial\_dof = -1}); when $k \ge 2$, all $3$ Stiefel equations are nontrivial (\texttt{combinatorial\_dof} $= k - 2$).
+  \end{itemize}
+\end{enumerate}
+
+Thus all canonical strata partition cleanly into three families:
+\begin{itemize}
+  \item \textbf{Family I ($k = 0$):} $p_0 = p_1 = q$ (exists if and only if $n = 2q$; $1$ stratum, \texttt{combinatorial\_dof = -1}).
+  \item \textbf{Family II ($k = 2$, $k_+ = k_- = 1$):} $p_0 + p_1 = n - 2$ with $p_0 \ge p_1 \ge \max(0, q + r - 2)$ (\texttt{combinatorial\_dof = 0}, rigid-vertex candidates).
+  \item \textbf{Family III ($k \ge 3$, $k_+ \ge k_- \ge 1$):} $p_0 + p_1 = n - k$ with $p_0 \ge p_1 \ge \max(0, q + r - k)$ (\texttt{combinatorial\_dof} $= k - 2 \ge 1$, requiring KKT escalation).
+\end{itemize}
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 2: Symbolic Ideals, Dimension Escalation \& Exact Real-Root Isolation (\texttt{solve\_stratum.py})}}
+
+For every stratum, \texttt{solve\_stratum.py} substitutes $x_{i,j_0} = M$ on pure active rows and eliminates the last column ($j^* = 1$) via $x_{i,1} = M - x_{i,0}$ on every mixed active row.
+
+\subsection*{{\color{accent}Family I ($k = 0$, even $n = 2q$ only)}}
+With $p_0 = p_1 = q$, $U_{\text{sym}}$ has $q$ rows $(M, 0)$ and $q$ rows $(0, M)$. The primal Stiefel ideal in \texttt{[M]} is
+\[
+  G_{0,0} = G_{1,1} = qM^2 - 1 = 0, \qquad G_{0,1} \equiv 0 \text{ (dropped)},
+\]
+deduplicating to $I = \langle qM^2 - 1 \rangle$ (\texttt{dim = 0}). Its two real roots are $M = \pm 1/\sqrt{q}$; exact interval filtering ($M > 0$) discards $-1/\sqrt{q}$ and retains the \textbf{unique surviving solution} $M^* = 1/\sqrt{q}$ ($\lambda^* = q$).
+
+\subsection*{{\color{accent}Family II ($k = 2$, $k_+ = k_- = 1$)}}
+Writing the two free variables as $x_+$ (for $r_+$) and $x_-$ (for $r_-$), the \texttt{PRIMAL\_VERTEX} ideal in \texttt{[x\_+, x\_-, M]} is:
+\begin{align*}
+  G_{0,0}&:\; p_0 M^2 + x_+^2 + x_-^2 - 1 = 0, \\
+  G_{0,1}&:\; x_+(M - x_+) - x_-(M - x_-) = (x_+ - x_-)(M - x_+ - x_-) = 0, \\
+  G_{1,1}&:\; p_1 M^2 + (M - x_+)^2 + (M - x_-)^2 - 1 = 0.
+\end{align*}
+The factorization of $G_{0,1}$ splits all solutions into two exact algebraic branches:
+\begin{itemize}
+  \item \textbf{Branch IIa ($x_+ + x_- = M$):} Substituting $x_- = M - x_+$ into $G_{0,0} - G_{1,1}$ yields $(p_0 - p_1) M^2 = 0$.
+  \begin{itemize}
+    \item If $p_0 > p_1$, this forces $M = 0$ (producing only boundary roots $(\pm 1/\sqrt{2}, \mp 1/\sqrt{2}, 0)$, all rejected by $M > 0$).
+    \item If $p_0 = p_1$ (possible only for even $n = 2q$ with $p_0 = p_1 = q - 1$), $G_{0,0} \equiv G_{1,1}$ reduces to $(q - 1)M^2 + x_+^2 + (M - x_+)^2 = 1$, i.e., $qM^2 = 1 + 2x_+(M - x_+) > 1$ for all $x_+ \in (0, M)$, so $\lambda < q$ everywhere on this 1-dimensional branch (and escalating to \texttt{PRIMAL\_DUAL\_KKT} below yields $\lambda = q - \frac{1}{2} < q$).
+  \end{itemize}
+
+  \item \textbf{Branch IIb ($x_+ = x_- = x$):} Subtracting $G_{0,0} - G_{1,1}$ gives
+  \[
+    (p_0 - p_1) M^2 + 2x^2 - 2(M - x)^2 = M\big((p_0 - p_1 - 2)M + 4x\big) = 0.
+  \]
+  \begin{itemize}
+    \item $M = 0$ gives two boundary roots $(\pm 1/\sqrt{2}, \pm 1/\sqrt{2}, 0)$ (rejected by $M > 0$).
+    \item For $M > 0$, we obtain $x = \frac{2 - (p_0 - p_1)}{4} M$. Strict interior feasibility $x \in (0, M)$ holds if and only if $p_0 - p_1 \in \{0, 1\}$:
+    \begin{itemize}
+      \item If $p_0 - p_1 \ge 2$: $x \le 0$, so \texttt{filter\_box\_exact} rejects all $6$ real roots (\texttt{NO\_INTERIOR\_REAL\_ROOTS}).
+      \item If $p_0 - p_1 = 0$ (even $n = 2q$, $p_0 = p_1 = q - 1$): $x = M/2$ lies on Branch IIa and yields $\lambda = q - \frac{1}{2} < q$.
+      \item If $p_0 - p_1 = 1$ (\textbf{odd $n = 2q + 1$}, forcing $p_0 = q$, $p_1 = q - 1$): $x = M/4$, and substituting into $G_{0,0}$ gives
+      \[
+        \left(q + \frac{1}{8}\right) M^2 - 1 = 0 \iff (8q + 1) M^2 - 8 = 0.
+      \]
+      Out of the $6$ real roots of this 0-dimensional ideal ($4$ with $M = 0$, $1$ with $M = -M^* < 0$, and $1$ with $M = +M^* > 0$), \texttt{filter\_box\_exact} selects the \textbf{unique surviving interior solution}:
+      \[
+        M^* = \sqrt{\frac{8}{8q + 1}}, \qquad x_+^* = x_-^* = \frac{M^*}{4}, \qquad \lambda^* = q + \frac{1}{8}.
+      \]
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\subsection*{{\color{accent}Family III ($k \ge 3$, $k_+ \ge k_- \ge 1$) --- Exact \texttt{PRIMAL\_DUAL\_KKT} Analysis}}
+Because \texttt{combinatorial\_dof} $= k - 2 \ge 1$, the primal ideal has \texttt{dim > 0} (even after $M t_M - 1 = 0$ saturation), so \texttt{solve\_stratum.py} escalates to the coupled Theorem 1 ideal \texttt{PRIMAL\_DUAL\_KKT} (and applies $M t_M - 1 = 0$ saturation to exclude $M = 0$). With $\Lambda = \begin{pmatrix} L_{00} & L_{01} \\ L_{01} & M - L_{00} \end{pmatrix}$ ($\operatorname{tr}\Lambda = M$), the intra-row stationarity equations simplify identically (the $x_i L_{00}$ terms cancel):
+\begin{align*}
+  (M - 2 L_{01})\, x_i &= M(M - L_{00} - L_{01}) \quad (\forall i \in R_+), \\
+  (M + 2 L_{01})\, x_j &= M(M - L_{00} + L_{01}) \quad (\forall j \in R_-).
+\end{align*}
+Since $M > 0$, $(M - 2L_{01}) + (M + 2L_{01}) = 2M > 0$, so at most one coefficient can vanish. Every real solution with $M > 0$ falls into one of two exhaustive algebraic cases:
+
+\begin{itemize}
+  \item \textbf{KKT Case A ($2|L_{01}| \neq M$):} Both coefficients are nonzero, forcing all rows in $R_+$ to share a single value $x_i = x_+ \in (0, M)$ and all rows in $R_-$ to share a single value $x_j = x_- \in (0, M)$ \emph{(derived purely from Theorem 1, with no symmetry assumed)}. Define the shifted coordinates
+  \[
+    t_+ = 1 - \frac{2 x_+}{M} \in (-1, 1), \qquad t_- = 1 - \frac{2 x_-}{M} \in (-1, 1).
+  \]
+  The three Stiefel equations $G_{0,0} - G_{1,1} = 0$, $G_{0,1} = 0$, and $G_{0,0} + G_{1,1} = 0$ rewrite exactly as:
+  \[
+    k_+ t_+ + k_- t_- = p_0 - p_1, \qquad k_+(1 - t_+^2) = k_-(1 - t_-^2) =: W > 0, \qquad \lambda = \frac{n - W}{2}.
+  \]
+  Meanwhile the two stationarity equations form a $2 \times 2$ linear system in $(L_{00}, L_{01})$ with determinant $-M^2(t_+ + t_-)$:
+  \begin{itemize}
+    \item \textbf{Subcase A1 ($t_+ + t_- = 0$):} Consistency forces $t_+ = t_- = 0$ ($x_+ = x_- = M/2$), hence $p_0 = p_1$, $k_+ = k_-$, so $n = 2(p_0 + k_+) = 2q$ is even and $W = k_+ \ge 1$, giving $\lambda = q - k_+/2 \le q - \frac{1}{2} < q$.
+
+    \item \textbf{Subcase A2 ($t_+ + t_- \neq 0$):} Solving uniquely for $(L_{00}, L_{01})$ and evaluating the row multipliers $\mu_+ = x_+ L_{00} + (M - x_+) L_{01}$ and $\mu_- = x_- L_{00} - (M - x_-) L_{01}$ yields the exact factorization
+    \[
+      \mu_+ = \frac{t_+}{t_+ + t_-}\cdot\frac{x_+(M - x_-) + x_-(M - x_+)}{M}, \qquad
+      \mu_- = \frac{t_-}{t_+ + t_-}\cdot\frac{x_+(M - x_-) + x_-(M - x_+)}{M}.
+    \]
+    Since $x_+(M - x_-) + x_-(M - x_+) > 0$ for $x_\pm \in (0, M)$, dual feasibility $\mu_+, \mu_- \ge 0$ (enforced by \texttt{filter\_box\_exact}) forces $t_+$ and $t_-$ to share the same sign; combined with $k_+ t_+ + k_- t_- = p_0 - p_1 \ge 0$, we obtain $t_+ \ge 0$ and $t_- \ge 0$. Set $y_+ = k_+(1 - t_+) \in (0, k_+]$ and $y_- = k_-(1 - t_-) \in (0, k_-]$. Using $p_0 + p_1 + k_+ + k_- = n$, their sum satisfies the exact identity
+    \[
+      y_+ + y_- = (k_+ + k_-) - (p_0 - p_1) = n - 2 p_0.
+    \]
+    Note that $W = h_{k_+}(y_+) = h_{k_-}(y_-)$, where $h_\kappa(y) := y(2 - y/\kappa)$ is strictly increasing on $[0, \kappa]$ and satisfies $h_\kappa(y) \ge h_1(y)$ for $\kappa \ge 1$.
+    \begin{itemize}
+      \item \textbf{If $n = 2q$ (even):} $y_+ + y_- = 2(q - p_0) > 0$ is an even integer $\ge 2$, so $\max(y_+, y_-) \ge 1$. For that maximizing index ($\kappa \ge 1$), $W \ge h_\kappa(1) = 2 - \frac{1}{\kappa} \ge 1$, giving $\lambda = \frac{2q - W}{2} \le q - \frac{1}{2} < q$.
+      \item \textbf{If $n = 2q + 1$ (odd):} $y_+ + y_- = 2(q - p_0) + 1 \ge 1$ is an odd integer.
+      \begin{itemize}
+        \item If $p_0 \le q - 1$, then $y_+ + y_- \ge 3$, so $\max(y_+, y_-) \ge \frac{3}{2} > 1$, yielding $W \ge 1$ and $\lambda \le q < q + \frac{1}{8}$ (pruned immediately by the exact global cutoff $M^2 < 1/q$).
+        \item If $p_0 = q$, then $y_+ + y_- = 1$. Since $k = k_+ + k_- \ge 3$ and $k_+ \ge k_- \ge 1$, we have $k_+ \ge 2$. Either $y_- > \frac{1}{2}$ (forcing $W = h_{k_-}(y_-) > h_{k_-}(\tfrac{1}{2}) \ge h_1(\tfrac{1}{2}) = \frac{3}{4}$), or $y_- \le \frac{1}{2}$ so $y_+ \ge \frac{1}{2}$ (forcing $W = h_{k_+}(y_+) \ge h_2(\tfrac{1}{2}) = \frac{7}{8} > \frac{3}{4}$). Thus $W > \frac{3}{4}$ strictly, and every surviving Case A root in Family III satisfies
+        \[
+          \lambda = \frac{2q + 1 - W}{2} < q + \frac{1}{8}.
+        \]
+      \end{itemize}
+    \end{itemize}
+  \end{itemize}
+
+  \item \textbf{KKT Case B ($2|L_{01}| = M$):} If $L_{01} = M/2$, the $R_+$ stationarity equation forces $L_{00} = L_{11} = M/2$, so $\Gamma = w w^T$ with $w = (1/\sqrt{2}, 1/\sqrt{2})^T$, and the $R_-$ stationarity equation forces $x_j = M/2$ (hence $w^T u_j = 0$, $\mu_j = 0$) for all $j \in R_-$. On every other row (pure or in $R_+$), $(w^T u_i)^2 = M^2/2$, so
+  \[
+    1 = \|U w\|_2^2 = (n - k_-)\frac{M^2}{2} \implies \lambda = \frac{n - k_-}{2}.
+  \]
+  Symmetrically, $L_{01} = -M/2$ yields $\lambda = (n - k_+)/2 \le (n - k_-)/2$. Since $k_- \ge 1$, every point on the Case B locus satisfies $\lambda \le q - \frac{1}{2} < q$ (for even $n = 2q$) and $\lambda \le q < q + \frac{1}{8}$ (for odd $n = 2q + 1$). \emph{(Remark on \texttt{solve\_stratum.py}: when $k_+ \ge 3$, the Case B locus is a positive-dimensional sphere-plane intersection at fixed $M^2 = \frac{2}{n - k_-} \ge \frac{1}{q}$; analytically it is strictly suboptimal everywhere, and saturating $(M^2 - 4 L_{01}^2) \neq 0$ removes it cleanly from \texttt{PRIMAL\_DUAL\_KKT}.)}
+\end{itemize}
+
+Consequently, across \textbf{all} canonical strata for $(2, n)$, the strict global minimum of $M$ is attained \textbf{uniquely} by Family I ($p_0 = p_1 = q$, $k = 0$) when $n = 2q$ and by the unique Family II stratum $(p_0 = q, p_1 = q - 1, k_+ = k_- = 1)$ when $n = 2q + 1$.
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 3: Exact Elimination \& Minimal Polynomials (\texttt{eliminate.py})}}
+
+\begin{itemize}
+  \item \textbf{Even $n = 2q$ (Family I):} Because \texttt{variables = ["M"]}, the univariate PID GCD shortcut in \texttt{eliminate.py} produces $q M^2 - 1$. Factoring over $\mathbb{Q}[M]$ and selecting the positive root $M^* = 1/\sqrt{q}$ yields $P_M(M) = sM - 1$ if $q = s^2$ and $P_M(M) = qM^2 - 1$ otherwise; substituting $M^2 = 1/k$ (after even symmetrization when $q = s^2$) gives the primitive irreducible linear polynomial $P_\lambda(k) = k - q$.
+
+  \item \textbf{Odd $n = 2q + 1$ (Family II, $p_0 = q, p_1 = q - 1, k_+ = k_- = 1$):} Eliminating $(x_+, x_-)$ from the 0-dimensional ideal $\langle G_{0,0}, G_{0,1}, G_{1,1} \rangle$ over $\mathbb{Q}$ yields the univariate generator
+  \[
+    M^2\big((8q + 1) M^2 - 8\big) \in \mathbb{Q}[M].
+  \]
+  Matching the positive isolated root $M^* = \sqrt{8/(8q + 1)}$ selects $(8q + 1) M^2 - 8$. Because $8q + 1$ is odd, $\gcd(8q + 1, 8) = 1$, so the polynomial is primitive; moreover, the $2$-adic valuation of $8/(8q + 1)$ is $v_2(8) - v_2(8q+1) = 3$ (odd), so $\sqrt{8/(8q+1)} \notin \mathbb{Q}$ for \textbf{every} $q \ge 1$. Hence
+  \[
+    P_M(M) = (8q + 1)M^2 - 8
+  \]
+  is primitive and irreducible of degree $2$ for all odd $n \ge 3$. Since $P_M$ is even in $M$, substituting $M^2 = 1/k$ and normalizing leading coefficient positive produces
+  \[
+    P_\lambda(k) = 8k - (8q + 1) = 8k - (4n - 3),
+  \]
+  which is primitive and irreducible of degree $1$ with unique root $\lambda^* = q + \frac{1}{8}$.
+\end{itemize}
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 4: Local Optimality \& Sharpness Certification (\texttt{certify.py})}}
+
+\subsection*{{\color{accent}Case 1: Even $n = 2q$ ($q$ rows $(M^*, 0)$, $q$ rows $(0, M^*)$, $M^* = 1/\sqrt{q}$)}}
+\begin{enumerate}
+  \item \textbf{Primal \& Theorem A:} $(U^*)^T U^* = q(M^*)^2 I_2 = I_2$, $\|u_i^*\|_1 = M^*$ for all $2q$ rows, $\mathcal{J} = \emptyset$, and $P_M(M^*) = P_\lambda(\lambda^*) = 0$.
+
+  \item \textbf{Full unassumed Theorem 1 KKT:} The linear equality system $A_{\text{eq}} z = b_{\text{eq}}$ in $z = (L_{00}, L_{01}, L_{11}, \mu_0, \dots, \mu_{2q-1})^T \in \mathbb{R}^{2q+3}$ forces $\mu_i = M^* L_{00}$ ($i < q$), $\mu_i = M^* L_{11}$ ($i \ge q$), and $L_{00} + L_{11} = M^*$, leaving a 2-dimensional multiplier polytope $\mathcal{M}(U^*)$ (\texttt{unique\_multiplier = False}). The interior-margin LP selects its symmetric center:
+  \[
+    \Gamma = \frac{1}{2} I_2 \succ 0 \quad (\operatorname{tr}\Gamma = 1), \qquad \mu_i = \frac{1}{2q} > 0 \;\; (\forall i),
+  \]
+  with zero-entry subgradients $s_{i,1} = 0$ ($i < q$) and $s_{i,0} = 0$ ($i \ge q$), giving $\max_{(i,j)\in\mathcal{Z}} |s_{ij}| = 0 < 1$.
+
+  \item \textbf{Critical cone $\mathcal{C}(U^*)$ \& Theorem 3(1) sharpness:} For any $\Delta \in \mathcal{C}(U^*)$, strict interior subgradients ($|s_{ij}| = 0 < 1$) lock all $2q$ zero entries ($\delta_{i,1} = 0$ for $i < q$, $\delta_{i,0} = 0$ for $i \ge q$), while strict row complementarity ($\mu_i > 0$) locks the remaining $2q$ entries ($\delta_{i,0} = 0$ for $i < q$, $\delta_{i,1} = 0$ for $i \ge q$). Hence $\operatorname{rank}(A_C) = 4q = 2n$ and $\mathcal{C}(U^*) = \{0\}$, certifying \texttt{REGIME\_A\_SHARP\_VERTEX}.
+
+  \item \textbf{Trace-bound defect:} $D(U^*) = 2q - 2q = 0$, independently confirming \texttt{EXACT\_GLOBAL\_PROVEN}.
+\end{enumerate}
+
+\subsection*{{\color{accent}Case 2: Odd $n = 2q + 1$ ($q$ rows $(M^*, 0)$, $q-1$ rows $(0, M^*)$, rows $\big(\tfrac{M^*}{4}, \pm\tfrac{3M^*}{4}\big)$)}}
+\begin{enumerate}
+  \item \textbf{Primal \& Theorem A:} $(U^*)^T U^* = \operatorname{diag}\!\big((q + \tfrac{1}{8})(M^*)^2,\, (q - 1 + \tfrac{9}{8})(M^*)^2\big) = I_2$, $\|u_i^*\|_1 = M^*$ on all $n$ rows, $\mathcal{J} = \emptyset$, and $P_M(M^*) = P_\lambda(\lambda^*) = 0$.
+
+  \item \textbf{Full unassumed Theorem 1 KKT:} In $z = (L_{00}, L_{01}, L_{11}, \mu_0, \dots, \mu_{2q})^T \in \mathbb{R}^{2q+4}$, the $(2q + 4) \times (2q + 4)$ square linear system $A_{\text{eq}} z = b_{\text{eq}}$ consists of:
+  \begin{itemize}
+    \item $M^* L_{00} = \mu_i$ ($q$ pure col-0 rows) and $M^* L_{11} = \mu_i$ ($q - 1$ pure col-1 rows),
+    \item $\tfrac{M^*}{4} L_{00} + \tfrac{3M^*}{4} L_{01} = \mu_+$ and $\tfrac{M^*}{4} L_{01} + \tfrac{3M^*}{4} L_{11} = \mu_+$ (positive mixed row),
+    \item $\tfrac{M^*}{4} L_{00} - \tfrac{3M^*}{4} L_{01} = \mu_-$ and $-\tfrac{M^*}{4} L_{01} + \tfrac{3M^*}{4} L_{11} = \mu_-$ (negative mixed row),
+    \item $\sum_{i=0}^{2q} \mu_i = 1$.
+  \end{itemize}
+  Eliminating $\mu_+$ and $\mu_-$ gives $L_{00} + 2 L_{01} - 3 L_{11} = 0$ and $L_{00} - 2 L_{01} - 3 L_{11} = 0$, uniquely forcing $L_{01} = 0$ and $L_{00} = 3 L_{11}$. Normalization gives $\frac{8q + 1}{2} M^* L_{11} = 1$, hence $L_{11} = \frac{M^*}{4}$, $L_{00} = \frac{3M^*}{4}$, and $A_{\text{eq}}$ is nonsingular (\texttt{unique\_multiplier = True}) with the unique solution:
+  \[
+    \Gamma = \operatorname{diag}\!\left(\frac{3}{4},\, \frac{1}{4}\right) \succ 0, \qquad
+    \mu_i = \begin{cases}
+      \dfrac{6}{8q + 1} & (q \text{ pure col-0 rows}), \\[8pt]
+      \dfrac{2}{8q + 1} & (q - 1 \text{ pure col-1 rows}), \\[8pt]
+      \dfrac{3}{2(8q + 1)} & (2 \text{ mixed rows}).
+    \end{cases}
+  \]
+  Since $L_{01} = 0$, every zero entry has subgradient $s_{ij} = 0$, so strict complementarity ($\mu_i > 0$) and strict interior subgradients ($|s_{ij}| = 0 < 1$) hold everywhere.
+
+  \item \textbf{Critical cone $\mathcal{C}(U^*)$ \& Theorem 3(1) sharpness:} For any $\Delta \in \mathcal{C}(U^*)$:
+  \begin{itemize}
+    \item On all $2q - 1$ pure rows, $|s_{ij}| = 0 < 1$ and $\mu_i > 0$ lock every entry to zero ($\Delta_i = 0$).
+    \item On the two mixed rows ($i_+, i_-$), $\mu_+, \mu_- > 0$ enforce $\delta_{+,1} = -\delta_{+,0}$ and $\delta_{-,1} = \delta_{-,0}$.
+    \item Stiefel tangency $(U^*)^T \Delta + \Delta^T U^* = 0$ reduces to the $(0,0)$ condition $\frac{M^*}{2}(\delta_{+,0} + \delta_{-,0}) = 0$ and the $(0,1)$ condition $\frac{M^*}{2}(\delta_{+,0} - \delta_{-,0}) = 0$, forcing $\delta_{+,0} = \delta_{-,0} = 0$ and hence $\Delta = 0$.
+  \end{itemize}
+  Thus $\operatorname{rank}(A_C) = 2n$ and $\mathcal{C}(U^*) = \{0\}$, certifying \texttt{REGIME\_A\_SHARP\_VERTEX} by Theorem 3(1), with global defect $D(U^*) = (2q + 1) - 2(q + \tfrac{1}{8}) = \frac{3}{4}$.
+\end{enumerate}
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 5: Global Selection \& Epistemic Completeness (\texttt{select\_global.py})}}
+
+Aggregating across all canonical strata modulo $B_n \times B_2$:
+\begin{itemize}
+  \item \textbf{100\% coverage:} All valid canonical strata (Families I, II, and III) are exhausted with zero unverified assumptions (\texttt{symmetry\_reduced = false}, \texttt{all\_active\_assumed = false}, and $|\mathcal{J}| = 0$ proven by Theorem B).
+  \item \textbf{Exact rational dominance:}
+  \begin{itemize}
+    \item For \textbf{even $n = 2q$}, Family I yields the unique certified global optimum at $\lambda^* = q$ ($M^* = 1/\sqrt{q}$), while every interior stationary point in Families II and III satisfies $\lambda \le q - \frac{1}{2} < q$ (strictly suboptimal and pruned by exact box comparison $M_{\text{lo}} > M^*_{\text{hi}}$).
+    \item For \textbf{odd $n = 2q + 1$}, the unique Family II stratum $(q, q - 1; 1, 1)$ yields the certified global optimum at $\lambda^* = q + \frac{1}{8}$ ($M^* = \sqrt{8/(8q + 1)}$), while every other Family II stratum has no interior real roots and every Family III stationary point satisfies $\lambda < q + \frac{1}{8}$ strictly (and is pruned by exact box comparison once $(q, q - 1; 1, 1)$ is certified).
+  \end{itemize}
+\end{itemize}
+
+Therefore, for every integer $n \ge 2$, the pipeline certifies \texttt{status = "EXACT\_GLOBAL\_PROVEN"} with the unique optimal orbit $U^*$ and exact minimal polynomials $P_\lambda(k)$ and $P_M(M)$ stated above. \hfill $\blacksquare$
+
+\end{document}

@@ -1,0 +1,3945 @@
+{
+  "m": 3,
+  "n": 5,
+  "q": 1,
+  "r": 2,
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": [],
+    "global_bounds_used": true,
+    "all_active_assumed": false,
+    "max_inactive_used": 0,
+    "min_col_nnz_used": 2,
+    "m3_kernel_lock_filter_used": false
+  },
+  "enum_meta": {
+    "wall_seconds": 0.0268,
+    "total_canonical_strata": 60,
+    "all_active_strata": 60,
+    "vertex_candidate_strata": 9,
+    "kkt_required_strata": 51,
+    "combinatorial_dof_histogram": {
+      "-1": 1,
+      "0": 8,
+      "1": 12,
+      "2": 16,
+      "3": 13,
+      "4": 7,
+      "5": 3
+    },
+    "inactive_combos_checked": 1,
+    "inactive_combos_pruned_thm_a": 0,
+    "inactive_combos_pruned_m3_kl": 0,
+    "dfs_branches_pruned_m3_kl": 0,
+    "dfs_leaves_reached": 797,
+    "pruned_subset_support": 3,
+    "pruned_connected_components": 0
+  },
+  "strata": [
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "c64dcd593899f1b1babbb9dad67878813f8343177c8fb261e8174d6c1c57045f",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 8,
+        "primal_vars_after_l1": 3,
+        "nontrivial_stiefel_eqs": 4,
+        "combinatorial_dof": -1,
+        "vertex_candidate": true
+      },
+      "stratum_id": 0
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "dd58a695ef0565e362f9ed72f2771182c8a9504884bfce0bf3eec8a430f7e887",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 7,
+        "primal_vars_after_l1": 4,
+        "nontrivial_stiefel_eqs": 4,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 1
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "4c680fb69409aef072b1344169413b8e7743e864f3fd23f0ca4ff42ac55a3a9c",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 6,
+        "primal_vars_after_l1": 5,
+        "nontrivial_stiefel_eqs": 5,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 2
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "b2a85b8789b27924ce07ff45542367e5d7eff0a916834fd5a9207a929ebab4e0",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 6,
+        "primal_vars_after_l1": 5,
+        "nontrivial_stiefel_eqs": 5,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 3
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "2c215ff3c8e2e8f9c3257ee940397c3a2d31599ff5d6e9c94b522f3615297431",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 5,
+        "primal_vars_after_l1": 6,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 4
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "4b3a4a7fdfeb336dd8193e85cfd2dfd204b4dd0f2c13234de211c0c288b34367",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 5,
+        "primal_vars_after_l1": 6,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 5
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "59214eb7b898a93edaea3c812b0d5d3469df67dd74202499bd39c719fcf5bb40",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 5,
+        "primal_vars_after_l1": 6,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 6
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "ae719ccfb381ebd3e5b585263553e466ba3c43e3e11d6108007418fbc3841cc3",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 5,
+        "primal_vars_after_l1": 6,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 7
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "bcea8ccf93e9be0d293cab34583ef80ca7cf181a5bdc1aa26e65e9bedf70e5f6",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 5,
+        "primal_vars_after_l1": 6,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 0,
+        "vertex_candidate": true
+      },
+      "stratum_id": 8
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "c973a70afee053de414f3679e2686ea8b756d45cc2b5a6ee7269c6735d705a5b",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 5,
+        "primal_vars_after_l1": 6,
+        "nontrivial_stiefel_eqs": 5,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 9
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "02575272fc7474ee3a6e34b638c0c7c77a08dfd8adfe57e33f5c4b57d0372795",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 10
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "219c9575d5403e65275df666c5f50b760879bdf7a341bf1660c7721d0feb2e54",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 11
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "363a671e5f7d009505ec77c26d351c3276fc94c29c8b8a5b5e30939d124f0975",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 12
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "5261204154761998beb216d1fb21e6652969c9ff3df2ada7818f821071820359",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 13
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "55ead3f92157df624654ddd6edf9c875b7150b3d4487197f620c304d96dd21a4",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 14
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "a126fe2dc1f118e8697e4c33fe38866e54105ba2155c55dc5bf250f978cfcc07",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 15
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "a81649cc3946d2fffbc9446d8e0e35dd512b46f4c18e8c32beca761a7e2a39e0",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 16
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "b9a71f9d1e7d373bf8ffc245730e5a5b46aa198026bf6a86c7a43180961c135d",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 17
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "d0d04d2b46873966c4babc7e4d03c85c05883c55b74b1f82a559494816e47784",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 18
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "d10fc8bab3cf34b745364196dfa2b5f6d2adcd7677a4ffa54fa4c90241d2e023",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 19
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "ff639863d14fa070521677c6655c0d63495685e5b257bda6f68c55db221d1eae",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 4,
+        "primal_vars_after_l1": 7,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 1,
+        "vertex_candidate": false
+      },
+      "stratum_id": 20
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "066223710f0bbd6527733ca16e4aa7b91d6207521e2c97acf4f93402c1387746",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 21
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "0de15aefbe2d29c00064cf04bdc46862bbbc507faf16f6dd10c3ed5e4187bccc",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 22
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "3f9b954ee49d8de112488705e691a77af0f656f7202a385fb3d2223a27526c94",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 23
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "4f3a0fabe6e737fcc53928d152262a7f51a5ecd0446c92501982444fdce8e87b",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 24
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "5f3bda53ade02c215233679538f037ddeeeb9c5849707094f6e0c63f4b5b32c9",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 25
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "6a58d1ad0ce9cc6320036844e117f73dc6ee0ea7701faccbd0b866c29a76c768",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 26
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "73371a5aeee5d28c040c30130fd949ff4c3e6d463f7376721979b88af04de3f7",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 27
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "94980df6db6ff1070f5b4de3395b5e61eaeee08656beff22b69c5f88f329c13d",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 28
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "95682431ba788c97726bd4b17c5100155abef4fe44e3ffac6c2864dbf06707a2",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 29
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "95b45b729055bda7b4a1e94f955fe7800d186f34a515c892bf6c036cde4c3d46",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 30
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "a2288b6b6d38d6fbc5994fffa6f435393ed2c3c6a692e78d7a9c4c380f43870e",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 31
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "b6380135df056e933eb1b7a6314681b8ef57bb2fff5aa47a4a03673bcaa48d31",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 32
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "bfdd178ad8e58b79d1edd4386255432f459257a58fb7a91cf4cb8cf1110c0772",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 33
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "c866a4c6358eecfb7320409604332cd97f7490a181eacf1eace89c5381a9afce",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 34
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "cff60ce92c2e19b8872b52c792d2b6766e142ec110f49355d9bdfc9cb55c305f",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 35
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "fde1aa43d73116b4fecafbb6549c307be0c00c2581feff4b4e9921f3160fa6ff",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 3,
+        "primal_vars_after_l1": 8,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 2,
+        "vertex_candidate": false
+      },
+      "stratum_id": 36
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "09621f79109c9f0320072234d024502a91897bf335d43bdd3668711031213a2e",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 37
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "1236c6804053c751fbe817931546834f457981556acdd08be47ec0c362152bc4",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 38
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "16aef77481489e5b99652c1426de19acd6a0dffbb53afe8e8dfd358069b48e0a",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 39
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "4373d71cf9ad678b329a115d821592bb49a0a1c7695e2e4c0af50e31cbf48146",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 40
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "4b9ae9b41b2bde75b443c303cd76d167bd7aea6abd924d1ed91ab528da0b2387",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 41
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "50ddbb87d310507a484c0f25598f1ec1a7c5e92ed24ebaedca4c817b2ffd82af",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 42
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "5cc13e6d01d2f5b8ec16aeada1cd2d674ceff142add9c5d82f5db7677e643506",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 43
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "5f89fef07ee5abf1651b630703bce9a4f979a0e982ae50f25f8260ff8cb4cbea",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 44
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "62c6284934fffbb379d49ac0ca590cffae26aa64cc310a1e20bb5c5c573d9179",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 45
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "69f8e932c17384fcffbb1d53a178275dcd0166bfa7c4aea003afe8258aff13a0",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 46
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "6c79846e40fef6be7f44dab475d8d6906437d3d42601f0ed22dca69603807b48",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 47
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "b5d377ffcb09fd336b5d57950326ecc00486cc87ff756e32ee1097f269ade31b",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 48
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "d8cc0fba9cbeefe950cea3d03b23e4d96cf9be767b2bdf1a45e9fd8944d06df0",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 2,
+        "primal_vars_after_l1": 9,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 3,
+        "vertex_candidate": false
+      },
+      "stratum_id": 49
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "11f8a492ad66fc9cbea996959cd29ab66a8afe1ef679d7c672276f5e34f7bcb5",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 1,
+        "primal_vars_after_l1": 10,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 4,
+        "vertex_candidate": false
+      },
+      "stratum_id": 50
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "29b7c6b0818a9581e0cfbb30f09fc7ad5aac71e0104a447bc78752bd4b1d2331",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 1,
+        "primal_vars_after_l1": 10,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 4,
+        "vertex_candidate": false
+      },
+      "stratum_id": 51
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "375e883bc103c8f6f93c0c162a8de5dac9bc4ba7999f3fb5ee31fff901b35142",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 1,
+        "primal_vars_after_l1": 10,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 4,
+        "vertex_candidate": false
+      },
+      "stratum_id": 52
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "92555a66b501b14e03492f84f40d489e61857adfcf878c5026c19c9c6888b11e",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 1,
+        "primal_vars_after_l1": 10,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 4,
+        "vertex_candidate": false
+      },
+      "stratum_id": 53
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "ad02d474db796a9ba724db0092fae3bdd5dad2f0148651f8eadc03cf9ac3d733",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 1,
+        "primal_vars_after_l1": 10,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 4,
+        "vertex_candidate": false
+      },
+      "stratum_id": 54
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "c07dcfbc4f343db5069a0b584ea76baa2ecd23551e5639dc027c5e4b0ba570ac",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 1,
+        "primal_vars_after_l1": 10,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 4,
+        "vertex_candidate": false
+      },
+      "stratum_id": 55
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "d2c0d9e7d728c36ef7e9350a2e941702eb332a70b69a97b8b7add9fa84643669",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [
+        [
+          0,
+          2
+        ]
+      ],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 1,
+        "primal_vars_after_l1": 10,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 4,
+        "vertex_candidate": false
+      },
+      "stratum_id": 56
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "3ce7d5f623876ebc53c4b93ac985e9a9a275dcc186d6f018f649b657fcf13496",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 0,
+        "primal_vars_after_l1": 11,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 5,
+        "vertex_candidate": false
+      },
+      "stratum_id": 57
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "c25956486430475bc05cc9f04ed102839aadff9333350f8851c69a29f29156ca",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 0,
+        "primal_vars_after_l1": 11,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 5,
+        "vertex_candidate": false
+      },
+      "stratum_id": 58
+    },
+    {
+      "m": 3,
+      "n": 5,
+      "canonical_hash": "d9e14ca94d7bcb0248ad5be229b41ce095e8a40a9c18c746ca95710564dfbaa8",
+      "active_rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inactive_rows": [],
+      "zero_entries": [],
+      "sign_matrix": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "stats": {
+        "dim_stiefel": 9,
+        "num_active_rows": 5,
+        "num_inactive_rows": 0,
+        "num_zeros": 0,
+        "primal_vars_after_l1": 11,
+        "nontrivial_stiefel_eqs": 6,
+        "combinatorial_dof": 5,
+        "vertex_candidate": false
+      },
+      "stratum_id": 59
+    }
+  ]
+}

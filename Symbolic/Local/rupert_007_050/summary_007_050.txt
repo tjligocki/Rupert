@@ -1,0 +1,19 @@
+========================================================================
+Local Discovery & Certification Card: (m=7, n=50) [q=7, r=1]
+========================================================================
+Run directory : Local/rupert_007_050
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 0/3200 (seeded: BalancedStaircase(7,r=1,part=(3,3))) | Flags: SEEDED_ANALYTIC
+Inactive |J|  : 0
+Row nnz       : 1:42 2:2 3:2 4:4
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+KKT / Gamma   : satisfied=True, rank=7, PD=True
+Stage timing  : {'construct': 0.073, 'ideal': 1.028, 'cert': 132.262}
+
+lambda = f(m,n)^2 = 7.0028927894783018846210497132169635888798911699523
+delta  = lam - q  = 0.002892789478302
+M      = 1/f(m,n) = 0.37788639923166622831678965790743375027872896673695
+Residuals         : stiefel=2.55682e-131, poly_k=None
+
+Notes:
+  - Constructed via certify_m7_cleanup.py (BalancedStaircase(7,r=1,part=(3,3))); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

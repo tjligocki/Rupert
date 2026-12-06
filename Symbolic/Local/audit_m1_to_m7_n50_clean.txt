@@ -1,0 +1,144 @@
+================================================================================================================
+GENERALIZED PRINCE RUPERT TABLE & INVARIANT AUDIT REPORT
+================================================================================================================
+  Loaded ResultsCombined : 1914 entries (ResultsCombinedOrig.txt)
+  Loaded Global/         :  109 entries (Global)
+  Loaded Local/          :  322 entries (Local)
+  Merged unique (m, n)   : 1917 entries
+  Tolerances             : sig_tol=1.0e-08, inv_tol=1.0e-08 | m_filter=[1, 2, 3, 4, 5, 6, 7]
+
+================================================================================================================
+CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl| > 1.0e-8)
+================================================================================================================
+  Overlapping (m, n) pairs : 320
+  Within |dl| <= 1.0e-8   : 291 (max sub-threshold |dl| = 5.833e-09)
+  Significant (|dl| > tol) : 29
+
+    (m,n)  (q,r) winner category                       old_lam         new_lam   dl=new-old         dlam
+  ----------------------------------------------------------------------------------------------------------
+   (5,11)  (2,1) NEW    OLD_DP_KINK_STALL         2.0027891601    2.0027892320   +2.541e-08   +7.191e-08
+      -> No suboptimal cluster matches old lam=2.0027891601; gap dlam=+7.191e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=2.0013538988, gap=1.44e-03)
+   (5,16)  (3,1) NEW    OLD_DP_KINK_STALL         3.0043750246    3.0043755285   +1.454e-07   +5.039e-07
+      -> No suboptimal cluster matches old lam=3.0043750246; gap dlam=+5.039e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=3.0038652529, gap=5.10e-04)
+   (5,26)  (5,1) NEW    OLD_DP_KINK_STALL         5.0072245524    5.0072246480   +2.136e-08   +9.560e-08
+      -> No suboptimal cluster matches old lam=5.0072245524; gap dlam=+9.560e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=5.0069449522, gap=2.80e-04)
+   (5,47)  (9,2) NEW    OLD_DP_KINK_STALL         9.0448379509    9.0448380247   +1.226e-08   +7.374e-08
+      -> No suboptimal cluster matches old lam=9.0448379509; gap dlam=+7.374e-08 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=9.0433534391, gap=1.48e-03)
+   (6,13)  (2,1) NEW    OLD_DP_KINK_STALL         2.0007938761    2.0007940994   +7.894e-08   +2.233e-07
+      -> No suboptimal cluster matches old lam=2.0007938761; gap dlam=+2.233e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0006815321, gap=1.12e-04)
+   (6,19)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0019728384    3.0021164727   +4.145e-05   +1.436e-04
+      -> Old matches suboptimal cluster cand#1 (lam=3.0019776531, hits=56/1600, |old-cand|=4.81e-06); New hits=4/1600 nnz=(1:13 2:2 4:4)
+   (6,25)  (4,1) NEW    OLD_DP_KINK_STALL         4.0028321952    4.0028343191   +5.308e-07   +2.124e-06
+      -> No suboptimal cluster matches old lam=4.0028321952; gap dlam=+2.124e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=4.0025613812, gap=2.71e-04)
+   (6,37)  (6,1) NEW    DISTINCT_SUBOPT_BASIN     6.0043066784    6.0043470443   +8.237e-06   +4.037e-05
+      -> Old matches suboptimal cluster cand#1 (lam=6.0043066981, hits=5/3200, |old-cand|=1.97e-08); New hits=21/3200 nnz=(1:30 2:2 3:3 4:2)
+   (6,49)  (8,1) NEW    DISTINCT_SUBOPT_BASIN     8.0045751846    8.0049392833   +6.435e-05   +3.641e-04
+      -> Old matches suboptimal cluster cand#2 (lam=8.0045751905, hits=5/3200, |old-cand|=5.94e-09); New hits=12/3200 nnz=(1:40 2:7 3:2)
+   (7,11)  (1,4) NEW    DISTINCT_SUBOPT_BASIN     1.1267956613    1.1268833478   +4.130e-05   +8.769e-05
+      -> Old matches suboptimal cluster cand#1 (lam=1.1267956619, hits=18/3200, |old-cand|=6.18e-10); New hits=51/3200 nnz=(1:2 2:4 3:3 4:2)
+   (7,15)  (2,1) NEW    DISTINCT_SUBOPT_BASIN     2.0000388220    2.0003083157   +9.528e-05   +2.695e-04
+      -> Old matches suboptimal cluster cand#14 (lam=2.0000297398, hits=137/3200, |old-cand|=9.08e-06); New hits=21/3200 nnz=(1:6 2:6 4:1 7:2)
+   (7,16)  (2,2) NEW    OLD_DP_KINK_STALL         2.0106497311    2.0106498546   +4.354e-08   +1.235e-07
+      -> No suboptimal cluster matches old lam=2.0106497311; gap dlam=+1.235e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0100299467, gap=6.20e-04)
+   (7,22)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0004714162    3.0010704988   +1.729e-04   +5.991e-04
+      -> Old matches suboptimal cluster cand#4 (lam=3.0004475396, hits=26/3200, |old-cand|=2.39e-05); New hits=8/3200 nnz=(1:15 2:3 3:1 5:1 7:2)
+   (7,23)  (3,2) NEW    OLD_DP_KINK_STALL         3.0154281630    3.0154294822   +3.799e-07   +1.319e-06
+      -> No suboptimal cluster matches old lam=3.0154281630; gap dlam=+1.319e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=3.0152772152, gap=1.51e-04)
+   (7,25)  (3,4) NEW    NEW_HIGHER_BASIN          3.1318353206    3.1319230133   +2.478e-05   +8.769e-05
+      -> New strictly beats old by dlam=+8.769e-05 (dl=+2.478e-05); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=3.1317196575, gap=1.16e-04)
+   (7,26)  (3,5) NEW    DISTINCT_SUBOPT_BASIN     3.2142053816    3.2156362632   +3.990e-04   +1.431e-03
+      -> Old matches suboptimal cluster cand#1 (lam=3.2142053816, hits=61/3200, |old-cand|=1.39e-11); New hits=9/3200 nnz=(1:14 2:12)
+   (7,29)  (4,1) NEW    DISTINCT_SUBOPT_BASIN     4.0014557434    4.0015509943   +2.381e-05   +9.525e-05
+      -> Old matches suboptimal cluster cand#1 (lam=4.0014601529, hits=30/3200, |old-cand|=4.41e-06); New hits=1/3200 nnz=(1:22 2:3 5:4)
+   (7,31)  (4,3) NEW    OLD_DP_KINK_STALL         4.0519968768    4.0519971404   +6.547e-08   +2.636e-07
+      -> No suboptimal cluster matches old lam=4.0519968768; gap dlam=+2.636e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=4.0510608060, gap=9.36e-04)
+   (7,32)  (4,4) NEW    DISTINCT_SUBOPT_BASIN     4.1318353206    4.1327905915   +2.350e-04   +9.553e-04
+      -> Old matches suboptimal cluster cand#1 (lam=4.1319230133, hits=39/3200, |old-cand|=8.77e-05); New hits=11/3200 nnz=(1:21 2:9 3:2)
+   (7,33)  (4,5) NEW    DISTINCT_SUBOPT_BASIN     4.2142053816    4.2156362632   +3.485e-04   +1.431e-03
+      -> Old matches suboptimal cluster cand#1 (lam=4.2142053816, hits=51/3200, |old-cand|=3.40e-12); New hits=9/3200 nnz=(1:21 2:12)
+   (7,36)  (5,1) NEW    DISTINCT_SUBOPT_BASIN     5.0000494747    5.0019755600   +4.306e-04   +1.926e-03
+      -> Old matches suboptimal cluster cand#26 (lam=5.0000467169, hits=11/3200, |old-cand|=2.76e-06); New hits=24/3200 nnz=(1:29 2:2 3:1 4:1 5:1 7:2)
+   (7,37)  (5,2) NEW    DISTINCT_SUBOPT_BASIN     5.0174977961    5.0179898372   +1.098e-04   +4.920e-04
+      -> Old matches suboptimal cluster cand#1 (lam=5.0174978171, hits=1/3200, |old-cand|=2.11e-08); New hits=0/3200 nnz=(1:25 2:12)
+   (7,38)  (5,3) NEW    DISTINCT_SUBOPT_BASIN     5.0510608023    5.0519971404   +2.083e-04   +9.363e-04
+      -> Old matches suboptimal cluster cand#1 (lam=5.0510608060, hits=20/3200, |old-cand|=3.62e-09); New hits=1/3200 nnz=(1:26 2:12)
+   (7,39)  (5,4) NEW    DISTINCT_SUBOPT_BASIN     5.1327905914    5.1334592374   +1.476e-04   +6.686e-04
+      -> Old matches suboptimal cluster cand#1 (lam=5.1327905915, hits=11/3200, |old-cand|=1.06e-10); New hits=2/3200 nnz=(1:27 2:12)
+   (7,40)  (5,5) NEW    DISTINCT_SUBOPT_BASIN     5.2142053816    5.2156362632   +3.133e-04   +1.431e-03
+      -> Old matches suboptimal cluster cand#1 (lam=5.2142053816, hits=54/3200, |old-cand|=7.13e-12); New hits=5/3200 nnz=(1:28 2:12)
+   (7,43)  (6,1) NEW    NEW_HIGHER_BASIN          6.0025141953    6.0025337911   +3.999e-06   +1.960e-05
+      -> New strictly beats old by dlam=+1.960e-05 (dl=+3.999e-06); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=6.0025000055, gap=1.42e-05)
+   (7,44)  (6,2) NEW    DISTINCT_SUBOPT_BASIN     6.0167328801    6.0179898372   +2.562e-04   +1.257e-03
+      -> Old matches suboptimal cluster cand#3 (lam=6.0167328866, hits=3/3200, |old-cand|=6.49e-09); New hits=0/3200 nnz=(1:32 2:12)
+   (7,45)  (6,3) NEW    OLD_DP_KINK_STALL         6.0519969998    6.0519971404   +2.857e-08   +1.406e-07
+      -> No suboptimal cluster matches old lam=6.0519969998; gap dlam=+1.406e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=6.0510608060, gap=9.36e-04)
+   (7,46)  (6,4) NEW    DISTINCT_SUBOPT_BASIN     6.1327905915    6.1334592374   +1.350e-04   +6.686e-04
+      -> Old matches suboptimal cluster cand#1 (lam=6.1327905915, hits=16/3200, |old-cand|=2.15e-11); New hits=3/3200 nnz=(1:34 2:12)
+
+  --- Top 5 Sub-Threshold Differences (Double-Precision Noise Floor Check) ---
+    ( 6, 31) [q= 5,r=1]  dl=+5.833e-09  dlam=+2.609e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    ( 5, 36) [q= 7,r=1]  dl=+1.850e-09  dlam=+9.797e-09  (old=HISTORICAL_DP, new=EXACT_LOCAL_CERTIFIED)
+    ( 7, 30) [q= 4,r=2]  dl=+1.544e-09  dlam=+6.190e-09  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    ( 7, 24) [q= 3,r=3]  dl=+9.160e-10  dlam=+3.200e-09  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    ( 5, 31) [q= 6,r=1]  dl=+7.570e-10  dlam=+3.711e-09  (old=HISTORICAL_DP, new=EXACT_LOCAL_CERTIFIED)
+
+================================================================================================================
+INVARIANT AUDIT: Local (Local) (322 entries) | total violations = 0
+================================================================================================================
+  [I1] n-monotonicity       : 0
+  [I2] floor / trace bound  : 0
+  [I3] forward peeling      : 0
+  [I3] reverse peeling      : 0
+  [I4] direct-sum floor (<) : 0  (info: composite > reduced sub-block: 0)
+  [I5] analytic witness (<) : 0
+
+================================================================================================================
+INVARIANT AUDIT: Global (Global) (109 entries) | total violations = 0
+================================================================================================================
+  [I1] n-monotonicity       : 0
+  [I2] floor / trace bound  : 0
+  [I3] forward peeling      : 0
+  [I3] reverse peeling      : 0
+  [I4] direct-sum floor (<) : 0  (info: composite > reduced sub-block: 0)
+  [I5] analytic witness (<) : 0
+
+================================================================================================================
+INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (502 entries) | total violations = 17
+================================================================================================================
+  [I1] n-monotonicity       : 0
+  [I2] floor / trace bound  : 0
+  [I3] forward peeling      : 6
+  [I3] reverse peeling      : 0
+  [I4] direct-sum floor (<) : 0  (info: composite > reduced sub-block: 0)
+  [I5] analytic witness (<) : 11
+
+  --- [I3] Forward Pure-Row Peeling Violations (lambda(m,n) < lambda(m,n-m) + 1) (6) ---
+    ( 5, 47) l=3.007463707334 < peel(5,42)+1 l=3.007463719395  (dl=-1.206e-08, dlam=-7.255e-08) [ResultsCombined]
+    ( 6, 49) l=2.829235795159 < peel(6,43)+1 l=2.829255468559  (dl=-1.967e-05, dlam=-1.113e-04) [ResultsCombined]
+    ( 7, 31) l=2.012957246638 < peel(7,24)+1 l=2.012957311312  (dl=-6.467e-08, dlam=-2.604e-07) [ResultsCombined]
+    ( 7, 36) l=2.236079040354 < peel(7,29)+1 l=2.236393467925  (dl=-3.144e-04, dlam=-1.406e-03) [ResultsCombined]
+    ( 7, 38) l=2.247456518453 < peel(7,31)+1 l=2.247664760767  (dl=-2.082e-04, dlam=-9.361e-04) [ResultsCombined]
+    ( 7, 44) l=2.452902949594 < peel(7,37)+1 l=2.453058865187  (dl=-1.559e-04, dlam=-7.649e-04) [ResultsCombined]
+
+  --- [I5] Below Exact Analytic Witness Lower Bound (11) ---
+    ( 5, 47) l=3.007463707334 < PathP5(5,r=2) l=3.007463719593  (dl=-1.226e-08, dlam=-7.374e-08) [ResultsCombined]
+    ( 7, 26) l=1.792820510142 < InvDoubleHub(7,r=5) l=1.793219524546  (dl=-3.990e-04, dlam=-1.431e-03) [ResultsCombined]
+    ( 7, 31) l=2.012957246638 < SpiderS222(7,r=3) l=2.012957312106  (dl=-6.547e-08, dlam=-2.636e-07) [ResultsCombined]
+    ( 7, 33) l=2.052852985870 < InvDoubleHub(7,r=5) l=2.053201466786  (dl=-3.485e-04, dlam=-1.431e-03) [ResultsCombined]
+    ( 7, 37) l=2.239977186507 < DoubleHub(7,r=2) l=2.240087015548  (dl=-1.098e-04, dlam=-4.920e-04) [ResultsCombined]
+    ( 7, 38) l=2.247456518453 < SpiderS222(7,r=3) l=2.247664819399  (dl=-2.083e-04, dlam=-9.363e-04) [ResultsCombined]
+    ( 7, 39) l=2.265566284927 < InvSpiderS222(7,r=4) l=2.265713847196  (dl=-1.476e-04, dlam=-6.686e-04) [ResultsCombined]
+    ( 7, 40) l=2.283463461847 < InvDoubleHub(7,r=5) l=2.283776754242  (dl=-3.133e-04, dlam=-1.431e-03) [ResultsCombined]
+    ( 7, 44) l=2.452902949594 < DoubleHub(7,r=2) l=2.453159154483  (dl=-2.562e-04, dlam=-1.257e-03) [ResultsCombined]
+    ( 7, 45) l=2.460080689690 < SpiderS222(7,r=3) l=2.460080718262  (dl=-2.857e-08, dlam=-1.406e-07) [ResultsCombined]
+    ( 7, 46) l=2.476447171147 < InvSpiderS222(7,r=4) l=2.476582168509  (dl=-1.350e-04, dlam=-6.686e-04) [ResultsCombined]
+
+================================================================================================================
+INVARIANT AUDIT: Merged Best-of-All-Sources (505 entries) | total violations = 0
+================================================================================================================
+  [I1] n-monotonicity       : 0
+  [I2] floor / trace bound  : 0
+  [I3] forward peeling      : 0
+  [I3] reverse peeling      : 0
+  [I4] direct-sum floor (<) : 0  (info: composite > reduced sub-block: 0)
+  [I5] analytic witness (<) : 0

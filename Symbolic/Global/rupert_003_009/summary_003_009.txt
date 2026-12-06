@@ -1,0 +1,38 @@
+========================================================================
+Generalized Prince Rupert Global Run: (m=3, n=9) [003_009]
+========================================================================
+Run directory : test_runs/rupert_003_009
+Engine        : path_a_v51
+Status        : EXACT_GLOBAL_PROVEN
+Total wall    : 5.25s
+Strata loaded : 5265 / 5265
+Stratum states: {'STAGE_A_WINNING_VERTEX': 1, 'STAGE_A_EXCLUDED_VERTEX': 17, 'STAGE_B_PATH_A_EXCLUDED': 5247, 'STAGE_C_EXCLUDED': 0}
+Candidates    : total=3, certified=1, pruned=2, rejected=0, inconclusive=0
+
+--- Global Optimum ---
+lambda = f(m,n)^2 = 3.0
+M      = 1/f(m,n) = 0.577350269189625764509148780501957455647601751270126876018602326483977672302933345693715395585749525225209
+M exact box       = ['0.57735026918962576450914878050195745564760175127013', '0.57735026918962576450914878050195745564760175127013']
+
+P_lambda(k) [deg 1, irred=True]:
+  SymPy      : k - 3
+  Mathematica: k - 3
+  coeffs_asc : ['-3', '1']
+
+P_M(M)      [deg 2, irred=True]:
+  SymPy      : 3*M**2 - 1
+  Mathematica: 3*M^2 - 1
+  coeffs_asc : ['-1', '0', '3']
+
+Optimal solutions: 1 (1 distinct magnitude orbit(s))
+
+  [Optimal Solution 0] stratum_id=0, solution_id=0, cert=REGIME_A_RIGID_VERTEX_EXACT_KKT, stiefel_res=1.31208517726e-141, poly_k_res=0.0
+    [ 0.0, 0.0, 0.57735026918962576450 ]
+    [ 0.0, 0.0, 0.57735026918962576450 ]
+    [ 0.0, 0.0, 0.57735026918962576450 ]
+    [ 0.0, 0.57735026918962576450, 0.0 ]
+    [ 0.0, 0.57735026918962576450, 0.0 ]
+    [ 0.0, 0.57735026918962576450, 0.0 ]
+    [ 0.57735026918962576450, 0.0, 0.0 ]
+    [ 0.57735026918962576450, 0.0, 0.0 ]
+    [ 0.57735026918962576450, 0.0, 0.0 ]

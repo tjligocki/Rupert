@@ -1,0 +1,421 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[english, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{english}
+
+\babelfont{rm}{Noto Sans}
+
+% --- MATHEMATICAL & FORMATTING PACKAGES ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks, pdftitle={Milestone 1: Pure-Row Peeling and Finite Core Reduction for m=3}]{hyperref}
+
+% --- COLORS & TYPOGRAPHY ---
+\definecolor{accent}{RGB}{24, 62, 108}
+\definecolor{rulegray}{RGB}{190, 200, 212}
+
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.3em, topsep=0.3em}
+\setlist[itemize]{leftmargin=1.6em, itemsep=0.3em, topsep=0.3em}
+
+% --- THEOREM ENVIRONMENTS ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem*{theoremB}{Universal Theorem B (All-Active Global Optimality for $m = 3$)}
+\newtheorem*{theoremC}{Theorem C (Exact Closed-Form No-Duplicate-Mixed-Row Theorem)}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{\textcolor{accent}{\textbf{Milestone 1: Pure-Row Peeling, No-Duplicate Mixed Rows, and Finite Core Reduction for $m = 3$}}}
+\author{Generalized Prince Rupert Problem --- Analytic Crystallization Program}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove an unconditional finite-core peeling theorem for the Generalized Prince Rupert Problem at embedded dimension $m = 3$. Using Universal Theorem B (which establishes that every global maximizer at $m = 3$ is strictly all-active), we combine an exact pure-row peeling identity, a universal dominant-coordinate bin partition, an explicit closed-form perturbation ruling out duplicate mixed rows in arbitrary dimension (Theorem C), and quadratic moment-fiber multiplicity caps on lexicographically support-minimal global maximizers. Together, these purely primal arguments prove unconditionally that $\lambda^*(3, n) = \lambda^*(3, n - 3) + 1$ for every integer $n \ge 63$ ($q = \lfloor n/3 \rfloor \ge 21$), reducing the complete all-$n$ crystallization conjecture for $m = 3$ to the finite range $5 \le q \le 20$.
+\end{abstract}
+
+\vspace{0.2em}
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+\vspace{0.2em}
+
+\section{Formulation and Standing Assumptions}
+
+For integers $n \ge m \ge 1$, the Generalized Prince Rupert constant $f(m, n)$ is determined by
+\[
+  M^*(m, n) := \min_{U \in V_m(\mathbb{R}^n)} \max_{1 \le i \le n} \|u_i\|_1,
+  \qquad
+  f(m, n) := \frac{1}{M^*(m, n)},
+  \qquad
+  \lambda^*(m, n) := f(m, n)^2 = \frac{1}{(M^*(m, n))^2},
+\]
+where $V_m(\mathbb{R}^n) := \{U \in \mathbb{R}^{n \times m} : U^T U = I_m\}$ is the Stiefel manifold and $u_i^T \in \mathbb{R}^{1 \times m}$ denotes the $i$-th row of $U$. Rescaling $\hat{U} := U / M$ yields the equivalent maximization formulation:
+\[
+  \lambda^*(m, n) = \max \left\{ \lambda > 0 : \exists\, \hat{U} \in \mathbb{R}^{n \times m},\; \hat{U}^T \hat{U} = \lambda I_m,\; \|\hat{u}_i\|_1 \le 1 \;\; (1 \le i \le n) \right\}.
+\]
+A row $\hat{u}_i$ is called \emph{active} if $\|\hat{u}_i\|_1 = 1$, \emph{inactive} if $\|\hat{u}_i\|_1 < 1$, \emph{pure} if $|\operatorname{supp}(\hat{u}_i)| = 1$, and \emph{mixed} if $|\operatorname{supp}(\hat{u}_i)| \ge 2$. The hyperoctahedral symmetry group $B_n \times B_m$ (signed permutations of rows and columns) acts isometrically on feasible matrices while preserving $\lambda$, all row $\ell_1$-norms, support sizes, and active/inactive sets.
+
+For $m = 3$, write $n = 3q + r$ with $q = \lfloor n/3 \rfloor \ge 1$ and $r \in \{0, 1, 2\}$, and define the crystallized constants
+\[
+  c_0 := 0,
+  \qquad
+  c_1 := 15 - 4\sqrt{14} \approx 0.03337045,
+  \qquad
+  c_2 := 10 - 4\sqrt{6} \approx 0.20204103.
+\]
+We take as established our previously proven Universal Theorem B for $m = 3$:
+
+\begin{theoremB}
+For every integer $n \ge 3$, every global maximizer $\hat{U}$ of $(3, n)$ is strictly all-active: $\|\hat{u}_i\|_1 = 1$ for all $i \in \{1, \dots, n\}$ (equivalently, $\mathcal{J} = \emptyset$).
+\end{theoremB}
+
+\subsection*{Elementary Lower Bounds ($\lambda^*(3, 3q + r) \ge q + c_r$)}
+
+For completeness, we record explicit feasible witnesses showing that $\lambda^*(3, 3q + r) > q$ for all $q \ge 3$ when $r \in \{1, 2\}$ (and $\lambda^*(3, 3q) = q$ for all $q \ge 1$):
+\begin{itemize}
+  \item \textbf{$r = 0$ ($q \ge 1$):} Taking $q$ copies of each standard basis vector $e_0, e_1, e_2 \in \mathbb{R}^3$ achieves $\lambda = q$, while the Trace Identity
+  \[
+    3\lambda = \sum_{i=1}^{3q} \|\hat{u}_i\|_2^2 \le \sum_{i=1}^{3q} \|\hat{u}_i\|_1^2 \le 3q
+  \]
+  proves $\lambda^*(3, 3q) = q$ for all $q \ge 1$.
+  \item \textbf{$r = 2$ ($q \ge 1$):} Taking $q$ rows $e_0$, $q - 1$ rows $e_1$, $q - 1$ rows $e_2$, and $4$ bridge rows $(a, \pm b, 0)$ and $(a, 0, \pm b)$ with $a = \frac{\sqrt{6} - 2}{2} \in (0, 1)$ and $b = 1 - a = \frac{4 - \sqrt{6}}{2} \in (0, 1)$ satisfies
+  \[
+    \hat{U}^T \hat{U} = (q + 4a^2) I_3 = (q - 1 + 2b^2) I_3 = (q + c_2) I_3,
+  \]
+  proving $\lambda^*(3, 3q + 2) \ge q + c_2 > q$.
+  \item \textbf{$r = 1$ ($q \ge 3$):} Taking $q$ rows $e_0$, $q$ rows $e_1$, $q - 3$ rows $e_2$, and $4$ bridge rows $(a, 0, \pm b)$ and $(0, a, \pm b)$ with $a = \frac{4 - \sqrt{14}}{2} \in (0, 1)$ and $b = 1 - a = \frac{\sqrt{14} - 2}{2} \in (0, 1)$ satisfies
+  \[
+    \hat{U}^T \hat{U} = (q + 2a^2) I_3 = (q - 3 + 4b^2) I_3 = (q + c_1) I_3,
+  \]
+  proving $\lambda^*(3, 3q + 1) \ge q + c_1 > q$.
+\end{itemize}
+
+\section{Main Result of Milestone 1}
+
+\begin{theorem}[Unconditional Pure-Row Peeling for All $n \ge 63$]
+\label{thm:peeling_63}
+For every integer $n \ge 63$ ($q = \lfloor n/3 \rfloor \ge 21$),
+\[
+  \lambda^*(3, n) = \lambda^*(3, n - 3) + 1.
+\]
+Consequently, for every $q \ge 20$ and every $r \in \{0, 1, 2\}$,
+\[
+  \lambda^*(3, 3q + r) = (q - 20) + \lambda^*(3, 60 + r).
+\]
+In particular, proving crystallization ($\lambda^*(3, 3q + r) = q + c_r$) for all $n \ge 10$ reduces completely to checking the finite range $5 \le q \le 20$.
+\end{theorem}
+
+\begin{remark}
+Apart from invoking Universal Theorem B in Corollary~\ref{cor:no_dup_m3}, the entire proof of Theorem~\ref{thm:peeling_63} is purely primal, requiring neither the KKT dual matrix $\Gamma$ nor any symmetry assumptions.
+\end{remark}
+
+\section{Exact Pure-Row Peeling}
+
+\begin{lemma}[Exact Pure-Row Peeling]
+\label{lem:peeling}
+For every $n \ge 6$, $\lambda^*(3, n) \ge \lambda^*(3, n - 3) + 1$. Moreover, if there exists a global maximizer $\hat{U} \in \mathbb{R}^{n \times 3}$ of $(3, n)$ whose pure-row counts $p_k := |\{i : \hat{u}_i = \pm e_k\}|$ ($k \in \{0, 1, 2\}$) satisfy $\min(p_0, p_1, p_2) \ge 1$, then
+\[
+  \lambda^*(3, n) = \lambda^*(3, n - 3) + 1.
+\]
+\end{lemma}
+
+\begin{proof}
+For the lower bound, let $\hat{U}_0 \in \mathbb{R}^{(n - 3) \times 3}$ be any global maximizer of $(3, n - 3)$ with parameter $\lambda^*(3, n - 3)$. Appending the three pure rows $e_0^T, e_1^T, e_2^T$ produces a matrix $\hat{U}_1 \in \mathbb{R}^{n \times 3}$ whose rows all have $\ell_1$-norm $\le 1$ and whose Gram matrix is
+\[
+  \hat{U}_1^T \hat{U}_1 = \hat{U}_0^T \hat{U}_0 + e_0 e_0^T + e_1 e_1^T + e_2 e_2^T = \big(\lambda^*(3, n - 3) + 1\big) I_3.
+\]
+Thus $\lambda^*(3, n) \ge \lambda^*(3, n - 3) + 1$.
+
+Conversely, suppose $\hat{U} \in \mathbb{R}^{n \times 3}$ is a global maximizer of $(3, n)$ with $\min(p_0, p_1, p_2) \ge 1$. (By Universal Theorem B, every $1$-nonzero row of $\hat{U}$ is active and hence equals $\pm e_k$ for some $k \in \{0, 1, 2\}$.) Select indices $i_0, i_1, i_2$ such that $\hat{u}_{i_k} = \pm e_k$ for $k = 0, 1, 2$, and let $\hat{U}' \in \mathbb{R}^{(n - 3) \times 3}$ be obtained by deleting rows $i_0, i_1, i_2$. Every row of $\hat{U}'$ has $\ell_1$-norm $1$, and
+\[
+  (\hat{U}')^T \hat{U}' = \hat{U}^T \hat{U} - \sum_{k=0}^2 \hat{u}_{i_k} \hat{u}_{i_k}^T = \lambda^*(3, n) I_3 - I_3 = \big(\lambda^*(3, n) - 1\big) I_3.
+\]
+Since $n \ge 6$, $\lambda^*(3, n) \ge \lambda^*(3, n - 3) + 1 > 1$, so $\lambda^*(3, n) - 1 > 0$. Hence $\hat{U}'$ is feasible for $(3, n - 3)$, giving $\lambda^*(3, n) - 1 \le \lambda^*(3, n - 3)$. Combining both inequalities yields $\lambda^*(3, n) = \lambda^*(3, n - 3) + 1$.
+\end{proof}
+
+\section{Universal Dominant-Bin Partition}
+
+\begin{lemma}[Universal Dominant-Bin Partition]
+\label{lem:dom_bin}
+Let $n = 3q + r$ ($q \ge 1$, $r \in \{0, 1, 2\}$), and let $\hat{U} \in \mathbb{R}^{n \times 3}$ be any all-active feasible matrix with $\hat{U}^T \hat{U} = \lambda I_3$, where $\lambda = q + \Delta$ satisfies $\Delta \ge 0$ (and $\Delta > 0$ when $r \in \{1, 2\}$). Define the three dominant-coordinate bins
+\[
+  B_k := \left\{ i \in \{1, \dots, n\} : |\hat{u}_{i,k}| > \tfrac{1}{2} \right\} \qquad (k \in \{0, 1, 2\}).
+\]
+Then $B_0, B_1, B_2$ are pairwise disjoint and satisfy $|B_k| \ge q$ for every $k \in \{0, 1, 2\}$. In particular, if $p_k = 0$ for some column $k$, then $\hat{U}$ contains at least $q$ mixed rows with nonzero $k$-th entry.
+\end{lemma}
+
+\begin{proof}
+Since $\|\hat{u}_i\|_1 = |\hat{u}_{i,0}| + |\hat{u}_{i,1}| + |\hat{u}_{i,2}| = 1$, at most one coordinate of $\hat{u}_i$ can strictly exceed $\frac{1}{2}$; thus $B_0, B_1, B_2$ are pairwise disjoint.
+
+Define the row $\ell_2$-defect $\delta(\hat{u}_i) := 1 - \|\hat{u}_i\|_2^2 \ge 0$. Summing over all $n = 3q + r$ rows gives the total defect
+\[
+  D := \sum_{i=1}^n \delta(\hat{u}_i) = n - \operatorname{tr}(\hat{U}^T \hat{U}) = (3q + r) - 3(q + \Delta) = r - 3\Delta.
+\]
+Fix $k \in \{0, 1, 2\}$ and consider any row $i \notin B_k$. Put $t := |\hat{u}_{i,k}| \in [0, \frac{1}{2}]$, and let $a, b \ge 0$ be the absolute values of the other two entries of $\hat{u}_i$, so $a + b = 1 - t$. Then
+\[
+  \|\hat{u}_i\|_2^2 = t^2 + a^2 + b^2 \le t^2 + (a + b)^2 = t^2 + (1 - t)^2 = 1 - 2t(1 - t),
+\]
+which implies $\delta(\hat{u}_i) \ge 2t(1 - t)$. Because $t \le \frac{1}{2}$, we have $1 - t \ge t$, and hence
+\[
+  \hat{u}_{i,k}^2 = t^2 \le t(1 - t) \le \tfrac{1}{2}\,\delta(\hat{u}_i) \qquad (\forall\, i \notin B_k).
+\]
+Meanwhile, for every $i \in B_k$, we have $\hat{u}_{i,k}^2 \le \|\hat{u}_i\|_2^2 = 1 - \delta(\hat{u}_i)$. Writing $D_k := \sum_{i \in B_k} \delta(\hat{u}_i) \ge 0$ and $D_{-k} := \sum_{i \notin B_k} \delta(\hat{u}_i) = D - D_k$, the $k$-th diagonal Gram entry satisfies
+\[
+  \lambda = (\hat{U}^T \hat{U})_{k,k}
+  = \sum_{i \in B_k} \hat{u}_{i,k}^2 + \sum_{i \notin B_k} \hat{u}_{i,k}^2
+  \le \big(|B_k| - D_k\big) + \tfrac{1}{2}(D - D_k)
+  = |B_k| + \tfrac{1}{2} D - \tfrac{3}{2} D_k
+  \le |B_k| + \tfrac{1}{2} D.
+\]
+Substituting $\lambda = q + \Delta$ and $D = r - 3\Delta$ gives
+\[
+  |B_k| \ge (q + \Delta) - \tfrac{1}{2}(r - 3\Delta) = q + \frac{5\Delta - r}{2}.
+\]
+Checking all three residue classes:
+\begin{itemize}
+  \item If $r = 0$ and $\Delta \ge 0$, then $|B_k| \ge q + \frac{5}{2}\Delta \ge q$.
+  \item If $r = 1$ and $\Delta > 0$, then $\frac{5\Delta - 1}{2} > -\frac{1}{2} > -1$.
+  \item If $r = 2$ and $\Delta > 0$, then $\frac{5\Delta - 2}{2} = \frac{5}{2}\Delta - 1 > -1$.
+\end{itemize}
+Because $|B_k|$ is an integer, $|B_k| > q - 1$ forces $|B_k| \ge q$ in every case. Finally, every row $i \in B_k$ satisfies $|\hat{u}_{i,k}| > \frac{1}{2} > 0$, so if $p_k = 0$ (no pure rows aligned with column $k$), every row in $B_k$ is a mixed row with nonzero $k$-th entry, yielding at least $|B_k| \ge q$ such rows.
+\end{proof}
+
+\section{Exact Closed-Form No-Duplicate-Mixed-Row Theorem}
+
+\begin{theoremC}
+\label{thm:no_dup}
+Let $m \ge 2$ and $n \ge m$, and let $U \in V_m(\mathbb{R}^n)$ have $M := \max_{1 \le i \le n} \|u_i\|_1 > 0$. Suppose $U$ contains two mixed rows that are equal up to sign (i.e., $u_{i_1} = \pm u_{i_2}$ for distinct $i_1, i_2$ with $|\operatorname{supp}(u_{i_1})| \ge 2$). Then there exists an explicit one-parameter curve $U(\epsilon) \in V_m(\mathbb{R}^n)$ ($\epsilon > 0$ small) such that:
+\begin{enumerate}
+  \item $\max_{1 \le i \le n} \|u_i(\epsilon)\|_1 \le M$, and
+  \item at least one row $i^* \notin \{i_1, i_2\}$ satisfies $\|u_{i^*}(\epsilon)\|_1 < M$ strictly.
+\end{enumerate}
+\end{theoremC}
+
+\begin{proof}
+By the $B_n \times B_m$ action (permuting rows and columns and flipping signs, which preserves $V_m(\mathbb{R}^n)$ and all row $\ell_1$-norms), assume without loss of generality that
+\[
+  u_1 = u_2, \qquad u_{1,1} > 0, \qquad u_{1,2} > 0.
+\]
+Set $\mu := \min(u_{1,1}, u_{1,2}) > 0$. Let $v := e_1 - e_2 \in \mathbb{R}^m$ (so $\|v\|_2^2 = 2$) and define the rank-$1$ orthogonal projection $P := \frac{1}{2} v v^T \in \mathcal{S}^m$ ($P^2 = P = P^T$). Define $\Delta \in \mathbb{R}^{n \times m}$ by setting row $1$ to $+v^T$, row $2$ to $-v^T$, and rows $3, \dots, n$ to $0$. Then
+\[
+  U^T \Delta = u_1 v^T - u_2 v^T = (u_1 - u_2) v^T = 0,
+  \qquad
+  \Delta^T \Delta = (+v)(+v^T) + (-v)(-v^T) = 2 v v^T = 4 P.
+\]
+Hence, for every $\epsilon \in \mathbb{R}$,
+\[
+  (U + \epsilon \Delta)^T (U + \epsilon \Delta) = U^T U + \epsilon (U^T \Delta + \Delta^T U) + \epsilon^2 \Delta^T \Delta = I_m + 4\epsilon^2 P.
+\]
+Because $P$ is an orthogonal projection, $I_m + 4\epsilon^2 P$ has symmetric positive definite inverse square root
+\[
+  A(\epsilon) := (I_m + 4\epsilon^2 P)^{-1/2} = (I_m - P) + (1 + 4\epsilon^2)^{-1/2} P = I_m - 2\alpha(\epsilon) P = I_m - \alpha(\epsilon) v v^T,
+\]
+where
+\[
+  \alpha(\epsilon) := \frac{1 - (1 + 4\epsilon^2)^{-1/2}}{2} \in \left(0, \tfrac{1}{2}\right) \qquad (\forall\, \epsilon > 0).
+\]
+Explicitly, $A(\epsilon)$ acts as the $2 \times 2$ doubly stochastic matrix $\begin{pmatrix} 1 - \alpha & \alpha \\ \alpha & 1 - \alpha \end{pmatrix}$ on coordinates $(1, 2)$ and as the identity on coordinates $3, \dots, m$. Define
+\[
+  U(\epsilon) := (U + \epsilon \Delta) A(\epsilon) \qquad \text{for } \epsilon \in (0, \mu).
+\]
+
+\textbf{Step 1 (Exact Stiefel feasibility).}
+By construction, $U(\epsilon)^T U(\epsilon) = A(\epsilon) (I_m + 4\epsilon^2 P) A(\epsilon) = I_m$, so $U(\epsilon) \in V_m(\mathbb{R}^n)$ identically.
+
+\textbf{Step 2 (Rows $i \in \{3, \dots, n\}$).}
+For each $i \ge 3$, row $i$ of $\Delta$ vanishes, so coordinates $j \ge 3$ are unchanged ($u_{i,j}(\epsilon) = u_{i,j}$), while
+\[
+  u_{i,1}(\epsilon) = (1 - \alpha) u_{i,1} + \alpha u_{i,2},
+  \qquad
+  u_{i,2}(\epsilon) = \alpha u_{i,1} + (1 - \alpha) u_{i,2}.
+\]
+Since $1 - \alpha > 0$ and $\alpha > 0$, the triangle inequality gives
+\[
+  |u_{i,1}(\epsilon)| + |u_{i,2}(\epsilon)|
+  \le (1 - \alpha)|u_{i,1}| + \alpha |u_{i,2}| + \alpha |u_{i,1}| + (1 - \alpha)|u_{i,2}|
+  = |u_{i,1}| + |u_{i,2}|,
+\]
+so $\|u_i(\epsilon)\|_1 \le \|u_i\|_1 \le M$, with \emph{strict inequality} $\|u_i(\epsilon)\|_1 < \|u_i\|_1 \le M$ whenever $u_{i,1} u_{i,2} < 0$.
+
+\textbf{Step 3 (Rows $1$ and $2$).}
+For row $1$, coordinates $j \ge 3$ are unchanged, while coordinates $(1, 2)$ of $U + \epsilon \Delta$ are $(u_{1,1} + \epsilon,\, u_{1,2} - \epsilon)$. Applying $A(\epsilon)$ yields
+\[
+  u_{1,1}(\epsilon) = (1 - \alpha) u_{1,1} + \alpha u_{1,2} + (1 - 2\alpha)\epsilon,
+  \qquad
+  u_{1,2}(\epsilon) = \alpha u_{1,1} + (1 - \alpha) u_{1,2} - (1 - 2\alpha)\epsilon.
+\]
+Both convex combinations $(1 - \alpha) u_{1,1} + \alpha u_{1,2}$ and $\alpha u_{1,1} + (1 - \alpha) u_{1,2}$ are at least $\mu = \min(u_{1,1}, u_{1,2})$, while
+\[
+  0 < (1 - 2\alpha)\epsilon = \frac{\epsilon}{\sqrt{1 + 4\epsilon^2}} < \epsilon < \mu.
+\]
+Hence both $u_{1,1}(\epsilon) > 0$ and $u_{1,2}(\epsilon) > 0$ strictly, so their absolute values sum without cancellation:
+\[
+  |u_{1,1}(\epsilon)| + |u_{1,2}(\epsilon)| = u_{1,1}(\epsilon) + u_{1,2}(\epsilon) = u_{1,1} + u_{1,2} = |u_{1,1}| + |u_{1,2}|.
+\]
+Thus $\|u_1(\epsilon)\|_1 = \|u_1\|_1 \le M$. Replacing $\epsilon$ by $-\epsilon$ gives the exact same positivity and identity $\|u_2(\epsilon)\|_1 = \|u_2\|_1 \le M$ for row $2$.
+
+\textbf{Step 4 (Existence of a strictly inactive row).}
+Orthogonality of columns $1$ and $2$ of $U$ states
+\[
+  0 = (U^T U)_{1,2} = u_{1,1} u_{1,2} + u_{2,1} u_{2,2} + \sum_{i=3}^n u_{i,1} u_{i,2} = 2 u_{1,1} u_{1,2} + \sum_{i=3}^n u_{i,1} u_{i,2}.
+\]
+Since $2 u_{1,1} u_{1,2} > 0$, we have $\sum_{i=3}^n u_{i,1} u_{i,2} = -2 u_{1,1} u_{1,2} < 0$. (In particular, $n \ge 3$.) Consequently, there exists at least one index $i^* \in \{3, \dots, n\}$ such that $u_{i^*,1} u_{i^*,2} < 0$. By Step 2, $\|u_{i^*}(\epsilon)\|_1 < M$ strictly for every $\epsilon \in (0, \mu)$.
+\end{proof}
+
+\begin{corollary}[No Duplicate Mixed Rows at $m = 3$]
+\label{cor:no_dup_m3}
+For every $n \ge 3$, no global maximizer $\hat{U}$ of $(3, n)$ can contain two mixed rows that are equal up to overall sign.
+\end{corollary}
+
+\begin{proof}
+Suppose a global maximizer $\hat{U}$ (equivalently $U = M^* \hat{U} \in V_3(\mathbb{R}^n)$) contains two mixed rows equal up to sign. Theorem C yields $U(\epsilon) \in V_3(\mathbb{R}^n)$ with $\max_i \|u_i(\epsilon)\|_1 \le M^*$ and $\|u_{i^*}(\epsilon)\|_1 < M^*$. By global optimality of $M^*$, $\max_i \|u_i(\epsilon)\|_1 = M^*$, so $U(\epsilon)$ is a global minimizer of $(3, n)$ with a strictly inactive row $i^* \in \mathcal{J}(U(\epsilon))$, contradicting Universal Theorem B.
+\end{proof}
+
+\section{Moment-Fiber Multiplicity Caps}
+
+We first isolate the one-dimensional quadratic moment-fiber argument used in both parts of Lemma~\ref{lem:fiber_caps}.
+
+\begin{lemma}[1D Quadratic Moment-Fiber Reduction]
+\label{lem:1d_fiber}
+Let $m' \ge 3$ and $t^* \in (0, 1)^{m'}$. Define $T_1 := \sum_{i=1}^{m'} t^*_i$, $T_2 := \sum_{i=1}^{m'} (t^*_i)^2$, and the compact nonempty fiber
+\[
+  \mathcal{F}_{1\mathrm{D}} := \left\{ t \in [0, 1]^{m'} : \sum_{i=1}^{m'} t_i = T_1,\; \sum_{i=1}^{m'} t_i^2 = T_2 \right\}.
+\]
+Then $\mathcal{F}_{1\mathrm{D}}$ contains a point $\tilde{t}$ satisfying at least one of the following:
+\begin{enumerate}
+  \item $\tilde{t} \in \partial [0, 1]^{m'}$ (at least one coordinate equals $0$ or $1$); or
+  \item $\tilde{t} \in (0, 1)^{m'}$ and at least $m' - 1 \ge 2$ coordinates of $\tilde{t}$ are equal.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\mathcal{F}_{1\mathrm{D}}$ is nonempty ($t^* \in \mathcal{F}_{1\mathrm{D}}$) and compact, the continuous function $h(t) := t_1$ attains its minimum over $\mathcal{F}_{1\mathrm{D}}$ at some point $\tilde{t} \in \mathcal{F}_{1\mathrm{D}}$. If $\tilde{t} \in \partial [0, 1]^{m'}$, then (1) holds. Otherwise $\tilde{t} \in (0, 1)^{m'}$ is a local minimizer of $h$ subject to the two equality constraints $g_1(t) = \sum t_i - T_1 = 0$ and $g_2(t) = \sum t_i^2 - T_2 = 0$ on the open set $(0, 1)^{m'}$, whose gradients are $\nabla g_1(\tilde{t}) = \mathbf{1}$ and $\nabla g_2(\tilde{t}) = 2\tilde{t}$.
+\begin{itemize}
+  \item If $\mathbf{1}$ and $2\tilde{t}$ are linearly dependent, then $\tilde{t}_1 = \tilde{t}_2 = \dots = \tilde{t}_{m'}$, so all $m' \ge 3$ coordinates are equal and (2) holds.
+  \item If $\mathbf{1}$ and $2\tilde{t}$ are linearly independent (LICQ holds), the Lagrange Multiplier Theorem gives $\alpha, \beta \in \mathbb{R}$ such that
+  \[
+    1 = \alpha + 2\beta \tilde{t}_1, \qquad 0 = \alpha + 2\beta \tilde{t}_i \quad (i = 2, \dots, m').
+  \]
+  Because $m' \ge 3$, setting $\beta = 0$ would force $\alpha = 0$ (from $i = 2$) and $1 = 0$ (from $i = 1$), a contradiction. Thus $\beta \neq 0$, forcing $\tilde{t}_2 = \tilde{t}_3 = \dots = \tilde{t}_{m'} = -\frac{\alpha}{2\beta}$, so $m' - 1 \ge 2$ coordinates are equal and (2) holds. \qedhere
+\end{itemize}
+\end{proof}
+
+Now let $\Omega^* \subset \mathbb{R}^{n \times 3}$ be the nonempty set of all global maximizers of $(3, n)$. For $\hat{U} \in \Omega^*$, let $n_{\mathrm{3nz}}(\hat{U})$ and $n_{\mathrm{2nz}}(\hat{U})$ denote the numbers of $3$-nonzero and $2$-nonzero rows of $\hat{U}$, respectively. Because $(n_{\mathrm{3nz}}, n_{\mathrm{2nz}})$ takes values in the finite set $\{0, 1, \dots, n\}^2$, there exists a \emph{support-minimal global maximizer} $\hat{U}^* \in \Omega^*$ that minimizes $(n_{\mathrm{3nz}}(\hat{U}), n_{\mathrm{2nz}}(\hat{U}))$ lexicographically over $\Omega^*$.
+
+\begin{lemma}[Moment-Fiber Multiplicity Caps]
+\label{lem:fiber_caps}
+Let $\hat{U}^* \in \Omega^*$ be any lexicographically support-minimal global maximizer of $(3, n)$ ($n \ge 3$). Modulo overall row sign:
+\begin{enumerate}
+  \item Every $2$-nonzero sign type occurs in $\hat{U}^*$ with multiplicity at most $2$.
+  \item Every $3$-nonzero sign type occurs in $\hat{U}^*$ with multiplicity at most $3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{Part 1 ($2$-nonzero types: multiplicity $\le 2$).}
+Suppose for contradiction that some $2$-nonzero sign type occurs $k \ge 3$ times in $\hat{U}^*$. Acting by $B_n \times B_3$, assume these are rows $1, \dots, k$ with sign pattern $(+, +, 0)$, written as $(a_i, 1 - a_i, 0)$ with $a_i \in (0, 1)$. Their total contribution to the Gram matrix $\hat{U}^T \hat{U}$ is
+\[
+  \Delta H_{00} = \sum_{i=1}^k a_i^2,
+  \qquad
+  \Delta H_{11} = k - 2\sum_{i=1}^k a_i + \sum_{i=1}^k a_i^2,
+  \qquad
+  \Delta H_{01} = \sum_{i=1}^k a_i - \sum_{i=1}^k a_i^2,
+\]
+and $0$ in all entries involving column $2$, depending exclusively on $(T_1, T_2) := (\sum_{i=1}^k a_i, \sum_{i=1}^k a_i^2)$. For any $t \in \mathcal{F}_{1\mathrm{D}} \subset [0, 1]^k$, replacing rows $1, \dots, k$ with $(t_i, 1 - t_i, 0)$ preserves all row $\ell_1$-norms ($t_i + (1 - t_i) = 1$) and the entire Gram matrix $\lambda^* I_3$, yielding a global maximizer $\hat{U}(t) \in \Omega^*$.
+
+Applying Lemma~\ref{lem:1d_fiber} with $m' = k \ge 3$ produces $\tilde{t} \in \mathcal{F}_{1\mathrm{D}}$:
+\begin{itemize}
+  \item If $\tilde{t} \in \partial [0, 1]^k$, at least one row among $1, \dots, k$ becomes pure while no row increases its support size, giving $n_{\mathrm{3nz}}(\hat{U}(\tilde{t})) = n_{\mathrm{3nz}}(\hat{U}^*)$ and $n_{\mathrm{2nz}}(\hat{U}(\tilde{t})) < n_{\mathrm{2nz}}(\hat{U}^*)$, contradicting the lexicographic minimality of $\hat{U}^*$.
+  \item If $\tilde{t} \in (0, 1)^k$ with at least two equal coordinates, then $\hat{U}(\tilde{t}) \in \Omega^*$ has two identical $2$-nonzero rows, contradicting Corollary~\ref{cor:no_dup_m3}.
+\end{itemize}
+Hence every $2$-nonzero sign type has multiplicity at most $2$ in $\hat{U}^*$.
+
+\medskip
+\textbf{Part 2 ($3$-nonzero types: multiplicity $\le 3$).}
+Suppose for contradiction that some $3$-nonzero sign type occurs $k \ge 4$ times in $\hat{U}^*$. Acting by $B_n \times B_3$, assume these are rows $1, \dots, k$ with sign pattern $(+, +, +)$, written as $(x_i, y_i, 1 - x_i - y_i)$ with $(x_i, y_i)$ in the interior $\Delta_2^\circ$ of the compact $2$-simplex
+\[
+  \Delta_2 := \left\{ (x, y) \in \mathbb{R}^2 : x \ge 0,\; y \ge 0,\; x + y \le 1 \right\}.
+\]
+Expanding $(1 - x_i - y_i)^2$, $x_i(1 - x_i - y_i)$, and $y_i(1 - x_i - y_i)$, all six Gram entries of rows $1, \dots, k$ are affine functions of the $5$-dimensional moment sum
+\[
+  M := \sum_{i=1}^k \Phi(x_i, y_i) \in \mathbb{R}^5,
+  \qquad
+  \Phi(x, y) := (x,\, y,\, x^2,\, y^2,\, xy).
+\]
+Define the compact nonempty fiber
+\[
+  \mathcal{F}_3 := \left\{ p = \big((x_1, y_1), \dots, (x_k, y_k)\big) \in (\Delta_2)^k : G(p) := \sum_{i=1}^k \Phi(x_i, y_i) - M = 0 \right\}.
+\]
+Every $p \in \mathcal{F}_3$ yields a global maximizer $\hat{U}(p) \in \Omega^*$ (each row lies in $\Delta_2$, hence has nonnegative entries summing to $1$, and $\hat{U}(p)^T \hat{U}(p) = \lambda^* I_3$).
+
+Minimize the continuous function $f(p) := x_1$ over $\mathcal{F}_3$, attaining its minimum at $p^* = ((x^*_1, y^*_1), \dots, (x^*_k, y^*_k)) \in \mathcal{F}_3$.
+\begin{itemize}
+  \item \textbf{Boundary case:} If some $(x^*_i, y^*_i) \in \partial \Delta_2$, then at least one coordinate of row $i$ vanishes, while no row gains nonzeros. Hence $n_{\mathrm{3nz}}(\hat{U}(p^*)) \le n_{\mathrm{3nz}}(\hat{U}^*) - 1$, contradicting the lexicographic minimality of $\hat{U}^*$.
+  \item \textbf{Interior case:} Suppose $(x^*_i, y^*_i) \in \Delta_2^\circ$ for all $i = 1, \dots, k$. Consider the smooth map $F := (f, G) : (\Delta_2^\circ)^k \to \mathbb{R}^6$. If the $6 \times 2k$ Jacobian $DF(p^*)$ had full row rank $6$, the Submersion Theorem would imply that $F((\Delta_2^\circ)^k)$ contains an open neighborhood of $(f(p^*), 0)$ in $\mathbb{R}^6$, yielding a point $p \in \mathcal{F}_3$ with $f(p) < f(p^*)$, impossible. Therefore $\operatorname{rank}(DF(p^*)) < 6$, so there exists a nonzero vector $(\lambda_0, \gamma) \in \mathbb{R} \times \mathbb{R}^5 \setminus \{(0, 0)\}$ with $(\lambda_0, \gamma)\, DF(p^*) = 0$.
+
+  Writing $\gamma = (c_1, c_2, a, b, c)$ and $Q(x, y) := c_1 x + c_2 y + a x^2 + b y^2 + c x y$, the stationarity condition $(\lambda_0, \gamma)\, DF(p^*) = 0$ reads
+  \[
+    \nabla Q(x^*_1, y^*_1) = (-\lambda_0, 0),
+    \qquad
+    \nabla Q(x^*_i, y^*_i) = (0, 0) \quad (i = 2, \dots, k).
+  \]
+  Notice that $\gamma \neq 0$ (otherwise $Q \equiv 0$, forcing $\lambda_0 = 0$ from $i = 1$). Moreover, the Hessian $H_Q := \nabla^2 Q = \begin{pmatrix} 2a & c \\ c & 2b \end{pmatrix}$ cannot vanish: if $H_Q = 0$, then $\nabla Q \equiv (c_1, c_2)$, so the $i = 2$ equation (available since $k \ge 4$) forces $c_1 = c_2 = 0$, contradicting $\gamma \neq 0$. Thus $\operatorname{rank}(H_Q) \in \{1, 2\}$.
+
+  \begin{itemize}
+    \item \textbf{Subcase 2a ($\operatorname{rank}(H_Q) = 2$):} The linear system $\nabla Q(x, y) = H_Q \binom{x}{y} + \binom{c_1}{c_2} = 0$ has a unique solution in $\mathbb{R}^2$. Hence $(x^*_2, y^*_2) = (x^*_3, y^*_3) = \dots = (x^*_k, y^*_k) \in \Delta_2^\circ$. Since $k \ge 4$, $\hat{U}(p^*) \in \Omega^*$ contains at least $3 \ge 2$ identical $3$-nonzero rows, contradicting Corollary~\ref{cor:no_dup_m3}.
+
+    \item \textbf{Subcase 2b ($\operatorname{rank}(H_Q) = 1$):} Since $(x^*_2, y^*_2) \in \Delta_2^\circ$ satisfies $\nabla Q(x^*_2, y^*_2) = 0$, the zero set of $\nabla Q$ is the affine line $L := (x^*_2, y^*_2) + \ker(H_Q)$, and all $k - 1$ points $(x^*_2, y^*_2), \dots, (x^*_k, y^*_k)$ lie in $L \cap \Delta_2^\circ$. Because $L$ passes through an interior point of the compact convex triangle $\Delta_2$, $L \cap \Delta_2$ is a nondegenerate closed line segment with distinct endpoints $q_0, q_1 \in \partial \Delta_2$. Parameterizing this segment by the injective affine map
+    \[
+      q(t) := (1 - t) q_0 + t q_1 \qquad (t \in [0, 1]),
+    \]
+    we have $q(t) \in \Delta_2^\circ$ for all $t \in (0, 1)$ and $(x^*_i, y^*_i) = q(t^*_i)$ with $t^*_i \in (0, 1)$ for $i = 2, \dots, k$.
+
+    Since $q(t)$ is affine in $t$, each of the five components of $\Phi(q(t))$ is a polynomial of degree at most $2$ in $t$. Holding row $1$ fixed at $(x^*_1, y^*_1)$ and restricting rows $2, \dots, k$ to $q(t_i)$ ($t_i \in [0, 1]$), the sum $\sum_{i=2}^k \Phi(q(t_i))$ depends only on the two scalar moments $T_1 := \sum_{i=2}^k t^*_i$ and $T_2 := \sum_{i=2}^k (t^*_i)^2$. Thus every $t \in \mathcal{F}_{1\mathrm{D}} \subset [0, 1]^{k - 1}$ defines a global maximizer $\hat{U}_{\mathrm{line}}(t) \in \Omega^*$.
+
+    Applying Lemma~\ref{lem:1d_fiber} with $m' = k - 1 \ge 3$ yields $\tilde{t} \in \mathcal{F}_{1\mathrm{D}}$:
+    \begin{itemize}
+      \item If $\tilde{t} \in \partial [0, 1]^{k - 1}$, then some $q(\tilde{t}_i) \in \{q_0, q_1\} \subset \partial \Delta_2$, strictly decreasing $n_{\mathrm{3nz}}$ and contradicting the lexicographic minimality of $\hat{U}^*$.
+      \item If $\tilde{t} \in (0, 1)^{k - 1}$ with two equal coordinates $\tilde{t}_i = \tilde{t}_j$ ($i \neq j$), then $q(\tilde{t}_i) = q(\tilde{t}_j) \in \Delta_2^\circ$, so $\hat{U}_{\mathrm{line}}(\tilde{t}) \in \Omega^*$ contains two identical $3$-nonzero rows, contradicting Corollary~\ref{cor:no_dup_m3}.
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+In every case we reach a contradiction, so every $3$-nonzero sign type has multiplicity at most $3$ in $\hat{U}^*$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:peeling_63} (Finite Peeling Threshold $n \ge 63$)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:peeling_63}]
+Let $n = 3q + r \ge 63$, so $q \ge 21$ and $r \in \{0, 1, 2\}$. If $r = 0$, the Trace Identity directly gives $\lambda^*(3, 3q) = q = (q - 1) + 1 = \lambda^*(3, 3q - 3) + 1$. Assume now $r \in \{1, 2\}$ (or treat all $r \in \{0, 1, 2\}$ uniformly). Since $q \ge 21 \ge 3$, the explicit crystallized witnesses in Section 1 guarantee $\lambda^*(3, 3q + r) = q + \Delta$ with $\Delta \ge c_r > 0$ for $r \in \{1, 2\}$ (and $\Delta = 0$ for $r = 0$).
+
+Let $\hat{U}^* \in \Omega^*$ be a lexicographically support-minimal global maximizer of $(3, n)$, and let $p_0, p_1, p_2$ be its pure-row counts. Suppose for contradiction that $\min(p_0, p_1, p_2) = 0$. Acting by column permutation in $B_3$, assume without loss of generality that $p_2 = 0$.
+
+By Lemma~\ref{lem:dom_bin} (Universal Dominant-Bin Partition), $\hat{U}^*$ contains at least $|B_2| \ge q$ mixed rows having nonzero entry in column $2$. On the other hand, modulo overall row sign, there are exactly $8$ mixed sign types in $\{-1, 0, +1\}^3$ with nonzero entry in column $2$:
+\begin{itemize}
+  \item \textbf{$4$ two-nonzero types:} $(+1, 0, +1)$, $(+1, 0, -1)$, $(0, +1, +1)$, $(0, +1, -1)$;
+  \item \textbf{$4$ three-nonzero types:} $(+1, +1, +1)$, $(+1, +1, -1)$, $(+1, -1, +1)$, $(+1, -1, -1)$.
+\end{itemize}
+By Lemma~\ref{lem:fiber_caps}, each of the $4$ two-nonzero types occurs at most $2$ times in $\hat{U}^*$, and each of the $4$ three-nonzero types occurs at most $3$ times in $\hat{U}^*$. Counting all mixed rows touching column $2$ yields
+\[
+  q \le |B_2| \le 4 \cdot 2 + 4 \cdot 3 = 20,
+\]
+contradicting $q \ge 21$.
+
+Therefore $\min(p_0, p_1, p_2) \ge 1$. Applying Lemma~\ref{lem:peeling} (Exact Pure-Row Peeling) yields
+\[
+  \lambda^*(3, n) = \lambda^*(3, n - 3) + 1 \qquad (\forall\, n \ge 63).
+\]
+Induction on $q$ immediately gives $\lambda^*(3, 3q + r) = (q - 20) + \lambda^*(3, 60 + r)$ for all $q \ge 20$ and $r \in \{0, 1, 2\}$.
+\end{proof}
+
+\end{document}

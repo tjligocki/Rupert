@@ -1,0 +1,177 @@
+{
+  "m": 1,
+  "n": 11,
+  "status": "EXACT_ALGEBRAIC_UNVERIFIED",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": [],
+    "global_bounds_used": true,
+    "all_active_assumed": false,
+    "max_inactive_used": 0,
+    "min_col_nnz_used": 11,
+    "m3_kernel_lock_filter_used": false
+  },
+  "backend": {
+    "name": "msolve",
+    "version": "univariate_exact_gcd",
+    "univariate_shortcut": true,
+    "wall_seconds": 0.0183
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-1",
+      "0",
+      "11"
+    ],
+    "expr_sympy": "11*M**2 - 1",
+    "expr_mathematica": "11*M^2 - 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 1,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-11",
+      "1"
+    ],
+    "expr_sympy": "k - 11",
+    "expr_mathematica": "k - 11"
+  },
+  "root_isolation": {
+    "M_interval": [
+      "0.301511344577763622646811967",
+      "0.301511344577763622646812167"
+    ],
+    "lambda_interval": [
+      "10.9999999999999999999999999",
+      "11.0000000000000000000000001"
+    ],
+    "M_decimal_str": "0.30151134457776362264681206697006243",
+    "lambda_decimal_str": "11.0"
+  },
+  "active_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "inactive_rows": [],
+  "zero_entries": [],
+  "sign_matrix": [
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "geometry": {
+    "dim_stiefel": 10,
+    "num_active_rows": 11,
+    "num_zeros": 0,
+    "stiefel_identically_zero_pairs": [],
+    "escalation_trace": [
+      "PRIMAL_VERTEX(vars=1,eqs=1,dim=0)"
+    ],
+    "solver_backend": "msolve",
+    "isolation_bits": 128
+  },
+  "ideal": {
+    "type": "PRIMAL_VERTEX",
+    "variables": [
+      "M"
+    ],
+    "target_variable": "M",
+    "linear_substitutions": {
+      "x_0_0": "M",
+      "x_1_0": "M",
+      "x_2_0": "M",
+      "x_3_0": "M",
+      "x_4_0": "M",
+      "x_5_0": "M",
+      "x_6_0": "M",
+      "x_7_0": "M",
+      "x_8_0": "M",
+      "x_9_0": "M",
+      "x_10_0": "M"
+    },
+    "matrix_symbolic": [
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ]
+    ],
+    "polynomials": [
+      "11*M**2 - 1"
+    ],
+    "initial_values": {
+      "M": 0.30151134457776363
+    }
+  }
+}

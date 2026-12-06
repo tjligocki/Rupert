@@ -1,0 +1,245 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[english, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{english}
+
+\babelfont{rm}{Noto Sans}
+
+% --- MATHEMATICAL & FORMATTING PACKAGES ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks, pdftitle={Milestone 2A: KKT Framework, Rank 1, and Rank 3 Bounds for m=3}]{hyperref}
+
+% --- COLORS & TYPOGRAPHY ---
+\definecolor{accent}{RGB}{24, 62, 108}
+\definecolor{rulegray}{RGB}{190, 200, 212}
+
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.3em, topsep=0.3em}
+\setlist[itemize]{leftmargin=1.6em, itemsep=0.3em, topsep=0.3em}
+
+% --- THEOREM ENVIRONMENTS ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{\textcolor{accent}{\textbf{Milestone 2A: KKT Framework, Rank-1 Elimination, and Rank-3 Core Bounds for $m = 3$}}}
+\author{Generalized Prince Rupert Problem --- Analytic Crystallization Program}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is the first of two parts comprising Milestone 2 of the all-$n$ crystallization program for the Generalized Prince Rupert Problem at $m = 3$. Building on Milestone 1 (which established unconditional pure-row peeling for $n \ge 63$ via purely primal moment-fiber arguments), we introduce the first-order Theorem 1 KKT system $\Gamma \hat{u}_i = \tilde{\mu}_i s_i$ ($\Gamma \in \mathcal{S}^3$, $\operatorname{tr}(\Gamma) = 1$) and establish two preparatory lemmas together with sharp bounds for the extreme rank strata $\operatorname{rank}(\Gamma) \in \{1, 3\}$. Specifically, we prove that: (i) every all-active rank-$1$ KKT point satisfies $\lambda \le q$, eliminating $\operatorname{rank}(\Gamma) = 1$ unconditionally for all $n \not\equiv 0 \pmod{3}$; and (ii) every irreducible ($p_2 = 0$) global maximizer with $\operatorname{rank}(\Gamma) = 3$ satisfies $q \le 7$ generically on column $2$, and $q \le 4$ whenever any $2$-nonzero type touching column $2$ is pair-degenerate. Part 2B completes the remaining $\operatorname{rank}(\Gamma) = 2$ stratum ($q \le 6$) and synthesizes the sharp peeling cutoff $n \ge 24$ ($q \ge 8$).
+\end{abstract}
+
+\vspace{0.2em}
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+\vspace{0.2em}
+
+\section{Standing KKT Framework}
+
+Let $n = 3q + r$ with $q = \lfloor n/3 \rfloor \ge 1$ and $r \in \{0, 1, 2\}$, and recall the normalized maximization formulation at $m = 3$:
+\[
+  \lambda^*(3, n) = \max\left\{ \lambda > 0 : \exists\, \hat{U} \in \mathbb{R}^{n \times 3},\; \hat{U}^T \hat{U} = \lambda I_3,\; \|\hat{u}_i\|_1 \le 1 \;\; (1 \le i \le n) \right\},
+\]
+with Gram matrix $H := \hat{U}^T \hat{U} = \lambda I_3$. For $r = 0$, the Trace Identity $3\lambda = \sum_{i=1}^{3q} \|\hat{u}_i\|_2^2 \le 3q$ gives $\lambda^*(3, 3q) = q$ for all $q \ge 1$. For $r \in \{1, 2\}$, the crystallized witnesses (for $r = 2, q \ge 1$ and $r = 1, q \ge 3$) together with the certified global optima at $(3, 4)$ and $(3, 7)$ guarantee
+\[
+  q < \lambda^*(3, 3q + r) \le q + \frac{r}{3} < q + 1 \qquad (\forall\, q \ge 1,\; r \in \{1, 2\}).
+\]
+
+Let $\Omega^* \subset \mathbb{R}^{n \times 3}$ denote the nonempty set of global maximizers of $(3, n)$. For any $\hat{U} \in \Omega^*$, let $p_k(\hat{U}) := |\{i : \hat{u}_i = \pm e_k\}|$ be the pure-row count on column $k \in \{0, 1, 2\}$, let $M_k(\hat{U}) := \{i \in \{1, \dots, n\} : \hat{u}_{i,k} \neq 0\}$ be the set of rows touching column $k$, and let $n_{\mathrm{3nz}}(\hat{U})$, $n_{\mathrm{2nz}}(\hat{U})$ be the numbers of $3$-nonzero and $2$-nonzero rows of $\hat{U}$. We carry forward the following established results from Universal Theorem B and Milestone 1:
+\begin{enumerate}
+  \item \textbf{Universal Theorem B:} Every $\hat{U} \in \Omega^*$ is strictly all-active ($\|\hat{u}_i\|_1 = 1$ for all $i$).
+  \item \textbf{Exact Pure-Row Peeling (Milestone 1, Lemma 1):} If any $\hat{U} \in \Omega^*$ has $\min(p_0, p_1, p_2) \ge 1$, then $\lambda^*(3, n) = \lambda^*(3, n - 3) + 1$.
+  \item \textbf{No Duplicate Mixed Rows (Milestone 1, Corollary 1):} No $\hat{U} \in \Omega^*$ contains two mixed rows equal up to overall sign.
+  \item \textbf{Moment-Fiber Multiplicity Caps (Milestone 1, Lemma 4):} On any lexicographically $(n_{\mathrm{3nz}}, n_{\mathrm{2nz}})$-minimal $\hat{U}^* \in \Omega^*$, every $2$-nonzero sign type occurs with multiplicity $\le 2$ and every $3$-nonzero sign type with multiplicity $\le 3$.
+  \item \textbf{Theorem 1 (First-Order KKT):} Rescaling $M^* \Gamma u_i^* = \mu_i s_i$ by $\lambda^* = 1/(M^*)^2$ gives a symmetric matrix $\Gamma \in \mathcal{S}^3$ with $\operatorname{tr}(\Gamma) = 1$, scalars $\tilde{\mu}_i := \lambda^* \mu_i \ge 0$ ($\sum_{i=1}^n \tilde{\mu}_i = \lambda^*$), and subgradients $s_i \in \partial \|\hat{u}_i^*\|_1$ ($s_{i,j} = \operatorname{sgn}(\hat{u}_{i,j}^*)$ when $\hat{u}_{i,j}^* \neq 0$, $|s_{i,j}| \le 1$ when $\hat{u}_{i,j}^* = 0$) satisfying
+  \begin{equation}
+    \label{eq:kkt}
+    \Gamma \hat{u}_i^* = \tilde{\mu}_i s_i,
+    \qquad
+    (\hat{u}_i^*)^T \Gamma \hat{u}_i^* = \tilde{\mu}_i \ge 0
+    \qquad (1 \le i \le n).
+  \end{equation}
+  Since $\operatorname{tr}(\Gamma) = 1 \neq 0$, we have $\operatorname{rank}(\Gamma) \in \{1, 2, 3\}$.
+\end{enumerate}
+
+\section{Preparatory Structural Lemmas}
+
+\begin{lemma}[Strict Column-Support Bound for Irreducible Cores]
+\label{lem:strict_M2}
+Let $n = 3q + r$ ($r \in \{1, 2\}$) and let $\hat{U}^* \in \Omega^*$ satisfy $p_2(\hat{U}^*) = 0$. Then $\lambda^* < |M_2(\hat{U}^*)|$ strictly, and hence $q \le |M_2(\hat{U}^*)| - 1$.
+\end{lemma}
+
+\begin{proof}
+Since $p_2(\hat{U}^*) = 0$ and every row of $\hat{U}^*$ is active (Universal Theorem B), every row $i \in M_2(\hat{U}^*)$ has $|\operatorname{supp}(\hat{u}_i^*)| \ge 2$, forcing $|\hat{u}_{i,2}^*| < \|\hat{u}_i^*\|_1 = 1$ and hence $(\hat{u}_{i,2}^*)^2 < 1$ strictly. Because $\lambda^* > q \ge 1$, the set $M_2(\hat{U}^*)$ is nonempty, and summing over $M_2(\hat{U}^*)$ yields
+\[
+  q < \lambda^* = H_{22} = \sum_{i \in M_2(\hat{U}^*)} (\hat{u}_{i,2}^*)^2 < |M_2(\hat{U}^*)|.
+\]
+Since $q$ and $|M_2(\hat{U}^*)|$ are integers, $|M_2(\hat{U}^*)| \ge q + 1$, i.e., $q \le |M_2(\hat{U}^*)| - 1$.
+\end{proof}
+
+\begin{lemma}[Pair-Degeneracy Characterization for $2$-Nonzero Rows]
+\label{lem:pair_deg}
+Fix a column pair $\{p, q\} \subset \{0, 1, 2\}$ ($p < q$) and a relative sign $\sigma \in \{+1, -1\}$, corresponding to the $2$-nonzero sign type $\tau = e_p + \sigma e_q$ (modulo overall sign). Define $D_{pq}(\sigma) := \Gamma_{pp} - 2\sigma \Gamma_{pq} + \Gamma_{qq}$. Let $\hat{U}^* \in \Omega^*$ be $(n_{\mathrm{3nz}}, n_{\mathrm{2nz}})$-minimal and satisfy~\eqref{eq:kkt}.
+\begin{enumerate}
+  \item \textbf{Non-degenerate case ($D_{pq}(\sigma) \neq 0$):} At most $1$ row of type $\tau$ in $\hat{U}^*$ can satisfy~\eqref{eq:kkt} with $\tilde{\mu}_i > 0$.
+  \item \textbf{Pair-degenerate case ($D_{pq}(\sigma) = 0$):} If any row of type $\tau$ satisfies~\eqref{eq:kkt} with $\tilde{\mu}_i > 0$, then necessarily
+  \begin{equation}
+    \label{eq:pair_deg}
+    \Gamma_{pp} = \Gamma_{qq} = \sigma \Gamma_{pq} = \tilde{\mu}_i > 0,
+  \end{equation}
+  and at most $2$ rows of type $\tau$ can occur in $\hat{U}^*$.
+  \item \textbf{At most one degenerate sign per pair:} For a fixed pair $\{p, q\}$, the two signs $\sigma = +1$ and $\sigma = -1$ cannot both satisfy~\eqref{eq:pair_deg}.
+  \item \textbf{Two pair-degenerate pairs touching column $2$:} If both $(\{0, 2\}, \sigma_0)$ and $(\{1, 2\}, \sigma_1)$ satisfy~\eqref{eq:pair_deg}, then $\Gamma_{00} = \Gamma_{11} = \Gamma_{22} = \frac{1}{3}$, $\Gamma_{02} = \frac{\sigma_0}{3}$, $\Gamma_{12} = \frac{\sigma_1}{3}$, and
+  \begin{equation}
+    \label{eq:det_two_deg}
+    \det(3\Gamma) = -\big(3\Gamma_{01} - \sigma_0 \sigma_1\big)^2.
+  \end{equation}
+  In particular, if $\det(\Gamma) = 0$ then $3\Gamma_{01} = \sigma_0 \sigma_1$ and $\Gamma = \frac{1}{3} u u^T$ with $u = (\sigma_0, \sigma_1, 1)^T$, which has $\operatorname{rank}(\Gamma) = 1$. Consequently, when $\operatorname{rank}(\Gamma) = 2$, \emph{at most one} of the four $2$-nonzero types touching column $2$ can satisfy~\eqref{eq:pair_deg}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Up to overall sign, any row of type $\tau$ is $\hat{u}_i^* = x e_p + \sigma(1 - x) e_q$ with $x \in (0, 1)$, and its KKT equations~\eqref{eq:kkt} on coordinates $p$ and $q$ read
+\[
+  \Gamma_{pp} x + \sigma \Gamma_{pq}(1 - x) = \tilde{\mu}_i,
+  \qquad
+  \sigma \Gamma_{pq} x + \Gamma_{qq}(1 - x) = \tilde{\mu}_i.
+\]
+Subtracting yields $D_{pq}(\sigma)\, x = \Gamma_{qq} - \sigma \Gamma_{pq}$.
+\begin{enumerate}
+  \item If $D_{pq}(\sigma) \neq 0$, then $x$ (and hence $\hat{u}_i^*$ up to sign) is uniquely determined by $(\Gamma, p, q, \sigma)$. By Milestone 1, Corollary 1, at most $1$ such row can occur.
+  \item If $D_{pq}(\sigma) = 0$, then $\Gamma_{qq} = \sigma \Gamma_{pq}$, which with $D_{pq}(\sigma) = 0$ gives $\Gamma_{pp} = \Gamma_{qq} = \sigma \Gamma_{pq}$. Substituting back yields $\tilde{\mu}_i = \Gamma_{pp} x + \Gamma_{pp}(1 - x) = \Gamma_{pp} > 0$, proving~\eqref{eq:pair_deg}. Multiplicity $\le 2$ follows from Milestone 1, Lemma 4.
+  \item If both $\sigma = +1$ and $\sigma = -1$ satisfied~\eqref{eq:pair_deg}, then $\Gamma_{pq} = \Gamma_{pp} = -\Gamma_{pp} \implies \Gamma_{pp} = 0$, contradicting $\Gamma_{pp} > 0$.
+  \item Combining~\eqref{eq:pair_deg} on $\{0, 2\}$ and $\{1, 2\}$ gives $\Gamma_{00} = \Gamma_{11} = \Gamma_{22} = \sigma_0 \Gamma_{02} = \sigma_1 \Gamma_{12} > 0$. Since $\operatorname{tr}(\Gamma) = 1$, all three diagonal entries equal $\frac{1}{3}$. Writing $t := 3\Gamma_{01}$, expanding along row $0$ gives
+  \[
+    \det(3\Gamma) = \det \begin{pmatrix} 1 & t & \sigma_0 \\ t & 1 & \sigma_1 \\ \sigma_0 & \sigma_1 & 1 \end{pmatrix}
+    = (1 - \sigma_1^2) - t(t - \sigma_0\sigma_1) + \sigma_0(t\sigma_1 - \sigma_0)
+    = -(t - \sigma_0\sigma_1)^2.
+  \]
+  Hence $\det(\Gamma) = 0 \iff t = \sigma_0\sigma_1$, in which case $3\Gamma = (\sigma_0, \sigma_1, 1)^T (\sigma_0, \sigma_1, 1)$ has rank $1$, ruling out $\operatorname{rank}(\Gamma) = 2$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Unconditional Elimination of $\operatorname{rank}(\Gamma) = 1$}
+
+\begin{proposition}[Complete Exclusion of $\operatorname{rank}(\Gamma) = 1$]
+\label{prop:rank1}
+Let $n = 3q + r \ge 3$ ($q \ge 1$, $r \in \{0, 1, 2\}$), and let $\hat{U} \in \mathbb{R}^{n \times 3}$ be any all-active feasible matrix ($\hat{U}^T \hat{U} = \lambda I_3$, $\|\hat{u}_i\|_1 = 1$) satisfying~\eqref{eq:kkt} with $\operatorname{rank}(\Gamma) = 1$. Then $\lambda \le q$. In particular, for all $r \in \{1, 2\}$ and $q \ge 1$, no global maximizer of $(3, 3q + r)$ can have $\operatorname{rank}(\Gamma) = 1$.
+\end{proposition}
+
+\begin{proof}
+Since $\Gamma \in \mathcal{S}^3$ has rank $1$ and $\operatorname{tr}(\Gamma) = 1$, it is positive semidefinite of rank $1$, so $\Gamma = v v^T$ for a unit vector $v = (v_0, v_1, v_2)^T \in \mathbb{R}^3$ ($\|v\|_2 = 1$). Acting by $B_3$, assume without loss of generality that
+\[
+  v_0 \ge v_1 \ge v_2 \ge 0, \qquad v_0 = \|v\|_\infty > 0, \qquad v_0^2 + v_1^2 + v_2^2 = 1.
+\]
+Partition $\{1, \dots, n\} = A \cup Z$ into $A := \{i : v^T \hat{u}_i \neq 0\}$ and $Z := \{i : v^T \hat{u}_i = 0\}$. For every $i \in A$,~\eqref{eq:kkt} reads $(v^T \hat{u}_i) v = \tilde{\mu}_i s_i$ with $\tilde{\mu}_i = (v^T \hat{u}_i)^2 > 0$. Since $\hat{u}_i \neq 0$, we have $\|s_i\|_\infty = 1$, so taking the $\ell_\infty$-norm yields $|v^T \hat{u}_i| v_0 = \tilde{\mu}_i = (v^T \hat{u}_i)^2$, and therefore
+\[
+  |v^T \hat{u}_i| = v_0, \qquad s_i = \sigma_i \frac{v}{v_0}, \qquad \sigma_i := \operatorname{sgn}(v^T \hat{u}_i) \in \{\pm 1\} \qquad (\forall\, i \in A).
+\]
+Consequently, $\lambda = \|\hat{U} v\|_2^2 = \sum_{i \in A} (v^T \hat{u}_i)^2 = |A| v_0^2$ (so $|A| \ge 1$). Moreover, for any $w \perp v$, Gram orthogonality $\hat{U}^T \hat{U} = \lambda I_3$ gives
+\begin{equation}
+  \label{eq:rank1_orth}
+  0 = (\hat{U} v)^T (\hat{U} w) = \sum_{i \in A} (v^T \hat{u}_i)(w^T \hat{u}_i) = v_0 \sum_{i \in A} \sigma_i (w^T \hat{u}_i).
+\end{equation}
+Let $S := \{j \in \{0, 1, 2\} : v_j = v_0\}$. For every $j \notin S$ and $i \in A$, $|s_{i,j}| = v_j / v_0 < 1$, forcing $\hat{u}_{i,j} = 0$.
+
+\medskip
+\noindent\textbf{Case 1a ($|S| = 1$, i.e., $v_0 > v_1 \ge v_2 \ge 0$).}
+Every $i \in A$ satisfies $\hat{u}_{i,1} = \hat{u}_{i,2} = 0$, hence $\hat{u}_i = \sigma_i e_0$. Substituting into~\eqref{eq:rank1_orth} yields $0 = |A| v_0 w_0$ for all $w \perp v$. Applying this to $w = (-v_1, v_0, 0)^T$ and $w = (-v_2, 0, v_0)^T$ forces $v_1 = v_2 = 0$, so $v = e_0$ and $\lambda = |A| \in \mathbb{Z}$. By the Trace Identity, $3\lambda \le n$, so $\lambda \in \mathbb{Z}$ forces $\lambda \le \lfloor n/3 \rfloor = q$.
+
+\medskip
+\noindent\textbf{Case 1b ($|S| = 2$, i.e., $v_0 = v_1 = a > v_2 = c \ge 0$).}
+Every $i \in A$ has $\hat{u}_{i,2} = 0$ and $\sigma_i \hat{u}_{i,0}, \sigma_i \hat{u}_{i,1} \ge 0$, so $\hat{u}_i = \sigma_i(x_i, 1 - x_i, 0)$ with $x_i \in [0, 1]$. Taking $w = (c, c, -2a)^T \perp v$ in~\eqref{eq:rank1_orth} gives $0 = |A| a c$, forcing $c = 0$. Thus $a = 1/\sqrt{2}$, $v = (1/\sqrt{2}, 1/\sqrt{2}, 0)^T$, and $\lambda = |A|/2 \in \frac{1}{2}\mathbb{Z}$. By the Trace Identity, $\lambda \le q + r/3$, which immediately forces $\lambda \le q$ if $r \in \{0, 1\}$.
+
+If $r = 2$, the only half-integer in $(q, q + \frac{2}{3}]$ is $\lambda = q + \frac{1}{2}$, forcing $|A| = 2q + 1$ and $|Z| = q + 1$. Set $u_\perp := (1/\sqrt{2}, -1/\sqrt{2}, 0)^T \perp v$.
+\begin{itemize}
+  \item \emph{Contribution from $A$:} Putting $y_i := 2x_i - 1 \in [-1, 1]$, we have $u_\perp^T \hat{u}_i = \frac{\sigma_i}{\sqrt{2}} y_i$, so~\eqref{eq:rank1_orth} gives $\sum_{i \in A} y_i = 0$. Partition $A = I_+ \cup I_-$ with $I_+ := \{i \in A : y_i \ge 0\}$ and $I_- := \{i \in A : y_i < 0\}$. Since $|I_+| + |I_-| = 2q + 1$, we have $\min(|I_+|, |I_-|) \le q$. Setting $S_A := \sum_{i \in I_+} y_i = \sum_{i \in I_-} (-y_i) \le \min(|I_+|, |I_-|) \le q$ and using $y_i^2 \le |y_i|$ yields
+  \[
+    \sum_{i \in A} (u_\perp^T \hat{u}_i)^2 = \frac{1}{2}\sum_{i \in A} y_i^2 \le \frac{1}{2}\sum_{i \in A} |y_i| = S_A \le q.
+  \]
+  \item \emph{Contribution from $Z$:} Every $i \in Z$ satisfies $v^T \hat{u}_i = 0 \implies \hat{u}_{i,1} = -\hat{u}_{i,0}$. Putting $t_i := |\hat{u}_{i,2}| \in [0, 1]$, the active condition $2|\hat{u}_{i,0}| + t_i = 1$ gives $|\hat{u}_{i,0}| = (1 - t_i)/2$, so
+  \[
+    (u_\perp^T \hat{u}_i)^2 = 2\hat{u}_{i,0}^2 = \frac{(1 - t_i)^2}{2} \le \frac{1 - t_i^2}{2}.
+  \]
+  Since $\hat{u}_{i,2} = 0$ on $A$, we have $\sum_{i \in Z} t_i^2 = H_{22} = \lambda = q + \frac{1}{2}$, and summing over $Z$ gives
+  \[
+    \sum_{i \in Z} (u_\perp^T \hat{u}_i)^2 \le \frac{1}{2}\big(|Z| - \lambda\big) = \frac{1}{2}\left((q + 1) - \left(q + \tfrac{1}{2}\right)\right) = \frac{1}{4}.
+  \]
+\end{itemize}
+Combining both sums yields $q + \frac{1}{2} = \lambda = \|\hat{U} u_\perp\|_2^2 \le q + \frac{1}{4}$, a contradiction. Thus $\lambda \le q$.
+
+\medskip
+\noindent\textbf{Case 1c ($|S| = 3$, i.e., $v_0 = v_1 = v_2 = 1/\sqrt{3}$).}
+Here $\lambda = |A|/3$ and every $i \in A$ satisfies $\sigma_i \hat{u}_{i,j} \ge 0$ for all $j$, so $\hat{u}_{i,j} \hat{u}_{i,k} \ge 0$ for all $i \in A$ and all $j, k$. Suppose for contradiction that $\lambda > q$, i.e., $|A| \ge 3q + 1$. Since $|A| + |Z| = 3q + r \le 3q + 2$, we have $r \in \{1, 2\}$ and $|Z| \in \{0, 1\}$.
+\begin{itemize}
+  \item \emph{Subcase $|Z| = 0$:} Then $|A| = 3\lambda = \sum_{i \in A} \|\hat{u}_i\|_2^2 \le |A|$, forcing every row of $\hat{U}$ to be pure and hence $\lambda = H_{00} \in \mathbb{Z}$, contradicting $\lambda = q + r/3 \notin \mathbb{Z}$.
+  \item \emph{Subcase $|Z| = 1$:} This forces $r = 2$, $|A| = 3q + 1$, and $\lambda = q + \frac{1}{3}$. Let $u_Z$ be the unique row in $Z$. Since $u_{Z,0} + u_{Z,1} + u_{Z,2} = 0$ and $\|u_Z\|_1 = 1$, after permuting columns and possibly negating $u_Z$, we have $u_{Z,0} = \frac{1}{2}$ and $u_{Z,1}, u_{Z,2} \le 0$ with $u_{Z,1} + u_{Z,2} = -\frac{1}{2}$. In particular, $u_{Z,1} u_{Z,2} \ge 0$. Because every term in $H_{12}$ is nonnegative,
+  \[
+    0 = H_{12} = \sum_{i \in A} \hat{u}_{i,1} \hat{u}_{i,2} + u_{Z,1} u_{Z,2} \ge 0
+  \]
+  forces $u_{Z,1} u_{Z,2} = 0$ and $\hat{u}_{i,1} \hat{u}_{i,2} = 0$ for all $i \in A$. Without loss of generality $u_{Z,2} = 0$. Then $0 = H_{02} = \sum_{i \in A} \hat{u}_{i,0} \hat{u}_{i,2}$ forces $\hat{u}_{i,0} \hat{u}_{i,2} = 0$ for all $i \in A$. Hence every row with $\hat{u}_{i,2} \neq 0$ is pure ($\pm e_2$), giving $\lambda = H_{22} \in \mathbb{Z}$, contradicting $\lambda = q + \frac{1}{3}$.
+\end{itemize}
+In every case $\lambda \le q$.
+\end{proof}
+
+\section{Irreducible Core Bound for $\operatorname{rank}(\Gamma) = 3$}
+
+\begin{proposition}[Irreducible Core Bound for $\operatorname{rank}(\Gamma) = 3$]
+\label{prop:rank3}
+Let $n = 3q + r$ ($r \in \{1, 2\}$), and suppose $\hat{U}^* \in \Omega^*$ is $(n_{\mathrm{3nz}}, n_{\mathrm{2nz}})$-minimal with $p_2(\hat{U}^*) = 0$ and satisfies~\eqref{eq:kkt} with $\operatorname{rank}(\Gamma) = 3$ ($\det(\Gamma) \neq 0$). Let $d_2 \in \{0, 1, 2\}$ be the number of pair-degenerate $2$-nonzero types touching column $2$ that occur in $\hat{U}^*$. Then:
+\begin{enumerate}
+  \item If $d_2 = 0$ (generic on column $2$), then $|M_2(\hat{U}^*)| \le 8$, and hence $q \le 7$.
+  \item If $d_2 = 1$, then $|M_2(\hat{U}^*)| \le 4$, and hence $q \le 3$.
+  \item If $d_2 = 2$, then $|M_2(\hat{U}^*)| \le 5$, and hence $q \le 4$.
+\end{enumerate}
+In particular, every irreducible core with $\operatorname{rank}(\Gamma) = 3$ satisfies $q \le 7$, and for all $q \ge 5$ no $2$-nonzero type touching column $2$ can be pair-degenerate ($d_2 = 0$).
+\end{proposition}
+
+\begin{proof}
+Since $\Gamma$ is invertible, $\tilde{\mu}_i = 0$ would force $\Gamma \hat{u}_i^* = 0 \implies \hat{u}_i^* = 0$, contradicting $\|\hat{u}_i^*\|_1 = 1$. Thus $\tilde{\mu}_i > 0$ for every row $i \in \{1, \dots, n\}$. Moreover, for any $3$-nonzero row with sign vector $\tau \in \{+1, -1\}^3$,~\eqref{eq:kkt} gives $\hat{u}_i^* = \tilde{\mu}_i \Gamma^{-1} \tau$, and taking the inner product with $\tau$ yields $1 = \tilde{\mu}_i (\tau^T \Gamma^{-1} \tau)$, uniquely determining $\tilde{\mu}_i$ and hence $\hat{u}_i^*$. By Milestone 1, Corollary 1, \emph{every $3$-nonzero sign type occurs in $\hat{U}^*$ with multiplicity at most $1$}.
+
+\medskip
+\noindent\textbf{Case 3A ($d_2 = 0$).}
+Each of the $4$ two-nonzero types touching column $2$ is non-degenerate and therefore occurs with multiplicity $\le 1$ (Lemma~\ref{lem:pair_deg}(1)), and each of the $4$ three-nonzero types occurs with multiplicity $\le 1$. Hence $|M_2(\hat{U}^*)| \le 4 + 4 = 8$, and Lemma~\ref{lem:strict_M2} gives $q \le 7$.
+
+\medskip
+\noindent\textbf{Cases 3B--3C ($d_2 \ge 1$).}
+By Lemma~\ref{lem:pair_deg}(2), some $2$-nonzero type touching column $2$ satisfies~\eqref{eq:pair_deg}. Swapping columns $0 \leftrightarrow 1$ and flipping the sign of column $0$ if needed, assume without loss of generality that $(\{0, 2\}, +1)$ satisfies~\eqref{eq:pair_deg}, so
+\[
+  \Gamma = \begin{pmatrix} a & b & a \\ b & c & d \\ a & d & a \end{pmatrix},
+  \qquad a > 0, \qquad 2a + c = 1.
+\]
+Subtracting row $0$ from row $2$ produces $(0,\, d - b,\, 0)$, and expanding along row $2$ yields
+\[
+  \det(\Gamma) = -(d - b) \det \begin{pmatrix} a & a \\ b & d \end{pmatrix} = -a(d - b)^2.
+\]
+Since $\det(\Gamma) \neq 0$ and $a > 0$, we have $d \neq b$. Flipping column $1$ if needed, assume without loss of generality that $d > b$. Subtracting the $0$-th KKT equation from the $2$-nd KKT equation in~\eqref{eq:kkt} gives, for \emph{every} row $i \in \{1, \dots, n\}$,
+\begin{equation}
+  \label{eq:rank3_deg_id}
+  \tilde{\mu}_i (s_{i,2} - s_{i,0}) = (\Gamma \hat{u}_i^*)_2 - (\Gamma \hat{u}_i^*)_0 = (d - b)\, \hat{u}_{i,1}^*.
+\end{equation}
+Because $\tilde{\mu}_i > 0$ and $d - b > 0$, testing~\eqref{eq:rank3_deg_id} on all $8$ mixed sign types touching column $2$ (up to overall sign) eliminates five of them immediately:
+\begin{itemize}
+  \item \emph{$3$-nonzero types:} For $(+1, +1, +1)$ and $(+1, -1, +1)$, $s_{i,2} - s_{i,0} = 0$ forces $\hat{u}_{i,1}^* = 0$, impossible. For $(+1, +1, -1)$, $s_{i,2} - s_{i,0} = -2 < 0$ while $\hat{u}_{i,1}^* > 0$, impossible. Only $(+1, -1, -1)$ survives (multiplicity $\le 1$).
+  \item \emph{$2$-nonzero types on $\{0, 2\}$:} For $(+1, 0, -1)$, $\hat{u}_{i,1}^* = 0$ while $s_{i,2} - s_{i,0} = -2$, forcing $\tilde{\mu}_i = 0$, impossible. Only the pair-degenerate type $(+1, 0, +1)$ survives (multiplicity $\le 2$).
+  \item \emph{$2$-nonzero types on $\{1, 2\}$:} For $(0, +1, -1)$, $s_{i,2} = -1$ and $|s_{i,0}| \le 1$ give $s_{i,2} - s_{i,0} = -1 - s_{i,0} \le 0$, contradicting $(d - b)\hat{u}_{i,1}^* > 0$. Only $(0, +1, +1)$ survives, with multiplicity $\le 1$ if $d_2 = 1$ and multiplicity $\le 2$ if $d_2 = 2$.
+\end{itemize}
+Summing the surviving multiplicities yields $|M_2(\hat{U}^*)| \le 2 + 1 + 1 = 4$ ($q \le 3$) when $d_2 = 1$, and $|M_2(\hat{U}^*)| \le 2 + 2 + 1 = 5$ ($q \le 4$) when $d_2 = 2$.
+\end{proof}
+
+\end{document}

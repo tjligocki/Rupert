@@ -1,0 +1,232 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{1E3A5F}
+\definecolor{muted}{HTML}{4A5568}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  citecolor=accent
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{\textcolor{accent}{\textbf{Certified Global Optimality for the Generalized Prince Rupert Problem at $m = 3$ ($3 \le n \le 14$)}}}
+\author{Generalized Rupert Problem --- Symbolic \& Interval Certification Framework}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We summarize the mathematical theory, zero-assumption computational proof architecture, and independently audited global optimality certificates for the Generalized Prince Rupert Problem at dimension $m = 3$ across all $3 \le n \le 14$ ($484{,}342$ canonical all-active strata in total). By establishing Universal Theorem B---which proves that every global minimizer for $m = 3$ and $n \ge 3$ is strictly all-active ($\mathcal{J} = \emptyset$)---and combining canonical sign-stratum enumeration with a three-stage hybrid engine (exact \texttt{msolve} vertex solving, outward-rounded 5D $\Gamma$-space interval exclusion with collective column-deficit bounds $S_k$, and exact rational generic/degenerate fallback), we obtain machine-verified, zero-symmetry-assumption global proofs (\texttt{EXACT\_GLOBAL\_PROVEN}) for every $(3, n)$ with $3 \le n \le 14$. In particular, these results rigorously confirm the frustrated regimes at $(3, 4)$ and $(3, 7)$, four consecutive crystallized $r = 2$ optima at $(3, 5)$, $(3, 8)$, $(3, 11)$, and $(3, 14)$, exact Trace Identity closure for $3 \mid n$ at $(3, 3)$, $(3, 6)$, $(3, 9)$, and $(3, 12)$, and two consecutive crystallized $r = 1$ optima at $(3, 10)$ and $(3, 13)$.
+\end{abstract}
+
+\section{Problem Formulation}
+
+The Generalized Prince Rupert constant $f(m, n)$ is the maximum side length of an $m$-dimensional hypercube that can be embedded inside the $n$-dimensional unit hypercube $[0, 1]^n$. Parameterizing the embedding via an orthonormal frame $U \in V_m(\mathbb{R}^n) = \{U \in \mathbb{R}^{n \times m} : U^T U = I_m\}$, the problem reduces to minimizing the maximum row $\ell_1$-norm over the Stiefel manifold:
+\begin{equation}
+  M^*(m, n) = \min_{U \in V_m(\mathbb{R}^n)} \max_{1 \le i \le n} \|u_i\|_1,
+  \qquad
+  f(m, n) = \frac{1}{M^*(m, n)},
+  \qquad
+  \lambda^*(m, n) = f(m, n)^2 = \frac{1}{(M^*(m, n))^2}.
+\end{equation}
+Rescaling $\hat{U} = U / M$ yields the equivalent maximization problem:
+\begin{equation}
+  \lambda^*(m, n) = \max_{\hat{U} \in \mathbb{R}^{n \times m}} \lambda
+  \quad \text{subject to} \quad
+  \hat{U}^T \hat{U} = \lambda I_m, \qquad \|\hat{u}_i\|_1 \le 1 \;\; (1 \le i \le n).
+\end{equation}
+For any feasible $U$ with bound $M = \max_i \|u_i\|_1$, we partition the row indices into the \emph{active set} $\mathcal{I} = \{i : \|u_i\|_1 = M\}$ and the \emph{inactive set} $\mathcal{J} = \{i : \|u_i\|_1 < M\}$. Every result reported in this document is established with \textbf{zero symmetry assumptions} (\texttt{symmetry\_reduced = false}, \texttt{imposed\_equalities = []}), working over the full $B_n \times B_m$ quotient of canonical sign strata.
+
+\section{Foundational Theorems for $m = 3$}
+
+The global certification of $m = 3$ rests on four exact structural theorems that reduce the continuous non-convex optimization over $V_3(\mathbb{R}^n)$ to a finite, compact, all-active sign-stratum problem.
+
+\begin{theorem}[First-Order KKT \& Dual Compactness]
+At any local minimizer $U \in V_m(\mathbb{R}^n)$ with optimal $\ell_1$-bound $M > 0$, there exist a symmetric matrix $\Gamma \in \mathbb{R}^{m \times m}$ with $\operatorname{tr}(\Gamma) = 1$, row multipliers $\mu_1, \dots, \mu_n \ge 0$ with $\sum_{i=1}^n \mu_i = 1$ ($\mu_i = 0$ for all $i \in \mathcal{J}$), and subgradients $s_i \in \partial \|u_i\|_1$ satisfying
+\begin{equation}
+  M \Gamma u_i = \mu_i s_i \qquad (1 \le i \le n).
+\end{equation}
+In particular, for $m = 3$, this KKT system enforces the global Frobenius compactness bound $\|\Gamma\|_F \le 3$, restricting the dual matrix $\Gamma$ to a compact 5-dimensional ball inside the trace-1 symmetric subspace.
+\end{theorem}
+
+\begin{theorem}[Inactive Row Kernel Bound (Theorem A)]
+The inactive rows $\{u_i : i \in \mathcal{J}\}$ lie in $\ker(\Gamma)$ and are linearly independent, forcing $|\mathcal{J}| \le \dim\ker(\Gamma) \le m - 1$. For $m = 3$, this restricts $|\mathcal{J}| \in \{0, 1, 2\}$.
+\end{theorem}
+
+\begin{theorem}[Universal Theorem B: All-Active Global Optimality for $m = 3$]
+For $m = 3$ and every $n = 3q + r \ge 3$ ($q \ge 1$, $r \in \{0, 1, 2\}$), every global minimizer $U^*$ is strictly all-active ($\mathcal{J} = \emptyset$):
+\begin{itemize}
+  \item \textbf{Case $\operatorname{rank}(\Gamma) = 1$ (covers all $|\mathcal{J}| = 2$ and rank-1 $|\mathcal{J}| = 1$):} Writing $\Gamma = v v^T$ and $S = \{j : |v_j| = \|v\|_\infty\}$, $|S| = 1$ forces $\lambda \le q$; $|S| = 2$ forces $H_{02} - H_{12} = 0 \implies \sum t_i = 0 \implies \lambda \le q + \frac{1}{3}$, incompatible with $H_{22} \le \frac{q+1}{(1+\alpha)^2}$; and $|S| = 3$ forces $H_{11} = \lambda \in \mathbb{Z}$, contradicting $\lambda = q + \frac{1}{3}$.
+  \item \textbf{Case $\operatorname{rank}(\Gamma) = 2$, $|\mathcal{J}| = 1$:} Rotation Descent forces $|\operatorname{supp}(u_0)| = 3$ and eliminates all 3-nonzero and same-sign 2-nonzero active rows, yielding the Trace Identity $\lambda \le \frac{n - 1}{3}$. This immediately closes $r = 0$ ($\lambda^* \ge q$) and $r = 1$ ($\lambda^* > q$). For $r = 2$, pigeonholing the $3q + 1$ active rows by dominant column yields a column $k$ with $d_k \ge q + 1$, where $(1 - s)^2 \ge 1 - 3s(1 - s)$ implies
+  \[
+    \lambda = H_{kk} > q + 4\left(u_{0,k} - \tfrac{3}{8}\right)^2 + \tfrac{7}{16} \ge q + \tfrac{7}{16} > q + \tfrac{1}{3} \ge \lambda,
+  \]
+  a contradiction.
+\end{itemize}
+\end{theorem}
+
+\begin{proposition}[Exact Trace Identity Closure for $3 \mid n$]
+\label{prop:trace}
+Whenever $n = 3q$, every all-active feasible matrix $\hat{U}$ satisfies
+\begin{equation}
+  3\lambda = \sum_{i=1}^{3q} \|\hat{u}_i\|_2^2 \le \sum_{i=1}^{3q} \|\hat{u}_i\|_1^2 = 3q \implies \lambda \le q,
+\end{equation}
+with strict inequality $\lambda < q$ on the interior of every stratum containing at least one mixed row (a row with at least two nonzero entries). Consequently, the unique global optimum for $3 \mid n$ is attained by the pure axis-aligned stratum with $\lambda^* = q$.
+\end{proposition}
+
+\section{Three-Stage Global Proof Architecture}
+
+For each target $(3, n)$, global optimality is established from scratch without empirical priors through canonical stratum enumeration followed by a three-stage hybrid certification pipeline and an independent readback audit:
+
+\begin{enumerate}
+  \item \textbf{Canonical Stratum Enumeration (\texttt{enum\_strata.py}):} Invokes Universal Theorem B ($|\mathcal{J}| = 0$) to enumerate all all-active sign strata modulo $B_n \times B_3$, applying exact sign-orthogonality, column-support lower bounds, and subset-support filtering to produce a SHA-256 hashed manifest (\texttt{strata\_003\_NNN.json}).
+  \item \textbf{Stage A --- Exact Rigid-Vertex Solving (\texttt{prove\_m3\_path\_a.py}):} Solves every combinatorial vertex candidate ($\mathrm{dof} \le 0$) exactly over $\mathbb{Q}$ via \texttt{msolve} at 256-bit rational box precision (routing any positive-dimensional primal stratum automatically to Stage B). Exact \texttt{Fraction} arithmetic isolates the unique winning vertex $[\lambda^*_{\mathrm{lo}}, \lambda^*_{\mathrm{hi}}]$ with strict separation $\lambda_{\mathrm{hi}} < \lambda^*_{\mathrm{lo}}$ from all suboptimal vertices, extracts the primitive $\mathbb{Q}$-irreducible minimal polynomials $P_\lambda(k)$ and $P_M(M)$ with zero priors, and polishes the primal-dual KKT witness $(U^*, \Gamma^*, \mu^*)$ to 140 decimal digits in \texttt{mpmath}.
+  \item \textbf{Stage B --- Audited Path A v5.1 Interval Exclusion (\texttt{path\_a\_iv.py}):} Sets an exact IEEE-754 lower-bound cutoff $\lambda_{\mathrm{cut}} = \operatorname{nextafter}(\lambda^*_{\mathrm{lo}}, -\infty) \le \lambda^*_{\mathrm{lo}}$. When $3 \mid n$, Proposition~\ref{prop:trace} closes all mixed strata analytically. Otherwise, Path A v5.1 executes outward-rounded IEEE-754 interval branch-and-bound in the compact 5D $\Gamma$-space ($\|\Gamma\|_F \le 3$), combining monotone Branch $\{+, -, 0\}$ simplex enclosures, 10 directional Stiefel identities, static column lower-bound back-propagation, the collective column-deficit sum bound
+  \[
+    \sum_{r \in R_k} (1 - y_{r,k})^2 \le \frac{1 - y_{k,\mathrm{lo}}}{1 + y_{k,\mathrm{lo}}}(N_k - \lambda_{\mathrm{lb}}) =: S_k
+  \]
+  capping aggregate 3-nonzero diagonal and off-diagonal sums, and batch-vectorized multiplicity-sound corner refutation (\texttt{max\_combos = 4096}).
+  \item \textbf{Stage C --- Exact Rational Generic + Degenerate Fallback:} Any non-vertex stratum timing out or hitting the leaf resolution floor in Stage B is split into its generic locus (solved exactly via saturated $B$-space or 2-nonzero \texttt{msolve} ideals with exact \texttt{Fraction} separation) and its degenerate locus (excluded via Path A v5.1).
+  \item \textbf{Independent Readback Verification (\texttt{verify\_certs.py}):} A zero-internal-import auditor verifies manifest SHA-256 integrity, exact SymPy primitivity and irreducibility of $P_\lambda(k)$ and $P_M(M)$, algebraic consistency $P_M(M) \mid M^{2d} P_\lambda(1/M^2)$, exact \texttt{Fraction} root isolation and separation across Stages A--C, and independent 140-dps recomputation of all Stiefel, row-$\ell_1$, minimal-polynomial, and Theorem 1 KKT residuals directly from disk.
+\end{enumerate}
+
+\section{Summary of Certified $m = 3$ Global Proofs ($3 \le n \le 14$)}
+
+Table~\ref{tab:m3_summary} summarizes the global optimality proofs across all $n \in \{3, \dots, 14\}$, and Table~\ref{tab:m3_polys} lists the exact primitive, $\mathbb{Q}$-irreducible minimal polynomials $P_\lambda(k)$ and $P_M(M)$ certified for each case. Every certificate passed independent verification via \texttt{verify\_certs.py} with status \texttt{EXACT\_GLOBAL\_PROVEN} and zero unresolved strata.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified global optimality results for $m = 3$, $3 \le n \le 14$ (zero symmetry assumptions, \texttt{path\_a\_v51}).}
+\label{tab:m3_summary}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccrrrrr@{}}
+\toprule
+$(m, n)$ & $(q, r)$ & Regime & Strata & Win \texttt{sid} & Stage B & Stage C & Max Recomp. Res. & Total Wall \\
+\midrule
+$(3, 3)$  & $(1, 0)$ & Pure ($3 \mid n$) & 4       & 0 & 3 Trace           & 0  & $1.00 \times 10^{-105}$ & $< 1\text{ s}$ \\
+$(3, 4)$  & $(1, 1)$ & Frustrated        & 13      & 2 & 9 / 9             & 0  & $2.10 \times 10^{-103}$ & $8.54\text{ s}$ \\
+$(3, 5)$  & $(1, 2)$ & Crystallized      & 60      & 2 & 52 / 52           & 0  & $3.13 \times 10^{-104}$ & $23.14\text{ s}$ \\
+$(3, 6)$  & $(2, 0)$ & Pure ($3 \mid n$) & 224     & 0 & 210 Trace         & 0  & $2.00 \times 10^{-105}$ & $1.14\text{ s}$ \\
+$(3, 7)$  & $(2, 1)$ & Frustrated        & 660     & 3 & 652 / 653         & 1  & $1.60 \times 10^{-103}$ & $109.81\text{ s}$ \\
+$(3, 8)$  & $(2, 2)$ & Crystallized      & 2,001   & 4 & 1,986 / 1,986     & 0  & $3.13 \times 10^{-104}$ & $265.91\text{ s}$ \\
+$(3, 9)$  & $(3, 0)$ & Pure ($3 \mid n$) & 5,265   & 0 & 5,247 Trace       & 0  & $1.00 \times 10^{-105}$ & $5.25\text{ s}$ \\
+$(3, 10)$ & $(3, 1)$ & Crystallized      & 12,304  & 0 & 12,292 / 12,296   & 4  & $1.30 \times 10^{-103}$ & $1,107.04\text{ s}$ \\
+$(3, 11)$ & $(3, 2)$ & Crystallized      & 29,051  & 6 & 29,035 / 29,035   & 0  & $3.13 \times 10^{-104}$ & $1,935.96\text{ s}$ \\
+$(3, 12)$ & $(4, 0)$ & Pure ($3 \mid n$) & 62,344  & 0 & 62,325 Trace      & 0  & $1.00 \times 10^{-105}$ & $63.27\text{ s}$ \\
+$(3, 13)$ & $(4, 1)$ & Crystallized      & 123,359 & 0 & 123,347 / 123,351 & 4  & $1.30 \times 10^{-103}$ & $6,185\text{ s}$ \\
+$(3, 14)$ & $(4, 2)$ & Crystallized      & 249,057 & 5 & 249,010 / 249,041 & 31 & $3.13 \times 10^{-104}$ & $13,507\text{ s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact optimal values $\lambda^* = f(3, n)^2$, $M^* = 1/f(3, n)$, and certified irreducible minimal polynomials $P_\lambda(k)$ and $P_M(M)$ for $m = 3$, $3 \le n \le 14$.}
+\label{tab:m3_polys}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}c L{3.6cm} X X@{}}
+\toprule
+$(3, n)$ & $\lambda^* = f(3,n)^2$ & Irreducible $P_\lambda(k)$ & Irreducible $P_M(M)$ \\
+\midrule
+$(3, 3)$  & $1$ & $k - 1$ & $M - 1$ \\
+$(3, 4)$  & $1.014924789378\dots$ & $4k^4 - 28k^3 - 7k^2 + 16k + 16$ & $16M^8 + 16M^6 - 7M^4 - 28M^2 + 4$ \\
+$(3, 5)$  & $11 - 4\sqrt{6} \approx 1.202041029$ & $k^2 - 22k + 25$ & $25M^4 - 22M^2 + 1$ \\
+$(3, 6)$  & $2$ & $k - 2$ & $2M^2 - 1$ \\
+$(3, 7)$  & $2.030276368396\dots$ & $k^8 - 24k^7 + 212k^6 - 896k^5 + 1910k^4 - 1912k^3 + 740k^2 - 464k + 625$ & $25M^8 - 8M^7 - 8M^6 + 36M^5 + 2M^4 - 24M^3 - 4M^2 + 4M + 1$ \\
+$(3, 8)$  & $12 - 4\sqrt{6} \approx 2.202041029$ & $k^2 - 24k + 48$ & $48M^4 - 24M^2 + 1$ \\
+$(3, 9)$  & $3$ & $k - 3$ & $3M^2 - 1$ \\
+$(3, 10)$ & $18 - 4\sqrt{14} \approx 3.033370453$ & $k^2 - 36k + 100$ & $10M^2 - 4M - 1$ \\
+$(3, 11)$ & $13 - 4\sqrt{6} \approx 3.202041029$ & $k^2 - 26k + 73$ & $73M^4 - 26M^2 + 1$ \\
+$(3, 12)$ & $4$ & $k - 4$ & $2M - 1$ \\
+$(3, 13)$ & $19 - 4\sqrt{14} \approx 4.033370453$ & $k^2 - 38k + 137$ & $137M^4 - 38M^2 + 1$ \\
+$(3, 14)$ & $14 - 4\sqrt{6} \approx 4.202041029$ & $k^2 - 28k + 100$ & $100M^4 - 28M^2 + 1$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Structural Regimes and Crystallization Behavior}
+
+Writing $n = 3q + r$ with $r \in \{0, 1, 2\}$, the globally certified solutions across $3 \le n \le 14$ partition cleanly into three structural regimes:
+
+\begin{itemize}
+  \item \textbf{Pure Axis-Aligned Regime ($r = 0$, $n = 3q$):} Verified for $(3, 3)$, $(3, 6)$, $(3, 9)$, and $(3, 12)$. Each column of $U^*$ consists of $q$ pure unit-axis rows of magnitude $M^* = 1/\sqrt{q}$, giving $\lambda^*(3, 3q) = q$ uniquely. At $(3, 12)$, all $62{,}325$ mixed strata closed analytically in $0.28\text{ s}$.
+  \item \textbf{Immediate Crystallization ($r = 2$, $n = 3q + 2$, $q \ge 1$):} Verified for $(3, 5)$, $(3, 8)$, $(3, 11)$, and $(3, 14)$. The optimal configuration consists of a crystallized core of $q$ pure rows on one axis, $q - 1$ pure rows on each of the remaining two axes, and $4$ symmetric 2-nonzero bridge rows, achieving
+  \[
+    \lambda^*(3, 3q + 2) = q + 10 - 4\sqrt{6} \approx q + 0.202041028867.
+  \]
+  At $(3, 14)$ ($249{,}057$ strata, $3.48\text{B}$ interval boxes), the collective column-deficit sum bound $S_k$ and raised \texttt{max\_combos = 4096} cap closed all $31$ degenerate Stage C loci cleanly.
+  \item \textbf{Frustrated Regime and Delayed Crystallization ($r = 1$, $n = 3q + 1$):} For $q = 1$ ($(3, 4)$, degree-4 $P_\lambda$) and $q = 2$ ($(3, 7)$, degree-8 $P_\lambda$), insufficient pure-row capacity prevents the $r = 1$ bridge core from crystallizing, producing higher-degree algebraic optima. At $q = 3$ ($(3, 10)$) and $q = 4$ ($(3, 13)$), crystallization holds: the winning stratum \texttt{sid=0} consists of $q$ pure rows on each of two axes, $q - 3$ pure rows on the hub axis, and $4$ bridge rows with exact $\pm \frac{1}{2}$ entries in the hub column, achieving
+  \[
+    \lambda^*(3, 3q + 1) = q + 15 - 4\sqrt{14} \approx q + 0.033370452904.
+  \]
+  At $(3, 13)$ ($123{,}359$ strata, $1.62\text{B}$ interval boxes), Stage B excluded $123{,}347 / 123{,}351$ non-vertex strata, and Stage C resolved all four survivors (\texttt{sid=21, 68171, 70024, 76206}).
+\end{itemize}
+
+\section{Representative Optimal Witness Matrices}
+
+For completeness, we record the certified optimal Stiefel frames $U^*$ (rounded to 10 decimal places; full 100+ digit witnesses and dual certificates $(\Gamma^*, \mu^*)$ are archived in the JSON certificates) for the $(3, 8)$ and $(3, 10)$ milestones:
+
+{\footnotesize
+\setlength{\arraycolsep}{4pt}
+\[
+U^*(3, 8) \approx
+\begin{pmatrix}
+0 & 0 & 0.6738873387 \\
+0 & 0.6738873387 & 0 \\
+0.6738873387 & 0 & 0 \\
+0.6738873387 & 0 & 0 \\
+0.1514527233 & -0.5224346154 & 0 \\
+0.1514527233 & 0 & -0.5224346154 \\
+0.1514527233 & 0 & 0.5224346154 \\
+0.1514527233 & 0.5224346154 & 0
+\end{pmatrix},
+\qquad
+U^*(3, 10) \approx
+\begin{pmatrix}
+0 & 0.5741657387 & 0 \\
+0 & 0.5741657387 & 0 \\
+0 & 0.5741657387 & 0 \\
+0.5741657387 & 0 & 0 \\
+0.5741657387 & 0 & 0 \\
+0.5741657387 & 0 & 0 \\
+0 & 0.0741657387 & -0.5 \\
+0 & 0.0741657387 & 0.5 \\
+0.0741657387 & 0 & -0.5 \\
+0.0741657387 & 0 & 0.5
+\end{pmatrix}.
+\]
+}
+
+\section{Open Directions}
+
+With every $m = 3$ case through $n = 14$ globally certified and independently audited, two natural next directions remain:
+\begin{enumerate}
+  \item \textbf{Analytic Proof of Crystallization for All $n \ge 10$ at $m = 3$:} Combining Universal Theorem B ($|\mathcal{J}| = 0$) with an inductive or exact dual-certificate argument to prove $\lambda^*(3, 3q + 2) = q + 10 - 4\sqrt{6}$ ($q \ge 1$) and $\lambda^*(3, 3q + 1) = q + 15 - 4\sqrt{14}$ ($q \ge 3$) for all $q$ simultaneously.
+  \item \textbf{Extension to $m = 4$:} Applying the Layer 1 local discovery and exact algebraic certification pipeline alongside canonical stratum enumeration to $(4, 5)$ to characterize inactive-row behavior and dual geometry in four dimensions.
+\end{enumerate}
+
+\end{document}

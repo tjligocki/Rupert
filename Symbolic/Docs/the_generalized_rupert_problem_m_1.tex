@@ -1,0 +1,178 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks, pdftitle={The Generalized Rupert Problem: m=1}]{hyperref}
+
+\definecolor{accent}{RGB}{24, 62, 108}
+\definecolor{rulegray}{RGB}{190, 200, 212}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.35em, topsep=0.35em}
+\setlist[itemize]{leftmargin=1.6em, itemsep=0.3em, topsep=0.3em}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{accent} The Generalized Rupert Problem: $m=1$}
+\end{center}
+\vspace{-0.4em}
+{\color{accent}\noindent\rule{\linewidth}{1.2pt}}
+\vspace{0.4em}
+
+\noindent\textbf{Theorem ($m = 1$, arbitrary $n \ge 1$).}
+\emph{For every integer $n \ge 1$, the global minimum of $M(u) = \max_{1 \le i \le n} |u_i|$ on the Stiefel manifold $V_1(\mathbb{R}^n) = \{u \in \mathbb{R}^n : u^T u = 1\}$ is}
+\[
+  M^* = \frac{1}{\sqrt{n}}, \qquad \lambda(1, n) = \frac{1}{(M^*)^2} = n, \qquad f(1, n) = \sqrt{n}.
+\]
+\emph{The unique primitive irreducible minimal polynomial of $\lambda(1, n)$ over $\mathbb{Q}$ with positive leading coefficient is}
+\[
+  P_\lambda(k) = k - n \qquad (\deg = 1),
+\]
+\emph{and the primitive irreducible minimal polynomial of $M^*$ over $\mathbb{Q}$ is}
+\[
+  P_M(M) = \begin{cases}
+    s M - 1 & \text{if } n = s^2 \text{ for } s \in \mathbb{Z}_{>0} \quad (\deg = 1), \\
+    n M^2 - 1 & \text{if } n \text{ is not a perfect square} \quad (\deg = 2).
+  \end{cases}
+\]
+\emph{Up to the signed permutation symmetry $B_n \times B_1$, the unique global minimizer is $U^* = \frac{1}{\sqrt{n}}\,\mathbf{1}_n = \big(\tfrac{1}{\sqrt{n}}, \dots, \tfrac{1}{\sqrt{n}}\big)^T$, and it is a first-order sharp local minimizer.}
+
+\medskip
+Below is the proof structured stage-by-stage to mirror the exact zero-empirical-data algorithm implemented by \texttt{enum\_strata.py} $\to$ \texttt{solve\_stratum.py} $\to$ \texttt{eliminate.py} $\to$ \texttt{certify.py} $\to$ \texttt{select\_global.py}.
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 1: Exact Stratum Enumeration (\texttt{enum\_strata.py})}}
+
+Any matrix $U \in V_1(\mathbb{R}^n)$ is a unit column vector $u = (u_0, \dots, u_{n-1})^T \in \mathbb{R}^n$ with row $\ell_1$-norms $\|u_i\|_1 = |u_i|$. Partitioning $V_1(\mathbb{R}^n)$ by active rows $\mathcal{I} = \{i : |u_i| = M\}$, inactive rows $\mathcal{J} = \{0, \dots, n-1\} \setminus \mathcal{I}$, and sign vector $\sigma \in \{-1, 0, +1\}^{n \times 1}$:
+
+\begin{enumerate}
+  \item \textbf{Row-type generation:} Excluding the zero row $(0)$ (forbidden by Theorem A), the set of nonzero sign vectors in $\{-1, 0, +1\}^1$ whose first nonzero entry is $+1$ has cardinality $(3^1 - 1)/2 = 1$, consisting solely of the pure row type $(+1)$.
+
+  \item \textbf{Inactive-row bound (Theorem A \& Theorem 1 Kernel Lock):} At any local minimizer, Theorem A requires the strictly inactive rows $U_{\mathcal{J}}$ to be linearly independent ($\operatorname{rank}(U_{\mathcal{J}}) = |\mathcal{J}|$), while Theorem 1's Kernel Lock requires $U_{\mathcal{J}} \Gamma = 0$ for a symmetric multiplier $\Gamma \in \mathcal{S}^m$ with $\operatorname{tr}(\Gamma) = 1$ (hence $\Gamma \neq 0$ and $\dim\ker(\Gamma) \le m - 1$). Thus
+  \[
+    |\mathcal{J}| = \operatorname{rank}(U_{\mathcal{J}}) \le \dim\ker(\Gamma) \le m - 1 = 0,
+  \]
+  forcing $\mathcal{J} = \emptyset$ and $\mathcal{I} = \{0, \dots, n-1\}$ unconditionally (independently confirmed by Theorem B for $m \le 2$).
+
+  \item \textbf{Global column-support, sign-orthogonality, and connectivity filters:} Writing $n = m q + r$ yields $q = n$ and $r = 0$. The single column has $n \ge q + \mathbf{1}_{r > 0} = n$ nonzeros, there are $\binom{1}{2} = 0$ off-diagonal column pairs (sign-orthogonality holds vacuously), and the row-column bipartite graph is a single connected star with all $n$ rows active.
+
+  \item \textbf{Canonicalization modulo $B_n \times B_1$:} Flipping the sign of each negative row normalizes every entry to $+1$. Consequently, the entire manifold $V_1(\mathbb{R}^n)$ reduces to \textbf{exactly one canonical stratum} (\texttt{stratum\_id = 0}):
+  \[
+    \mathcal{I} = \{0, \dots, n-1\}, \qquad \mathcal{J} = \emptyset, \qquad \sigma = \mathbf{1}_n = (1, 1, \dots, 1)^T.
+  \]
+  Its combinatorial degree-of-freedom count is \texttt{primal\_vars\_after\_l1} $= n - n + 1 = 1$ minus \texttt{nontrivial\_stiefel\_eqs} $= 1$, giving \texttt{combinatorial\_dof = 0} (\texttt{vertex\_candidate = True}).
+\end{enumerate}
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 2: Primal Ideal \& Exact Real-Root Isolation (\texttt{solve\_stratum.py})}}
+
+For the unique stratum $(\mathcal{I}, \sigma)$:
+
+\begin{enumerate}
+  \item \textbf{Deterministic linear $\ell_1$ elimination:} Every row $i \in \{0, \dots, n-1\}$ is a pure active row with a single nonzero entry at column $j_0 = 0$ and $\sigma_{i,0} = +1$. Substituting $x_{i,0} = M$ for every $i$ produces the exact symbolic matrix
+  \[
+    U_{\text{sym}} = M \mathbf{1}_n \in \mathbb{Q}[M]^{n \times 1}.
+  \]
+
+  \item \textbf{Primal Stiefel ideal:} Expanding the single Stiefel condition $U_{\text{sym}}^T U_{\text{sym}} - I_1 = 0$ yields the \texttt{PRIMAL\_VERTEX} ideal in the single variable \texttt{[M]}:
+  \[
+    I = \langle n M^2 - 1 \rangle \subset \mathbb{Q}[M].
+  \]
+
+  \item \textbf{Algebraic dimension and real-root isolation:} Because $n M^2 - 1$ is nonconstant in $\mathbb{Q}[M]$, the ideal has exact Krull dimension $0$ (\texttt{dim = 0}), so no Rabinowitsch saturation or \texttt{PRIMAL\_DUAL\_KKT} escalation is required. Over $\mathbb{R}$, $n M^2 - 1 = 0$ has exactly two simple roots, $M = -1/\sqrt{n}$ and $M = +1/\sqrt{n}$, isolated into two disjoint exact rational intervals \texttt{[lo, hi]}.
+
+  \item \textbf{Exact rational interval filtering (\texttt{filter\_box\_exact}):}
+  \begin{itemize}
+    \item The inequality $M > 0$ provably rejects the negative root box (\texttt{hi <= 0}, verdict \texttt{OUT}) and provably accepts the positive root box (\texttt{lo > 0}, verdict \texttt{IN}).
+    \item Because $r = 0$, no strict global cutoff $M^2 < 1/q$ is imposed.
+    \item There are no free variables $x_{i,j}$, no mixed eliminated entries, and no inactive rows, so all remaining stratum inequalities hold vacuously.
+  \end{itemize}
+\end{enumerate}
+
+Hence \texttt{solve\_stratum.py} resolves the unique stratum with \texttt{stratum\_status = "SOLVED\_WITH\_CANDIDATES"} and \textbf{exactly one surviving interior real solution}, corresponding to $M^* = 1/\sqrt{n}$.
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 3: Exact Elimination \& Minimal Polynomials (\texttt{eliminate.py})}}
+
+\begin{enumerate}
+  \item \textbf{Univariate PID reduction:} Because \texttt{variables = ["M"]} has length $1$, the polynomial ring $\mathbb{Q}[M]$ is a Principal Ideal Domain and the elimination ideal is already generated by the primitive GCD of its generators, $p(M) = n M^2 - 1$.
+
+  \item \textbf{Factorization over $\mathbb{Q}[M]$ and root selection:}
+  \begin{itemize}
+    \item If $n = s^2$ ($s \in \mathbb{Z}_{>0}$), $n M^2 - 1$ factors over $\mathbb{Z}[M]$ as $(s M - 1)(s M + 1)$. Matching the positive isolated root $M^* = 1/s$ selects the unique primitive irreducible factor $P_M(M) = s M - 1$.
+    \item If $n$ is not a perfect square, $\pm 1/\sqrt{n} \notin \mathbb{Q}$, so the quadratic $n M^2 - 1$ has no rational roots and is irreducible over $\mathbb{Q}$, giving $P_M(M) = n M^2 - 1$.
+  \end{itemize}
+
+  \item \textbf{Derivation of $P_\lambda(k)$ for $k = 1/M^2$:}
+  \begin{itemize}
+    \item When $n$ is non-square, $P_M(M) = n M^2 - 1$ is already even in $M$; substituting $M^2 = 1/k$, multiplying by $k$, and normalizing the leading coefficient positive gives $P_\lambda(k) = k - n$.
+    \item When $n = s^2$, $P_M(M) = s M - 1$ is not even, so even symmetrization computes $P_M(M) P_M(-M) = -(s^2 M^2 - 1) = -(n M^2 - 1)$; substituting $M^2 = 1/k$, clearing denominators, and normalizing the leading coefficient positive again yields $P_\lambda(k) = k - n$.
+    \item In all cases $n \ge 1$, $P_\lambda(k) = k - n$ is primitive, linear (hence irreducible over $\mathbb{Q}$), and uniquely isolates $\lambda^* = n$.
+  \end{itemize}
+\end{enumerate}
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 4: Local Optimality \& Trace-Bound Certification (\texttt{certify.py})}}
+
+Evaluating the candidate $U^* = \frac{1}{\sqrt{n}}\mathbf{1}_n$, $M^* = \frac{1}{\sqrt{n}}$, $\lambda^* = n$:
+
+\begin{enumerate}
+  \item \textbf{Primal \& algebraic consistency:}
+  \[
+    (U^*)^T U^* = \sum_{i=0}^{n-1} \left(\frac{1}{\sqrt{n}}\right)^2 = 1 = I_1, \qquad \|u_i^*\|_1 = \frac{1}{\sqrt{n}} = M^* \;\; (\forall i),
+  \]
+  all entries satisfy $u_{i,0}^* > 0$ matching $\sigma_{i,0} = +1$, and $P_M(M^*) = 0$, $P_\lambda(\lambda^*) = 0$ identically.
+
+  \item \textbf{Theorem A:} $\mathcal{J} = \emptyset$ and no row is zero, so Theorem A passes immediately.
+
+  \item \textbf{Full unassumed Theorem 1 KKT system:} The linear stationarity and normalization equations in $z = (\Lambda_{0,0}, \mu_0, \dots, \mu_{n-1})^T \in \mathbb{R}^{n+1}$ (where $\Lambda = M^* \Gamma \in \mathcal{S}^1$) are:
+  \[
+    \frac{1}{\sqrt{n}}\,\Lambda_{0,0} - \mu_i = 0 \quad (i = 0, \dots, n-1), \qquad \sum_{i=0}^{n-1} \mu_i = 1.
+  \]
+  In block matrix form,
+  \[
+    A_{\text{eq}} = \begin{pmatrix} \frac{1}{\sqrt{n}}\mathbf{1}_n & -I_n \\ 0 & \mathbf{1}_n^T \end{pmatrix} \in \mathbb{R}^{(n+1) \times (n+1)}.
+  \]
+  The Schur complement with respect to $-I_n$ is $-\mathbf{1}_n^T (-I_n)^{-1} \big(\tfrac{1}{\sqrt{n}}\mathbf{1}_n\big) = \sqrt{n} \neq 0$, so $A_{\text{eq}}$ is nonsingular (\texttt{rank = n + 1}) for every $n \ge 1$. Its \textbf{unique} solution is
+  \[
+    \Lambda_{0,0} = \frac{1}{\sqrt{n}} = M^*, \qquad \Gamma = \frac{\Lambda}{M^*} = [1], \qquad \mu_i = \frac{1}{n} \quad (\forall i = 0, \dots, n-1).
+  \]
+  Thus $\operatorname{tr}(\Gamma) = 1$, $\Gamma \succ 0$, strict complementarity $\mu_i = \frac{1}{n} > 0$ holds on every row, and $\mathcal{Z} = \emptyset$ (no zero subgradient inequalities to violate). Theorem 1 holds with a unique multiplier.
+
+  \item \textbf{Critical cone $\mathcal{C}(U^*)$ and Theorem 3(1) sharpness:} For any tangent perturbation $\Delta = (\delta_0, \dots, \delta_{n-1})^T \in \mathbb{R}^{n \times 1}$ in the critical cone $\mathcal{C}(U^*)$, the forced linear equalities in $A_C \Delta = 0$ are:
+  \begin{itemize}
+    \item Stiefel tangency: $(U^*)^T \Delta + \Delta^T U^* = \frac{2}{\sqrt{n}} \sum_{i=0}^{n-1} \delta_i = 0$;
+    \item Active-row criticality for every $i \in \mathcal{I}$ with $\mu_i = \frac{1}{n} > 0$: $\sigma_{i,0} \delta_i = \delta_i = 0$ for $i = 0, \dots, n-1$.
+  \end{itemize}
+  The $n$ equations $\delta_i = 0$ already yield $\operatorname{rank}(A_C) = n = nm$, hence $\ker(A_C) = \{0\}$ and $\mathcal{C}(U^*) = \{0\}$. By Theorem 3(1), $U^*$ is certified as a \textbf{Regime A first-order sharp local minimizer} (\texttt{REGIME\_A\_SHARP\_VERTEX}), with Theorem 2 (SONC) satisfied vacuously.
+
+  \item \textbf{Trace-bound defect check:} Since $m = 1 \mid n$, the global defect vanishes identically:
+  \[
+    D(U^*) = n - m \lambda^* = n - 1 \cdot n = 0,
+  \]
+  matching the universal trace upper bound $\lambda(1, n) \le n / m = n$ (since $1 = \sum_i u_i^2 \le n M^2$ for all $u \in V_1(\mathbb{R}^n)$).
+\end{enumerate}
+
+{\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
+
+\section*{{\color{accent}Stage 5: Global Selection \& Epistemic Completeness (\texttt{select\_global.py})}}
+
+\texttt{select\_global.py} audits the complete run against the manifest:
+
+\begin{itemize}
+  \item \textbf{100\% stratum coverage:} $1 / 1$ canonical strata are loaded and resolved (\texttt{0} missing, \texttt{0} unresolved), with zero unverified assumptions (\texttt{symmetry\_reduced = false}, \texttt{all\_active\_assumed = false}, exact proven bounds on $|\mathcal{J}|$ and column support).
+  \item \textbf{Global comparison:} Because $U^* = \frac{1}{\sqrt{n}}\mathbf{1}_n$ is the sole surviving stationary point across all valid canonical strata modulo $B_n \times B_1$, has certified local optimality, has exact irreducible polynomials $P_\lambda(k) = k - n$ and $P_M(M)$, and faces zero proof blockers, the aggregator certifies \texttt{status = "EXACT\_GLOBAL\_PROVEN"} with unique optimal orbit $U^* = \frac{1}{\sqrt{n}}\mathbf{1}_n$ and $\lambda(1, n) = n$. \hfill $\blacksquare$
+\end{itemize}
+
+\end{document}

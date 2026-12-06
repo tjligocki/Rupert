@@ -1,0 +1,132 @@
+{
+  "m": 2,
+  "n": 3,
+  "q": 1,
+  "r": 1,
+  "status": "EXACT_GLOBAL_PROVEN",
+  "global_proof_complete": true,
+  "global_proof_blockers": [],
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": [],
+    "global_bounds_used": true,
+    "all_active_assumed": false,
+    "max_inactive_used": 0,
+    "min_col_nnz_used": 2,
+    "m3_kernel_lock_filter_used": false
+  },
+  "coverage": {
+    "manifest_file": "test_runs/rupert_002_003/strata_002_003.json",
+    "manifest_total_strata": 2,
+    "loaded_unique_strata": 2,
+    "duplicate_stratum_ids": [],
+    "missing_stratum_ids": [],
+    "stratum_status_counts": {
+      "EMPTY": 1,
+      "SOLVED_WITH_CANDIDATES": 1
+    },
+    "unresolved_strata": []
+  },
+  "candidate_summary": {
+    "total_surviving_from_strata": 1,
+    "certified_local_optima": 1,
+    "pruned_suboptimal_exact": 0,
+    "rejected_nonoptimal": 0,
+    "inconclusive_or_error": 0,
+    "elim_backend": "msolve",
+    "certify_dps": 100,
+    "wall_seconds": 1.1228
+  },
+  "global_optimum": {
+    "poly_M": {
+      "variable": "M",
+      "degree": 2,
+      "irreducible": true,
+      "coeffs_asc": [
+        "-8",
+        "0",
+        "9"
+      ],
+      "expr_sympy": "9*M**2 - 8",
+      "expr_mathematica": "9*M^2 - 8"
+    },
+    "poly_lambda": {
+      "variable": "k",
+      "degree": 1,
+      "irreducible": true,
+      "coeffs_asc": [
+        "-9",
+        "8"
+      ],
+      "expr_sympy": "8*k - 9",
+      "expr_mathematica": "8*k - 9"
+    },
+    "M_exact_str": "0.94280904158206336586779248280646538571311458358463",
+    "lambda_exact_str": "1.125",
+    "M_box_exact": [
+      "27292457169154709205850400514326542769169144157081079020607284533585584927495/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+      "109169828676618836823401602057306171076676576628324316082429138134342339709981/115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    ],
+    "num_optimal_solutions": 1,
+    "num_distinct_magnitude_orbits": 1,
+    "solutions": [
+      {
+        "stratum_id": 0,
+        "solution_id": 0,
+        "canonical_hash": "187cf3c194c253cc2befdf71f2c11981fdcfc4e922fb5bdfe16530b281a7f71f",
+        "M_box_exact": [
+          "27292457169154709205850400514326542769169144157081079020607284533585584927495/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "109169828676618836823401602057306171076676576628324316082429138134342339709981/115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        ],
+        "M_exact_str": "0.94280904158206336586779248280646538571311458358463",
+        "lambda_exact_str": "1.125",
+        "poly_M": {
+          "variable": "M",
+          "degree": 2,
+          "irreducible": true,
+          "coeffs_asc": [
+            "-8",
+            "0",
+            "9"
+          ],
+          "expr_sympy": "9*M**2 - 8",
+          "expr_mathematica": "9*M^2 - 8"
+        },
+        "poly_lambda": {
+          "variable": "k",
+          "degree": 1,
+          "irreducible": true,
+          "coeffs_asc": [
+            "-9",
+            "8"
+          ],
+          "expr_sympy": "8*k - 9",
+          "expr_mathematica": "8*k - 9"
+        },
+        "certification_type": "REGIME_A_SHARP_VERTEX",
+        "stiefel_max_residual": "6.44848e-133",
+        "minpoly_lambda_residual": "2.90576e-132",
+        "U_exact_str": [
+          [
+            "0.94280904158206336586779248280646538571311458358463",
+            "0"
+          ],
+          [
+            "0.23570226039551584146694812070161634642827864589616",
+            "-0.70710678118654752440084436210484903928483593768847"
+          ],
+          [
+            "0.23570226039551584146694812070161634642827864589616",
+            "0.70710678118654752440084436210484903928483593768847"
+          ]
+        ],
+        "distinct_matrix_representative": true
+      }
+    ]
+  },
+  "suboptimal_certified_local_minima": [],
+  "pruned_suboptimal": [],
+  "rejected_candidates": [],
+  "inconclusive_candidates": [],
+  "pipeline_errors": []
+}

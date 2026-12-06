@@ -1,0 +1,57 @@
+{
+  "m": 2,
+  "n": 3,
+  "status": "NUMERICAL_ONLY",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "search_meta": {
+    "method": "SLSQP_epigraph_analytic_jac",
+    "restarts": 25,
+    "converged": 25,
+    "distinct_total": 1,
+    "workers": 8,
+    "seed": 42,
+    "ftol": 1e-13,
+    "maxiter": 600,
+    "wall_seconds": 0.5378,
+    "adaptive_batches": [
+      {
+        "restarts": 25,
+        "seed": 42,
+        "wall_seconds": 0.5378,
+        "best_lambda": 1.1249999999999996
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": 0,
+      "hit_count": 25,
+      "best_restart": 0,
+      "M_float": 0.9428090415820636,
+      "lambda_float": 1.1249999999999996,
+      "ortho_residual": 2.220446049250313e-16,
+      "row_l1_norms": [
+        0.9428090415820636,
+        0.9428090415820632,
+        0.9428090415820631
+      ],
+      "U": [
+        [
+          0.9428090415820636,
+          5.1188242755021914e-17
+        ],
+        [
+          0.23570226039551567,
+          -0.7071067811865476
+        ],
+        [
+          0.23570226039551562,
+          0.7071067811865475
+        ]
+      ]
+    }
+  ]
+}

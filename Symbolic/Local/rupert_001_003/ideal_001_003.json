@@ -1,0 +1,94 @@
+{
+  "m": 1,
+  "n": 3,
+  "status": "NUMERICAL_ONLY",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "tolerances": {
+    "tol_zero": 1e-06,
+    "tol_active": 1e-06,
+    "tol_rank": 1e-07,
+    "tol_degen": 1e-05
+  },
+  "M_float": 0.5773502691896264,
+  "lambda_float": 2.999999999999994,
+  "ortho_residual": 2.220446049250313e-16,
+  "active_rows": [
+    0,
+    1,
+    2
+  ],
+  "inactive_rows": [],
+  "zero_entries": [],
+  "sign_matrix": [
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "theorem_A": {
+    "passed": true,
+    "zero_rows": [],
+    "num_inactive": 0,
+    "inactive_rank": 0,
+    "inactive_min_sv": null,
+    "reason": "All rows active."
+  },
+  "geometry": {
+    "dim_stiefel": 2,
+    "num_active_rows": 3,
+    "num_zeros": 0,
+    "stiefel_identically_zero_pairs": [],
+    "primal_jacobian": {
+      "num_vars": 1,
+      "num_eqs": 1,
+      "rank": 1,
+      "nullity": 0,
+      "min_sv": 3.4641016151377584,
+      "max_sv": 3.4641016151377584,
+      "singular_values": [
+        3.4641016151377584
+      ],
+      "max_poly_residual": 2.220446049250313e-15
+    },
+    "kkt_jacobian": null,
+    "regime": "RIGID_VERTEX"
+  },
+  "ideal": {
+    "type": "PRIMAL_VERTEX",
+    "variables": [
+      "M"
+    ],
+    "target_variable": "M",
+    "linear_substitutions": {
+      "x_0_0": "M",
+      "x_1_0": "M",
+      "x_2_0": "M"
+    },
+    "matrix_symbolic": [
+      [
+        "M"
+      ],
+      [
+        "M"
+      ],
+      [
+        "M"
+      ]
+    ],
+    "polynomials": [
+      "3*M**2 - 1"
+    ],
+    "initial_values": {
+      "M": 0.5773502691896264
+    }
+  },
+  "exported_files": {}
+}

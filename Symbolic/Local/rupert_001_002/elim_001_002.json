@@ -1,0 +1,109 @@
+{
+  "m": 1,
+  "n": 2,
+  "status": "EXACT_ALGEBRAIC_UNVERIFIED",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "backend": {
+    "name": "msolve",
+    "version": "univariate_exact_gcd",
+    "univariate_shortcut": true,
+    "wall_seconds": 0.0159
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-1",
+      "0",
+      "2"
+    ],
+    "expr_sympy": "2*M**2 - 1",
+    "expr_mathematica": "2*M^2 - 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 1,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-2",
+      "1"
+    ],
+    "expr_sympy": "k - 2",
+    "expr_mathematica": "k - 2"
+  },
+  "root_isolation": {
+    "M_interval": [
+      "0.707106781186547524400844262",
+      "0.707106781186547524400844462"
+    ],
+    "lambda_interval": [
+      "1.9999999999999999999999999",
+      "2.0000000000000000000000001"
+    ],
+    "M_decimal_str": "0.70710678118654752440084436210484904",
+    "lambda_decimal_str": "2.0"
+  },
+  "active_rows": [
+    0,
+    1
+  ],
+  "inactive_rows": [],
+  "zero_entries": [],
+  "sign_matrix": [
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "geometry": {
+    "dim_stiefel": 1,
+    "num_active_rows": 2,
+    "num_zeros": 0,
+    "stiefel_identically_zero_pairs": [],
+    "primal_jacobian": {
+      "num_vars": 1,
+      "num_eqs": 1,
+      "rank": 1,
+      "nullity": 0,
+      "min_sv": 2.82842712474619,
+      "max_sv": 2.82842712474619,
+      "singular_values": [
+        2.82842712474619
+      ],
+      "max_poly_residual": 2.220446049250313e-16
+    },
+    "kkt_jacobian": null,
+    "regime": "RIGID_VERTEX"
+  },
+  "ideal": {
+    "type": "PRIMAL_VERTEX",
+    "variables": [
+      "M"
+    ],
+    "target_variable": "M",
+    "linear_substitutions": {
+      "x_0_0": "M",
+      "x_1_0": "M"
+    },
+    "matrix_symbolic": [
+      [
+        "M"
+      ],
+      [
+        "M"
+      ]
+    ],
+    "polynomials": [
+      "2*M**2 - 1"
+    ],
+    "initial_values": {
+      "M": 0.7071067811865475
+    }
+  }
+}
