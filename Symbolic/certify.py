@@ -218,8 +218,9 @@ def _mp_rrqr_tall(A, tol_rank):
     return Q, R, piv, rank, max_col_norm
 
 
-def polish_ideal_mpmath(variables, polys, init_vals, dps=100, work_dps=140, max_iter=50):
+def polish_ideal_mpmath(variables, polys, init_vals, dps=100, work_dps=140, max_iter=50, max_wall_s=90.0):
     """Polish F(x) = 0 to arbitrary precision via mpmath Newton / Gauss-Newton QR."""
+    t_pol = time.perf_counter()
     syms = [sp.Symbol(v) for v in variables]
     exprs = [sp.sympify(p) for p in polys]
     J_sym = sp.Matrix(exprs).jacobian(syms)
@@ -239,13 +240,28 @@ def polish_ideal_mpmath(variables, polys, init_vals, dps=100, work_dps=140, max_
     with mp.workdps(work_dps):
         x = [mp.mpf(repr(float(init_vals[v]))) for v in variables]
         max_res = mp.inf
+        prev_res = mp.inf
+        stall_count = 0
 
-        for _ in range(max_iter):
+        for it in range(max_iter):
             fv = f_mp(*x)
             f_vec = mp.matrix([mp.mpf(val) for val in fv])
             max_res = max(abs(f_vec[i]) for i in range(n_eq))
             if max_res < target_res:
                 break
+
+            # Early-exit guards for infeasible/unconverged high-variable KKT ideals:
+            # never abort once residual has entered quadratic convergence (< 1e-12).
+            if it >= 3 and max_res > mp.mpf("1e-12"):
+                if max_wall_s is not None and (time.perf_counter() - t_pol) > max_wall_s:
+                    break
+                if max_res >= prev_res * mp.mpf("0.90"):
+                    stall_count += 1
+                    if stall_count >= 3:
+                        break
+                else:
+                    stall_count = 0
+            prev_res = max_res
 
             Jm = mp.matrix(J_mp(*x))
             dx = _mp_least_squares(Jm, -f_vec)
