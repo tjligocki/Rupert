@@ -133,6 +133,91 @@ def _mp_least_squares(A, b):
     return V * z
 
 
+def _mp_rrqr_tall(A, tol_rank):
+    """
+    Column-pivoted, twice-orthogonalized Modified Gram-Schmidt QR of an
+    r x c mpmath matrix A (any r, c >= 1). Stops once the largest remaining
+    residual column norm falls <= eff_tol.
+
+    Returns (Q, R, piv_cols, rank, max_col_norm) where:
+      - Q is r x rank with orthonormal columns,
+      - R is rank x rank upper triangular satisfying A[:, piv_cols[:rank]] = Q * R,
+      - piv_cols is the length-c column permutation list.
+    """
+    r, c = A.rows, A.cols
+    max_k = min(r, c)
+    if max_k == 0:
+        return mp.matrix(r, 0), mp.matrix(0, 0), list(range(c)), 0, mp.mpf(0)
+
+    W = [[A[i, j] for i in range(r)] for j in range(c)]
+    piv = list(range(c))
+    col_norms_sq = [mp.fsum(x * x for x in W[j]) for j in range(c)]
+    max_norm_sq = max(col_norms_sq) if col_norms_sq else mp.mpf(0)
+    max_col_norm = mp.sqrt(max_norm_sq) if max_norm_sq > 0 else mp.mpf(0)
+    eff_tol = max(mp.mpf(tol_rank), mp.mpf(tol_rank) * max_col_norm)
+    eff_tol_sq = eff_tol * eff_tol
+
+    Q_cols = []
+    R_rows = []
+    rank = 0
+
+    for j in range(max_k):
+        best_k = j
+        best_nsq = mp.mpf(-1)
+        for k in range(j, c):
+            nsq = mp.fsum(x * x for x in W[k])
+            if nsq > best_nsq:
+                best_nsq = nsq
+                best_k = k
+
+        if best_nsq <= eff_tol_sq:
+            break
+
+        if best_k != j:
+            W[j], W[best_k] = W[best_k], W[j]
+            piv[j], piv[best_k] = piv[best_k], piv[j]
+
+        # Re-orthogonalize exact original column A[:, piv[j]] twice (Kahan-Parlett)
+        v = [A[i, piv[j]] for i in range(r)]
+        r_col = [mp.mpf(0)] * (j + 1)
+        for _ in range(2):
+            for p in range(j):
+                qp = Q_cols[p]
+                dot = mp.fsum(qp[i] * v[i] for i in range(r))
+                r_col[p] += dot
+                if dot != 0:
+                    for i in range(r):
+                        v[i] -= dot * qp[i]
+        nrm = mp.sqrt(mp.fsum(x * x for x in v))
+        if nrm <= eff_tol:
+            break
+        r_col[j] = nrm
+        inv_nrm = mp.mpf(1) / nrm
+        qj = [x * inv_nrm for x in v]
+        Q_cols.append(qj)
+        R_rows.append(r_col)
+        rank += 1
+
+        for k in range(j + 1, c):
+            wk = W[k]
+            dot = mp.fsum(qj[i] * wk[i] for i in range(r))
+            if dot != 0:
+                for i in range(r):
+                    wk[i] -= dot * qj[i]
+
+    Q = mp.matrix(r, rank)
+    for j in range(rank):
+        qj = Q_cols[j]
+        for i in range(r):
+            Q[i, j] = qj[i]
+    R = mp.zeros(rank, rank)
+    for j in range(rank):
+        rc = R_rows[j]
+        for p in range(j + 1):
+            R[p, j] = rc[p]
+    return Q, R, piv, rank, max_col_norm
+
+
 def polish_ideal_mpmath(variables, polys, init_vals, dps=100, work_dps=140, max_iter=50):
     """Polish F(x) = 0 to arbitrary precision via mpmath Newton / Gauss-Newton QR."""
     syms = [sp.Symbol(v) for v in variables]
@@ -217,37 +302,55 @@ def mp_matrix_to_numpy(A):
 
 def mp_matrix_rank_and_min_sv(A, tol_rank):
     """
-    Compute rank and smallest singular value of mpmath matrix A using exact
-    symmetric eigendecomposition (mp.eigsy) of the smaller Gram matrix A^T A or A A^T.
+    Compute rank and smallest singular value (exact via mp.eigsy for small
+    min(r, c) <= 40, or rigorous RRQR + 1/||R^{-1}||_F lower bound for larger
+    matrices to avoid O(d^3) dense eigensolver stalls).
     """
     r, c = A.rows, A.cols
     if r == 0 or c == 0:
         return 0, mp.mpf(0), mp.mpf(0)
-    if r <= c:
-        G = A * A.T
-    else:
-        G = A.T * A
-    eigs, _ = mp.eigsy(G)
-    svs = [mp.sqrt(max(mp.mpf(0), ev)) for ev in eigs]
-    svs.sort(reverse=True)
-    max_sv = svs[0] if svs else mp.mpf(0)
-    eff_tol = max(mp.mpf(tol_rank), mp.mpf(tol_rank) * max_sv)
-    rank = sum(1 for s in svs if s > eff_tol)
-    min_sv = svs[-1] if svs else mp.mpf(0)
-    return rank, min_sv, max_sv
 
+    k_min = min(r, c)
+    if k_min <= 40:
+        G = (A * A.T) if (r <= c) else (A.T * A)
+        eigs, _ = mp.eigsy(G)
+        svs = [mp.sqrt(max(mp.mpf(0), ev)) for ev in eigs]
+        svs.sort(reverse=True)
+        max_sv = svs[0] if svs else mp.mpf(0)
+        eff_tol = max(mp.mpf(tol_rank), mp.mpf(tol_rank) * max_sv)
+        rank = sum(1 for s in svs if s > eff_tol)
+        min_sv = svs[-1] if svs else mp.mpf(0)
+        return rank, min_sv, max_sv
 
-# ---------------------------------------------------------------------------
-# Theorem A, Theorem 1 (KKT), and Theorems 2-3 (Critical Cone / SONC / SOSC)
-# ---------------------------------------------------------------------------
+    B = A if r >= c else A.T
+    _Q, R, _piv, rank, max_col_norm = _mp_rrqr_tall(B, tol_rank)
+    if rank < k_min:
+        return rank, mp.mpf(0), max_col_norm
+
+    # Rigorous lower bound sigma_min(B) = sigma_min(R) >= 1 / ||R^{-1}||_F
+    frob_inv_sq = mp.mpf(0)
+    for col_e in range(rank):
+        x = [mp.mpf(0)] * rank
+        x[col_e] = mp.mpf(1) / R[col_e, col_e]
+        for row_i in range(col_e - 1, -1, -1):
+            s = mp.fsum(R[row_i, j] * x[j] for j in range(row_i + 1, col_e + 1))
+            x[row_i] = -s / R[row_i, row_i]
+        frob_inv_sq += mp.fsum(v * v for v in x)
+    min_sv_lb = mp.mpf(1) / mp.sqrt(frob_inv_sq) if frob_inv_sq > 0 else mp.mpf(0)
+    return rank, min_sv_lb, max_col_norm
+
 
 def verify_theorem_a_mp(U, inactive_rows, tol_zero_row, tol_rank):
+    """
+    Verify Theorem A at working precision:
+      1. No row of U is identically zero (||u_i||_1 > tol_zero_row).
+      2. Strictly inactive rows {u_i : i in inactive_rows} are linearly independent.
+    """
     n, m = U.rows, U.cols
-    zero_rows = []
-    for i in range(n):
-        l1 = sum(abs(U[i, j]) for j in range(m))
-        if l1 < tol_zero_row:
-            zero_rows.append(i)
+    zero_rows = [
+        i for i in range(n)
+        if mp.fsum(abs(U[i, j]) for j in range(m)) <= tol_zero_row
+    ]
     if zero_rows:
         return {
             "passed": False,
@@ -437,25 +540,31 @@ def _lp_find_interior_kkt_multiplier(U_np, active_rows, inactive_rows, sign_matr
 
 def _polish_affine_solution_mp(A_eq, b_eq, y_init_np):
     """
-    Project y_init_np onto the exact affine subspace A_eq * y = b_eq at full
-    mpmath precision via minimum-norm pseudoinverse correction.
+    Project y_init_np orthogonally onto the exact affine subspace A_eq * y = b_eq
+    at full mpmath precision using row-pivoted MGS-QR of A_eq^T (avoiding dense
+    mp.eigsy on A_eq * A_eq^T for large m, n).
     """
-    n_eq, _ = A_eq.rows, A_eq.cols
+    n_eq, n_y = A_eq.rows, A_eq.cols
     y = mp.matrix([mp.mpf(repr(float(v))) for v in y_init_np])
-    G = A_eq * A_eq.T
-    eigs, Q = mp.eigsy(G)
-    max_ev = max(abs(ev) for ev in eigs) if len(eigs) else mp.mpf(0)
-    tol_ev = max_ev * mp.mpf("1e-25") if max_ev > 0 else mp.mpf(0)
 
-    for _ in range(3):
-        r = b_eq - A_eq * y
-        Qt_r = Q.T * r
-        z = mp.matrix(n_eq, 1)
-        for k in range(n_eq):
-            if eigs[k] > tol_ev:
-                z[k] = Qt_r[k] / eigs[k]
-        w = Q * z
-        y = y + A_eq.T * w
+    Q, R, piv_rows, rank, _ = _mp_rrqr_tall(A_eq.T, mp.mpf("1e-25"))
+    if rank == 0:
+        return y
+    sel_rows = piv_rows[:rank]
+
+    # Exact orthogonal projection onto A_eq[sel_rows, :] * y = b_eq[sel_rows]
+    # Since A_eq[sel_rows, :] = R^T * Q^T, solving R^T * u = r_sel gives y += Q * u.
+    for _ in range(2):
+        res_sel = [
+            b_eq[sel_rows[k]] - mp.fsum(A_eq[sel_rows[k], j] * y[j] for j in range(n_y))
+            for k in range(rank)
+        ]
+        u = [mp.mpf(0)] * rank
+        for k in range(rank):
+            s = res_sel[k] - mp.fsum(R[j, k] * u[j] for j in range(k))
+            u[k] = s / R[k, k]
+        u_vec = mp.matrix(u)
+        y = y + Q * u_vec
     return y
 
 
@@ -652,73 +761,124 @@ def verify_critical_cone_and_second_order(
     U, M_mp, active_rows, sign_matrix, Gamma_mp, mu_full, S_mp, unique_mult, lp_polytope, tol_rank
 ):
     """
-    Analyze the exact critical cone C(V) and test Theorems 2 (SONC) and 3 (SOSC).
+    Analyze the exact critical cone C(V) in REDUCED COORDINATES and test
+    Theorems 2 (SONC) and 3 (SOSC).
 
-    1. Build the exact forced linear equality matrix A_C for Delta in R^{n x m}:
-         - Stiefel tangent: U^T Delta + Delta^T U = 0
-         - Zero locks: delta_{ij} = 0 whenever mu_i > 0, (i,j) in Z, |s_{ij}| < 1
-         - Directional equality: sum_{(i,j) not in Z} sigma_{ij} delta_{ij}
-             + sum_{(i,j) in Z, |s_{ij}|=1} s_{ij} delta_{ij} = 0  whenever mu_i > 0
-       If rank(A_C) == n*m (verified in mpmath), then C(V) = {0} rigorously ->
-       REGIME_A_SHARP_VERTEX (Theorem 3(1)).
-
-    2. Otherwise, check whether the remaining cone inequalities still force C(V) = {0},
-       or produce explicit nonzero critical directions Delta in C(V) \\ {0} and test
-       Theorem 2 (SONC): min_{Gamma in M_Gamma(V)} sum_i delta_i^T Gamma delta_i <= 0,
-       and Theorem 3(2) (SOSC) if negative definite on C(V).
+    Exact Reduced-Space Elimination:
+      Every row i in active_rows with mu_i > 1e-12 has:
+        - locked zeros: delta_{ij} = 0 whenever sigma_{ij} = 0 and |s_{ij}| < 1 - 1e-9;
+        - unlocked column set F_i with fixed signs tau_{ij} in {+1, -1};
+        - directional equality: sum_{j in F_i} tau_{ij} delta_{ij} = 0.
+      Eliminating all locked zeros and one pivot column per row i in I_+
+      (in particular, every active pure row has |F_i| = 1 -> Delta_i = 0 identically)
+      yields an exact linear bijection Delta = E * z from R^{d_red} onto the
+      row-constrained subspace V_lin. Checking rank(A_stief * E) == d_red is
+      100% mathematically equivalent to rank(A_C) == n*m while shrinking the
+      dense linear algebra dimension from n*m (e.g. 1250 at m=25,n=50) to d_red
+      (typically 12..60).
     """
     n, m = U.rows, U.cols
     N = n * m
+    active_set = set(active_rows)
 
-    eq_rows = []
-    for p in range(m):
-        for q in range(p, m):
-            r = [mp.mpf(0)] * N
-            for i in range(n):
-                r[i * m + q] += U[i, p]
-                r[i * m + p] += U[i, q]
-            eq_rows.append(r)
-
+    # Step 1: Build exact row-wise reduced-space lifting map E (sparse column list)
+    # Each entry of reduced_cols is (row_i, [(col_j, coeff_int), ...]).
+    reduced_cols = []
     boundary_zero_signs = []
     mu_zero_active_rows = []
+    free_var_lookup = {}  # (i, j) -> c_idx for rows outside I_+ (used for mu_i = 0 LP)
 
-    for i in active_rows:
-        if mu_full[i] > mp.mpf("1e-12"):
-            psi_row = [mp.mpf(0)] * N
+    for i in range(n):
+        if (i in active_set) and (mu_full[i] > mp.mpf("1e-12")):
+            F_i = []
             for j in range(m):
-                if sign_matrix[i][j] != 0:
-                    psi_row[i * m + j] = mp.mpf(sign_matrix[i][j])
+                s_orig = sign_matrix[i][j]
+                if s_orig != 0:
+                    F_i.append((j, int(s_orig), True))
                 else:
                     s_ij = S_mp[i, j]
-                    if abs(s_ij) < mp.mpf(1) - mp.mpf("1e-9"):
-                        lock = [mp.mpf(0)] * N
-                        lock[i * m + j] = mp.mpf(1)
-                        eq_rows.append(lock)
-                    else:
+                    if abs(s_ij) >= mp.mpf(1) - mp.mpf("1e-9"):
                         sgn_b = 1 if s_ij > 0 else -1
-                        psi_row[i * m + j] = mp.mpf(sgn_b)
+                        F_i.append((j, sgn_b, False))
                         boundary_zero_signs.append((i, j, sgn_b))
-            eq_rows.append(psi_row)
+            # If |F_i| <= 1, the entire row is forced to Delta_i = 0 identically.
+            if len(F_i) >= 2:
+                piv_idx = next((idx for idx, (_, _, is_nz) in enumerate(F_i) if is_nz), 0)
+                piv_j, piv_tau, _ = F_i[piv_idx]
+                for idx, (j, tau_ij, _) in enumerate(F_i):
+                    if idx == piv_idx:
+                        continue
+                    alpha = -piv_tau * tau_ij  # exact +1 or -1
+                    reduced_cols.append((i, [(j, 1), (piv_j, alpha)]))
         else:
-            mu_zero_active_rows.append(i)
+            if i in active_set:
+                mu_zero_active_rows.append(i)
+            for j in range(m):
+                c_idx = len(reduced_cols)
+                free_var_lookup[(i, j)] = c_idx
+                reduced_cols.append((i, [(j, 1)]))
 
-    A_C = mp.matrix(eq_rows)
-    rank_C, min_sv_C, _ = mp_matrix_rank_and_min_sv(A_C, tol_rank)
+    d_red = len(reduced_cols)
+    if d_red == 0:
+        return {
+            "critical_cone_dim": 0,
+            "linear_subspace_nullity": 0,
+            "critical_cone_matrix_rank": int(N),
+            "reduced_cone_vars": 0,
+            "reduced_cone_rank": 0,
+            "critical_cone_min_sv_float": 1.0,
+            "certification_type": "REGIME_A_SHARP_VERTEX",
+            "sonc_passed": True,
+            "sosc_passed": True,
+            "reason": "Row locks and directional equalities force Delta = 0 identically; C(V) = {0} (Theorem 3(1)).",
+        }
 
-    if rank_C == N:
+    # Step 2: Assemble reduced Stiefel tangency matrix A_red = A_stief * E in O(m * d_red)
+    pair_idx = {}
+    n_stief = 0
+    for p in range(m):
+        for q in range(p, m):
+            pair_idx[(p, q)] = n_stief
+            n_stief += 1
+
+    A_red = mp.zeros(n_stief, d_red)
+    for c_idx, (i, entries) in enumerate(reduced_cols):
+        for col_j, coeff in entries:
+            c_mp = mp.mpf(coeff)
+            for p in range(col_j + 1):
+                A_red[pair_idx[(p, col_j)], c_idx] += c_mp * U[i, p]
+            for q in range(col_j, m):
+                A_red[pair_idx[(col_j, q)], c_idx] += c_mp * U[i, q]
+
+    rank_red, min_sv_red, _ = mp_matrix_rank_and_min_sv(A_red, tol_rank)
+    rank_C = (N - d_red) + rank_red
+    nullity = d_red - rank_red
+
+    if rank_red == d_red:
         return {
             "critical_cone_dim": 0,
             "linear_subspace_nullity": 0,
             "critical_cone_matrix_rank": int(rank_C),
-            "critical_cone_min_sv_float": float(min_sv_C),
+            "reduced_cone_vars": int(d_red),
+            "reduced_cone_rank": int(rank_red),
+            "critical_cone_min_sv_float": float(min_sv_red),
             "certification_type": "REGIME_A_SHARP_VERTEX",
             "sonc_passed": True,
             "sosc_passed": True,
-            "reason": "Forced linear constraints on C(V) have full column rank n*m; C(V) = {0} (Theorem 3(1)).",
+            "reason": (
+                f"Reduced-space critical cone matrix A_red ({n_stief}x{d_red}) has full column rank "
+                f"{d_red} (equivalent to rank(A_C) = {N}); C(V) = {{0}} (Theorem 3(1))."
+            ),
         }
 
-    A_C_np = mp_matrix_to_numpy(A_C)
+    # Step 3: Non-trivial subspace ker(A_red) -> build lifting matrix E_np & reduced cone LP
+    A_red_np = mp_matrix_to_numpy(A_red)
     M_float = float(M_mp)
+
+    E_np = np.zeros((N, d_red), dtype=float)
+    for c_idx, (i, entries) in enumerate(reduced_cols):
+        for col_j, coeff in entries:
+            E_np[i * m + col_j, c_idx] = float(coeff)
 
     free_zeros_mu0 = []
     for i in mu_zero_active_rows:
@@ -726,31 +886,32 @@ def verify_critical_cone_and_second_order(
             if sign_matrix[i][j] == 0:
                 free_zeros_mu0.append((i, j))
     n_t = len(free_zeros_mu0)
-    t_idx_map = {pair: N + k for k, pair in enumerate(free_zeros_mu0)}
-    n_cvar = N + n_t
+    t_idx_map = {pair: d_red + k for k, pair in enumerate(free_zeros_mu0)}
+    n_cvar = d_red + n_t
 
-    C_eq = np.hstack([A_C_np, np.zeros((A_C_np.shape[0], n_t))])
-    C_eq_rhs = np.zeros(A_C_np.shape[0], dtype=float)
+    C_eq = np.hstack([A_red_np, np.zeros((n_stief, n_t))])
+    C_eq_rhs = np.zeros(n_stief, dtype=float)
 
     C_ub_rows = []
     for (i, j, sgn_b) in boundary_zero_signs:
         r = np.zeros(n_cvar)
-        r[i * m + j] = -float(sgn_b)
+        r[:d_red] = -float(sgn_b) * E_np[i * m + j, :]
         C_ub_rows.append(r)
 
     for i in mu_zero_active_rows:
         r_psi = np.zeros(n_cvar)
         for j in range(m):
+            c_idx = free_var_lookup[(i, j)]
             if sign_matrix[i][j] != 0:
-                r_psi[i * m + j] = float(sign_matrix[i][j])
+                r_psi[c_idx] = float(sign_matrix[i][j])
             else:
                 tk = t_idx_map[(i, j)]
                 r_psi[tk] = 1.0
                 r1 = np.zeros(n_cvar)
-                r1[i * m + j] = 1.0
+                r1[c_idx] = 1.0
                 r1[tk] = -1.0
                 r2 = np.zeros(n_cvar)
-                r2[i * m + j] = -1.0
+                r2[c_idx] = -1.0
                 r2[tk] = -1.0
                 C_ub_rows.append(r1)
                 C_ub_rows.append(r2)
@@ -758,17 +919,16 @@ def verify_critical_cone_and_second_order(
 
     C_ub = np.array(C_ub_rows, dtype=float) if C_ub_rows else None
     C_ub_rhs = np.zeros(len(C_ub_rows), dtype=float) if C_ub_rows else None
-    c_bounds = [(-1.0, 1.0)] * N + [(0.0, 1.0)] * n_t
+    c_bounds = [(-1.0, 1.0)] * d_red + [(0.0, 1.0)] * n_t
 
-    _, _, vt_c = np.linalg.svd(A_C_np, full_matrices=True)
-    null_basis = vt_c[rank_C:, :]
-    nullity = N - rank_C
+    _, _, vt_red = np.linalg.svd(A_red_np, full_matrices=True)
+    null_red = vt_red[rank_red:, :]
 
     nonzero_dirs = []
-    for b_vec in null_basis:
+    for b_vec in null_red:
         for sign_dir in (1.0, -1.0):
             obj_c = np.zeros(n_cvar)
-            obj_c[:N] = -sign_dir * b_vec
+            obj_c[:d_red] = -sign_dir * b_vec
             res_c = linprog(
                 obj_c,
                 A_ub=C_ub, b_ub=C_ub_rhs,
@@ -777,7 +937,7 @@ def verify_critical_cone_and_second_order(
                 method="highs",
             )
             if res_c.success and (-res_c.fun) > 1e-8:
-                d_vec = res_c.x[:N]
+                d_vec = E_np @ res_c.x[:d_red]
                 nrm = np.linalg.norm(d_vec)
                 if nrm > 1e-8:
                     nonzero_dirs.append(d_vec / nrm)
@@ -787,6 +947,8 @@ def verify_critical_cone_and_second_order(
             "critical_cone_dim": 0,
             "linear_subspace_nullity": int(nullity),
             "critical_cone_matrix_rank": int(rank_C),
+            "reduced_cone_vars": int(d_red),
+            "reduced_cone_rank": int(rank_red),
             "certification_type": "REGIME_A_SHARP_VERTEX",
             "sonc_passed": True,
             "sosc_passed": True,
@@ -814,6 +976,8 @@ def verify_critical_cone_and_second_order(
                 "critical_cone_dim": int(nullity),
                 "linear_subspace_nullity": int(nullity),
                 "critical_cone_matrix_rank": int(rank_C),
+                "reduced_cone_vars": int(d_red),
+                "reduced_cone_rank": int(rank_red),
                 "certification_type": "SONC_VIOLATED",
                 "sonc_passed": False,
                 "sosc_passed": False,
@@ -826,6 +990,9 @@ def verify_critical_cone_and_second_order(
 
     if len(boundary_zero_signs) == 0 and len(mu_zero_active_rows) == 0:
         G_np = mp_matrix_to_numpy(Gamma_mp)
+        lifted_cols = E_np @ null_red.T
+        Q_null, _ = np.linalg.qr(lifted_cols)
+        null_basis = Q_null.T
         k_dim = null_basis.shape[0]
         Q_sub = np.zeros((k_dim, k_dim), dtype=float)
         for a in range(k_dim):
@@ -841,6 +1008,8 @@ def verify_critical_cone_and_second_order(
                 "critical_cone_dim": int(k_dim),
                 "linear_subspace_nullity": int(nullity),
                 "critical_cone_matrix_rank": int(rank_C),
+                "reduced_cone_vars": int(d_red),
+                "reduced_cone_rank": int(rank_red),
                 "certification_type": "REGIME_B_QUADRATIC_SOSC",
                 "sonc_passed": True,
                 "sosc_passed": True,
@@ -852,6 +1021,8 @@ def verify_critical_cone_and_second_order(
         "critical_cone_dim": int(nullity),
         "linear_subspace_nullity": int(nullity),
         "critical_cone_matrix_rank": int(rank_C),
+        "reduced_cone_vars": int(d_red),
+        "reduced_cone_rank": int(rank_red),
         "certification_type": "INCONCLUSIVE_DEGENERATE_SECOND_ORDER",
         "sonc_passed": True,
         "sosc_passed": False,
