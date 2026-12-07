@@ -331,6 +331,40 @@ def discover_repair_targets(local_map, hist_map, m_min, m_max, n_max, include_co
             if rec["l_dec"] < peel_l - tol_l:
                 _add_target(m, n, "I3_PEEL")
 
+    # 4b. [I3-Rev] Reverse pure-row peeling violations (min_pure >= t at n + t*m)
+    for (m, n), loc in sorted(local_map.items()):
+        if m > max(25, m_max) or n > n_max:
+            continue
+        cert_p = loc.get("cert_path")
+        if cert_p is None:
+            continue
+        ideal_p = Path(cert_p).parent / f"ideal_{m:03d}_{n:03d}.json"
+        ideal_d = _load_json_quiet(ideal_p)
+        if not isinstance(ideal_d, dict):
+            continue
+        inact = ideal_d.get("inactive_rows") or []
+        sm = ideal_d.get("sign_matrix")
+        if len(inact) != 0 or not sm or not isinstance(sm, list) or not sm[0]:
+            continue
+        pure_counts = [0] * m
+        for row in sm:
+            nz_cols = [j for j, v in enumerate(row) if int(v) != 0]
+            if len(nz_cols) == 1:
+                pure_counts[nz_cols[0]] += 1
+        min_p = min(pure_counts) if pure_counts else 0
+        if min_p < 1:
+            continue
+        for step_t in range(1, min_p + 1):
+            n_back = n - step_t * m
+            if n_back <= m or (m, n_back) not in merged:
+                continue
+            rev_lam = loc["lam_dec"] - Decimal(step_t)
+            if rev_lam <= Decimal(0):
+                continue
+            rev_l = rev_lam.sqrt()
+            if merged[(m, n_back)]["l_dec"] < rev_l - tol_l:
+                _add_target(m, n_back, "I3_REV_PEEL")
+
     # 5. [I4] Direct-sum floor violations -> target missing coprime base (m/g, n/g)
     for (m, n), rec in sorted(merged.items()):
         if rec["in_local"]:
@@ -542,7 +576,7 @@ def _row_nnz_from_sign(sign_matrix):
     return " ".join(f"{k}:{v}" for k, v in sorted(cnt.items()))
 
 
-def _merge_find_batches(base_data, new_data, lam_tol=1e-7):
+def _merge_find_batches(base_data, new_data, lam_tol=1e-10):
     """Merge two find_opt.py JSON outputs, preserving best M_float and exact hit counts."""
     if base_data is None:
         merged = json.loads(json.dumps(new_data))
@@ -569,14 +603,27 @@ def _merge_find_batches(base_data, new_data, lam_tol=1e-7):
         "best_lambda": merged["candidates"][0]["lambda_float"] if merged.get("candidates") else None,
     }])
 
+    def _row_l2_sig(c_obj):
+        U_mat = c_obj.get("U")
+        if not U_mat:
+            return None
+        return sorted(math.sqrt(sum(float(v) * float(v) for v in row)) for row in U_mat)
+
     clusters = list(merged.get("candidates") or [])
     for cand in new_data.get("candidates") or []:
         lam_c = float(cand["lambda_float"])
         M_c = float(cand["M_float"])
+        sig_c = None
         match_idx = None
         for idx, ex in enumerate(clusters):
             lam_e = float(ex["lambda_float"])
             if abs(lam_c - lam_e) <= lam_tol * max(1.0, abs(lam_e)):
+                if sig_c is None:
+                    sig_c = _row_l2_sig(cand)
+                sig_e = _row_l2_sig(ex)
+                if sig_c is not None and sig_e is not None and len(sig_c) == len(sig_e):
+                    if max(abs(a - b) for a, b in zip(sig_c, sig_e)) > 1e-5:
+                        continue
                 match_idx = idx
                 break
         if match_idx is not None:
@@ -691,51 +738,84 @@ def _certify_candidate_index(
     find_raw, cand_idx, script_dir, args, env, active_procs, proc_lock
 ):
     """Pipe candidate #cand_idx from find_raw through build_ideal.py -> certify.py."""
-    ideal_cmd = [
-        sys.executable,
-        str(script_dir / "build_ideal.py"),
-        "--candidate", str(cand_idx),
+    tol_profiles = [
+        [],
+        ["--tol-zero", "1e-10", "--tol-active", "1e-10", "--tol-rank", "1e-11", "--tol-degen", "1e-9"],
     ]
-    rc_i, out_i, err_i, w_i, to_i = _run_subproc(
-        ideal_cmd, env, stdin_text=find_raw, timeout=args.ideal_timeout,
-        active_procs=active_procs, proc_lock=proc_lock,
-    )
-    if to_i or rc_i != 0 or not out_i.strip():
-        return False, None, None, None, None, w_i, 0.0, f"build_ideal(cand={cand_idx}) rc={rc_i} to={to_i}"
+    total_wi = 0.0
+    total_wc = 0.0
+    last_ret = (False, None, None, None, None, 0.0, 0.0, f"certify(cand={cand_idx}) failed")
 
-    ideal_data = json.loads(out_i)
-    if ideal_data.get("status") == "REJECTED_NONOPTIMAL":
-        return False, out_i, ideal_data, None, None, w_i, 0.0, f"build_ideal rejected cand={cand_idx}"
+    for extra_tol in tol_profiles:
+        ideal_cmd = [
+            sys.executable,
+            str(script_dir / "build_ideal.py"),
+            "--candidate", str(cand_idx),
+        ] + extra_tol
+        rc_i, out_i, err_i, w_i, to_i = _run_subproc(
+            ideal_cmd, env, stdin_text=find_raw, timeout=args.ideal_timeout,
+            active_procs=active_procs, proc_lock=proc_lock,
+        )
+        total_wi += w_i
+        if to_i or rc_i != 0 or not out_i.strip():
+            tail_i = [ln.strip() for ln in (err_i or "").splitlines() if ln.strip()]
+            note_i = f" ({tail_i[-1][:120]})" if tail_i else ""
+            last_ret = (
+                False, None, None, None, None, total_wi, total_wc,
+                f"build_ideal(cand={cand_idx}) rc={rc_i} to={to_i}{note_i}",
+            )
+            break
 
-    cert_cmd = [
-        sys.executable,
-        str(script_dir / "certify.py"),
-        "--dps", str(args.dps),
-    ]
-    rc_c, out_c, err_c, w_c, to_c = _run_subproc(
-        cert_cmd, env, stdin_text=out_i, timeout=args.cert_timeout,
-        active_procs=active_procs, proc_lock=proc_lock,
-    )
-    if to_c or rc_c not in (0, 2) or not out_c.strip():
-        return False, out_i, ideal_data, None, None, w_i, w_c, f"certify(cand={cand_idx}) rc={rc_c} to={to_c}"
+        ideal_data = json.loads(out_i)
+        if ideal_data.get("status") == "REJECTED_NONOPTIMAL":
+            last_ret = (
+                False, out_i, ideal_data, None, None, total_wi, total_wc,
+                f"build_ideal rejected cand={cand_idx}",
+            )
+            continue
 
-    cert_data = json.loads(out_c)
-    pv = cert_data.get("primal_verification") or {}
-    kkt = cert_data.get("theorem1_kkt") or {}
-    local_ok = bool(cert_data.get("local_optimality_certified", False))
-    stiefel_s = pv.get("stiefel_max_residual", "1.0")
-    try:
-        stiefel_ok = float(stiefel_s) <= 1e-80
-    except Exception:
-        stiefel_ok = False
+        cert_cmd = [
+            sys.executable,
+            str(script_dir / "certify.py"),
+            "--dps", str(args.dps),
+        ]
+        rc_c, out_c, err_c, w_c, to_c = _run_subproc(
+            cert_cmd, env, stdin_text=out_i, timeout=args.cert_timeout,
+            active_procs=active_procs, proc_lock=proc_lock,
+        )
+        total_wc += w_c
+        if to_c or rc_c not in (0, 2) or not out_c.strip():
+            tail_c = [ln.strip() for ln in (err_c or "").splitlines() if ln.strip()]
+            note_c = f" ({tail_c[-1][:120]})" if tail_c else ""
+            last_ret = (
+                False, out_i, ideal_data, None, None, total_wi, total_wc,
+                f"certify(cand={cand_idx}) rc={rc_c} to={to_c}{note_c}",
+            )
+            break
 
-    if local_ok and pv.get("passed") and kkt.get("satisfied") and stiefel_ok:
-        return True, out_i, ideal_data, out_c, cert_data, w_i, w_c, "OK"
+        cert_data = json.loads(out_c)
+        pv = cert_data.get("primal_verification") or {}
+        kkt = cert_data.get("theorem1_kkt") or {}
+        local_ok = bool(cert_data.get("local_optimality_certified", False))
+        stiefel_s = pv.get("stiefel_max_residual", "1.0")
+        try:
+            stiefel_val = float(stiefel_s)
+            stiefel_ok = stiefel_val <= 1e-80
+        except Exception:
+            stiefel_val = 1.0
+            stiefel_ok = False
 
-    return (
-        False, out_i, ideal_data, out_c, cert_data, w_i, w_c,
-        f"certify(cand={cand_idx}) status={cert_data.get('status')} stiefel={stiefel_s}"
-    )
+        if local_ok and pv.get("passed") and kkt.get("satisfied") and stiefel_ok:
+            return True, out_i, ideal_data, out_c, cert_data, total_wi, total_wc, "OK"
+
+        last_ret = (
+            False, out_i, ideal_data, out_c, cert_data, total_wi, total_wc,
+            f"certify(cand={cand_idx}) status={cert_data.get('status')} stiefel={stiefel_s}",
+        )
+        if not (1e-12 < stiefel_val < 1e-5):
+            break
+
+    return last_ret
 
 
 def _format_summary_card(m, n, run_dir, find_data, ideal_data, cert_data, timings, floor_info, notes):
@@ -935,7 +1015,7 @@ def solve_one_pair(
     # --- Stage 2 & 3: build_ideal.py -> certify.py --dps 100 (try top 3 if needed) ---
     find_raw = json.dumps(find_data, indent=2) + "\n"
     cands = find_data["candidates"]
-    max_try = min(3, len(cands))
+    max_try = min(6, len(cands))
 
     cert_ok = False
     chosen_idx = 0
@@ -1448,6 +1528,51 @@ def main():
             env=env,
             check=False,
         )
+
+        # Also refresh any existing Local/ composite whose coprime base improved
+        stale_pairs = []
+        loc_after = {}
+        for rdir in sorted(local_dir.glob("rupert_*_*")):
+            parts = rdir.name.split("_")
+            if len(parts) != 3 or not (parts[1].isdigit() and parts[2].isdigit()):
+                continue
+            cm, cn = int(parts[1]), int(parts[2])
+            if cm > 25 or cn > args.n_max:
+                continue
+            cd = _load_json_quiet(rdir / f"cert_{cm:03d}_{cn:03d}.json")
+            if not isinstance(cd, dict) or not cd.get("local_optimality_certified", False):
+                continue
+            pv = cd.get("primal_verification") or {}
+            lam_d = _to_dec(pv.get("lambda_exact_str"))
+            if lam_d is not None and lam_d > 0:
+                loc_after[(cm, cn)] = lam_d.sqrt()
+        for (cm, cn), l_cur in sorted(loc_after.items()):
+            cg = math.gcd(cm, cn)
+            if cg > 1 and (cn % cm != 0):
+                base_l = loc_after.get((cm // cg, cn // cg))
+                if base_l is not None and l_cur < base_l - Decimal("1e-8"):
+                    stale_pairs.append(f"{cm},{cn}")
+        if stale_pairs:
+            print(
+                f"\n[{now_stamp()}] Refreshing {len(stale_pairs)} stale Local/ composite(s) "
+                f"via seed_crystals.py --force: {' '.join(stale_pairs)}",
+                flush=True,
+            )
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(seed_script),
+                    *stale_pairs,
+                    "--local-dir", str(local_dir),
+                    "--global-dir", str(args.global_dir),
+                    "--results", str(args.results),
+                    "--force",
+                    "--workers", str(min(lift_workers, len(stale_pairs))),
+                    "--dps", str(args.dps),
+                ],
+                env=env,
+                check=False,
+            )
 
     # --- Post-Wave Step 2: Automatic full 1..25 invariant audit ---
     audit_script = script_dir / "audit_table.py"
