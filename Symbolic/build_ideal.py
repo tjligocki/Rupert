@@ -465,20 +465,20 @@ def main():
         help="Index into 'candidates' list if input contains multiple candidates (default: 0).",
     )
     parser.add_argument(
-        "--tol-zero", type=float, default=1e-6,
-        help="Threshold |u_ij| < tol_zero to classify an entry as exact zero (default: 1e-6).",
+        "--tol-zero", type=float, default=1e-8,
+        help="Threshold |u_ij| < tol_zero to classify an entry as exact zero (default: 1e-8).",
     )
     parser.add_argument(
-        "--tol-active", type=float, default=1e-6,
-        help="Threshold M - ||u_i||_1 <= tol_active to classify a row as active (default: 1e-6).",
+        "--tol-active", type=float, default=1e-8,
+        help="Threshold M - ||u_i||_1 <= tol_active to classify a row as active (default: 1e-8).",
     )
     parser.add_argument(
-        "--tol-rank", type=float, default=1e-7,
-        help="Singular-value threshold for Theorem A and Jacobian rank (default: 1e-7).",
+        "--tol-rank", type=float, default=1e-9,
+        help="Singular-value threshold for Theorem A and Jacobian rank (default: 1e-9).",
     )
     parser.add_argument(
-        "--tol-degen", type=float, default=1e-5,
-        help="Minimum singular value below which a vertex Jacobian is flagged DEGENERATE (default: 1e-5).",
+        "--tol-degen", type=float, default=1e-7,
+        help="Minimum singular value below which a vertex Jacobian is flagged DEGENERATE (default: 1e-7).",
     )
     parser.add_argument(
         "--force-kkt", action="store_true",
