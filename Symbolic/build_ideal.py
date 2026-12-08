@@ -193,7 +193,7 @@ def analyze_jacobian(polys, variables, initial_vals, tol_rank):
     J_sym = sp.Matrix(polys).jacobian(variables)
     J_func = sp.lambdify(variables, J_sym, "numpy")
 
-    x0 = [initial_vals[v.name] for v in variables]
+    x0 = [float(initial_vals[v.name]) for v in variables]
     f_val = np.asarray(f_func(*x0), dtype=float).ravel()
     J_val = np.asarray(J_func(*x0), dtype=float)
     sv = np.linalg.svd(J_val, compute_uv=False)
@@ -504,26 +504,52 @@ def main():
         raw = Path(args.infile).read_text(encoding="utf-8")
     data = json.loads(raw)
 
-    U, _ = load_candidate(data, args.candidate_id)
+    U, cand = load_candidate(data, args.candidate_id)
     n, m = U.shape
 
     ortho_res = float(np.max(np.abs(U.T @ U - np.eye(m))))
-    row_sums = np.sum(np.abs(U), axis=1)
-    M_float = float(np.max(row_sums))
-    lam_float = 1.0 / (M_float ** 2)
+    U_str_raw = cand.get("U_str") if isinstance(cand, dict) else None
+    U_mp = None
+    M_mp = None
 
-    active_rows = [int(i) for i in range(n) if M_float - row_sums[i] <= args.tol_active]
-    inactive_rows = [int(i) for i in range(n) if M_float - row_sums[i] > args.tol_active]
+    if U_str_raw is not None and len(U_str_raw) == n and len(U_str_raw[0]) == m:
+        import mpmath as _mp
+        with _mp.workdps(150):
+            U_mp = [[_mp.mpf(str(v)) for v in row] for row in U_str_raw]
+            row_sums_mp = [sum(abs(v) for v in row) for row in U_mp]
+            M_mp = max(row_sums_mp)
+            M_float = float(M_mp)
+            lam_float = float(_mp.mpf(1) / (M_mp * M_mp))
+            tol_act_mp = _mp.mpf(repr(float(args.tol_active)))
+            tol_zero_mp = _mp.mpf(repr(float(args.tol_zero)))
+            active_rows = [int(i) for i in range(n) if M_mp - row_sums_mp[i] <= tol_act_mp]
+            inactive_rows = [int(i) for i in range(n) if M_mp - row_sums_mp[i] > tol_act_mp]
+            sign_matrix = np.zeros((n, m), dtype=int)
+            zero_entries = []
+            for i in range(n):
+                for j in range(m):
+                    if abs(U_mp[i][j]) < tol_zero_mp:
+                        sign_matrix[i, j] = 0
+                        zero_entries.append([i, j])
+                    else:
+                        sign_matrix[i, j] = 1 if U_mp[i][j] > 0 else -1
+    else:
+        row_sums = np.sum(np.abs(U), axis=1)
+        M_float = float(np.max(row_sums))
+        lam_float = 1.0 / (M_float ** 2)
 
-    sign_matrix = np.zeros((n, m), dtype=int)
-    zero_entries = []
-    for i in range(n):
-        for j in range(m):
-            if abs(U[i, j]) < args.tol_zero:
-                sign_matrix[i, j] = 0
-                zero_entries.append([i, j])
-            else:
-                sign_matrix[i, j] = 1 if U[i, j] > 0 else -1
+        active_rows = [int(i) for i in range(n) if M_float - row_sums[i] <= args.tol_active]
+        inactive_rows = [int(i) for i in range(n) if M_float - row_sums[i] > args.tol_active]
+
+        sign_matrix = np.zeros((n, m), dtype=int)
+        zero_entries = []
+        for i in range(n):
+            for j in range(m):
+                if abs(U[i, j]) < args.tol_zero:
+                    sign_matrix[i, j] = 0
+                    zero_entries.append([i, j])
+                else:
+                    sign_matrix[i, j] = 1 if U[i, j] > 0 else -1
 
     # Step 1: Theorem A check
     thm_a = check_theorem_a(U, inactive_rows, args.tol_rank)
@@ -555,6 +581,17 @@ def main():
     U_sym, primal_vars, primal_polys, init_vals, linear_subs, dropped = build_primal_symbolic(
         U, active_rows, inactive_rows, sign_matrix
     )
+    if U_mp is not None:
+        import mpmath as _mp
+        with _mp.workdps(150):
+            for vname in list(init_vals.keys()):
+                if vname == "M":
+                    init_vals["M"] = _mp.nstr(M_mp, 130)
+                elif vname.startswith("x_"):
+                    parts = vname.split("_")
+                    if len(parts) == 3:
+                        ii, jj = int(parts[1]), int(parts[2])
+                        init_vals[vname] = _mp.nstr(abs(U_mp[ii][jj]), 130)
     jac_info = analyze_jacobian(primal_polys, primal_vars, init_vals, args.tol_rank)
     regime = classify_regime(jac_info, args.tol_degen)
 
@@ -572,9 +609,10 @@ def main():
     use_kkt = (regime == "NON_VERTEX_KKT") or args.force_kkt
     kkt_jac_info = None
     if use_kkt:
+        init_vals_f = {k: float(v) for k, v in init_vals.items()}
         ideal_vars, ideal_polys, final_subs, final_init_vals, lp_ok = append_kkt_equations(
             U, U_sym, primal_vars, primal_polys, active_rows, inactive_rows,
-            sign_matrix, linear_subs, init_vals
+            sign_matrix, linear_subs, init_vals_f
         )
         ideal_type = "PRIMAL_DUAL_KKT"
         if lp_ok:

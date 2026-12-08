@@ -741,6 +741,7 @@ def _certify_candidate_index(
     tol_profiles = [
         [],
         ["--tol-zero", "1e-10", "--tol-active", "1e-10", "--tol-rank", "1e-11", "--tol-degen", "1e-9"],
+        ["--tol-zero", "1e-12", "--tol-active", "1e-12", "--tol-rank", "1e-13", "--tol-degen", "1e-11"],
     ]
     total_wi = 0.0
     total_wc = 0.0

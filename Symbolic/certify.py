@@ -223,10 +223,8 @@ def polish_ideal_mpmath(variables, polys, init_vals, dps=100, work_dps=140, max_
     t_pol = time.perf_counter()
     syms = [sp.Symbol(v) for v in variables]
     exprs = [sp.sympify(p) for p in polys]
-    J_sym = sp.Matrix(exprs).jacobian(syms)
-
     f_mp = sp.lambdify(syms, exprs, "mpmath")
-    J_mp = sp.lambdify(syms, J_sym, "mpmath")
+    J_mp = None
 
     n_eq = len(exprs)
     n_var = len(syms)
@@ -238,7 +236,7 @@ def polish_ideal_mpmath(variables, polys, init_vals, dps=100, work_dps=140, max_
     target_res = mp.mpf(10) ** (-(dps + 15))
 
     with mp.workdps(work_dps):
-        x = [mp.mpf(repr(float(init_vals[v]))) for v in variables]
+        x = [mp.mpf(init_vals[v]) if isinstance(init_vals[v], str) else mp.mpf(repr(float(init_vals[v]))) for v in variables]
         max_res = mp.inf
         prev_res = mp.inf
         stall_count = 0
@@ -249,6 +247,9 @@ def polish_ideal_mpmath(variables, polys, init_vals, dps=100, work_dps=140, max_
             max_res = max(abs(f_vec[i]) for i in range(n_eq))
             if max_res < target_res:
                 break
+            if J_mp is None:
+                J_sym = sp.Matrix(exprs).jacobian(syms)
+                J_mp = sp.lambdify(syms, J_sym, "mpmath")
 
             # Early-exit guards for infeasible/unconverged high-variable KKT ideals:
             # never abort once residual has entered quadratic convergence (< 1e-12).
@@ -563,7 +564,7 @@ def _polish_affine_solution_mp(A_eq, b_eq, y_init_np):
     n_eq, n_y = A_eq.rows, A_eq.cols
     y = mp.matrix([mp.mpf(repr(float(v))) for v in y_init_np])
 
-    Q, R, piv_rows, rank, _ = _mp_rrqr_tall(A_eq.T, mp.mpf("1e-25"))
+    Q, R, piv_rows, rank, _ = _mp_rrqr_tall(A_eq.T, mp.mpf("1e-45"))
     if rank == 0:
         return y
     sel_rows = piv_rows[:rank]
@@ -582,6 +583,105 @@ def _polish_affine_solution_mp(A_eq, b_eq, y_init_np):
         u_vec = mp.matrix(u)
         y = y + Q * u_vec
     return y
+
+
+def _connected_support_components(sign_matrix, n, m):
+    """Partition (rows, cols) into connected components of the bipartite support graph."""
+    adj_col = [set() for _ in range(m)]
+    row_cols = []
+    for i in range(n):
+        nz = [j for j in range(m) if sign_matrix[i][j] != 0]
+        row_cols.append(nz)
+        if len(nz) >= 2:
+            j0 = nz[0]
+            for j in nz[1:]:
+                adj_col[j0].add(j)
+                adj_col[j].add(j0)
+    seen_col = [False] * m
+    comps = []
+    for j_start in range(m):
+        if seen_col[j_start]:
+            continue
+        stack = [j_start]
+        seen_col[j_start] = True
+        c_cols = []
+        while stack:
+            u = stack.pop()
+            c_cols.append(u)
+            for v in adj_col[u]:
+                if not seen_col[v]:
+                    seen_col[v] = True
+                    stack.append(v)
+        c_cols.sort()
+        c_set = set(c_cols)
+        c_rows = [i for i in range(n) if row_cols[i] and row_cols[i][0] in c_set]
+        comps.append((c_rows, c_cols))
+    return comps
+
+
+def _try_block_diagonal_kkt_mp(U, active_rows, inactive_rows, sign_matrix, triu_pairs, act_pos, tol_rank, ineq_tol):
+    """
+    When sign_matrix splits into K >= 2 disconnected support blocks (e.g. DirectSum lifts),
+    solve each block independently at full working precision and combine with trace weights m_c / m.
+    Returns y (mp.matrix) if valid, else None to fall back to the full-space LP.
+    """
+    n, m = U.rows, U.cols
+    comps = _connected_support_components(sign_matrix, n, m)
+    if len(comps) < 2 or sum(len(r) for r, _ in comps) != n:
+        return None
+
+    active_set = set(active_rows)
+    n_lam = len(triu_pairs)
+    n_y = n_lam + len(active_rows)
+    pair_to_k = {pair: k for k, pair in enumerate(triu_pairs)}
+    y_full = mp.zeros(n_y, 1)
+
+    for c_rows, c_cols in comps:
+        nc, mc = len(c_rows), len(c_cols)
+        act_c = [idx for idx, gi in enumerate(c_rows) if gi in active_set]
+        inact_c = [idx for idx, gi in enumerate(c_rows) if gi not in active_set]
+        if not act_c:
+            return None
+
+        U_c = mp.matrix(nc, mc)
+        sm_c = []
+        for idx_r, gi in enumerate(c_rows):
+            row_s = []
+            for idx_c, gj in enumerate(c_cols):
+                U_c[idx_r, idx_c] = U[gi, gj]
+                row_s.append(sign_matrix[gi][gj])
+            sm_c.append(row_s)
+
+        A_eq_c, b_eq_c, triu_c, act_pos_c = _build_kkt_equality_system_mp(U_c, act_c, inact_c, sm_c)
+        n_lam_c = len(triu_c)
+        n_yc = n_lam_c + len(act_c)
+        rank_c, _, _ = mp_matrix_rank_and_min_sv(A_eq_c, tol_rank)
+
+        if rank_c == n_yc:
+            y_c = _mp_least_squares(A_eq_c, b_eq_c)
+        else:
+            U_c_np = mp_matrix_to_numpy(U_c)
+            A_eq_c_np = mp_matrix_to_numpy(A_eq_c)
+            b_eq_c_np = np.array([float(b_eq_c[i]) for i in range(b_eq_c.rows)], dtype=float)
+            y_lp_c, _, _ = _lp_find_interior_kkt_multiplier(
+                U_c_np, act_c, inact_c, sm_c, A_eq_c_np, b_eq_c_np, triu_c, act_pos_c
+            )
+            if y_lp_c is None:
+                return None
+            y_c = _polish_affine_solution_mp(A_eq_c, b_eq_c, y_lp_c)
+
+        w_c = mp.mpf(mc) / mp.mpf(m)
+        for kc, (pc, qc) in enumerate(triu_c):
+            gp, gq = c_cols[pc], c_cols[qc]
+            if gp > gq:
+                gp, gq = gq, gp
+            y_full[pair_to_k[(gp, gq)]] = w_c * y_c[kc]
+        for idx_a, loc_i in enumerate(act_c):
+            if y_c[n_lam_c + idx_a] < -ineq_tol:
+                return None
+            y_full[n_lam + act_pos[c_rows[loc_i]]] = w_c * y_c[n_lam_c + idx_a]
+
+    return y_full
 
 
 def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq_tol, ineq_tol, tol_rank):
@@ -641,21 +741,46 @@ def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq
     if unique_mult:
         y = _mp_least_squares(A_eq, b_eq)
     else:
-        y_lp, _, _ = _lp_find_interior_kkt_multiplier(
-            U_np, active_rows, inactive_rows, sign_matrix, A_eq_np, b_eq_np, triu_pairs, act_pos
+        y = _try_block_diagonal_kkt_mp(
+            U, active_rows, inactive_rows, sign_matrix, triu_pairs, act_pos, tol_rank, ineq_tol
         )
-        if y_lp is None:
-            return (
-                {
-                    "satisfied": False,
-                    "unique_multiplier": False,
-                    "kkt_linear_system_rank": int(rank_eq),
-                    "kkt_num_unknowns": int(n_y),
-                    "reason": "Theorem 1 KKT LP is infeasible (no valid multiplier (Gamma, mu, S)).",
-                },
-                None, None, None, None, lp_polytope,
+        if y is not None:
+            # Verify block-diagonal candidate satisfies zero-entry subgradient bounds; else fall back to full LP
+            Lam_chk = mp.matrix(m, m)
+            for k, (p, q) in enumerate(triu_pairs):
+                Lam_chk[p, q] = y[k]
+                Lam_chk[q, p] = y[k]
+            UL_chk = U * Lam_chk
+            mu_chk = [mp.mpf(0)] * n
+            for idx, i in enumerate(active_rows):
+                mu_chk[i] = y[n_lam + idx]
+            blk_ok = True
+            for i in range(n):
+                for j in range(m):
+                    if sign_matrix[i][j] == 0:
+                        if abs(UL_chk[i, j]) > mu_chk[i] * (mp.mpf(1) + ineq_tol) + eq_tol:
+                            blk_ok = False
+                            break
+                if not blk_ok:
+                    break
+            if not blk_ok:
+                y = None
+        if y is None:
+            y_lp, _, _ = _lp_find_interior_kkt_multiplier(
+                U_np, active_rows, inactive_rows, sign_matrix, A_eq_np, b_eq_np, triu_pairs, act_pos
             )
-        y = _polish_affine_solution_mp(A_eq, b_eq, y_lp)
+            if y_lp is None:
+                return (
+                    {
+                        "satisfied": False,
+                        "unique_multiplier": False,
+                        "kkt_linear_system_rank": int(rank_eq),
+                        "kkt_num_unknowns": int(n_y),
+                        "reason": "Theorem 1 KKT LP is infeasible (no valid multiplier (Gamma, mu, S)).",
+                    },
+                    None, None, None, None, lp_polytope,
+                )
+            y = _polish_affine_solution_mp(A_eq, b_eq, y_lp)
 
     eq_res_vec = A_eq * y - b_eq
     eq_max_res = max((abs(eq_res_vec[i]) for i in range(eq_res_vec.rows)), default=mp.mpf(0))
@@ -674,9 +799,10 @@ def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq
     tr_Gamma = sum(Gamma[j, j] for j in range(m))
     tr_Gamma_res = abs(tr_Gamma - mp.mpf(1))
 
+    mu_pos_tol = mp.mpf("1e-55") if ineq_tol < mp.mpf("1e-30") else mp.mpf("1e-12")
     mu_min_active = min((mu_full[i] for i in active_rows), default=mp.mpf(0))
     mu_nonneg = all(mu_full[i] >= -ineq_tol for i in active_rows)
-    strict_comp_rows = all(mu_full[i] > mp.mpf("1e-12") for i in active_rows)
+    strict_comp_rows = all(mu_full[i] > mu_pos_tol for i in active_rows)
 
     S = mp.matrix(n, m)
     max_zero_subgrad = mp.mpf(0)
@@ -693,7 +819,7 @@ def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq
                 if res_ij > stationarity_max_res:
                     stationarity_max_res = res_ij
             else:
-                if mu_full[i] > mp.mpf("1e-12"):
+                if mu_full[i] > mu_pos_tol:
                     s_ij = g_ij / mu_full[i]
                     S[i, j] = s_ij
                     if abs(s_ij) > max_zero_subgrad:
@@ -710,9 +836,10 @@ def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq
                         stationarity_max_res = abs(g_ij)
 
     eigs_G, _ = mp.eigsy(Gamma)
-    eigs_G_sorted = sorted(float(ev) for ev in eigs_G)
-    gamma_pd = all(ev > 1e-12 for ev in eigs_G_sorted)
-    gamma_rank = sum(1 for ev in eigs_G_sorted if abs(ev) > 1e-10)
+    eigs_G_mp = sorted(eigs_G)
+    eigs_G_sorted = [float(ev) for ev in eigs_G_mp]
+    gamma_pd = all(ev > mu_pos_tol for ev in eigs_G_mp)
+    gamma_rank = sum(1 for ev in eigs_G_mp if abs(ev) > mu_pos_tol)
 
     satisfied = (
         (eq_max_res <= eq_tol)
@@ -804,8 +931,9 @@ def verify_critical_cone_and_second_order(
     mu_zero_active_rows = []
     free_var_lookup = {}  # (i, j) -> c_idx for rows outside I_+ (used for mu_i = 0 LP)
 
+    mu_pos_tol = mp.mpf("1e-55") if tol_rank < mp.mpf("1e-20") else mp.mpf("1e-12")
     for i in range(n):
-        if (i in active_set) and (mu_full[i] > mp.mpf("1e-12")):
+        if (i in active_set) and (mu_full[i] > mu_pos_tol):
             F_i = []
             for j in range(m):
                 s_orig = sign_matrix[i][j]
@@ -1123,7 +1251,7 @@ def main():
     with mp.workdps(work_dps):
         eq_tol = mp.mpf(10) ** (-int(0.8 * eff_dps))
         ineq_tol = mp.mpf(10) ** (-int(0.75 * eff_dps))
-        tol_rank = mp.mpf("1e-9") if has_ideal else mp.mpf("1e-7")
+        tol_rank = (mp.mpf(10) ** (-min(45, int(0.45 * eff_dps)))) if has_ideal else mp.mpf("1e-7")
 
         # Step 1: Obtain arbitrary-precision matrix U, active/inactive sets, and sign matrix
         newton_res = None
@@ -1167,8 +1295,9 @@ def main():
         lam_mp = mp.mpf(1) / (M_mp ** 2)
 
         active_l1_res = max((abs(row_l1[i] - M_mp) for i in active_rows), default=mp.mpf(0))
+        pos_tol = (mp.mpf(10) ** (-min(55, int(0.55 * eff_dps)))) if has_ideal else mp.mpf("1e-12")
         min_inactive_slack = min((M_mp - row_l1[i] for i in inactive_rows), default=None)
-        inactive_strictly_below = (min_inactive_slack is None) or (min_inactive_slack > mp.mpf("1e-12"))
+        inactive_strictly_below = (min_inactive_slack is None) or (min_inactive_slack > pos_tol)
 
         sign_ok = True
         for i in range(n):
@@ -1178,7 +1307,7 @@ def main():
                     if abs(U[i, j]) > eq_tol:
                         sign_ok = False
                 else:
-                    if s * U[i, j] <= mp.mpf("1e-12"):
+                    if s * U[i, j] <= pos_tol:
                         sign_ok = False
 
         poly_M_res = None
@@ -1232,9 +1361,9 @@ def main():
         local_certified = (not hard_rejected) and bool(so_rep["sosc_passed"])
 
         non_global_witness = None
-        if lam_mp < mp.mpf(1) - mp.mpf("1e-12"):
+        if lam_mp < mp.mpf(1) - pos_tol:
             non_global_witness = "lambda < 1 (trivially beaten by [I_m; 0])"
-        elif n > m and lam_mp <= mp.mpf(1) + mp.mpf("1e-12"):
+        elif n > m and lam_mp <= mp.mpf(1) + pos_tol:
             non_global_witness = "lambda <= 1 for n > m (strictly beaten by Theorem A monotonicity)"
 
         trivial_trace_ub = mp.mpf(n) / mp.mpf(m)
