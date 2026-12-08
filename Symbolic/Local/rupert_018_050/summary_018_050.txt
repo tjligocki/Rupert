@@ -5,16 +5,16 @@ Run directory : Local/rupert_018_050
 Status        : NUMERICAL_ONLY (local_certified=True)
 Basin hits    : 0/0 (seeded: DirectSum(Local(9,25))^2) | Flags: SEEDED_ANALYTIC
 Inactive |J|  : 0
-Row nnz       : 1:22 2:20 3:8
+Row nnz       : 1:20 2:26 3:4
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=36, rank=36
+Reduced cone  : vars=34, rank=34
 KKT / Gamma   : satisfied=True, rank=18, PD=False
-Stage timing  : {'seed': 0.014, 'ideal': 1.204, 'cert': 10.558}
+Stage timing  : {'seed': 0.038, 'ideal': 1.581, 'cert': 26.697}
 
-lambda = f(m,n)^2 = 2.2632784453024023115220681880837859389479138699081
-delta  = lam - q  = 0.263278445302402
-M      = 1/f(m,n) = 0.66470815400192592074975617629355232844031271257519
-Residuals         : stiefel=4.1531e-129, poly_k=None
+lambda = f(m,n)^2 = 2.2666442780170536916956628574663528456251281787803
+delta  = lam - q  = 0.266644278017054
+M      = 1/f(m,n) = 0.66421444450092157400893932335650523312648061888484
+Residuals         : stiefel=3.43289e-132, poly_k=None
 
 Notes:
   - Constructed via seed_crystals.py (DirectSum(Local(9,25))^2); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

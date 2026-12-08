@@ -1,0 +1,20 @@
+========================================================================
+Local Discovery & Certification Card: (m=25, n=27) [q=1, r=2]
+========================================================================
+Run directory : Local/rupert_025_027
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 0/0 (seeded: MultiBranchStaircase(25,r=2,k=12)) | Flags: SEEDED_ANALYTIC
+Inactive |J|  : 0
+Row nnz       : 1:1 2:2 3:2 4:2 5:2 6:2 7:2 8:2 9:2 10:2 11:2 12:2 13:4
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+Reduced cone  : vars=180, rank=180
+KKT / Gamma   : satisfied=True, rank=25, PD=True
+Stage timing  : {'seed': 0.366, 'ideal': 22.796, 'cert': 375.998}
+
+lambda = f(m,n)^2 = 1.000000000007126659428743149311841564276678842662
+delta  = lam - q  = 0.000000000007127
+M      = 1/f(m,n) = 0.99999999999643667028564747132205908986155989644357
+Residuals         : stiefel=9.04684e-131, poly_k=None
+
+Notes:
+  - Constructed via seed_crystals.py (MultiBranchStaircase(25,r=2,k=12)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
