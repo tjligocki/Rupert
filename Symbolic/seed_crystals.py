@@ -884,6 +884,98 @@ def build_codim1_staircase(m, n, work_dps=60):
         return {"U_float": U_float, "U_mp": U_mp, "U_str": U_str, "lam_mp": lam_mp, "M_mp": M_mp, "meta": meta}
 
 
+def build_multibranch_staircase(m, n, work_dps=60):
+    """
+    Universal r-Branch Gram-Schmidt Staircase for (m, m + r) with m = r*k + 1,
+    r >= 2, k >= 2. Splits apex column mass s^2 = 1 - M^2 evenly across r identical
+    (k+1) x k staircase branches via the exact recurrence:
+      c_0 = s / sqrt(r),  t_j = (M*c_j + sqrt(c_j^2 + s^2)) / (1 + c_j^2),
+      c_{j+1} = M*c_j + (1 - c_j^2)*t_j,   closed by c_{k-1}(s) = sqrt(2)*M - 1.
+    """
+    r = n - m
+    if r < 2 or m < 5 or (m - 1) % r != 0:
+        return None
+    k = (m - 1) // r
+    if k < 2:
+        return None
+
+    eff_dps = max(int(work_dps), 150)
+    with mp.workdps(eff_dps):
+        sqrt_r = mp.sqrt(r)
+
+        def boundary_g(s):
+            s2 = s * s
+            M = mp.sqrt(mp.mpf(1) - s2)
+            c = s / sqrt_r
+            for _ in range(k - 1):
+                t = (M * c + mp.sqrt(c * c + s2)) / (mp.mpf(1) + c * c)
+                c = M * c + (mp.mpf(1) - c * c) * t
+            return c - (mp.sqrt(2) * M - mp.mpf(1))
+
+        lo = mp.mpf("1e-4") * (mp.mpf(3) ** (-(k + 1)))
+        hi = mp.mpf("0.707")
+        while boundary_g(lo) > 0:
+            lo *= mp.mpf("0.1")
+        for _ in range(520):
+            mid = (lo + hi) * mp.mpf("0.5")
+            if boundary_g(mid) < 0:
+                lo = mid
+            else:
+                hi = mid
+        s = (lo + hi) * mp.mpf("0.5")
+        s2 = s * s
+        M_mp = mp.sqrt(mp.mpf(1) - s2)
+        lam_mp = mp.mpf(1) / (M_mp * M_mp)
+
+        S_tail = [mp.mpf(0)] * (k + 1)
+        w = [mp.mpf(0)] * (k + 1)
+        S_tail[0] = mp.mpf(1)
+        c = s / sqrt_r
+        for j in range(k - 1):
+            t = (M_mp * c + mp.sqrt(c * c + s2)) / (mp.mpf(1) + c * c)
+            w[j] = t * mp.sqrt(S_tail[j])
+            S_tail[j + 1] = S_tail[j] * (mp.mpf(1) - t * t)
+            c = M_mp * c + (mp.mpf(1) - c * c) * t
+        w[k - 1] = mp.sqrt(S_tail[k - 1] * mp.mpf("0.5"))
+        w[k] = w[k - 1]
+        S_tail[k] = w[k] * w[k]
+
+        U_mp = [[mp.mpf(0) for _ in range(m)] for _ in range(n)]
+        U_mp[0][0] = M_mp
+        scale0 = s / sqrt_r
+        inv_s2 = mp.mpf(1) / mp.sqrt(2)
+        for b in range(r):
+            rb = 1 + b * (k + 1)
+            cb = 1 + b * k
+            for i in range(k + 1):
+                U_mp[rb + i][0] = scale0 * w[i]
+            for j in range(k - 1):
+                denom = mp.sqrt(S_tail[j] * S_tail[j + 1])
+                U_mp[rb + j][cb + j] = -mp.sqrt(S_tail[j + 1] / S_tail[j])
+                for i in range(j + 1, k + 1):
+                    U_mp[rb + i][cb + j] = (w[j] * w[i]) / denom
+            U_mp[rb + k - 1][cb + k - 1] = inv_s2
+            U_mp[rb + k][cb + k - 1] = -inv_s2
+
+        ortho_res, l1_res = _verify_stiefel_and_l1_mp(U_mp, M_mp, m)
+        if ortho_res > mp.mpf("1e-25") or l1_res > mp.mpf("1e-25"):
+            return None
+
+        U_float = [[float(val) for val in row] for row in U_mp]
+        U_str = [[mp.nstr(val, 130) for val in row] for row in U_mp]
+        meta = {
+            "seed_label": f"MultiBranchStaircase({m},r={r},k={k})",
+            "lam_mp_str": mp.nstr(lam_mp, 50),
+            "M_mp_str": mp.nstr(M_mp, 50),
+            "delta_mp_str": mp.nstr(lam_mp - mp.mpf(1), 50),
+            "lam_float": float(lam_mp),
+            "M_float": float(M_mp),
+            "ortho_res_mp": mp.nstr(ortho_res, 6),
+            "l1_res_mp": mp.nstr(l1_res, 6),
+        }
+        return {"U_float": U_float, "U_mp": U_mp, "U_str": U_str, "lam_mp": lam_mp, "M_mp": M_mp, "meta": meta}
+
+
 ANALYTIC_BUILDERS = (
     build_pure,
     build_hub_star,
@@ -895,6 +987,7 @@ ANALYTIC_BUILDERS = (
     build_odd_2m_minus_2,
     build_balanced_staircase,
     build_codim1_staircase,
+    build_multibranch_staircase,
 )
 
 

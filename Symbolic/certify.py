@@ -684,6 +684,121 @@ def _try_block_diagonal_kkt_mp(U, active_rows, inactive_rows, sign_matrix, triu_
     return y_full
 
 
+def _try_zero_col_scaled_kkt_mp(
+    U, active_rows, inactive_rows, sign_matrix, A_eq, b_eq, triu_pairs, act_pos, eq_tol, ineq_tol, tol_rank
+):
+    """
+    When A_eq has unconstrained zero columns (e.g. cross-branch Lambda_pq in a connected
+    multi-branch staircase) and the remaining nonzero columns have full column rank, solve
+    the equality-constrained unknowns (including all mu_i) at full mpmath working precision
+    and determine the free zero-column entries via a mu_i-normalized, column-equilibrated LP.
+    """
+    if inactive_rows:
+        return None
+    n, m = U.rows, U.cols
+    n_eq, n_y = A_eq.rows, A_eq.cols
+    n_lam = len(triu_pairs)
+
+    zero_col_tol = mp.mpf("1e-60") if ineq_tol < mp.mpf("1e-30") else mp.mpf("1e-14")
+    nz_cols = [c for c in range(n_y) if any(abs(A_eq[r, c]) > zero_col_tol for r in range(n_eq))]
+    if len(nz_cols) == 0 or len(nz_cols) == n_y:
+        return None
+    nz_set = set(nz_cols)
+    z_cols = [c for c in range(n_y) if c not in nz_set]
+    if any(c >= n_lam for c in z_cols):
+        return None
+
+    A_nz = mp.matrix(n_eq, len(nz_cols))
+    for r in range(n_eq):
+        for idx_c, c in enumerate(nz_cols):
+            A_nz[r, idx_c] = A_eq[r, c]
+    rk_nz, _, _ = mp_matrix_rank_and_min_sv(A_nz, tol_rank)
+    if rk_nz != len(nz_cols):
+        return None
+
+    y_nz = _mp_least_squares(A_nz, b_eq)
+    y = mp.zeros(n_y, 1)
+    for idx_c, c in enumerate(nz_cols):
+        y[c] = y_nz[idx_c]
+
+    eq_res_vec = A_eq * y - b_eq
+    if max((abs(eq_res_vec[r]) for r in range(n_eq)), default=mp.mpf(0)) > eq_tol:
+        return None
+
+    mu_pos_tol = mp.mpf("1e-55") if ineq_tol < mp.mpf("1e-30") else mp.mpf("1e-12")
+    mu = [mp.mpf(0)] * n
+    for idx_a, i in enumerate(active_rows):
+        mu[i] = y[n_lam + idx_a]
+        if mu[i] <= mu_pos_tol:
+            return None
+
+    Lam_fix = mp.matrix(m, m)
+    for k_i, (p, q) in enumerate(triu_pairs):
+        Lam_fix[p, q] = y[k_i]
+        Lam_fix[q, p] = y[k_i]
+    UL_fix = U * Lam_fix
+
+    rows_G = []
+    rhs_list = []
+    for i in active_rows:
+        for j in range(m):
+            if sign_matrix[i][j] != 0:
+                continue
+            row_g = []
+            for c in z_cols:
+                p, q = triu_pairs[c]
+                val = mp.mpf(0)
+                if p == q:
+                    if p == j:
+                        val = U[i, p]
+                else:
+                    if q == j:
+                        val += U[i, p]
+                    if p == j:
+                        val += U[i, q]
+                row_g.append(float(val / mu[i]))
+            rows_G.append(row_g)
+            rhs_list.append(float(UL_fix[i, j] / mu[i]))
+
+    if not rows_G:
+        return y
+
+    G_np = np.array(rows_G, dtype=float)
+    r_np = np.array(rhs_list, dtype=float)
+    col_scales = np.max(np.abs(G_np), axis=0)
+    col_scales[col_scales == 0.0] = 1.0
+    Gs = G_np / col_scales[None, :]
+
+    nz_free = len(z_cols)
+    n_con = Gs.shape[0]
+    A_ub = np.vstack([
+        np.hstack([Gs, -np.ones((n_con, 1))]),
+        np.hstack([-Gs, -np.ones((n_con, 1))]),
+    ])
+    b_ub = np.concatenate([-r_np, r_np])
+    c_obj = np.zeros(nz_free + 1, dtype=float)
+    c_obj[-1] = 1.0
+    bounds = [(None, None)] * nz_free + [(0.0, None)]
+    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
+    if not res.success:
+        return None
+
+    for idx_c, c in enumerate(z_cols):
+        y[c] = mp.mpf(repr(float(res.x[idx_c]))) / mp.mpf(repr(float(col_scales[idx_c])))
+
+    Lam_chk = mp.matrix(m, m)
+    for k_i, (p, q) in enumerate(triu_pairs):
+        Lam_chk[p, q] = y[k_i]
+        Lam_chk[q, p] = y[k_i]
+    UL_chk = U * Lam_chk
+    for i in active_rows:
+        for j in range(m):
+            if sign_matrix[i][j] == 0:
+                if abs(UL_chk[i, j]) > mu[i] * (mp.mpf(1) + ineq_tol) + eq_tol:
+                    return None
+    return y
+
+
 def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq_tol, ineq_tol, tol_rank):
     """
     Solve and verify the full unassumed Theorem 1 KKT system at working precision.
@@ -765,6 +880,11 @@ def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq
                     break
             if not blk_ok:
                 y = None
+        if y is None:
+            y = _try_zero_col_scaled_kkt_mp(
+                U, active_rows, inactive_rows, sign_matrix, A_eq, b_eq,
+                triu_pairs, act_pos, eq_tol, ineq_tol, tol_rank
+            )
         if y is None:
             y_lp, _, _ = _lp_find_interior_kkt_multiplier(
                 U_np, active_rows, inactive_rows, sign_matrix, A_eq_np, b_eq_np, triu_pairs, act_pos
