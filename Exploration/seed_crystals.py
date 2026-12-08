@@ -799,7 +799,89 @@ def _build_direct_sum_seed(m, n, d, sub_U_mp, sub_lam_mp, sub_M_mp, sub_label, w
             "ortho_res_mp": mp.nstr(ortho_res, 6),
             "l1_res_mp": mp.nstr(l1_res, 6),
         }
-        return {"U_float": U_float, "U_mp": U_mp, "lam_mp": sub_lam_mp, "M_mp": sub_M_mp, "meta": meta}
+        U_str = [[mp.nstr(val, 60) for val in row] for row in U_mp]
+        return {"U_float": U_float, "U_mp": U_mp, "U_str": U_str, "lam_mp": sub_lam_mp, "M_mp": sub_M_mp, "meta": meta}
+
+
+def build_codim1_staircase(m, n, work_dps=60):
+    """
+    Universal Codimension-1 Gram-Schmidt Staircase for (m, m + 1), m >= 3.
+    Parametrized cancellation-free by s = sqrt(1 - M^2) via the exact recurrence
+      c_1 = s,  t_k = (M*c_k + sqrt(c_k^2 + s^2)) / (1 + c_k^2),
+      c_{k+1} = M*c_k + (1 - c_k^2)*t_k,   closed by c_{m-1}(s) = sqrt(2)*M - 1.
+    """
+    if m < 3 or n != m + 1:
+        return None
+    eff_dps = max(int(work_dps), 150)
+    with mp.workdps(eff_dps):
+        def boundary_g(s):
+            s2 = s * s
+            M = mp.sqrt(mp.mpf(1) - s2)
+            c = s
+            for _ in range(1, m - 1):
+                t = (M * c + mp.sqrt(c * c + s2)) / (mp.mpf(1) + c * c)
+                c = M * c + (mp.mpf(1) - c * c) * t
+            return c - (mp.sqrt(2) * M - mp.mpf(1))
+
+        lo = mp.mpf("1e-4") * (mp.mpf(3) ** (-m))
+        hi = mp.mpf("0.707")
+        while boundary_g(lo) > 0:
+            lo *= mp.mpf("0.1")
+        for _ in range(520):
+            mid = (lo + hi) * mp.mpf("0.5")
+            if boundary_g(mid) < 0:
+                lo = mid
+            else:
+                hi = mid
+        s = (lo + hi) * mp.mpf("0.5")
+        s2 = s * s
+        M_mp = mp.sqrt(mp.mpf(1) - s2)
+        lam_mp = mp.mpf(1) / (M_mp * M_mp)
+
+        # Reconstruct tail sums S_k and unit orthogonal-complement vector w
+        S_tail = [mp.mpf(0)] * (m + 1)
+        w = [mp.mpf(0)] * (m + 1)
+        S_tail[0] = mp.mpf(1)
+        S_tail[1] = M_mp * M_mp
+        w[0] = s
+        c = s
+        for k in range(1, m - 1):
+            t = (M_mp * c + mp.sqrt(c * c + s2)) / (mp.mpf(1) + c * c)
+            w[k] = t * mp.sqrt(S_tail[k])
+            S_tail[k + 1] = S_tail[k] * (mp.mpf(1) - t * t)
+            c = M_mp * c + (mp.mpf(1) - c * c) * t
+        w[m - 1] = mp.sqrt(S_tail[m - 1] * mp.mpf("0.5"))
+        w[m] = w[m - 1]
+        S_tail[m] = w[m] * w[m]
+
+        # Build exact lower-triangular orthonormal basis U_mp of w^perp
+        U_mp = [[mp.mpf(0) for _ in range(m)] for _ in range(n)]
+        for k in range(m - 1):
+            denom = mp.sqrt(S_tail[k] * S_tail[k + 1])
+            U_mp[k][k] = -mp.sqrt(S_tail[k + 1] / S_tail[k])
+            for i in range(k + 1, n):
+                U_mp[i][k] = (w[k] * w[i]) / denom
+        inv_s2 = mp.mpf(1) / mp.sqrt(2)
+        U_mp[m - 1][m - 1] = inv_s2
+        U_mp[m][m - 1] = -inv_s2
+
+        ortho_res, l1_res = _verify_stiefel_and_l1_mp(U_mp, M_mp, m)
+        if ortho_res > mp.mpf("1e-25") or l1_res > mp.mpf("1e-25"):
+            return None
+
+        U_float = [[float(val) for val in row] for row in U_mp]
+        U_str = [[mp.nstr(val, 130) for val in row] for row in U_mp]
+        meta = {
+            "seed_label": f"Codim1Staircase({m},r=1)",
+            "lam_mp_str": mp.nstr(lam_mp, 50),
+            "M_mp_str": mp.nstr(M_mp, 50),
+            "delta_mp_str": mp.nstr(lam_mp - mp.mpf(1), 50),
+            "lam_float": float(lam_mp),
+            "M_float": float(M_mp),
+            "ortho_res_mp": mp.nstr(ortho_res, 6),
+            "l1_res_mp": mp.nstr(l1_res, 6),
+        }
+        return {"U_float": U_float, "U_mp": U_mp, "U_str": U_str, "lam_mp": lam_mp, "M_mp": M_mp, "meta": meta}
 
 
 ANALYTIC_BUILDERS = (
@@ -812,6 +894,7 @@ ANALYTIC_BUILDERS = (
     build_inv_double_hub,
     build_odd_2m_minus_2,
     build_balanced_staircase,
+    build_codim1_staircase,
 )
 
 
@@ -857,7 +940,7 @@ def construct_best_seed(m, n, local_dir=None, global_dir=None, allow_direct_sum=
 
     if not candidates:
         return None
-    candidates.sort(key=lambda c: c["meta"]["lam_float"], reverse=True)
+    candidates.sort(key=lambda c: c["lam_mp"], reverse=True)
     return candidates[0]
 
 
@@ -929,7 +1012,7 @@ def _load_existing_local_lambda(run_dir, tag):
     return None, "NONE"
 
 
-def _make_merged_find_payload(m, n, U_float, seed_meta, existing_find_path):
+def _make_merged_find_payload(m, n, U_float, seed_meta, existing_find_path, U_str=None):
     """Prepend seeded candidate with hit_count=0, seeded_analytic=True."""
     lam_f = seed_meta["lam_float"]
     new_cand = {
@@ -942,6 +1025,8 @@ def _make_merged_find_payload(m, n, U_float, seed_meta, existing_find_path):
         "ortho_residual": float(seed_meta["ortho_res_mp"]),
         "U": U_float,
     }
+    if U_str is not None:
+        new_cand["U_str"] = U_str
     if existing_find_path.is_file():
         base = json.loads(existing_find_path.read_text(encoding="utf-8"))
         old_cands = [
@@ -1042,15 +1127,35 @@ def certify_one_pair(m, n, script_dir, local_dir, global_dir, hist_map, args, en
     if args.only_missing and (local_lam is not None):
         return {"m": m, "n": n, "q": q, "r": r, "skipped": True, "reason": "already_in_local"}
 
+    with _MP_BUILDER_LOCK:
+        with mp.workdps(70):
+            U_str_seed = seed.get("U_str") or [[mp.nstr(v, 60) for v in row] for row in seed["U_mp"]]
+            min_nz = min(
+                (abs(v) for row in seed["U_mp"] for v in row if abs(v) > mp.mpf("1e-50")),
+                default=mp.mpf(1),
+            )
+            extra_ideal_args = []
+            if min_nz < mp.mpf("1e-6"):
+                tol_z = min(mp.mpf("1e-8"), min_nz * mp.mpf("1e-3"))
+                tol_z_s = mp.nstr(tol_z, 4)
+                tol_r_s = "1e-14" if min_nz < mp.mpf("1e-8") else "1e-11"
+                tol_d_s = "1e-14" if min_nz < mp.mpf("1e-8") else "1e-10"
+                extra_ideal_args = [
+                    "--tol-zero", tol_z_s,
+                    "--tol-active", tol_z_s,
+                    "--tol-rank", tol_r_s,
+                    "--tol-degen", tol_d_s,
+                ]
+
     find_payload = _make_merged_find_payload(
-        m, n, seed["U_float"], seed_meta, run_dir / f"find_{tag}.json"
+        m, n, seed["U_float"], seed_meta, run_dir / f"find_{tag}.json", U_str=U_str_seed
     )
     find_raw = json.dumps(find_payload, indent=2) + "\n"
 
     # 2. Full unreduced build_ideal.py
     t0 = time.perf_counter()
     p_ideal = subprocess.run(
-        [sys.executable, str(script_dir / "build_ideal.py")],
+        [sys.executable, str(script_dir / "build_ideal.py")] + extra_ideal_args,
         input=find_raw,
         text=True,
         capture_output=True,
