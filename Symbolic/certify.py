@@ -799,6 +799,172 @@ def _try_zero_col_scaled_kkt_mp(
     return y
 
 
+def _check_kkt_ineq_mp(U, active_rows, sign_matrix, triu_pairs, y, eq_tol, ineq_tol):
+    n, m = U.rows, U.cols
+    n_lam = len(triu_pairs)
+    mu_chk = [mp.mpf(0)] * n
+    for idx_a, i in enumerate(active_rows):
+        mu_chk[i] = y[n_lam + idx_a]
+        if mu_chk[i] < -ineq_tol:
+            return False
+    Lam_chk = mp.matrix(m, m)
+    for k_i, (p, q) in enumerate(triu_pairs):
+        Lam_chk[p, q] = y[k_i]
+        Lam_chk[q, p] = y[k_i]
+    UL_chk = U * Lam_chk
+    for i in active_rows:
+        for j in range(m):
+            if sign_matrix[i][j] == 0:
+                if abs(UL_chk[i, j]) > mu_chk[i] * (mp.mpf(1) + ineq_tol) + eq_tol:
+                    return False
+    return True
+
+
+def _try_nullspace_scaled_kkt_mp(
+    U, active_rows, inactive_rows, sign_matrix, A_eq, b_eq, triu_pairs, act_pos, eq_tol, ineq_tol, tol_rank
+):
+    """
+    General fallback when A_eq has nontrivial nullity and float64 HiGHS fails or loses
+    accuracy on small mu_i. Computes an exact particular solution y0 and right nullspace
+    basis N of A_eq via complete-pivoting RREF at full mpmath working precision; when mu
+    is uniquely determined by A_eq (N_mu == 0, mu0 > 0), solves a mu_i-normalized,
+    column-equilibrated LP directly over the nullspace coordinates z in R^d.
+    """
+    if inactive_rows:
+        return None
+    n, m = U.rows, U.cols
+    n_eq, n_y = A_eq.rows, A_eq.cols
+    n_lam = len(triu_pairs)
+
+    M = [[A_eq[i, j] for j in range(n_y)] + [b_eq[i]] for i in range(n_eq)]
+    col_perm = list(range(n_y))
+    rk = 0
+    for k in range(min(n_eq, n_y)):
+        best_val = mp.mpf(0)
+        bi, bj = -1, -1
+        for i in range(k, n_eq):
+            row_i = M[i]
+            for j in range(k, n_y):
+                av = abs(row_i[j])
+                if av > best_val:
+                    best_val = av
+                    bi, bj = i, j
+        if best_val <= tol_rank:
+            break
+        if bi != k:
+            M[k], M[bi] = M[bi], M[k]
+        if bj != k:
+            col_perm[k], col_perm[bj] = col_perm[bj], col_perm[k]
+            for i in range(n_eq):
+                M[i][k], M[i][bj] = M[i][bj], M[i][k]
+        piv = M[k][k]
+        row_k = M[k]
+        nz_cols_k = []
+        for j in range(k, n_y + 1):
+            if row_k[j] != 0:
+                row_k[j] /= piv
+                if j > k:
+                    nz_cols_k.append(j)
+        for i in range(n_eq):
+            if i == k:
+                continue
+            fac = M[i][k]
+            if fac != 0:
+                row_i = M[i]
+                row_i[k] = mp.mpf(0)
+                for j in nz_cols_k:
+                    row_i[j] -= fac * row_k[j]
+        rk += 1
+
+    d = n_y - rk
+    if d <= 0:
+        return None
+
+    y0 = mp.zeros(n_y, 1)
+    for k in range(rk):
+        y0[col_perm[k]] = M[k][n_y]
+    N = mp.zeros(n_y, d)
+    for f_idx in range(d):
+        f_col = rk + f_idx
+        N[col_perm[f_col], f_idx] = mp.mpf(1)
+        for k in range(rk):
+            val = M[k][f_col]
+            if val != 0:
+                N[col_perm[k], f_idx] = -val
+
+    res0_vec = A_eq * y0 - b_eq
+    if max((abs(res0_vec[i]) for i in range(n_eq)), default=mp.mpf(0)) > eq_tol:
+        return None
+
+    max_N_mu = max((abs(N[n_lam + idx_a, l]) for idx_a in range(len(active_rows)) for l in range(d)), default=mp.mpf(0))
+    if max_N_mu > tol_rank:
+        return None
+
+    mu_pos_tol = mp.mpf("1e-55") if ineq_tol < mp.mpf("1e-30") else mp.mpf("1e-12")
+    mu0 = [mp.mpf(0)] * n
+    for idx_a, i in enumerate(active_rows):
+        mu0[i] = y0[n_lam + idx_a]
+        if mu0[i] <= mu_pos_tol:
+            return None
+
+    Lam0 = mp.matrix(m, m)
+    for k_i, (p, q) in enumerate(triu_pairs):
+        Lam0[p, q] = y0[k_i]
+        Lam0[q, p] = y0[k_i]
+    UL0 = U * Lam0
+
+    UL_N = []
+    for l in range(d):
+        Ll = mp.matrix(m, m)
+        for k_i, (p, q) in enumerate(triu_pairs):
+            v = N[k_i, l]
+            if v != 0:
+                Ll[p, q] = v
+                Ll[q, p] = v
+        UL_N.append(U * Ll)
+
+    rows_G = []
+    rhs_list = []
+    for i in active_rows:
+        for j in range(m):
+            if sign_matrix[i][j] != 0:
+                continue
+            rows_G.append([float(UL_N[l][i, j] / mu0[i]) for l in range(d)])
+            rhs_list.append(float(UL0[i, j] / mu0[i]))
+
+    if not rows_G:
+        return y0
+
+    G_np = np.array(rows_G, dtype=float)
+    r_np = np.array(rhs_list, dtype=float)
+    col_scales = np.max(np.abs(G_np), axis=0)
+    col_scales[col_scales == 0.0] = 1.0
+    Gs = G_np / col_scales[None, :]
+
+    n_con = Gs.shape[0]
+    A_ub = np.vstack([
+        np.hstack([Gs, -np.ones((n_con, 1))]),
+        np.hstack([-Gs, -np.ones((n_con, 1))]),
+    ])
+    b_ub = np.concatenate([-r_np, r_np])
+    c_obj = np.zeros(d + 1, dtype=float)
+    c_obj[-1] = 1.0
+    bounds = [(None, None)] * d + [(0.0, None)]
+    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
+    if not res.success:
+        return None
+
+    z_mp = mp.matrix([mp.mpf(repr(float(res.x[l]))) / mp.mpf(repr(float(col_scales[l]))) for l in range(d)])
+    y = y0 + N * z_mp
+
+    eq_res_vec = A_eq * y - b_eq
+    if max((abs(eq_res_vec[i]) for i in range(n_eq)), default=mp.mpf(0)) > eq_tol:
+        return None
+    if not _check_kkt_ineq_mp(U, active_rows, sign_matrix, triu_pairs, y, eq_tol, ineq_tol):
+        return None
+    return y
+
+
 def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq_tol, ineq_tol, tol_rank):
     """
     Solve and verify the full unassumed Theorem 1 KKT system at working precision.
@@ -889,7 +1055,16 @@ def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq
             y_lp, _, _ = _lp_find_interior_kkt_multiplier(
                 U_np, active_rows, inactive_rows, sign_matrix, A_eq_np, b_eq_np, triu_pairs, act_pos
             )
-            if y_lp is None:
+            if y_lp is not None:
+                y_cand = _polish_affine_solution_mp(A_eq, b_eq, y_lp)
+                if _check_kkt_ineq_mp(U, active_rows, sign_matrix, triu_pairs, y_cand, eq_tol, ineq_tol):
+                    y = y_cand
+            if y is None:
+                y = _try_nullspace_scaled_kkt_mp(
+                    U, active_rows, inactive_rows, sign_matrix, A_eq, b_eq,
+                    triu_pairs, act_pos, eq_tol, ineq_tol, tol_rank
+                )
+            if y is None:
                 return (
                     {
                         "satisfied": False,
@@ -900,7 +1075,6 @@ def verify_theorem_1_kkt_mp(U, M_mp, active_rows, inactive_rows, sign_matrix, eq
                     },
                     None, None, None, None, lp_polytope,
                 )
-            y = _polish_affine_solution_mp(A_eq, b_eq, y_lp)
 
     eq_res_vec = A_eq * y - b_eq
     eq_max_res = max((abs(eq_res_vec[i]) for i in range(eq_res_vec.rows)), default=mp.mpf(0))

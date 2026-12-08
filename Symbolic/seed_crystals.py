@@ -976,6 +976,8 @@ def build_multibranch_staircase(m, n, work_dps=60):
         return {"U_float": U_float, "U_mp": U_mp, "U_str": U_str, "lam_mp": lam_mp, "M_mp": M_mp, "meta": meta}
 
 
+from q2_r1_trees import build_binary_deficit_tree
+
 ANALYTIC_BUILDERS = (
     build_pure,
     build_hub_star,
@@ -988,6 +990,7 @@ ANALYTIC_BUILDERS = (
     build_balanced_staircase,
     build_codim1_staircase,
     build_multibranch_staircase,
+    build_binary_deficit_tree,
 )
 
 
