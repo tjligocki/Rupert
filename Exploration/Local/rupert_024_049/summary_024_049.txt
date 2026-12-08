@@ -1,0 +1,20 @@
+========================================================================
+Local Discovery & Certification Card: (m=24, n=49) [q=2, r=1]
+========================================================================
+Run directory : Local/rupert_024_049
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 0/0 (seeded: BinaryDeficitTree(24,q=2,r=1)) | Flags: SEEDED_ANALYTIC
+Inactive |J|  : 0
+Row nnz       : 1:18 2:17 3:4 4:1 5:2 6:1 8:1 10:1 11:1 13:1 24:2
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+Reduced cone  : vars=125, rank=125
+KKT / Gamma   : satisfied=True, rank=24, PD=True
+Stage timing  : {'seed': 11.902, 'ideal': 17.663, 'cert': 239.554}
+
+lambda = f(m,n)^2 = 2.0000000174688551230346376981043013395586239461591
+delta  = lam - q  = 0.000000017468855
+M      = 1/f(m,n) = 0.70710677809846106536455663461492887240684468150873
+Residuals         : stiefel=1.19015e-130, poly_k=None
+
+Notes:
+  - Constructed via seed_crystals.py (BinaryDeficitTree(24,q=2,r=1)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

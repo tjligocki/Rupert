@@ -1,0 +1,573 @@
+================================================================================================================
+GENERALIZED PRINCE RUPERT TABLE & INVARIANT AUDIT REPORT
+================================================================================================================
+  Loaded ResultsCombined : 1914 entries (ResultsCombinedOrig.txt)
+  Loaded Global/         :  109 entries (Global)
+  Loaded Local/          :  925 entries (Local)
+  Merged unique (m, n)   : 2073 entries
+  Tolerances             : sig_tol=1.0e-08, inv_tol=1.0e-08 | m_filter=1..25 (25) | n_max=50
+
+================================================================================================================
+CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl| > 1.0e-8)
+================================================================================================================
+  Overlapping (m, n) pairs : 767
+  Within |dl| <= 1.0e-8   : 572 (max sub-threshold |dl| = 7.273e-09)
+  Significant (|dl| > tol) : 195
+
+    (m,n)  (q,r) winner category                       old_lam         new_lam   dl=new-old         dlam
+  ----------------------------------------------------------------------------------------------------------
+   (5,11)  (2,1) NEW    OLD_DP_KINK_STALL         2.0027891601    2.0027892320   +2.541e-08   +7.191e-08
+      -> No suboptimal cluster matches old lam=2.0027891601; gap dlam=+7.191e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=2.0013538988, gap=1.44e-03)
+   (5,16)  (3,1) NEW    OLD_DP_KINK_STALL         3.0043750246    3.0043755285   +1.454e-07   +5.039e-07
+      -> No suboptimal cluster matches old lam=3.0043750246; gap dlam=+5.039e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=3.0038652529, gap=5.10e-04)
+   (5,26)  (5,1) NEW    OLD_DP_KINK_STALL         5.0072245524    5.0072246480   +2.136e-08   +9.560e-08
+      -> No suboptimal cluster matches old lam=5.0072245524; gap dlam=+9.560e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=5.0069449522, gap=2.80e-04)
+   (5,47)  (9,2) NEW    OLD_DP_KINK_STALL         9.0448379509    9.0448380247   +1.226e-08   +7.374e-08
+      -> No suboptimal cluster matches old lam=9.0448379509; gap dlam=+7.374e-08 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=9.0433534391, gap=1.48e-03)
+   (6,13)  (2,1) NEW    OLD_DP_KINK_STALL         2.0007938761    2.0007940994   +7.894e-08   +2.233e-07
+      -> No suboptimal cluster matches old lam=2.0007938761; gap dlam=+2.233e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0006815321, gap=1.12e-04)
+   (6,19)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0019728384    3.0021164727   +4.145e-05   +1.436e-04
+      -> Old matches suboptimal cluster cand#1 (lam=3.0019776531, hits=56/1600, |old-cand|=4.81e-06); New hits=4/1600 nnz=(1:13 2:2 4:4)
+   (6,25)  (4,1) NEW    OLD_DP_KINK_STALL         4.0028321952    4.0028343191   +5.308e-07   +2.124e-06
+      -> No suboptimal cluster matches old lam=4.0028321952; gap dlam=+2.124e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=4.0025613812, gap=2.71e-04)
+   (6,37)  (6,1) NEW    DISTINCT_SUBOPT_BASIN     6.0043066784    6.0043470443   +8.237e-06   +4.037e-05
+      -> Old matches suboptimal cluster cand#1 (lam=6.0043066981, hits=5/3200, |old-cand|=1.97e-08); New hits=21/3200 nnz=(1:30 2:2 3:3 4:2)
+   (6,49)  (8,1) NEW    DISTINCT_SUBOPT_BASIN     8.0045751846    8.0049392833   +6.435e-05   +3.641e-04
+      -> Old matches suboptimal cluster cand#2 (lam=8.0045751905, hits=5/3200, |old-cand|=5.94e-09); New hits=12/3200 nnz=(1:40 2:7 3:2)
+   (7,11)  (1,4) NEW    DISTINCT_SUBOPT_BASIN     1.1267956613    1.1268833478   +4.130e-05   +8.769e-05
+      -> Old matches suboptimal cluster cand#1 (lam=1.1267956619, hits=18/3200, |old-cand|=6.18e-10); New hits=51/3200 nnz=(1:2 2:4 3:3 4:2)
+   (7,15)  (2,1) NEW    DISTINCT_SUBOPT_BASIN     2.0000388220    2.0003083157   +9.528e-05   +2.695e-04
+      -> Old matches suboptimal cluster cand#14 (lam=2.0000297398, hits=137/3200, |old-cand|=9.08e-06); New hits=21/3200 nnz=(1:6 2:6 4:1 7:2)
+   (7,16)  (2,2) NEW    OLD_DP_KINK_STALL         2.0106497311    2.0106498546   +4.354e-08   +1.235e-07
+      -> No suboptimal cluster matches old lam=2.0106497311; gap dlam=+1.235e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0100299467, gap=6.20e-04)
+   (7,22)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0004714162    3.0010704988   +1.729e-04   +5.991e-04
+      -> Old matches suboptimal cluster cand#4 (lam=3.0004475396, hits=26/3200, |old-cand|=2.39e-05); New hits=8/3200 nnz=(1:15 2:3 3:1 5:1 7:2)
+   (7,23)  (3,2) NEW    OLD_DP_KINK_STALL         3.0154281630    3.0154294822   +3.799e-07   +1.319e-06
+      -> No suboptimal cluster matches old lam=3.0154281630; gap dlam=+1.319e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=3.0152772152, gap=1.51e-04)
+   (7,25)  (3,4) NEW    NEW_HIGHER_BASIN          3.1318353206    3.1319230133   +2.478e-05   +8.769e-05
+      -> New strictly beats old by dlam=+8.769e-05 (dl=+2.478e-05); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=3.1317196575, gap=1.16e-04)
+   (7,26)  (3,5) NEW    DISTINCT_SUBOPT_BASIN     3.2142053816    3.2156362632   +3.990e-04   +1.431e-03
+      -> Old matches suboptimal cluster cand#1 (lam=3.2142053816, hits=61/3200, |old-cand|=1.39e-11); New hits=9/3200 nnz=(1:14 2:12)
+   (7,29)  (4,1) NEW    DISTINCT_SUBOPT_BASIN     4.0014557434    4.0015509943   +2.381e-05   +9.525e-05
+      -> Old matches suboptimal cluster cand#1 (lam=4.0014601529, hits=30/3200, |old-cand|=4.41e-06); New hits=1/3200 nnz=(1:22 2:3 5:4)
+   (7,31)  (4,3) NEW    OLD_DP_KINK_STALL         4.0519968768    4.0519971404   +6.547e-08   +2.636e-07
+      -> No suboptimal cluster matches old lam=4.0519968768; gap dlam=+2.636e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=4.0510608060, gap=9.36e-04)
+   (7,32)  (4,4) NEW    DISTINCT_SUBOPT_BASIN     4.1318353206    4.1327905915   +2.350e-04   +9.553e-04
+      -> Old matches suboptimal cluster cand#1 (lam=4.1319230133, hits=39/3200, |old-cand|=8.77e-05); New hits=11/3200 nnz=(1:21 2:9 3:2)
+   (7,33)  (4,5) NEW    DISTINCT_SUBOPT_BASIN     4.2142053816    4.2156362632   +3.485e-04   +1.431e-03
+      -> Old matches suboptimal cluster cand#1 (lam=4.2142053816, hits=51/3200, |old-cand|=3.40e-12); New hits=9/3200 nnz=(1:21 2:12)
+   (7,36)  (5,1) NEW    DISTINCT_SUBOPT_BASIN     5.0000494747    5.0019755600   +4.306e-04   +1.926e-03
+      -> Old matches suboptimal cluster cand#26 (lam=5.0000467169, hits=11/3200, |old-cand|=2.76e-06); New hits=24/3200 nnz=(1:29 2:2 3:1 4:1 5:1 7:2)
+   (7,37)  (5,2) NEW    DISTINCT_SUBOPT_BASIN     5.0174977961    5.0179898372   +1.098e-04   +4.920e-04
+      -> Old matches suboptimal cluster cand#1 (lam=5.0174978171, hits=1/3200, |old-cand|=2.11e-08); New hits=0/3200 nnz=(1:25 2:12)
+   (7,38)  (5,3) NEW    DISTINCT_SUBOPT_BASIN     5.0510608023    5.0519971404   +2.083e-04   +9.363e-04
+      -> Old matches suboptimal cluster cand#1 (lam=5.0510608060, hits=20/3200, |old-cand|=3.62e-09); New hits=1/3200 nnz=(1:26 2:12)
+   (7,39)  (5,4) NEW    DISTINCT_SUBOPT_BASIN     5.1327905914    5.1334592374   +1.476e-04   +6.686e-04
+      -> Old matches suboptimal cluster cand#1 (lam=5.1327905915, hits=11/3200, |old-cand|=1.06e-10); New hits=2/3200 nnz=(1:27 2:12)
+   (7,40)  (5,5) NEW    DISTINCT_SUBOPT_BASIN     5.2142053816    5.2156362632   +3.133e-04   +1.431e-03
+      -> Old matches suboptimal cluster cand#1 (lam=5.2142053816, hits=54/3200, |old-cand|=7.13e-12); New hits=5/3200 nnz=(1:28 2:12)
+   (7,43)  (6,1) NEW    NEW_HIGHER_BASIN          6.0025141953    6.0025337911   +3.999e-06   +1.960e-05
+      -> New strictly beats old by dlam=+1.960e-05 (dl=+3.999e-06); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=6.0025000055, gap=1.42e-05)
+   (7,44)  (6,2) NEW    DISTINCT_SUBOPT_BASIN     6.0167328801    6.0179898372   +2.562e-04   +1.257e-03
+      -> Old matches suboptimal cluster cand#3 (lam=6.0167328866, hits=3/3200, |old-cand|=6.49e-09); New hits=0/3200 nnz=(1:32 2:12)
+   (7,45)  (6,3) NEW    OLD_DP_KINK_STALL         6.0519969998    6.0519971404   +2.857e-08   +1.406e-07
+      -> No suboptimal cluster matches old lam=6.0519969998; gap dlam=+1.406e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=6.0510608060, gap=9.36e-04)
+   (7,46)  (6,4) NEW    DISTINCT_SUBOPT_BASIN     6.1327905915    6.1334592374   +1.350e-04   +6.686e-04
+      -> Old matches suboptimal cluster cand#1 (lam=6.1327905915, hits=16/3200, |old-cand|=2.15e-11); New hits=3/3200 nnz=(1:34 2:12)
+   (8,17)  (2,1) NEW    NEW_HIGHER_BASIN          2.0000030852    2.0001262282   +4.354e-05   +1.231e-04
+      -> New strictly beats old by dlam=+1.231e-04 (dl=+4.354e-05); old basin not among top find_opt clusters (nearest subopt cand#16 at lam=2.0000631042, gap=6.00e-05)
+   (8,18)  (2,2) NEW    OLD_DP_KINK_STALL         2.0075185645    2.0075186140   +1.748e-08   +4.954e-08
+      -> No suboptimal cluster matches old lam=2.0075185645; gap dlam=+4.954e-08 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+   (8,19)  (2,3) NEW    DISTINCT_SUBOPT_BASIN     2.0320982215    2.0322977285   +6.998e-05   +1.995e-04
+      -> Old matches suboptimal cluster cand#3 (lam=2.0320982319, hits=2/64, |old-cand|=1.04e-08); New hits=8/64 nnz=(1:9 2:4 3:4 4:2)
+   (8,25)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0000162523    3.0004351955   +1.209e-04   +4.189e-04
+      -> Old matches suboptimal cluster cand#37 (lam=3.0000000000, hits=1/64, |old-cand|=1.63e-05); New hits=10/64 nnz=(1:16 2:5 3:1 5:1 8:2)
+   (8,27)  (3,3) NEW    DISTINCT_SUBOPT_BASIN     3.0359543358    3.0359886915   +9.859e-06   +3.436e-05
+      -> Old matches suboptimal cluster cand#1 (lam=3.0359543429, hits=2/768, |old-cand|=7.11e-09); New hits=20/768 nnz=(1:15 2:9 3:1 4:2)
+   (8,29)  (3,5) NEW    DISTINCT_SUBOPT_BASIN     3.1502930772    3.1512648902   +2.737e-04   +9.718e-04
+      -> Old matches suboptimal cluster cand#1 (lam=3.1502930772, hits=6/64, |old-cand|=7.76e-11); New hits=4/64 nnz=(1:15 2:14)
+   (8,33)  (4,1) NEW    DISTINCT_SUBOPT_BASIN     4.0000165889    4.0009175372   +2.252e-04   +9.009e-04
+      -> Old matches suboptimal cluster cand#133 (lam=4.0000000000, hits=2/1024, |old-cand|=1.66e-05); New hits=38/1024 nnz=(1:25 2:3 4:3 6:2)
+   (8,34)  (4,2) NEW    NEW_HIGHER_BASIN          4.0120025313    4.0136041075   +3.998e-04   +1.602e-03
+      -> New strictly beats old by dlam=+1.602e-03 (dl=+3.998e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+   (8,35)  (4,3) NEW    DISTINCT_SUBOPT_BASIN     4.0359886897    4.0364257411   +1.088e-04   +4.371e-04
+      -> Old matches suboptimal cluster cand#2 (lam=4.0359886915, hits=17/768, |old-cand|=1.81e-09); New hits=9/768 nnz=(1:22 2:11 3:2)
+   (8,37)  (4,5) NEW    DISTINCT_SUBOPT_BASIN     4.1492079691    4.1512648902   +5.048e-04   +2.057e-03
+      -> Old matches suboptimal cluster cand#2 (lam=4.1492079691, hits=2/64, |old-cand|=4.46e-11); New hits=4/64 nnz=(1:23 2:14)
+   (8,41)  (5,1) NEW    DISTINCT_SUBOPT_BASIN     5.0000289421    5.0011173623   +2.434e-04   +1.088e-03
+      -> Old matches suboptimal cluster cand#47 (lam=5.0000438768, hits=1/64, |old-cand|=1.49e-05); New hits=7/64 nnz=(1:33 2:3 3:1 4:1 6:1 8:2)
+   (8,42)  (5,2) NEW    NEW_HIGHER_BASIN          5.0136042463    5.0147186258   +2.488e-04   +1.114e-03
+      -> New strictly beats old by dlam=+1.114e-03 (dl=+2.488e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+   (8,43)  (5,3) NEW    DISTINCT_SUBOPT_BASIN     5.0359543360    5.0367093719   +1.682e-04   +7.550e-04
+      -> Old matches suboptimal cluster cand#4 (lam=5.0359543429, hits=4/768, |old-cand|=6.92e-09); New hits=5/768 nnz=(1:29 2:14)
+   (8,45)  (5,5) NEW    DISTINCT_SUBOPT_BASIN     5.1492079685    5.1512648902   +4.532e-04   +2.057e-03
+      -> Old matches suboptimal cluster cand#2 (lam=5.1492079691, hits=9/64, |old-cand|=5.62e-10); New hits=4/64 nnz=(1:31 2:14)
+   (8,49)  (6,1) NEW    DISTINCT_SUBOPT_BASIN     6.0000486116    6.0014513263   +2.863e-04   +1.403e-03
+      -> Old matches suboptimal cluster cand#189 (lam=6.0000849042, hits=1/1024, |old-cand|=3.63e-05); New hits=24/1024 nnz=(1:41 2:2 3:1 4:1 5:1 6:1 8:2)
+   (9,14)  (1,5) NEW    NEW_HIGHER_BASIN          1.1252770042    1.1255668035   +1.366e-04   +2.898e-04
+      -> New strictly beats old by dlam=+2.898e-04 (dl=+1.366e-04); old basin not among top find_opt clusters (nearest subopt cand#9 at lam=1.1252176055, gap=5.94e-05)
+   (9,19)  (2,1) NEW    NEW_HIGHER_BASIN          2.0000023133    2.0000534760   +1.809e-05   +5.116e-05
+      -> New strictly beats old by dlam=+5.116e-05 (dl=+1.809e-05); old basin not among top find_opt clusters (nearest subopt cand#24 at lam=2.0000196713, gap=1.74e-05)
+   (9,20)  (2,2) NEW    OLD_DP_KINK_STALL         2.0036170085    2.0036214837   +1.581e-06   +4.475e-06
+      -> No suboptimal cluster matches old lam=2.0036170085; gap dlam=+4.475e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0035479129, gap=6.91e-05)
+   (9,23)  (2,5) NEW    DISTINCT_SUBOPT_BASIN     2.1266008618    2.1268154683   +7.358e-05   +2.146e-04
+      -> Old matches suboptimal cluster cand#3 (lam=2.1266028971, hits=2/128, |old-cand|=2.04e-06); New hits=7/128 nnz=(1:11 2:8 4:4)
+   (9,28)  (3,1) NEW    NEW_HIGHER_BASIN          3.0000013073    3.0002086708   +5.986e-05   +2.074e-04
+      -> New strictly beats old by dlam=+2.074e-04 (dl=+5.986e-05); old basin not among top find_opt clusters (nearest subopt cand#66 at lam=3.0000554668, gap=5.42e-05)
+   (9,29)  (3,2) NEW    DISTINCT_SUBOPT_BASIN     3.0054520856    3.0057297028   +8.007e-05   +2.776e-04
+      -> Old matches suboptimal cluster cand#2 (lam=3.0053972173, hits=1/64, |old-cand|=5.49e-05); New hits=6/64 nnz=(1:19 2:4 3:2 5:4)
+   (9,31)  (3,4) NEW    NEW_HIGHER_BASIN          3.0557888379    3.0571545237   +3.906e-04   +1.366e-03
+      -> New strictly beats old by dlam=+1.366e-03 (dl=+3.906e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+   (9,32)  (3,5) NEW    DISTINCT_SUBOPT_BASIN     3.1253763625    3.1275726242   +6.211e-04   +2.196e-03
+      -> Old matches suboptimal cluster cand#140 (lam=3.1253986605, hits=1/768, |old-cand|=2.23e-05); New hits=15/768 nnz=(1:20 2:7 3:3 5:2)
+   (9,34)  (3,7) NEW    NEW_HIGHER_BASIN          3.2666442780    3.2677714914   +3.118e-04   +1.127e-03
+      -> New strictly beats old by dlam=+1.127e-03 (dl=+3.118e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+   (9,37)  (4,1) NEW    DISTINCT_SUBOPT_BASIN     4.0000023224    4.0005494655   +1.368e-04   +5.471e-04
+      -> Old matches suboptimal cluster cand#42 (lam=4.0000000000, hits=1/64, |old-cand|=2.32e-06); New hits=7/64 nnz=(1:28 2:4 3:1 5:1 7:1 9:2)
+   (9,38)  (4,2) NEW    DISTINCT_SUBOPT_BASIN     4.0073422484    4.0075754284   +5.824e-05   +2.332e-04
+      -> Old matches suboptimal cluster cand#21 (lam=4.0073422539, hits=1/768, |old-cand|=5.52e-09); New hits=7/768 nnz=(1:28 3:6 4:4)
+   (9,39)  (4,3) NEW    NEW_HIGHER_BASIN          4.0302768797    4.0333704529   +7.703e-04   +3.094e-03
+      -> New strictly beats old by dlam=+3.094e-03 (dl=+7.703e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+   (9,40)  (4,4) NEW    NEW_HIGHER_BASIN          4.0557888377    4.0571545237   +3.390e-04   +1.366e-03
+      -> New strictly beats old by dlam=+1.366e-03 (dl=+3.390e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+   (9,41)  (4,5) NEW    DISTINCT_SUBOPT_BASIN     4.1262022603    4.1285984421   +5.897e-04   +2.396e-03
+      -> Old matches suboptimal cluster cand#114 (lam=4.1262052910, hits=1/768, |old-cand|=3.03e-06); New hits=13/768 nnz=(1:28 2:9 3:1 4:1 5:2)
+   (9,43)  (4,7) NEW    NEW_HIGHER_BASIN          4.2666442780    4.2677714914   +2.728e-04   +1.127e-03
+      -> New strictly beats old by dlam=+1.127e-03 (dl=+2.728e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+   (9,46)  (5,1) NEW    DISTINCT_SUBOPT_BASIN     5.0000147392    5.0007738648   +1.697e-04   +7.591e-04
+      -> Old matches suboptimal cluster cand#154 (lam=5.0000000000, hits=1/1024, |old-cand|=1.47e-05); New hits=1/1024 nnz=(1:37 2:3 4:2 5:4)
+   (9,47)  (5,2) NEW    DISTINCT_SUBOPT_BASIN     5.0084153685    5.0084959675   +1.801e-05   +8.060e-05
+      -> Old matches suboptimal cluster cand#1 (lam=5.0084154125, hits=1/3072, |old-cand|=4.40e-08); New hits=4/3072 nnz=(1:35 2:4 3:8)
+   (9,48)  (5,3) NEW    NEW_HIGHER_BASIN          5.0302771646    5.0333704529   +6.895e-04   +3.093e-03
+      -> New strictly beats old by dlam=+3.093e-03 (dl=+6.895e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+   (9,49)  (5,4) NEW    NEW_HIGHER_BASIN          5.0550491075    5.0571545237   +4.682e-04   +2.105e-03
+      -> New strictly beats old by dlam=+2.105e-03 (dl=+4.682e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (10,21)  (2,1) NEW    NEW_HIGHER_BASIN          2.0000000151    2.0000278943   +9.857e-06   +2.788e-05
+      -> New strictly beats old by dlam=+2.788e-05 (dl=+9.857e-06); old basin not among top find_opt clusters (nearest subopt cand#23 at lam=2.0000079476, gap=7.93e-06)
+  (10,22)  (2,2) NEW    NEW_HIGHER_BASIN          2.0027810253    2.0027892320   +2.899e-06   +8.207e-06
+      -> New strictly beats old by dlam=+8.207e-06 (dl=+2.899e-06); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (10,23)  (2,3) NEW    OLD_DP_KINK_STALL         2.0126126680    2.0126130526   +1.355e-07   +3.846e-07
+      -> No suboptimal cluster matches old lam=2.0126126680; gap dlam=+3.846e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0121927934, gap=4.20e-04)
+  (10,31)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0000013631    3.0001166874   +3.329e-05   +1.153e-04
+      -> Old matches suboptimal cluster cand#136 (lam=3.0000000000, hits=1/1024, |old-cand|=1.36e-06); New hits=27/1024 nnz=(1:18 2:9 4:1 7:1 10:2)
+  (10,32)  (3,2) NEW    NEW_HIGHER_BASIN          3.0043511820    3.0043755285   +7.023e-06   +2.435e-05
+      -> New strictly beats old by dlam=+2.435e-05 (dl=+7.023e-06); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (10,33)  (3,3) NEW    DISTINCT_SUBOPT_BASIN     3.0170821014    3.0174291300   +9.989e-05   +3.470e-04
+      -> Old matches suboptimal cluster cand#2 (lam=3.0170399770, hits=14/768, |old-cand|=4.21e-05); New hits=3/768 nnz=(1:21 3:12)
+  (10,36)  (3,6) NEW    NEW_HIGHER_BASIN          3.1424140026    3.1443658515   +5.504e-04   +1.952e-03
+      -> New strictly beats old by dlam=+1.952e-03 (dl=+5.504e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (10,37)  (3,7) NEW    DISTINCT_SUBOPT_BASIN     3.2046167855    3.2068687238   +6.289e-04   +2.252e-03
+      -> Old matches suboptimal cluster cand#10 (lam=3.2046599121, hits=1/128, |old-cand|=4.31e-05); New hits=7/128 nnz=(1:21 2:13 3:1 4:2)
+  (10,41)  (4,1) NEW    DISTINCT_SUBOPT_BASIN     4.0000026703    4.0002728858   +6.755e-05   +2.702e-04
+      -> Old matches suboptimal cluster cand#122 (lam=4.0000000000, hits=1/256, |old-cand|=2.67e-06); New hits=14/256 nnz=(1:30 2:6 3:1 5:1 7:1 10:2)
+  (10,42)  (4,2) NEW    NEW_HIGHER_BASIN          4.0062029358    4.0063155732   +2.814e-05   +1.126e-04
+      -> New strictly beats old by dlam=+1.126e-04 (dl=+2.814e-05); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (10,44)  (4,4) NEW    NEW_HIGHER_BASIN          4.0433534369    4.0448380247   +3.691e-04   +1.485e-03
+      -> New strictly beats old by dlam=+1.485e-03 (dl=+3.691e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (10,46)  (4,6) NEW    NEW_HIGHER_BASIN          4.1424140389    4.1443658515   +4.794e-04   +1.952e-03
+      -> New strictly beats old by dlam=+1.952e-03 (dl=+4.794e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (11,14)  (1,3) NEW    DISTINCT_SUBOPT_BASIN     1.0016796115    1.0018366365   +7.844e-05   +1.570e-04
+      -> Old matches suboptimal cluster cand#12 (lam=1.0016796020, hits=1/64, |old-cand|=9.49e-09); New hits=31/64 nnz=(1:2 2:1 3:3 4:4 5:4)
+  (11,15)  (1,4) NEW    DISTINCT_SUBOPT_BASIN     1.0149274163    1.0151385064   +1.048e-04   +2.111e-04
+      -> Old matches suboptimal cluster cand#20 (lam=1.0149264866, hits=1/64, |old-cand|=9.30e-07); New hits=10/64 nnz=(1:2 2:2 3:6 4:3 5:2)
+  (11,17)  (1,6) NEW    DISTINCT_SUBOPT_BASIN     1.1250027145    1.1251702023   +7.895e-05   +1.675e-04
+      -> Old matches suboptimal cluster cand#60 (lam=1.1250030462, hits=1/128, |old-cand|=3.32e-07); New hits=7/128 nnz=(1:4 2:4 3:4 4:2 5:1 6:2)
+  (11,23)  (2,1) NEW    DISTINCT_SUBOPT_BASIN     2.0000003247    2.0000129900   +4.478e-06   +1.267e-05
+      -> Old matches suboptimal cluster cand#25 (lam=2.0000000000, hits=1/64, |old-cand|=3.25e-07); New hits=10/64 nnz=(1:9 2:8 3:2 5:1 6:1 11:2)
+  (11,24)  (2,2) NEW    DISTINCT_SUBOPT_BASIN     2.0001431454    2.0010966668   +3.371e-04   +9.535e-04
+      -> Old matches suboptimal cluster cand#120 (lam=2.0002792251, hits=1/512, |old-cand|=1.36e-04); New hits=33/512 nnz=(1:10 2:8 3:2 6:4)
+  (11,25)  (2,3) NEW    NEW_HIGHER_BASIN          2.0083141248    2.0084070546   +3.279e-05   +9.293e-05
+      -> New strictly beats old by dlam=+9.293e-05 (dl=+3.279e-05); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=2.0081753284, gap=1.39e-04)
+  (11,26)  (2,4) NEW    DISTINCT_SUBOPT_BASIN     2.0303186984    2.0309069293   +2.064e-04   +5.882e-04
+      -> Old matches suboptimal cluster cand#100 (lam=2.0303176257, hits=1/512, |old-cand|=1.07e-06); New hits=20/512 nnz=(1:13 2:3 3:6 4:2 5:2)
+  (11,28)  (2,6) NEW    DISTINCT_SUBOPT_BASIN     2.1250039117    2.1257068088   +2.411e-04   +7.029e-04
+      -> Old matches suboptimal cluster cand#177 (lam=2.1250041090, hits=1/512, |old-cand|=1.97e-07); New hits=3/512 nnz=(1:12 2:12 4:4)
+  (11,34)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0000005101    3.0000592504   +1.696e-05   +5.874e-05
+      -> Old matches suboptimal cluster cand#134 (lam=3.0000000000, hits=1/1024, |old-cand|=5.10e-07); New hits=1/1024 nnz=(1:22 2:6 3:1 5:1 6:2 8:2)
+  (11,35)  (3,2) NEW    DISTINCT_SUBOPT_BASIN     3.0011843112    3.0025237404   +3.865e-04   +1.339e-03
+      -> Old matches suboptimal cluster cand#155 (lam=3.0011957562, hits=1/768, |old-cand|=1.14e-05); New hits=4/768 nnz=(1:23 2:5 4:5 6:2)
+  (11,36)  (3,3) NEW    DISTINCT_SUBOPT_BASIN     3.0122100636    3.0127771925   +1.634e-04   +5.671e-04
+      -> Old matches suboptimal cluster cand#124 (lam=3.0122117515, hits=1/768, |old-cand|=1.69e-06); New hits=5/768 nnz=(1:23 2:3 3:4 4:6)
+  (11,37)  (3,4) NEW    DISTINCT_SUBOPT_BASIN     3.0333722781    3.0339627009   +1.695e-04   +5.904e-04
+      -> Old matches suboptimal cluster cand#42 (lam=3.0333724898, hits=1/768, |old-cand|=2.12e-07); New hits=1/768 nnz=(1:19 2:15 4:2 5:1)
+  (11,38)  (3,5) NEW    NEW_HIGHER_BASIN          3.0595684713    3.0611509658   +4.523e-04   +1.582e-03
+      -> New strictly beats old by dlam=+1.582e-03 (dl=+4.523e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (11,39)  (3,6) NEW    DISTINCT_SUBOPT_BASIN     3.1250329169    3.1262118353   +3.334e-04   +1.179e-03
+      -> Old matches suboptimal cluster cand#188 (lam=3.1250323428, hits=1/768, |old-cand|=5.74e-07); New hits=1/768 nnz=(1:24 2:9 3:2 4:4)
+  (11,40)  (3,7) NEW    DISTINCT_SUBOPT_BASIN     3.1543198379    3.1556217330   +3.665e-04   +1.302e-03
+      -> Old matches suboptimal cluster cand#2 (lam=3.1543198380, hits=11/768, |old-cand|=5.79e-11); New hits=1/768 nnz=(1:20 2:20)
+  (11,41)  (3,8) NEW    DISTINCT_SUBOPT_BASIN     3.2190133654    3.2205482562   +4.277e-04   +1.535e-03
+      -> Old matches suboptimal cluster cand#3 (lam=3.2190133655, hits=22/768, |old-cand|=1.57e-11); New hits=2/768 nnz=(1:21 2:20)
+  (11,42)  (3,9) NEW    NEW_HIGHER_BASIN          3.3076620140    3.3085892217   +2.549e-04   +9.272e-04
+      -> New strictly beats old by dlam=+9.272e-04 (dl=+2.549e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (11,45)  (4,1) NEW    DISTINCT_SUBOPT_BASIN     4.0000003831    4.0001577899   +3.935e-05   +1.574e-04
+      -> Old matches suboptimal cluster cand#101 (lam=4.0000000000, hits=3/1024, |old-cand|=3.83e-07); New hits=1/1024 nnz=(1:32 2:8 3:1 8:4)
+  (11,46)  (4,2) NEW    DISTINCT_SUBOPT_BASIN     4.0030152567    4.0035308598   +1.288e-04   +5.156e-04
+      -> Old matches suboptimal cluster cand#81 (lam=4.0030158163, hits=2/768, |old-cand|=5.60e-07); New hits=3/768 nnz=(1:34 2:4 3:2 4:2 6:4)
+  (11,47)  (4,3) NEW    DISTINCT_SUBOPT_BASIN     4.0136103494    4.0144276242   +2.040e-04   +8.173e-04
+      -> Old matches suboptimal cluster cand#73 (lam=4.0136121434, hits=1/768, |old-cand|=1.79e-06); New hits=2/768 nnz=(1:32 2:7 3:4 4:4)
+  (11,48)  (4,4) NEW    DISTINCT_SUBOPT_BASIN     4.0333728421    4.0344852635   +2.769e-04   +1.112e-03
+      -> Old matches suboptimal cluster cand#70 (lam=4.0333724217, hits=1/768, |old-cand|=4.20e-07); New hits=2/768 nnz=(1:31 2:13 3:1 4:1 5:2)
+  (12,17)  (1,5) NEW    OLD_DP_KINK_STALL         1.0253170288    1.0253170701   +2.042e-08   +4.136e-08
+      -> No suboptimal cluster matches old lam=1.0253170288; gap dlam=+4.136e-08 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0250201909, gap=2.97e-04)
+  (12,19)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.1275015461    1.1276912788   +8.934e-05   +1.897e-04
+      -> Old matches suboptimal cluster cand#7 (lam=1.1275018527, hits=7/256, |old-cand|=3.07e-07); New hits=8/256 nnz=(1:3 2:8 4:8)
+  (12,25)  (2,1) NEW    NEW_HIGHER_BASIN          1.9999998742    2.0000072665   +2.614e-06   +7.392e-06
+      -> New strictly beats old by dlam=+7.392e-06 (dl=+2.614e-06); old basin not among top find_opt clusters (nearest subopt cand#26 at lam=2.0000021677, gap=2.29e-06)
+  (12,26)  (2,2) NEW    NEW_HIGHER_BASIN          2.0000094789    2.0007940994   +2.774e-04   +7.846e-04
+      -> New strictly beats old by dlam=+7.846e-04 (dl=+2.774e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (12,27)  (2,3) NEW    OLD_DP_KINK_STALL         2.0075185533    2.0075186140   +2.141e-08   +6.068e-08
+      -> No suboptimal cluster matches old lam=2.0075185533; gap dlam=+6.068e-08 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+  (12,29)  (2,5) NEW    NEW_HIGHER_BASIN          2.0429272501    2.0429428466   +5.456e-06   +1.560e-05
+      -> New strictly beats old by dlam=+1.560e-05 (dl=+5.456e-06); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=2.0427632812, gap=1.64e-04)
+  (12,37)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     2.9999983777    3.0000369061   +1.112e-05   +3.853e-05
+      -> Old matches suboptimal cluster cand#51 (lam=3.0000000000, hits=1/96, |old-cand|=1.62e-06); New hits=6/96 nnz=(1:23 2:8 3:1 4:1 5:1 7:1 12:2)
+  (12,38)  (3,2) NEW    NEW_HIGHER_BASIN          3.0000399706    3.0021164727   +5.993e-04   +2.077e-03
+      -> New strictly beats old by dlam=+2.077e-03 (dl=+5.993e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (12,39)  (3,3) NEW    NEW_HIGHER_BASIN          3.0120021823    3.0121398138   +3.965e-05   +1.376e-04
+      -> New strictly beats old by dlam=+1.376e-04 (dl=+3.965e-05); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (12,40)  (3,4) NEW    NEW_HIGHER_BASIN          3.0302767370    3.0333704529   +8.884e-04   +3.094e-03
+      -> New strictly beats old by dlam=+3.094e-03 (dl=+8.884e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (12,41)  (3,5) NEW    DISTINCT_SUBOPT_BASIN     3.0433714046    3.0453074117   +5.548e-04   +1.936e-03
+      -> Old matches suboptimal cluster cand#65 (lam=3.0433747761, hits=1/384, |old-cand|=3.37e-06); New hits=1/384 nnz=(1:23 2:10 3:8)
+  (12,43)  (3,7) NEW    DISTINCT_SUBOPT_BASIN     3.1328456470    3.1336532579   +2.281e-04   +8.076e-04
+      -> Old matches suboptimal cluster cand#3 (lam=3.1327003910, hits=1/384, |old-cand|=1.45e-04); New hits=3/384 nnz=(1:25 2:12 3:2 4:4)
+  (13,18)  (1,5) NEW    OLD_DP_KINK_STALL         1.0171274028    1.0171275339   +6.501e-08   +1.311e-07
+      -> No suboptimal cluster matches old lam=1.0171274028; gap dlam=+1.311e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0168399162, gap=2.87e-04)
+  (13,20)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.1250002254    1.1250574663   +2.698e-05   +5.724e-05
+      -> Old matches suboptimal cluster cand#137 (lam=1.1250002547, hits=1/256, |old-cand|=2.93e-08); New hits=10/256 nnz=(1:4 2:5 3:7 7:4)
+  (13,21)  (1,8) NEW    NEW_HIGHER_BASIN          1.1374027365    1.1374085315   +2.717e-06   +5.795e-06
+      -> New strictly beats old by dlam=+5.795e-06 (dl=+2.717e-06); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=1.1372560181, gap=1.47e-04)
+  (13,22)  (1,9) NEW    DISTINCT_SUBOPT_BASIN     1.2020450145    1.2025790566   +2.435e-04   +5.340e-04
+      -> Old matches suboptimal cluster cand#98 (lam=1.2020442274, hits=1/256, |old-cand|=7.87e-07); New hits=5/256 nnz=(1:3 2:12 3:2 4:3 5:2)
+  (13,23) (1,10) NEW    DISTINCT_SUBOPT_BASIN     1.2588099794    1.2589576107   +6.579e-05   +1.476e-04
+      -> Old matches suboptimal cluster cand#1 (lam=1.2588099805, hits=27/256, |old-cand|=1.17e-09); New hits=8/256 nnz=(1:3 2:12 3:8)
+  (13,27)  (2,1) NEW    NEW_HIGHER_BASIN          1.9999983342    2.0000038841   +1.962e-06   +5.550e-06
+      -> New strictly beats old by dlam=+5.550e-06 (dl=+1.962e-06); old basin not among top find_opt clusters (nearest subopt cand#31 at lam=2.0000000000, gap=1.67e-06)
+  (13,28)  (2,2) NEW    NEW_HIGHER_BASIN          2.0000021808    2.0003933141   +1.383e-04   +3.911e-04
+      -> New strictly beats old by dlam=+3.911e-04 (dl=+1.383e-04); old basin not among top find_opt clusters (nearest subopt cand#130 at lam=2.0000845535, gap=8.24e-05)
+  (13,29)  (2,3) NEW    DISTINCT_SUBOPT_BASIN     2.0040136239    2.0040994750   +3.032e-05   +8.585e-05
+      -> Old matches suboptimal cluster cand#1 (lam=2.0040153746, hits=2/48, |old-cand|=1.75e-06); New hits=4/48 nnz=(1:14 2:6 3:3 5:6)
+  (13,30)  (2,4) NEW    DISTINCT_SUBOPT_BASIN     2.0133680865    2.0140162346   +2.284e-04   +6.481e-04
+      -> Old matches suboptimal cluster cand#3 (lam=2.0133692115, hits=1/256, |old-cand|=1.12e-06); New hits=10/256 nnz=(1:14 2:8 4:8)
+  (13,31)  (2,5) NEW    DISTINCT_SUBOPT_BASIN     2.0332026332    2.0332510483   +1.698e-05   +4.842e-05
+      -> Old matches suboptimal cluster cand#1 (lam=2.0332026571, hits=2/256, |old-cand|=2.39e-08); New hits=4/256 nnz=(1:14 2:7 3:6 4:4)
+  (13,33)  (2,7) NEW    DISTINCT_SUBOPT_BASIN     2.1250009291    2.1253333809   +1.140e-04   +3.325e-04
+      -> Old matches suboptimal cluster cand#134 (lam=2.1250010332, hits=1/256, |old-cand|=1.04e-07); New hits=2/256 nnz=(1:15 2:13 3:1 5:2 6:2)
+  (13,34)  (2,8) NEW    DISTINCT_SUBOPT_BASIN     2.1436967835    2.1438042028   +3.668e-05   +1.074e-04
+      -> Old matches suboptimal cluster cand#1 (lam=2.1436967836, hits=1/256, |old-cand|=2.02e-11); New hits=2/256 nnz=(1:15 2:11 3:6 4:2)
+  (13,35)  (2,9) NEW    DISTINCT_SUBOPT_BASIN     2.2020436310    2.2033064947   +4.255e-04   +1.263e-03
+      -> Old matches suboptimal cluster cand#70 (lam=2.2020436398, hits=1/256, |old-cand|=8.83e-09); New hits=2/256 nnz=(1:15 2:16 4:4)
+  (13,40)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     2.9999992507    3.0000222913   +6.651e-06   +2.304e-05
+      -> Old matches suboptimal cluster cand#59 (lam=3.0000000000, hits=1/512, |old-cand|=7.49e-07); New hits=6/512 nnz=(1:24 2:10 3:1 4:1 6:1 7:1 13:2)
+  (13,41)  (3,2) NEW    DISTINCT_SUBOPT_BASIN     3.0000078649    3.0012888132   +3.697e-04   +1.281e-03
+      -> Old matches suboptimal cluster cand#162 (lam=3.0000000000, hits=2/384, |old-cand|=7.86e-06); New hits=1/384 nnz=(1:27 2:6 5:8)
+  (13,42)  (3,3) NEW    DISTINCT_SUBOPT_BASIN     3.0060083287    3.0065107026   +1.449e-04   +5.024e-04
+      -> Old matches suboptimal cluster cand#17 (lam=3.0060016675, hits=1/384, |old-cand|=6.66e-06); New hits=4/384 nnz=(1:27 2:6 3:3 5:6)
+  (13,44)  (3,5) NEW    DISTINCT_SUBOPT_BASIN     3.0359890686    3.0367132462   +2.078e-04   +7.242e-04
+      -> Old matches suboptimal cluster cand#4 (lam=3.0360032072, hits=1/384, |old-cand|=1.41e-05); New hits=1/384 nnz=(1:23 2:14 3:7)
+  (14,17)  (1,3) NEW    NEW_HIGHER_BASIN          1.0000002994    1.0002044582   +1.021e-04   +2.042e-04
+      -> New strictly beats old by dlam=+2.042e-04 (dl=+1.021e-04); old basin not among top find_opt clusters (nearest subopt cand#12 at lam=1.0001869559, gap=1.87e-04)
+  (14,19)  (1,5) NEW    DISTINCT_SUBOPT_BASIN     1.0149265063    1.0149906824   +3.185e-05   +6.418e-05
+      -> Old matches suboptimal cluster cand#28 (lam=1.0149258341, hits=1/48, |old-cand|=6.72e-07); New hits=3/48 nnz=(1:3 2:3 3:5 4:2 5:2 6:4)
+  (14,22)  (1,8) NEW    NEW_HIGHER_BASIN          1.1256027427    1.1268833478   +6.033e-04   +1.281e-03
+      -> New strictly beats old by dlam=+1.281e-03 (dl=+6.033e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (14,29)  (2,1) NEW    OLD_DP_KINK_STALL         1.9999988681    2.0000021170   +1.149e-06   +3.249e-06
+      -> No suboptimal cluster matches old lam=1.9999988681; gap dlam=+3.249e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#34 at lam=2.0000000000, gap=1.13e-06)
+  (14,30)  (2,2) NEW    NEW_HIGHER_BASIN          2.0000024984    2.0003083157   +1.081e-04   +3.058e-04
+      -> New strictly beats old by dlam=+3.058e-04 (dl=+1.081e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (14,31)  (2,3) NEW    DISTINCT_SUBOPT_BASIN     2.0027827207    2.0029276741   +5.121e-05   +1.450e-04
+      -> Old matches suboptimal cluster cand#21 (lam=2.0027892320, hits=1/48, |old-cand|=6.51e-06); New hits=2/48 nnz=(1:14 2:8 3:3 5:4 6:2)
+  (14,32)  (2,4) NEW    OLD_DP_KINK_STALL         2.0106495049    2.0106498546   +1.233e-07   +3.497e-07
+      -> No suboptimal cluster matches old lam=2.0106495049; gap dlam=+3.497e-07 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+  (14,33)  (2,5) NEW    DISTINCT_SUBOPT_BASIN     2.0302767556    2.0304630720   +6.538e-05   +1.863e-04
+      -> Old matches suboptimal cluster cand#112 (lam=2.0302768065, hits=1/256, |old-cand|=5.08e-08); New hits=2/256 nnz=(1:14 2:8 3:9 6:2)
+  (14,39) (2,11) NEW    DISTINCT_SUBOPT_BASIN     2.2689226838    2.2703399418   +4.704e-04   +1.417e-03
+      -> Old matches suboptimal cluster cand#4 (lam=2.2689226838, hits=4/256, |old-cand|=8.18e-12); New hits=2/256 nnz=(1:15 2:20 3:4)
+  (14,43)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     2.9999992290    3.0000142062   +4.324e-06   +1.498e-05
+      -> Old matches suboptimal cluster cand#52 (lam=3.0000000000, hits=1/512, |old-cand|=7.71e-07); New hits=11/512 nnz=(1:26 2:10 4:3 5:1 7:1 12:2)
+  (15,19)  (1,4) NEW    NEW_HIGHER_BASIN          1.0002049647    1.0017036165   +7.490e-04   +1.499e-03
+      -> New strictly beats old by dlam=+1.499e-03 (dl=+7.490e-04); old basin not among top find_opt clusters (only 27 cluster(s) in find_opt, none near old)
+  (15,23)  (1,8) NEW    DISTINCT_SUBOPT_BASIN     1.1250000538    1.1250185596   +8.724e-06   +1.851e-05
+      -> Old matches suboptimal cluster cand#139 (lam=1.1250000366, hits=1/256, |old-cand|=1.72e-08); New hits=5/256 nnz=(1:4 2:6 3:8 5:2 7:1 8:2)
+  (15,31)  (2,1) NEW    OLD_DP_KINK_STALL         1.9999975969    2.0000011585   +1.259e-06   +3.562e-06
+      -> No suboptimal cluster matches old lam=1.9999975969; gap dlam=+3.562e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#42 at lam=2.0000000000, gap=2.40e-06)
+  (15,32)  (2,2) NEW    DISTINCT_SUBOPT_BASIN     2.0000003565    2.0001569371   +5.536e-05   +1.566e-04
+      -> Old matches suboptimal cluster cand#101 (lam=2.0000000000, hits=1/256, |old-cand|=3.56e-07); New hits=8/256 nnz=(1:14 2:10 4:4 8:4)
+  (15,33)  (2,3) NEW    NEW_HIGHER_BASIN          2.0000181202    2.0027892320   +9.794e-04   +2.771e-03
+      -> New strictly beats old by dlam=+2.771e-03 (dl=+9.794e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (15,34)  (2,4) NEW    DISTINCT_SUBOPT_BASIN     2.0075199644    2.0077892307   +9.502e-05   +2.693e-04
+      -> Old matches suboptimal cluster cand#90 (lam=2.0075199749, hits=1/256, |old-cand|=1.05e-08); New hits=2/256 nnz=(1:16 2:8 3:2 4:4 5:4)
+  (15,38)  (2,8) NEW    DISTINCT_SUBOPT_BASIN     2.1250001420    2.1251830278   +6.273e-05   +1.829e-04
+      -> Old matches suboptimal cluster cand#118 (lam=2.1250001521, hits=2/256, |old-cand|=1.00e-08); New hits=1/256 nnz=(1:17 2:16 3:1 6:2 7:2)
+  (15,39)  (2,9) NEW    NEW_HIGHER_BASIN          2.1362796037    2.1424140026   +2.097e-03   +6.134e-03
+      -> New strictly beats old by dlam=+6.134e-03 (dl=+2.097e-03); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (15,41) (2,11) NEW    NEW_HIGHER_BASIN          2.2215973941    2.2221297102   +1.786e-04   +5.323e-04
+      -> New strictly beats old by dlam=+5.323e-04 (dl=+1.786e-04); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=2.2211953744, gap=4.02e-04)
+  (16,22)  (1,6) NEW    OLD_DP_KINK_STALL         1.0163093972    1.0163094863   +4.418e-08   +8.908e-08
+      -> No suboptimal cluster matches old lam=1.0163093972; gap dlam=+8.908e-08 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+  (16,23)  (1,7) NEW    OLD_DP_KINK_STALL         1.0319361045    1.0319361992   +4.658e-08   +9.464e-08
+      -> No suboptimal cluster matches old lam=1.0319361045; gap dlam=+9.464e-08 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0317091293, gap=2.27e-04)
+  (16,25)  (1,9) NEW    DISTINCT_SUBOPT_BASIN     1.1250084042    1.1257684490   +3.582e-04   +7.600e-04
+      -> Old matches suboptimal cluster cand#168 (lam=1.1250104189, hits=1/256, |old-cand|=2.01e-06); New hits=3/256 nnz=(1:5 2:8 3:4 5:8)
+  (16,27) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.2020498333    1.2022520900   +9.223e-05   +2.023e-04
+      -> Old matches suboptimal cluster cand#7 (lam=1.2020488232, hits=1/48, |old-cand|=1.01e-06); New hits=2/48 nnz=(1:4 2:15 3:2 4:2 6:4)
+  (16,29) (1,13) NEW    DISTINCT_SUBOPT_BASIN     1.3002075610    1.3014703384   +5.536e-04   +1.263e-03
+      -> Old matches suboptimal cluster cand#35 (lam=1.3002079689, hits=1/256, |old-cand|=4.08e-07); New hits=4/256 nnz=(1:3 2:18 3:8)
+  (16,33)  (2,1) NEW    OLD_DP_KINK_STALL         1.9999987773    2.0000007605   +7.012e-07   +1.983e-06
+      -> No suboptimal cluster matches old lam=1.9999987773; gap dlam=+1.983e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#44 at lam=2.0000000000, gap=1.22e-06)
+  (16,34)  (2,2) NEW    NEW_HIGHER_BASIN          1.9999995477    2.0001262282   +4.479e-05   +1.267e-04
+      -> New strictly beats old by dlam=+1.267e-04 (dl=+4.479e-05); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (16,35)  (2,3) NEW    NEW_HIGHER_BASIN          2.0000437271    2.0012693754   +4.333e-04   +1.226e-03
+      -> New strictly beats old by dlam=+1.226e-03 (dl=+4.333e-04); old basin not among top find_opt clusters (nearest subopt cand#174 at lam=2.0003175846, gap=2.74e-04)
+  (16,36)  (2,4) NEW    OLD_DP_KINK_STALL         2.0075185290    2.0075186140   +2.998e-08   +8.495e-08
+      -> No suboptimal cluster matches old lam=2.0075185290; gap dlam=+8.495e-08 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+  (16,37)  (2,5) NEW    OLD_DP_KINK_STALL         2.0150925931    2.0150930027   +1.443e-07   +4.096e-07
+      -> No suboptimal cluster matches old lam=2.0150925931; gap dlam=+4.096e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0148467052, gap=2.46e-04)
+  (16,38)  (2,6) NEW    NEW_HIGHER_BASIN          2.0314924643    2.0322977285   +2.825e-04   +8.053e-04
+      -> New strictly beats old by dlam=+8.053e-04 (dl=+2.825e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (16,39)  (2,7) NEW    DISTINCT_SUBOPT_BASIN     2.0492937112    2.0498682405   +2.007e-04   +5.745e-04
+      -> Old matches suboptimal cluster cand#2 (lam=2.0491906683, hits=1/48, |old-cand|=1.03e-04); New hits=2/48 nnz=(1:17 2:8 3:12 4:2)
+  (17,20)  (1,3) NEW    NEW_HIGHER_BASIN          1.0000000000    1.0000227233   +1.136e-05   +2.272e-05
+      -> New strictly beats old by dlam=+2.272e-05 (dl=+1.136e-05); old basin not among top find_opt clusters (nearest subopt cand#9 at lam=1.0000207778, gap=2.08e-05)
+  (17,22)  (1,5) NEW    DISTINCT_SUBOPT_BASIN     1.0027513723    1.0028635128   +5.599e-05   +1.121e-04
+      -> Old matches suboptimal cluster cand#6 (lam=1.0027534307, hits=1/32, |old-cand|=2.06e-06); New hits=11/32 nnz=(1:2 2:3 3:5 4:8 5:4)
+  (17,23)  (1,6) NEW    DISTINCT_SUBOPT_BASIN     1.0149247966    1.0149439835   +9.523e-06   +1.919e-05
+      -> Old matches suboptimal cluster cand#63 (lam=1.0149247931, hits=1/160, |old-cand|=3.51e-09); New hits=4/160 nnz=(1:3 2:4 3:7 4:3 5:3 6:1 7:2)
+  (17,24)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.0243511087    1.0245881459   +1.171e-04   +2.370e-04
+      -> Old matches suboptimal cluster cand#11 (lam=1.0243509794, hits=1/32, |old-cand|=1.29e-07); New hits=3/32 nnz=(1:3 2:4 3:9 4:4 5:4)
+  (17,26)  (1,9) NEW    DISTINCT_SUBOPT_BASIN     1.1249998913    1.1250070679   +3.383e-06   +7.177e-06
+      -> Old matches suboptimal cluster cand#140 (lam=1.1250000000, hits=1/160, |old-cand|=1.09e-07); New hits=1/160 nnz=(1:5 2:9 3:2 4:4 5:2 8:4)
+  (17,27) (1,10) NEW    DISTINCT_SUBOPT_BASIN     1.1280569903    1.1282008171   +6.771e-05   +1.438e-04
+      -> Old matches suboptimal cluster cand#4 (lam=1.1280549936, hits=2/160, |old-cand|=2.00e-06); New hits=1/160 nnz=(1:4 2:9 3:4 4:10)
+  (17,30) (1,13) NEW    DISTINCT_SUBOPT_BASIN     1.2573600479    1.2579423094   +2.596e-04   +5.823e-04
+      -> Old matches suboptimal cluster cand#31 (lam=1.2573595568, hits=1/160, |old-cand|=4.91e-07); New hits=1/160 nnz=(1:4 2:18 3:2 4:2 5:4)
+  (17,35)  (2,1) NEW    OLD_DP_KINK_STALL         1.9999990072    2.0000004236   +5.008e-07   +1.416e-06
+      -> No suboptimal cluster matches old lam=1.9999990072; gap dlam=+1.416e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#154 at lam=2.0000000000, gap=9.93e-07)
+  (17,36)  (2,2) NEW    DISTINCT_SUBOPT_BASIN     1.9999990894    2.0000682368   +2.445e-05   +6.915e-05
+      -> Old matches suboptimal cluster cand#77 (lam=2.0000000000, hits=1/160, |old-cand|=9.11e-07); New hits=1/160 nnz=(1:15 2:12 3:1 4:2 5:2 9:4)
+  (17,37)  (2,3) NEW    DISTINCT_SUBOPT_BASIN     2.0000029267    2.0008717120   +3.071e-04   +8.688e-04
+      -> Old matches suboptimal cluster cand#129 (lam=2.0000607025, hits=1/160, |old-cand|=5.78e-05); New hits=1/160 nnz=(1:17 2:8 3:5 4:1 6:4 7:2)
+  (17,38)  (2,4) NEW    DISTINCT_SUBOPT_BASIN     2.0019824880    2.0042959977   +8.173e-04   +2.314e-03
+      -> Old matches suboptimal cluster cand#24 (lam=2.0020071158, hits=1/32, |old-cand|=2.46e-05); New hits=3/32 nnz=(1:18 2:8 3:4 5:8)
+  (17,39)  (2,5) NEW    DISTINCT_SUBOPT_BASIN     2.0106554122    2.0111667025   +1.803e-04   +5.113e-04
+      -> Old matches suboptimal cluster cand#24 (lam=2.0106559526, hits=1/160, |old-cand|=5.40e-07); New hits=4/160 nnz=(1:18 2:10 3:1 4:8 5:2)
+  (18,23)  (1,5) NEW    NEW_HIGHER_BASIN          1.0001692756    1.0019295119   +8.797e-04   +1.760e-03
+      -> New strictly beats old by dlam=+1.760e-03 (dl=+8.797e-04); old basin not among top find_opt clusters (nearest subopt cand#19 at lam=1.0016795984, gap=1.51e-03)
+  (18,25)  (1,7) NEW    OLD_DP_KINK_STALL         1.0176991440    1.0176993842   +1.191e-07   +2.402e-07
+      -> No suboptimal cluster matches old lam=1.0176991440; gap dlam=+2.402e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0174843107, gap=2.15e-04)
+  (18,28) (1,10) NEW    NEW_HIGHER_BASIN          1.1250078813    1.1255668035   +2.634e-04   +5.589e-04
+      -> New strictly beats old by dlam=+5.589e-04 (dl=+2.634e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (18,29) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.1363953729    1.1366372728   +1.135e-04   +2.419e-04
+      -> Old matches suboptimal cluster cand#20 (lam=1.1363955484, hits=1/160, |old-cand|=1.76e-07); New hits=1/160 nnz=(1:6 2:6 3:8 4:7 5:2)
+  (18,31) (1,13) NEW    NEW_HIGHER_BASIN          1.2104475187    1.2104699451   +1.019e-05   +2.243e-05
+      -> New strictly beats old by dlam=+2.243e-05 (dl=+1.019e-05); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=1.2103980857, gap=4.94e-05)
+  (18,37)  (2,1) NEW    OLD_DP_KINK_STALL         1.9999987143    2.0000002390   +5.391e-07   +1.525e-06
+      -> No suboptimal cluster matches old lam=1.9999987143; gap dlam=+1.525e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#30 at lam=2.0000000000, gap=1.29e-06)
+  (18,38)  (2,2) NEW    NEW_HIGHER_BASIN          1.9999997560    2.0000534760   +1.899e-05   +5.372e-05
+      -> New strictly beats old by dlam=+5.372e-05 (dl=+1.899e-05); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (19,23)  (1,4) NEW    NEW_HIGHER_BASIN          1.0000015369    1.0001894617   +9.396e-05   +1.879e-04
+      -> New strictly beats old by dlam=+1.879e-04 (dl=+9.396e-05); old basin not among top find_opt clusters (nearest subopt cand#18 at lam=1.0001220868, gap=1.21e-04)
+  (19,24)  (1,5) NEW    NEW_HIGHER_BASIN          1.0000151583    1.0016870248   +8.356e-04   +1.672e-03
+      -> New strictly beats old by dlam=+1.672e-03 (dl=+8.356e-04); old basin not among top find_opt clusters (only 26 cluster(s) in find_opt, none near old)
+  (19,26)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.0149252424    1.0152297222   +1.511e-04   +3.045e-04
+      -> Old matches suboptimal cluster cand#116 (lam=1.0149252336, hits=1/160, |old-cand|=8.85e-09); New hits=1/160 nnz=(1:3 2:5 3:6 4:4 5:8)
+  (19,27)  (1,8) NEW    OLD_DP_KINK_STALL         1.0258945501    1.0258947145   +8.116e-08   +1.644e-07
+      -> No suboptimal cluster matches old lam=1.0258945501; gap dlam=+1.644e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0256906989, gap=2.04e-04)
+  (19,29) (1,10) NEW    DISTINCT_SUBOPT_BASIN     1.1249998457    1.1250036044   +1.772e-06   +3.759e-06
+      -> Old matches suboptimal cluster cand#139 (lam=1.1250000000, hits=1/160, |old-cand|=1.54e-07); New hits=2/160 nnz=(1:5 2:9 3:8 4:1 6:2 10:4)
+  (19,30) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.1264321827    1.1270600058   +2.957e-04   +6.278e-04
+      -> Old matches suboptimal cluster cand#26 (lam=1.1264297754, hits=1/160, |old-cand|=2.41e-06); New hits=1/160 nnz=(1:4 2:12 3:6 4:4 5:4)
+  (19,31) (1,12) NEW    DISTINCT_SUBOPT_BASIN     1.1437843974    1.1437949863   +4.950e-06   +1.059e-05
+      -> Old matches suboptimal cluster cand#1 (lam=1.1437844092, hits=3/1920, |old-cand|=1.18e-08); New hits=2/1920 nnz=(1:6 2:4 3:19 4:2)
+  (19,32) (1,13) NEW    DISTINCT_SUBOPT_BASIN     1.2020410544    1.2021301584   +4.063e-05   +8.910e-05
+      -> Old matches suboptimal cluster cand#26 (lam=1.2020410289, hits=1/160, |old-cand|=2.56e-08); New hits=1/160 nnz=(1:5 2:17 3:4 5:2 7:4)
+  (19,35) (1,16) NEW    DISTINCT_SUBOPT_BASIN     1.3349396592    1.3358905785   +4.114e-04   +9.509e-04
+      -> Old matches suboptimal cluster cand#5 (lam=1.3349397010, hits=1/64, |old-cand|=4.18e-08); New hits=3/64 nnz=(1:3 2:26 3:2 4:4)
+  (20,23)  (1,3) NEW    OLD_DP_KINK_STALL         1.0000000000    1.0000025249   +1.262e-06   +2.525e-06
+      -> No suboptimal cluster matches old lam=1.0000000000; gap dlam=+2.525e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#10 at lam=1.0000023087, gap=2.31e-06)
+  (20,27)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.0149245274    1.0149299671   +2.700e-06   +5.440e-06
+      -> Old matches suboptimal cluster cand#137 (lam=1.0149247894, hits=1/160, |old-cand|=2.62e-07); New hits=1/160 nnz=(1:3 2:7 3:9 5:2 7:2 8:4)
+  (20,29)  (1,9) NEW    OLD_DP_KINK_STALL         1.0371322585    1.0371323851   +6.216e-08   +1.266e-07
+      -> No suboptimal cluster matches old lam=1.0371322585; gap dlam=+1.266e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0367763525, gap=3.56e-04)
+  (20,31) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.1250004420    1.1252236955   +1.052e-04   +2.233e-04
+      -> Old matches suboptimal cluster cand#130 (lam=1.1250000000, hits=1/160, |old-cand|=4.42e-07); New hits=2/160 nnz=(1:6 2:9 3:8 6:8)
+  (20,34) (1,14) NEW    NEW_HIGHER_BASIN          1.2022769857    1.2039676350   +7.707e-04   +1.691e-03
+      -> New strictly beats old by dlam=+1.691e-03 (dl=+7.707e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (21,29)  (1,8) NEW    DISTINCT_SUBOPT_BASIN     1.0163100153    1.0164321200   +6.056e-05   +1.221e-04
+      -> Old matches suboptimal cluster cand#10 (lam=1.0163095784, hits=1/32, |old-cand|=4.37e-07); New hits=2/32 nnz=(1:5 2:2 3:6 4:8 5:8)
+  (21,32) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.1249999577    1.1250017580   +8.487e-07   +1.800e-06
+      -> Old matches suboptimal cluster cand#141 (lam=1.1250000000, hits=1/160, |old-cand|=4.23e-08); New hits=1/160 nnz=(1:4 2:14 3:6 4:3 6:1 11:4)
+  (21,33) (1,12) NEW    NEW_HIGHER_BASIN          1.1252340474    1.1268833478   +7.771e-04   +1.649e-03
+      -> New strictly beats old by dlam=+1.649e-03 (dl=+7.771e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (21,34) (1,13) NEW    OLD_DP_KINK_STALL         1.1379945774    1.1379946024   +1.171e-08   +2.498e-08
+      -> No suboptimal cluster matches old lam=1.1379945774; gap dlam=+2.498e-08 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.1377296500, gap=2.65e-04)
+  (22,30)  (1,8) NEW    NEW_HIGHER_BASIN          1.0149248188    1.0151385064   +1.060e-04   +2.137e-04
+      -> New strictly beats old by dlam=+2.137e-04 (dl=+1.060e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (22,31)  (1,9) NEW    DISTINCT_SUBOPT_BASIN     1.0243506438    1.0244129597   +3.078e-05   +6.232e-05
+      -> Old matches suboptimal cluster cand#41 (lam=1.0243506438, hits=1/128, |old-cand|=8.31e-11); New hits=3/128 nnz=(1:3 2:6 3:13 4:4 5:3 6:2)
+
+  --- Top 5 Sub-Threshold Differences (Double-Precision Noise Floor Check) ---
+    (15, 37) [q= 2,r=7]  dl=+7.273e-09  dlam=+2.090e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    (10, 43) [q= 4,r=3]  dl=+6.632e-09  dlam=+2.659e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    (13, 32) [q= 2,r=6]  dl=+6.488e-09  dlam=+1.863e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    ( 6, 31) [q= 5,r=1]  dl=+5.833e-09  dlam=+2.609e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    (17, 29) [q= 1,r=12]  dl=+3.539e-09  dlam=+7.770e-09  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+
+================================================================================================================
+INVARIANT AUDIT: Local (Local) (925 entries) | total violations = 0
+================================================================================================================
+  [I1] n-monotonicity       : 0
+  [I2] floor / trace bound  : 0
+  [I3] forward peeling      : 0
+  [I3] reverse peeling      : 0
+  [I4] direct-sum floor (<) : 0  (info: composite > reduced sub-block: 0)
+  [I5] analytic witness (<) : 0
+
+================================================================================================================
+INVARIANT AUDIT: Global (Global) (109 entries) | total violations = 0
+================================================================================================================
+  [I1] n-monotonicity       : 0
+  [I2] floor / trace bound  : 0
+  [I3] forward peeling      : 0
+  [I3] reverse peeling      : 0
+  [I4] direct-sum floor (<) : 0  (info: composite > reduced sub-block: 0)
+  [I5] analytic witness (<) : 0
+
+================================================================================================================
+INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (791 entries) | total violations = 122
+================================================================================================================
+  [I1] n-monotonicity       : 15
+  [I2] floor / trace bound  : 15
+  [I3] forward peeling      : 34
+  [I3] reverse peeling      : 0
+  [I4] direct-sum floor (<) : 32  (info: composite > reduced sub-block: 0)
+  [I5] analytic witness (<) : 26
+
+  --- [I1] n-Monotonicity Violations (15) ---
+    (12, 25) l=1.414213517902 <= (12, 24) l=1.414213562373  (dl=-4.447e-08) [ResultsCombined]
+    (12, 37) l=1.732050339245 <= (12, 36) l=1.732050807569  (dl=-4.683e-07) [ResultsCombined]
+    (13, 27) l=1.414212973421 <= (13, 26) l=1.414213562373  (dl=-5.890e-07) [ResultsCombined]
+    (13, 40) l=1.732050591261 <= (13, 39) l=1.732050807569  (dl=-2.163e-07) [ResultsCombined]
+    (14, 17) l=1.000000149713 <= (14, 16) l=1.000001154356  (dl=-1.005e-06) [ResultsCombined]
+    (14, 29) l=1.414213162195 <= (14, 28) l=1.414213562373  (dl=-4.002e-07) [ResultsCombined]
+    (14, 43) l=1.732050585012 <= (14, 42) l=1.732050807569  (dl=-2.226e-07) [ResultsCombined]
+    (15, 31) l=1.414212712737 <= (15, 30) l=1.414213562373  (dl=-8.496e-07) [ResultsCombined]
+    (16, 33) l=1.414213130100 <= (16, 32) l=1.414213562373  (dl=-4.323e-07) [ResultsCombined]
+    (17, 20) l=1.000000000000 <= (17, 19) l=1.000000023379  (dl=-2.338e-08) [ResultsCombined]
+    (17, 35) l=1.414213211380 <= (17, 34) l=1.414213562373  (dl=-3.510e-07) [ResultsCombined]
+    (18, 23) l=1.000084634230 <= (18, 22) l=1.000153317012  (dl=-6.868e-05) [ResultsCombined]
+    (18, 37) l=1.414213107808 <= (18, 36) l=1.414213562373  (dl=-4.546e-07) [ResultsCombined]
+    (19, 23) l=1.000000768467 <= (19, 22) l=1.000002436293  (dl=-1.668e-06) [ResultsCombined]
+    (20, 23) l=1.000000000000 <= (20, 22) l=1.000000001583  (dl=-1.583e-09) [ResultsCombined]
+
+  --- [I2] Integer Floor / Trace Bound Violations (15) ---
+    (12, 25) BELOW_OR_ON_INTEGER_FLOOR l=1.414213517902  (dl=-4.447e-08) [ResultsCombined]
+    (12, 37) BELOW_OR_ON_INTEGER_FLOOR l=1.732050339245  (dl=-4.683e-07) [ResultsCombined]
+    (13, 27) BELOW_OR_ON_INTEGER_FLOOR l=1.414212973421  (dl=-5.890e-07) [ResultsCombined]
+    (13, 40) BELOW_OR_ON_INTEGER_FLOOR l=1.732050591261  (dl=-2.163e-07) [ResultsCombined]
+    (14, 29) BELOW_OR_ON_INTEGER_FLOOR l=1.414213162195  (dl=-4.002e-07) [ResultsCombined]
+    (14, 43) BELOW_OR_ON_INTEGER_FLOOR l=1.732050585012  (dl=-2.226e-07) [ResultsCombined]
+    (15, 31) BELOW_OR_ON_INTEGER_FLOOR l=1.414212712737  (dl=-8.496e-07) [ResultsCombined]
+    (16, 33) BELOW_OR_ON_INTEGER_FLOOR l=1.414213130100  (dl=-4.323e-07) [ResultsCombined]
+    (16, 34) BELOW_OR_ON_INTEGER_FLOOR l=1.414213402460  (dl=-1.599e-07) [ResultsCombined]
+    (17, 20) BELOW_OR_ON_INTEGER_FLOOR l=1.000000000000  (dl=+0.000e+00) [ResultsCombined]
+    (17, 35) BELOW_OR_ON_INTEGER_FLOOR l=1.414213211380  (dl=-3.510e-07) [ResultsCombined]
+    (17, 36) BELOW_OR_ON_INTEGER_FLOOR l=1.414213240426  (dl=-3.219e-07) [ResultsCombined]
+    (18, 37) BELOW_OR_ON_INTEGER_FLOOR l=1.414213107808  (dl=-4.546e-07) [ResultsCombined]
+    (18, 38) BELOW_OR_ON_INTEGER_FLOOR l=1.414213476102  (dl=-8.627e-08) [ResultsCombined]
+    (20, 23) BELOW_OR_ON_INTEGER_FLOOR l=1.000000000000  (dl=+0.000e+00) [ResultsCombined]
+
+  --- [I3] Forward Pure-Row Peeling Violations (lambda(m,n) < lambda(m,n-m) + 1) (34) ---
+    ( 5, 47) l=3.007463707334 < peel(5,42)+1 l=3.007463719395  (dl=-1.206e-08, dlam=-7.255e-08) [ResultsCombined]
+    ( 6, 49) l=2.829235795159 < peel(6,43)+1 l=2.829255468559  (dl=-1.967e-05, dlam=-1.113e-04) [ResultsCombined]
+    ( 7, 31) l=2.012957246638 < peel(7,24)+1 l=2.012957311312  (dl=-6.467e-08, dlam=-2.604e-07) [ResultsCombined]
+    ( 7, 36) l=2.236079040354 < peel(7,29)+1 l=2.236393467925  (dl=-3.144e-04, dlam=-1.406e-03) [ResultsCombined]
+    ( 7, 38) l=2.247456518453 < peel(7,31)+1 l=2.247664760767  (dl=-2.082e-04, dlam=-9.361e-04) [ResultsCombined]
+    ( 7, 44) l=2.452902949594 < peel(7,37)+1 l=2.453058865187  (dl=-1.559e-04, dlam=-7.649e-04) [ResultsCombined]
+    ( 8, 34) l=2.002998385252 < peel(8,26)+1 l=2.003032653749  (dl=-3.427e-05, dlam=-1.373e-04) [ResultsCombined]
+    ( 8, 37) l=2.036960473122 < peel(8,29)+1 l=2.037226810435  (dl=-2.663e-04, dlam=-1.085e-03) [ResultsCombined]
+    ( 8, 43) l=2.244093210176 < peel(8,35)+1 l=2.244100864414  (dl=-7.654e-06, dlam=-3.435e-05) [ResultsCombined]
+    ( 9, 28) l=1.732051184953 < peel(9,19)+1 l=1.732051475369  (dl=-2.904e-07, dlam=-1.006e-06) [ResultsCombined]
+    ( 9, 32) l=1.767873401141 < peel(9,23)+1 l=1.768219687075  (dl=-3.463e-04, dlam=-1.224e-03) [ResultsCombined]
+    ( 9, 39) l=2.007554950597 < peel(9,30)+1 l=2.008325285544  (dl=-7.703e-04, dlam=-3.094e-03) [ResultsCombined]
+    ( 9, 49) l=2.248343636434 < peel(9,40)+1 l=2.248508136010  (dl=-1.645e-04, dlam=-7.397e-04) [ResultsCombined]
+    (10, 37) l=1.790144347673 < peel(10,27)+1 l=1.790318814934  (dl=-1.745e-04, dlam=-6.247e-04) [ResultsCombined]
+    (10, 44) l=2.010809149789 < peel(10,34)+1 l=2.011178267386  (dl=-3.691e-04, dlam=-1.485e-03) [ResultsCombined]
+    (11, 45) l=2.000000095770 < peel(11,34)+1 l=2.000000127518  (dl=-3.175e-08, dlam=-1.270e-07) [ResultsCombined]
+    (12, 25) l=1.414213517902 < peel(12,13)+1 l=1.414213562387  (dl=-4.449e-08, dlam=-1.258e-07) [ResultsCombined]
+    (12, 26) l=1.414216913679 < peel(12,14)+1 l=1.414220908410  (dl=-3.995e-06, dlam=-1.130e-05) [ResultsCombined]
+    (12, 37) l=1.732050339245 < peel(12,25)+1 l=1.732050771258  (dl=-4.320e-07, dlam=-1.497e-06) [ResultsCombined]
+    (13, 27) l=1.414212973421 < peel(13,14)+1 l=1.414213562375  (dl=-5.890e-07, dlam=-1.666e-06) [ResultsCombined]
+    (13, 28) l=1.414214333399 < peel(13,15)+1 l=1.414214901411  (dl=-5.680e-07, dlam=-1.607e-06) [ResultsCombined]
+    (13, 35) l=1.483928445366 < peel(13,22)+1 l=1.483928911544  (dl=-4.662e-07, dlam=-1.384e-06) [ResultsCombined]
+    (14, 29) l=1.414213162195 < peel(14,15)+1 l=1.414213562373  (dl=-4.002e-07, dlam=-1.132e-06) [ResultsCombined]
+    (15, 31) l=1.414212712737 < peel(15,16)+1 l=1.414213562373  (dl=-8.496e-07, dlam=-2.403e-06) [ResultsCombined]
+    (15, 32) l=1.414213688405 < peel(15,17)+1 l=1.414213711156  (dl=-2.275e-08, dlam=-6.435e-08) [ResultsCombined]
+    ... (9 more omitted; use --max-violations to expand)
+
+  --- [I4] Direct-Sum Floor Violations (l(m,n) < l(m/c, n/c)) (32) ---
+    ( 8, 18) l=1.416869282770 < (4,9)^(x2) l=1.416869300229  (dl=-1.746e-08, dlam=-4.947e-08) [ResultsCombined]
+    ( 8, 34) l=2.002998385252 < (4,17)^(x2) l=2.003398140026  (dl=-3.998e-04, dlam=-1.602e-03) [ResultsCombined]
+    ( 8, 42) l=2.239107913059 < (4,21)^(x2) l=2.239356743575  (dl=-2.488e-04, dlam=-1.114e-03) [ResultsCombined]
+    ( 9, 39) l=2.007554950597 < (3,13)^(x3) l=2.008325285629  (dl=-7.703e-04, dlam=-3.094e-03) [ResultsCombined]
+    ( 9, 48) l=2.242827939145 < (3,16)^(x3) l=2.243517428704  (dl=-6.895e-04, dlam=-3.093e-03) [ResultsCombined]
+    (10, 22) l=1.415196461725 < (5,11)^(x2) l=1.415199335806  (dl=-2.874e-06, dlam=-8.135e-06) [ResultsCombined]
+    (10, 32) l=1.733306430492 < (5,16)^(x2) l=1.733313308251  (dl=-6.878e-06, dlam=-2.384e-05) [ResultsCombined]
+    (10, 36) l=1.772685534040 < (5,18)^(x2) l=1.773235983012  (dl=-5.504e-04, dlam=-1.952e-03) [ResultsCombined]
+    (10, 42) l=2.001550133214 < (5,21)^(x2) l=2.001578270185  (dl=-2.814e-05, dlam=-1.126e-04) [ResultsCombined]
+    (10, 44) l=2.010809149789 < (5,22)^(x2) l=2.011178267553  (dl=-3.691e-04, dlam=-1.485e-03) [ResultsCombined]
+    (10, 46) l=2.035292126193 < (5,23)^(x2) l=2.035771561706  (dl=-4.794e-04, dlam=-1.952e-03) [ResultsCombined]
+    (12, 26) l=1.414216913679 < (6,13)^(x2) l=1.414494212124  (dl=-2.773e-04, dlam=-7.844e-04) [ResultsCombined]
+    (12, 27) l=1.416869278836 < (4,9)^(x3) l=1.416869300229  (dl=-2.139e-08, dlam=-6.062e-08) [ResultsCombined]
+    (12, 38) l=1.732062346054 < (6,19)^(x2) l=1.732620223376  (dl=-5.579e-04, dlam=-1.933e-03) [ResultsCombined]
+    (12, 39) l=1.735512080700 < (4,13)^(x3) l=1.735551731789  (dl=-3.965e-05, dlam=-1.376e-04) [ResultsCombined]
+    (12, 40) l=1.740769007353 < (6,20)^(x2) l=1.741657386756  (dl=-8.884e-04, dlam=-3.094e-03) [ResultsCombined]
+    (12, 40) l=1.740769007353 < (3,10)^(x4) l=1.741657386774  (dl=-8.884e-04, dlam=-3.094e-03) [ResultsCombined]
+    (14, 22) l=1.060944269387 < (7,11)^(x2) l=1.061506317104  (dl=-5.620e-04, dlam=-1.193e-03) [ResultsCombined]
+    (14, 30) l=1.414214445683 < (7,15)^(x2) l=1.414227287970  (dl=-1.284e-05, dlam=-3.632e-05) [ResultsCombined]
+    (14, 32) l=1.417973732087 < (7,16)^(x2) l=1.417973811851  (dl=-7.976e-08, dlam=-2.262e-07) [ResultsCombined]
+    (15, 33) l=1.414219968826 < (5,11)^(x3) l=1.415199335806  (dl=-9.794e-04, dlam=-2.771e-03) [ResultsCombined]
+    (15, 39) l=1.461601725393 < (5,13)^(x3) l=1.463698740383  (dl=-2.097e-03, dlam=-6.134e-03) [ResultsCombined]
+    (16, 22) l=1.008121717465 < (8,11)^(x2) l=1.008121761293  (dl=-4.383e-08, dlam=-8.837e-08) [ResultsCombined]
+    (16, 34) l=1.414213402460 < (8,17)^(x2) l=1.414214653173  (dl=-1.251e-06, dlam=-3.538e-06) [ResultsCombined]
+    (16, 36) l=1.416869270274 < (8,18)^(x2) l=1.416869282770  (dl=-1.250e-08, dlam=-3.541e-08) [ResultsCombined]
+    ... (7 more omitted; use --max-violations to expand)
+
+  --- [I5] Below Exact Analytic Witness Lower Bound (26) ---
+    ( 5, 47) l=3.007463707334 < Spider(5,r=2) l=3.007463719593  (dl=-1.226e-08, dlam=-7.374e-08) [ResultsCombined]
+    ( 7, 26) l=1.792820510142 < InvDoubleHub(7,r=5) l=1.793219524546  (dl=-3.990e-04, dlam=-1.431e-03) [ResultsCombined]
+    ( 7, 31) l=2.012957246638 < Spider(7,r=3) l=2.012957312106  (dl=-6.547e-08, dlam=-2.636e-07) [ResultsCombined]
+    ( 7, 33) l=2.052852985870 < InvDoubleHub(7,r=5) l=2.053201466786  (dl=-3.485e-04, dlam=-1.431e-03) [ResultsCombined]
+    ( 7, 37) l=2.239977186507 < DoubleHub(7,r=2) l=2.240087015548  (dl=-1.098e-04, dlam=-4.920e-04) [ResultsCombined]
+    ( 7, 38) l=2.247456518453 < Spider(7,r=3) l=2.247664819399  (dl=-2.083e-04, dlam=-9.363e-04) [ResultsCombined]
+    ( 7, 39) l=2.265566284927 < InvSpider(7,r=4) l=2.265713847196  (dl=-1.476e-04, dlam=-6.686e-04) [ResultsCombined]
+    ( 7, 40) l=2.283463461847 < InvDoubleHub(7,r=5) l=2.283776754242  (dl=-3.133e-04, dlam=-1.431e-03) [ResultsCombined]
+    ( 7, 44) l=2.452902949594 < DoubleHub(7,r=2) l=2.453159154483  (dl=-2.562e-04, dlam=-1.257e-03) [ResultsCombined]
+    ( 7, 45) l=2.460080689690 < Spider(7,r=3) l=2.460080718262  (dl=-2.857e-08, dlam=-1.406e-07) [ResultsCombined]
+    ( 7, 46) l=2.476447171147 < InvSpider(7,r=4) l=2.476582168509  (dl=-1.350e-04, dlam=-6.686e-04) [ResultsCombined]
+    ( 8, 42) l=2.239107913059 < InvHubStar(4,r=1)^2 l=2.239356743746  (dl=-2.488e-04, dlam=-1.114e-03) [ResultsCombined]
+    ( 9, 31) l=1.748081473470 < Spider(9,r=4) l=1.748472054027  (dl=-3.906e-04, dlam=-1.366e-03) [ResultsCombined]
+    ( 9, 34) l=1.807386034585 < InvDoubleHub(9,r=7) l=1.807697842935  (dl=-3.118e-04, dlam=-1.127e-03) [ResultsCombined]
+    ( 9, 39) l=2.007554950597 < InvHubStar(3,r=1)^3 l=2.008325285631  (dl=-7.703e-04, dlam=-3.094e-03) [ResultsCombined]
+    ( 9, 40) l=2.013898914470 < Spider(9,r=4) l=2.014237951115  (dl=-3.390e-04, dlam=-1.366e-03) [ResultsCombined]
+    ( 9, 43) l=2.065585698540 < InvDoubleHub(9,r=7) l=2.065858536142  (dl=-2.728e-04, dlam=-1.127e-03) [ResultsCombined]
+    ( 9, 48) l=2.242827939145 < InvHubStar(3,r=1)^3 l=2.243517428705  (dl=-6.895e-04, dlam=-3.093e-03) [ResultsCombined]
+    ( 9, 49) l=2.248343636434 < Spider(9,r=4) l=2.248811802644  (dl=-4.682e-04, dlam=-2.105e-03) [ResultsCombined]
+    (10, 36) l=1.772685534040 < InvSpider(5,r=3)^2 l=1.773235983014  (dl=-5.504e-04, dlam=-1.952e-03) [ResultsCombined]
+    (10, 44) l=2.010809149789 < Spider(5,r=2)^2 l=2.011178267750  (dl=-3.691e-04, dlam=-1.485e-03) [ResultsCombined]
+    (10, 46) l=2.035292126193 < InvSpider(5,r=3)^2 l=2.035771561707  (dl=-4.794e-04, dlam=-1.952e-03) [ResultsCombined]
+    (11, 38) l=1.749162219825 < Spider(11,r=5) l=1.749614519197  (dl=-4.523e-04, dlam=-1.582e-03) [ResultsCombined]
+    (11, 42) l=1.818697889704 < InvDoubleHub(11,r=9) l=1.818952781601  (dl=-2.549e-04, dlam=-9.272e-04) [ResultsCombined]
+    (12, 40) l=1.740769007353 < InvHubStar(3,r=1)^4 l=1.741657386774  (dl=-8.884e-04, dlam=-3.094e-03) [ResultsCombined]
+    ... (1 more omitted; use --max-violations to expand)
+
+================================================================================================================
+INVARIANT AUDIT: Merged Best-of-All-Sources (950 entries) | total violations = 0
+================================================================================================================
+  [I1] n-monotonicity       : 0
+  [I2] floor / trace bound  : 0
+  [I3] forward peeling      : 0
+  [I3] reverse peeling      : 0
+  [I4] direct-sum floor (<) : 0  (info: composite > reduced sub-block: 0)
+  [I5] analytic witness (<) : 0
