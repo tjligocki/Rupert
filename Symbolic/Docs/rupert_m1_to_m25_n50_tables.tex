@@ -1,0 +1,31 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\title{Generalized Prince Rupert Problem:\\Certified Archival Tables for $1 \le m \le 25$, $m < n \le 50$}
+\author{Generated from \texttt{Local/rupert\_m1\_to\_m25\_n50\_archival.csv}}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document presents the complete, manuscript-ready archival tables for the Generalized Prince Rupert Problem across all $925$ pairs $(m, n)$ satisfying $1 \le m \le 25$ and $m < n \le 50$. Every entry is independently certified at $100$-digit working precision (\texttt{REGIME\_A\_SHARP\_VERTEX}) under Theorem~A (inactive-row independence), Theorem~1 (exact-nullspace scaled KKT conditions), and Theorems~2--3 (zero-dimensional critical cone), with zero invariant violations across monotonicity, floor/trace bounds, pure-row peeling, direct-sum scale-invariance, and exact analytic witness families.
+\end{abstract}
+
+\section{Overview and Per-Dimension Summary}
+\input{tables/table_summary.tex}
+\input{tables/table_by_m.tex}
+
+\section{The $(m, 2m+1)$ Binary Deficit Tree Ladder}
+\input{tables/table_q2_r1_trees.tex}
+
+\clearpage
+\section{Complete $925$-Pair Certified Archival Catalog}
+\input{tables/table_catalog_925.tex}
+
+\end{document}
