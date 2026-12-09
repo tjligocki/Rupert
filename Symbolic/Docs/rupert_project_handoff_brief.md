@@ -96,7 +96,7 @@ All major numerical, precision, and certification walls through $(25, 50)$ have 
 | **Epistemic Status Breakdown** | **121 / 132 / 672** | `121` `EXACT_GLOBAL_PROVEN`, `132` `EXACT_LOCAL_CERTIFIED`, `672` `NUMERICAL_ONLY` (`253 / 925` carry exact minimal polynomials `poly_lambda` and `elim_*.json`). |
 | **Worst Numerical Residuals** | **$\le 9.95 \times 10^{-116}$** | Worst Stiefel residual `9.948e-116` at `(17, 28)`; worst KKT equality residual `4.889e-146` at `(24, 49)`; smallest active $\mu_i = 2.791 \times 10^{-23}$ at `(25, 26)`. |
 | **`Merged` Invariant Audit ($m \le 25,\; n \le 50$)** | **950 entries, `0` violations** | `925` pairs ($m < n$) + `25` diagonal ($n = m$); `0` violations across `[I1]`–`[I5]` for `Local/`, `Global/`, and `Merged`. |
-| **Historical `ResultsCombinedOrig.txt` Audit** | **791 entries, `135` violations** | `15` `[I1]` monotonicity, `15` `[I2]` floor/trace, `34` `[I3]` forward peeling, `0` `[I4]` direct-sum floor, `39` `[I5]` analytic witness. |
+| **Historical `ResultsCombinedOrig.txt` Audit** | **791 entries, `135` violations** | `15` `[I1]` monotonicity, `15` `[I2]` floor/trace, `34` `[I3]` forward peeling, `32` `[I4]` direct-sum floor, `39` `[I5]` analytic witness. |
 | **Head-to-Head vs. `ResultsCombinedOrig.txt`** | **197–0 (`NEW` wins)** | Across `767` overlapping pairs (`|dl| > 1e-8`): `197` strict `Local/`/`Global/` improvements (up to $\Delta\lambda = +6.134 \times 10^{-3}$ at `(15, 39)`), `570` ties within `1e-8` (max sub-threshold `|dl| = 7.273e-9`), `0` regressions (`LOCAL_BASIN_TRAP = 0`), plus `158` net-new pairs in $m < n \le 50$. |
 | **`[I4]` Rational Scale-Invariance** | **950 / 950** | `composite > reduced sub-block: 0` across the entire $m \le 25,\; n \le 50$ table. |
 
