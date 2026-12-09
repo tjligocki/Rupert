@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=5, n=32) [q=6, r=2]
 ========================================================================
 Run directory : Local/rupert_005_032
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 14/1600 | Flags: RUGGED
 Peeling floor : 6.044838024668 (from (5,27)+1)
 Inactive |J|  : 0
@@ -14,7 +14,15 @@ Stage timing  : {'find': 800.726, 'ideal': 1.177, 'elim': 120.114, 'cert': 57.43
 lambda = f(m,n)^2 = 6.0448380246680893669604586455223050768709584118611
 delta  = lam - q  = 0.044838024668089
 M      = 1/f(m,n) = 0.4067313665961226546769269733640018836135912882878
-Residuals         : stiefel=3.00312e-146, poly_k=None
+Residuals         : stiefel=1.52747e-151, poly_k=2.5026e-147
+
+P_lambda(k) [deg 4, irred=True]:
+  SymPy      : k**4 - 112*k**3 + 1696*k**2 - 9472*k + 18688
+  Mathematica: k^4 - 112*k^3 + 1696*k^2 - 9472*k + 18688
+
+P_M(M)      [deg 8, irred=True]:
+  SymPy      : 18688*M**8 - 9472*M**6 + 1696*M**4 - 112*M**2 + 1
+  Mathematica: 18688*M^8 - 9472*M^6 + 1696*M^4 - 112*M^2 + 1
 
 Notes:
   - Adaptive batches: R=200(hits=1,lam=6.044838025)->[low_hits(1<3),rugged(10cl,0.5%)] ; R=400(hits=3,lam=6.044838025)->[rugged(10cl,0.8%)] ; R=800(hits=7,lam=6.044838025)->[rugged(10cl,0.9%)] ; R=1600(hits=14,lam=6.044838025)->[rugged(11cl,0.9%)]

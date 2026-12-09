@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=7, n=37) [q=5, r=2]
 ========================================================================
 Run directory : Local/rupert_007_037
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 0/3200 (seeded: DoubleHub(7,r=2)) | Flags: SEEDED_ANALYTIC
 Inactive |J|  : 0
 Row nnz       : 1:25 2:12
@@ -13,7 +13,15 @@ Stage timing  : {'construct': 0.001, 'ideal': 1.005, 'cert': 54.99}
 lambda = f(m,n)^2 = 5.0179898372251249342555213363144404477059922205608
 delta  = lam - q  = 0.017989837225125
 M      = 1/f(m,n) = 0.44641123003676182233965957822002690939150306198627
-Residuals         : stiefel=1.2847e-130, poly_k=None
+Residuals         : stiefel=1.2847e-130, poly_k=1.98566e-127
+
+P_lambda(k) [deg 4, irred=True]:
+  SymPy      : 81*k**4 - 3996*k**3 + 57094*k**2 - 312796*k + 585521
+  Mathematica: 81*k^4 - 3996*k^3 + 57094*k^2 - 312796*k + 585521
+
+P_M(M)      [deg 8, irred=True]:
+  SymPy      : 585521*M**8 - 312796*M**6 + 57094*M**4 - 3996*M**2 + 81
+  Mathematica: 585521*M^8 - 312796*M^6 + 57094*M^4 - 3996*M^2 + 81
 
 Notes:
   - Constructed via certify_m7_cleanup.py (DoubleHub(7,r=2)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

@@ -1,24 +1,59 @@
 {
   "m": 5,
   "n": 42,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
     "imposed_equalities": []
   },
   "precision_dps": 100,
-  "wall_seconds": 118.5749,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 0.9909,
+  "backend": {
+    "name": "sympy_reduced_crystal",
+    "family": "Spider(5,r=2)",
+    "recovery_method": "exact_reduced_crystal_elimination",
+    "wall_seconds": 0.0059
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 8,
+    "irreducible": true,
+    "coeffs_asc": [
+      "1",
+      "0",
+      "-120",
+      "0",
+      "2392",
+      "0",
+      "-17632",
+      "0",
+      "45328"
+    ],
+    "expr_sympy": "45328*M**8 - 17632*M**6 + 2392*M**4 - 120*M**2 + 1",
+    "expr_mathematica": "45328*M^8 - 17632*M^6 + 2392*M^4 - 120*M^2 + 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 4,
+    "irreducible": true,
+    "coeffs_asc": [
+      "45328",
+      "-17632",
+      "2392",
+      "-120",
+      "1"
+    ],
+    "expr_sympy": "k**4 - 120*k**3 + 2392*k**2 - 17632*k + 45328",
+    "expr_mathematica": "k^4 - 120*k^3 + 2392*k^2 - 17632*k + 45328"
+  },
   "primal_verification": {
     "passed": true,
-    "newton_max_residual": "2.00208e-146",
-    "stiefel_max_residual": "2.00208e-146",
-    "active_l1_max_residual": "0.0",
-    "minpoly_M_residual": null,
-    "minpoly_lambda_residual": null,
+    "newton_max_residual": "3.05494e-151",
+    "stiefel_max_residual": "1.52747e-151",
+    "active_l1_max_residual": "3.81867e-152",
+    "minpoly_M_residual": "1.22197e-150",
+    "minpoly_lambda_residual": "0.0",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.3525667463565159866692011005666793290088478065231",
@@ -332,9 +367,9 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 51,
     "kkt_num_unknowns": 57,
-    "kkt_eq_max_residual": "4.92413e-148",
-    "trace_Gamma_residual": "0.0",
-    "stationarity_max_residual": "6.25651e-148",
+    "kkt_eq_max_residual": "8.53755e-156",
+    "trace_Gamma_residual": "2.2912e-151",
+    "stationarity_max_residual": "0.0",
     "Gamma_eigs_float": [
       0.0458663019,
       0.0458663019,
@@ -389,7 +424,7 @@
       0.005097704772810985,
       0.005097704772810985
     ],
-    "max_zero_subgrad_abs_float": 7.192441025621845e-147,
+    "max_zero_subgrad_abs_float": 1.0974118563226245e-151,
     "strict_complementarity_rows": true,
     "strict_subgradient_interior_zeros": true
   },
@@ -397,11 +432,13 @@
     "critical_cone_dim": 0,
     "linear_subspace_nullity": 0,
     "critical_cone_matrix_rank": 210,
-    "critical_cone_min_sv_float": 0.03414591833612908,
+    "reduced_cone_vars": 8,
+    "reduced_cone_rank": 8,
+    "critical_cone_min_sv_float": 0.1078203780861979,
     "certification_type": "REGIME_A_SHARP_VERTEX",
     "sonc_passed": true,
     "sosc_passed": true,
-    "reason": "Forced linear constraints on C(V) have full column rank n*m; C(V) = {0} (Theorem 3(1))."
+    "reason": "Reduced-space critical cone matrix A_red (15x8) has full column rank 8 (equivalent to rank(A_C) = 210); C(V) = {0} (Theorem 3(1))."
   },
   "global_bounds": {
     "proven_lower_bound_lambda": "8.0448380246680893669604586455223050768709584118611",

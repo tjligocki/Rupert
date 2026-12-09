@@ -1,24 +1,53 @@
 {
   "m": 6,
   "n": 29,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
     "imposed_equalities": []
   },
   "precision_dps": 100,
-  "wall_seconds": 73.7365,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 0.7873,
+  "backend": {
+    "name": "sympy_reduced_crystal",
+    "family": "HubStar(6,r=5)",
+    "recovery_method": "exact_reduced_crystal_elimination",
+    "wall_seconds": 0.0041
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 4,
+    "irreducible": true,
+    "coeffs_asc": [
+      "16",
+      "0",
+      "-208",
+      "0",
+      "601"
+    ],
+    "expr_sympy": "601*M**4 - 208*M**2 + 16",
+    "expr_mathematica": "601*M^4 - 208*M^2 + 16"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "601",
+      "-208",
+      "16"
+    ],
+    "expr_sympy": "16*k**2 - 208*k + 601",
+    "expr_mathematica": "16*k^2 - 208*k + 601"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "1.24158e-117",
     "stiefel_max_residual": "1.24158e-117",
-    "active_l1_max_residual": "1.00104e-146",
-    "minpoly_M_residual": null,
-    "minpoly_lambda_residual": null,
+    "active_l1_max_residual": "0.0",
+    "minpoly_M_residual": "1.20403e-116",
+    "minpoly_lambda_residual": "2.26258e-115",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.48029562470120147953350670252001593339260365742943",
@@ -270,9 +299,9 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 40,
     "kkt_num_unknowns": 50,
-    "kkt_eq_max_residual": "2.25243e-148",
+    "kkt_eq_max_residual": "3.14481e-153",
     "trace_Gamma_residual": "7.53356e-118",
-    "stationarity_max_residual": "3.12825e-148",
+    "stationarity_max_residual": "0.0",
     "Gamma_eigs_float": [
       0.1056624327,
       0.1056624327,
@@ -323,11 +352,13 @@
     "critical_cone_dim": 0,
     "linear_subspace_nullity": 0,
     "critical_cone_matrix_rank": 174,
-    "critical_cone_min_sv_float": 0.18036040768656134,
+    "reduced_cone_vars": 10,
+    "reduced_cone_rank": 10,
+    "critical_cone_min_sv_float": 0.43062127649672993,
     "certification_type": "REGIME_A_SHARP_VERTEX",
     "sonc_passed": true,
     "sosc_passed": true,
-    "reason": "Forced linear constraints on C(V) have full column rank n*m; C(V) = {0} (Theorem 3(1))."
+    "reason": "Reduced-space critical cone matrix A_red (21x10) has full column rank 10 (equivalent to rank(A_C) = 174); C(V) = {0} (Theorem 3(1))."
   },
   "global_bounds": {
     "proven_lower_bound_lambda": "4.334936490538903383090692073117659541321493432737",
