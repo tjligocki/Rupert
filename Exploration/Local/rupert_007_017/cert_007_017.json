@@ -1,24 +1,71 @@
 {
   "m": 7,
   "n": 17,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
     "imposed_equalities": []
   },
   "precision_dps": 100,
-  "wall_seconds": 6.3344,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 0.6868,
+  "backend": {
+    "name": "sympy_reduced_crystal",
+    "family": "PenultStarOfHubs(7,t=3,s=0)",
+    "recovery_method": "exact_reduced_crystal_elimination",
+    "wall_seconds": 0.0113
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 16,
+    "irreducible": true,
+    "coeffs_asc": [
+      "256",
+      "0",
+      "-12928",
+      "0",
+      "155056",
+      "0",
+      "-726760",
+      "0",
+      "1625329",
+      "0",
+      "-1786276",
+      "0",
+      "800374",
+      "0",
+      "-8284",
+      "0",
+      "28561"
+    ],
+    "expr_sympy": "28561*M**16 - 8284*M**14 + 800374*M**12 - 1786276*M**10 + 1625329*M**8 - 726760*M**6 + 155056*M**4 - 12928*M**2 + 256",
+    "expr_mathematica": "28561*M^16 - 8284*M^14 + 800374*M^12 - 1786276*M^10 + 1625329*M^8 - 726760*M^6 + 155056*M^4 - 12928*M^2 + 256"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 8,
+    "irreducible": true,
+    "coeffs_asc": [
+      "28561",
+      "-8284",
+      "800374",
+      "-1786276",
+      "1625329",
+      "-726760",
+      "155056",
+      "-12928",
+      "256"
+    ],
+    "expr_sympy": "256*k**8 - 12928*k**7 + 155056*k**6 - 726760*k**5 + 1625329*k**4 - 1786276*k**3 + 800374*k**2 - 8284*k + 28561",
+    "expr_mathematica": "256*k^8 - 12928*k^7 + 155056*k^6 - 726760*k^5 + 1625329*k^4 - 1786276*k^3 + 800374*k^2 - 8284*k + 28561"
+  },
   "primal_verification": {
     "passed": true,
-    "newton_max_residual": "4.00417e-146",
-    "stiefel_max_residual": "3.00312e-146",
-    "active_l1_max_residual": "1.00104e-146",
-    "minpoly_M_residual": null,
-    "minpoly_lambda_residual": null,
+    "newton_max_residual": "2.38667e-153",
+    "stiefel_max_residual": "4.77334e-153",
+    "active_l1_max_residual": "1.19333e-153",
+    "minpoly_M_residual": "3.05494e-150",
+    "minpoly_lambda_residual": "1.88086e-146",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.69860559142474261756995785060981401832440184318618",
@@ -191,17 +238,17 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 33,
     "kkt_num_unknowns": 45,
-    "kkt_eq_max_residual": "7.86731e-148",
-    "trace_Gamma_residual": "0.0",
-    "stationarity_max_residual": "1.2513e-147",
+    "kkt_eq_max_residual": "1.44473e-157",
+    "trace_Gamma_residual": "2.38667e-153",
+    "stationarity_max_residual": "0.0",
     "Gamma_eigs_float": [
-      0.0325353784,
-      0.0347616734,
-      0.0347616734,
+      0.033986144,
+      0.0340351448,
+      0.0340351448,
       0.1747589653,
       0.1747589653,
       0.1747589653,
-      0.373664379
+      0.3736666705
     ],
     "Gamma_rank": 7,
     "Gamma_positive_definite": true,
@@ -225,7 +272,7 @@
       0.013346260913956225,
       0.013346260913956225
     ],
-    "max_zero_subgrad_abs_float": 0.042692844213362634,
+    "max_zero_subgrad_abs_float": 0.020900275993184583,
     "strict_complementarity_rows": true,
     "strict_subgradient_interior_zeros": true
   },
@@ -233,11 +280,13 @@
     "critical_cone_dim": 0,
     "linear_subspace_nullity": 0,
     "critical_cone_matrix_rank": 119,
-    "critical_cone_min_sv_float": 0.06019159530989828,
+    "reduced_cone_vars": 15,
+    "reduced_cone_rank": 15,
+    "critical_cone_min_sv_float": 0.1307171743152546,
     "certification_type": "REGIME_A_SHARP_VERTEX",
     "sonc_passed": true,
     "sosc_passed": true,
-    "reason": "Forced linear constraints on C(V) have full column rank n*m; C(V) = {0} (Theorem 3(1))."
+    "reason": "Reduced-space critical cone matrix A_red (28x15) has full column rank 15 (equivalent to rank(A_C) = 119); C(V) = {0} (Theorem 3(1))."
   },
   "global_bounds": {
     "proven_lower_bound_lambda": "2.0489713480330361890903379458102712542692392286146",

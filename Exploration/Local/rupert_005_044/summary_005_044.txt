@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=5, n=44) [q=8, r=4]
 ========================================================================
 Run directory : Local/rupert_005_044
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 11/200 | Flags: none
 Peeling floor : 8.300197635406 (from (5,39)+1)
 Inactive |J|  : 0
@@ -14,7 +14,15 @@ Stage timing  : {'find': 217.875, 'ideal': 1.057, 'elim': 120.035, 'cert': 130.4
 lambda = f(m,n)^2 = 8.3001976354058850382232057382820279700270620983776
 delta  = lam - q  = 0.300197635405885
 M      = 1/f(m,n) = 0.34710093477887977118066484162959854557487534479804
-Residuals         : stiefel=1.65058e-117, poly_k=None
+Residuals         : stiefel=1.65058e-117, poly_k=4.5723e-115
+
+P_lambda(k) [deg 2, irred=True]:
+  SymPy      : 9*k**2 - 200*k + 1040
+  Mathematica: 9*k^2 - 200*k + 1040
+
+P_M(M)      [deg 4, irred=True]:
+  SymPy      : 1040*M**4 - 200*M**2 + 9
+  Mathematica: 1040*M^4 - 200*M^2 + 9
 
 Notes:
   - eliminate.py (msolve) timed out after 120.0s.

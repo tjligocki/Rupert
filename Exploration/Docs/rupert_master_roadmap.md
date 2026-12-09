@@ -28,7 +28,7 @@ All four scaling walls identified at $m = 7$ were resolved during the $m \le 25,
 | **4. Float64 truncation & tiny-$\mu_{\min}$ KKT failure** | 130-digit `U_str` handoff (`build_ideal.py`) + three-tier `mpmath` KKT solver in `certify.py` culminating in exact-nullspace complete-pivoting RREF $\mu_i$-normalized LP (`_try_nullspace_scaled_kkt_mp`). | Certified down to $\mu_{\min} = 2.791 \times 10^{-23}$ at `(25, 26)` and closed `(19, 39)`–`(24, 49)` with KKT residuals $\le 4.89 \times 10^{-146}$. |
 
 ### Archival Verification Summary (925 / 925 Pairs, $1 \le m \le 25,\; m < n \le 50$)
-* **Status & precision:** `121` `EXACT_GLOBAL_PROVEN`, `132` `EXACT_LOCAL_CERTIFIED`, `672` `NUMERICAL_ONLY` (`253` exact `poly_lambda`); all `925 / 925` at `100` dps, all `REGIME_A_SHARP_VERTEX`, `0` primal/Theorem A/KKT/SONC/SOSC failures.
+* **Status & precision:** `121` `EXACT_GLOBAL_PROVEN`, `174` `EXACT_LOCAL_CERTIFIED`, `630` `NUMERICAL_ONLY` (`295` exact `poly_lambda`, covering `295 / 322` in $m \le 7$); all `925 / 925` at `100` dps, all `REGIME_A_SHARP_VERTEX`, `0` primal/Theorem A/KKT/SONC/SOSC failures.
 * **Residuals:** Worst Stiefel `9.948e-116` at `(17, 28)`; worst KKT eq `4.889e-146` at `(24, 49)`.
 * **Invariants (`[I1]`–`[I5]`):** `0` violations in `Local/` (`925`), `Global/` (`109`), and `Merged` (`950`), vs. `135` violations in `ResultsCombinedOrig.txt` (`791`). Rational Scale-Invariance (`[I4]`) holds `950 / 950` (`composite > reduced sub-block: 0`).
 * **Archival outputs:** `Local/rupert_m1_to_m25_n50_archival.csv`, `Local/audit_m1_to_m25_n50_complete.txt`, `Docs/rupert_m1_to_m25_n50_tables.{tex,pdf}`, `Docs/tables/*.tex`, and `Docs/rupert_project_handoff_brief.md`.

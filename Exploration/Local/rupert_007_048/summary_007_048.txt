@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=7, n=48) [q=6, r=6]
 ========================================================================
 Run directory : Local/rupert_007_048
-Status        : CERT_ERROR (local_certified=False)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 17/400 | Flags: none
 Peeling floor : 6.364004454349 (from (7,41)+1)
 Inactive |J|  : 0
@@ -14,7 +14,15 @@ Stage timing  : {'find': 356.354, 'ideal': 1.182, 'cert': 300.144}
 lambda = f(m,n)^2 = 6.364004454348466
 delta  = lam - q  = 0.364004454348466
 M      = 1/f(m,n) = 0.396401019274196
-Residuals         : stiefel=None, poly_k=None
+Residuals         : stiefel=3.31565e-116, poly_k=1.00519e-113
+
+P_lambda(k) [deg 2, irred=True]:
+  SymPy      : 25*k**2 - 408*k + 1584
+  Mathematica: 25*k^2 - 408*k + 1584
+
+P_M(M)      [deg 4, irred=True]:
+  SymPy      : 1584*M**4 - 408*M**2 + 25
+  Mathematica: 1584*M^4 - 408*M^2 + 25
 
 Notes:
   - certify.py failed (rc=-1, timeout=True): 
