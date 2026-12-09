@@ -978,6 +978,37 @@ def build_multibranch_staircase(m, n, work_dps=60):
 
 from q2_r1_trees import build_binary_deficit_tree
 
+
+import star_hub_families as _star_hub_families
+
+
+def build_penult_star_of_hubs(m, n, work_dps=60):
+    res = _star_hub_families.construct_penult_star_of_hubs_uhat(m, n, work_dps=work_dps)
+    if res is None:
+        return None
+    u_hat, lam, label, extra = res
+    with mp.workdps(max(work_dps, 80)):
+        return _finalize_from_uhat_mp(u_hat, m, n, lam, label, extra_meta=extra)
+
+
+def build_penult_quad_w4(m, n, work_dps=60):
+    res = _star_hub_families.construct_penult_quad_w4_uhat(m, n, work_dps=work_dps)
+    if res is None:
+        return None
+    u_hat, lam, label, extra = res
+    with mp.workdps(max(work_dps, 80)):
+        return _finalize_from_uhat_mp(u_hat, m, n, lam, label, extra_meta=extra)
+
+
+def build_star_of_hubs(m, n, work_dps=60):
+    res = _star_hub_families.construct_star_of_hubs_uhat(m, n, work_dps=work_dps)
+    if res is None:
+        return None
+    u_hat, lam, label, extra = res
+    with mp.workdps(max(work_dps, 80)):
+        return _finalize_from_uhat_mp(u_hat, m, n, lam, label, extra_meta=extra)
+
+
 ANALYTIC_BUILDERS = (
     build_pure,
     build_hub_star,
@@ -991,6 +1022,9 @@ ANALYTIC_BUILDERS = (
     build_codim1_staircase,
     build_multibranch_staircase,
     build_binary_deficit_tree,
+    build_penult_star_of_hubs,
+    build_penult_quad_w4,
+    build_star_of_hubs,
 )
 
 

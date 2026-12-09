@@ -304,6 +304,32 @@ def analytic_witness_lower_bound(m, n):
             if r0 == m0 - 2 and q0 >= 1:
                 _consider(Decimal(q0) + _odd_2m_minus_2_delta_dec(m0), f"Odd2m2({m0},r={r0}){suffix}")
 
+
+        # 8-10. PenultStarOfHubs(t, s), PenultQuadW4(k), and StarOfHubs(t, s)
+        import star_hub_families as _sf
+        if q0 >= 2 and r0 > 0:
+            t_p = m0 - r0 - 1
+            if t_p >= 1 and m0 >= 2 * t_p + 1 and (m0 - (2 * t_p + 1)) % (t_p + 1) == 0:
+                s_p = (m0 - (2 * t_p + 1)) // (t_p + 1)
+                if q0 == 2:
+                    _consider(
+                        Decimal(q0) + _sf.penult_star_of_hubs_delta_dec(t_p, s_p),
+                        f'PenultStarOfHubs({m0},t={t_p},s={s_p}){suffix}',
+                    )
+                else:
+                    d_sh = _sf.star_of_hubs_delta_dec(t_p, s_p)
+                    if d_sh is not None:
+                        _consider(
+                            Decimal(q0) + d_sh,
+                            f'StarOfHubs({m0},t={t_p},s={s_p}){suffix}',
+                        )
+        if q0 >= 2 and r0 == m0 - 4 and m0 >= 9 and (m0 - 5) % 4 == 0:
+            k_q = (m0 - 5) // 4
+            _consider(
+                Decimal(q0) + _sf.penult_quad_w4_delta_dec(k_q),
+                f'PenultQuadW4({m0},k={k_q}){suffix}',
+            )
+
     return best_lam, best_lbl
 
 

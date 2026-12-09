@@ -3,18 +3,18 @@ Local Discovery & Certification Card: (m=11, n=31) [q=2, r=9]
 ========================================================================
 Run directory : Local/rupert_011_031
 Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: Odd2m2(11,r=9)) | Flags: SEEDED_ANALYTIC
+Basin hits    : 0/0 (seeded: PenultStarOfHubs(11,t=1,s=4)) | Flags: SEEDED_ANALYTIC
 Inactive |J|  : 0
-Row nnz       : 1:13 2:14 3:4
+Row nnz       : 1:12 2:17 3:2
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=22, rank=22
-KKT / Gamma   : satisfied=True, rank=11, PD=False
-Stage timing  : {'seed': 0.002, 'ideal': 1.063, 'cert': 2.755}
+Reduced cone  : vars=21, rank=21
+KKT / Gamma   : satisfied=True, rank=11, PD=True
+Stage timing  : {'seed': 0.006, 'ideal': 1.312, 'cert': 2.21}
 
-lambda = f(m,n)^2 = 2.3049203221083647148273768542397460770665745359809
-delta  = lam - q  = 0.304920322108365
-M      = 1/f(m,n) = 0.65867630640579369511496497801520653655722953203644
-Residuals         : stiefel=4.2959e-133, poly_k=None
+lambda = f(m,n)^2 = 2.3076620140188479115950568678646966542852533991432
+delta  = lam - q  = 0.307662014018848
+M      = 1/f(m,n) = 0.65828490935664889128724796531494896048305404622813
+Residuals         : stiefel=2.23334e-120, poly_k=None
 
 Notes:
-  - Constructed via seed_crystals.py (Odd2m2(11,r=9)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+  - Constructed via seed_crystals.py (PenultStarOfHubs(11,t=1,s=4)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

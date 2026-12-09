@@ -1,6 +1,6 @@
 # Generalized Prince Rupert Problem: Strategic Master Plan ($m \le 25$, Theory, and Two Papers)
 
-*Updated December 8, 2026: **Phases A, B, and C are complete.** All **925 / 925** pairs in $1 \le m \le 25,\; m < n \le 50$ are certified at 100-dps precision (`REGIME_A_SHARP_VERTEX`) with `0` invariant violations, archival CSV/LaTeX/PDF tables are built, and both `spencer` and the local laptop are cleanly synchronized. Active work now centers on **Phase D (Theory & Open Conjectures)** and **Phase E (Drafting Papers 1 & 2 with Greg Huber)**.*
+*Updated December 9, 2026: **Phases A, B, and C are complete.** All **925 / 925** pairs in $1 \le m \le 25,\; m < n \le 50$ are certified at 100-dps precision (`REGIME_A_SHARP_VERTEX`) with `0` invariant violations, archival CSV/LaTeX/PDF tables are built, and both `spencer` and the local laptop are cleanly synchronized. Active work now centers on **Phase D (Theory & Open Conjectures)** and **Phase E (Drafting Papers 1 & 2 with Greg Huber)**.*
 
 ---
 
@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **Phase A** | **COMPLETE** | Track 3 & Track 4 prep | Upgraded `certify.py` (reduced-space critical cone), expanded `audit_table.py` `[I5]` witnesses, audited all historical entries in $m \le 25,\; n \le 50$, and mapped the two-paper architecture. |
 | **Phase B** | **COMPLETE** | Track 2 & Track 3 | Completed all **322 / 322** $m \le 7,\; n \le 50$ workspaces (`0` violations) and published `Docs/rupert_m1_to_m7_atlas.{md,tex,pdf}`. |
-| **Phase C** | **COMPLETE** | Track 1 & Track 3 | Deployed Riemannian L-BFGS + Newton-SLP (`find_opt.py`), 130-digit `U_str` handoff (`build_ideal.py`), exact-nullspace scaled KKT LP (`certify.py`), and 12 analytic crystal families (`seed_crystals.py`, `q2_r1_trees.py`). Achieved **925 / 925** certified `REGIME_A_SHARP_VERTEX` pairs (`0` invariant violations, **195–0** vs. `ResultsCombinedOrig.txt`), exported `Local/rupert_m1_to_m25_n50_archival.csv`, and compiled `Docs/rupert_m1_to_m25_n50_tables.{tex,pdf}`. |
+| **Phase C** | **COMPLETE** | Track 1 & Track 3 | Deployed Riemannian L-BFGS + Newton-SLP (`find_opt.py`), 130-digit `U_str` handoff (`build_ideal.py`), exact-nullspace scaled KKT LP (`certify.py`), and 15 analytic crystal families (`seed_crystals.py`, `star_hub_families.py`, `q2_r1_trees.py`). Achieved **925 / 925** certified `REGIME_A_SHARP_VERTEX` pairs (`0` invariant violations, **197–0** vs. `ResultsCombinedOrig.txt`), exported `Local/rupert_m1_to_m25_n50_archival.csv`, and compiled `Docs/rupert_m1_to_m25_n50_tables.{tex,pdf}`. |
 | **Phase D** | **ACTIVE** | Track 4 | Prove general structural laws (Universal Bridge-Tree Characterization, $(m, m+1)$ $9^{-m}$ staircase asymptotics, $K_4$/rank-1 Gram-deficit trees) and attack flagship open conjectures (Theorem B for $m \ge 4$, $\lambda^*(4, 6) = \frac{9}{8}$). |
 | **Phase E** | **ACTIVE** | Track 5 | Finalize thematic split, align notation with Greg Huber, and draft publication-ready LaTeX manuscripts, theorem proofs, audited tables, and reproducibility bundles for **Paper 1** and **Paper 2**. |
 
@@ -23,14 +23,14 @@ All four scaling walls identified at $m = 7$ were resolved during the $m \le 25,
 | Bottleneck Identified at $m = 7$ | Implemented Solution | Verified Impact ($m \le 25,\; n \le 50$) |
 | :--- | :--- | :--- |
 | **1. Dense $nm \times nm$ critical cone in `certify.py`** | Reduced-space critical-cone assembly ($A_{\mathrm{red}} = A_{\mathrm{stief}} E$) with RRQR singular-value bounds. | Shrunk $1250 \times 1250$ dense matrices to $d_{\mathrm{red}} \in [0, 126]$; certified `(25, 49)` in `18.5 s` and `(24, 49)` in `239.6 s`. |
-| **2. Blind Haar restart collapse on high-$m$ decoys** | Deterministic arbitrary-precision seeder (`seed_crystals.py`, `q2_r1_trees.py`) covering 12 universal families + composite `DirectSum` lifts, paired with `run_m8_to_m25_ubuntu.py` peeling floors. | Closed all `925 / 925` pairs with `0` invariant violations and `195–0` strict gains over historical DP tables. |
+| **2. Blind Haar restart collapse on high-$m$ decoys** | Deterministic arbitrary-precision seeder (`seed_crystals.py`, `star_hub_families.py`, `q2_r1_trees.py`) covering 15 universal families + composite `DirectSum` lifts, paired with `run_m8_to_m25_ubuntu.py` peeling floors. | Closed all `925 / 925` pairs with `0` invariant violations and `197–0` strict gains over historical DP tables. |
 | **3. Dense epigraph SLSQP scaling & Maratos stalls** | Two-phase `find_opt.py`: $O(n m^2)$ Riemannian smooth-max L-BFGS + dimensionless split-variable Tangent-SLP with quadratic Newton-SLP feasibility restoration. | Solved 1,225-variable `(25, 49)` in `26.3 s` and snapped tiny-$\Delta$ valleys to `~1e-16` KKT gaps. |
 | **4. Float64 truncation & tiny-$\mu_{\min}$ KKT failure** | 130-digit `U_str` handoff (`build_ideal.py`) + three-tier `mpmath` KKT solver in `certify.py` culminating in exact-nullspace complete-pivoting RREF $\mu_i$-normalized LP (`_try_nullspace_scaled_kkt_mp`). | Certified down to $\mu_{\min} = 2.791 \times 10^{-23}$ at `(25, 26)` and closed `(19, 39)`–`(24, 49)` with KKT residuals $\le 4.89 \times 10^{-146}$. |
 
 ### Archival Verification Summary (925 / 925 Pairs, $1 \le m \le 25,\; m < n \le 50$)
 * **Status & precision:** `121` `EXACT_GLOBAL_PROVEN`, `132` `EXACT_LOCAL_CERTIFIED`, `672` `NUMERICAL_ONLY` (`253` exact `poly_lambda`); all `925 / 925` at `100` dps, all `REGIME_A_SHARP_VERTEX`, `0` primal/Theorem A/KKT/SONC/SOSC failures.
 * **Residuals:** Worst Stiefel `9.948e-116` at `(17, 28)`; worst KKT eq `4.889e-146` at `(24, 49)`.
-* **Invariants (`[I1]`–`[I5]`):** `0` violations in `Local/` (`925`), `Global/` (`109`), and `Merged` (`950`), vs. `122` violations in `ResultsCombinedOrig.txt` (`791`). Rational Scale-Invariance (`[I4]`) holds `950 / 950` (`composite > reduced sub-block: 0`).
+* **Invariants (`[I1]`–`[I5]`):** `0` violations in `Local/` (`925`), `Global/` (`109`), and `Merged` (`950`), vs. `135` violations in `ResultsCombinedOrig.txt` (`791`). Rational Scale-Invariance (`[I4]`) holds `950 / 950` (`composite > reduced sub-block: 0`).
 * **Archival outputs:** `Local/rupert_m1_to_m25_n50_archival.csv`, `Local/audit_m1_to_m25_n50_complete.txt`, `Docs/rupert_m1_to_m25_n50_tables.{tex,pdf}`, `Docs/tables/*.tex`, and `Docs/rupert_project_handoff_brief.md`.
 
 *(Optional future computational follow-up: symmetry-assisted exact `msolve` polynomial upgrades on selected high-$m$ `NUMERICAL_ONLY` crystals, or extending beyond $n = 50$.)*
@@ -92,7 +92,7 @@ To preserve the strict epistemic firewall between **unconditional global proofs*
 * **Readiness:** **~90% already written** across `generalized_rupert_m1.tex`, `generalized_rupert_m2.tex`, `rupert_m3_summary.tex`, and `m3_milestone1–4.tex`.
 
 ### Paper 2 — *Higher-Dimensional Landscape ($m \ge 4$), Universal Crystal Families, and Certified Exploration ($m \le 25,\; n \le 50$)*
-* **Core Thesis:** Mapping the higher-dimensional Generalized Prince Rupert landscape across all $925$ pairs in $1 \le m \le 25,\; m < n \le 50$ via 100-dps sharp-vertex certification, exposing twelve universal infinite crystal families, frustrated-to-crystallized phase transitions, and core structural conjectures.
+* **Core Thesis:** Mapping the higher-dimensional Generalized Prince Rupert landscape across all $925$ pairs in $1 \le m \le 25,\; m < n \le 50$ via 100-dps sharp-vertex certification, exposing fifteen universal infinite crystal families, frustrated-to-crystallized phase transitions, and core structural conjectures.
 * **Key Sections:**
   1. Computational & certification methodology: Riemannian L-BFGS + Newton-SLP discovery, 130-digit exact seeding, reduced-space critical cones, exact-nullspace scaled KKT certification, and 5-invariant auditing (`[I1]`–`[I5]`) achieving `0` violations and a `195–0` improvement record over historical DP tables.
   2. Twelve universal closed-form / exact infinite families (Hub-Stars, Inverted Hub-Stars, $k$-Leg & Inverted Spiders, Double-Hubs, odd-$(m, 2m-2)$ exact rational family, Balanced / Codim-1 / Multi-Branch Staircases, and the `BinaryDeficitTree` $(m, 2m+1)$ ladder).

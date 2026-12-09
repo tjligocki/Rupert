@@ -1,6 +1,6 @@
 # Generalized Prince Rupert Problem — Research State & Handoff Brief
 
-*Prepared as a self-contained reference source for manuscript drafting (with Greg Huber). Reflects the finalized, archival-verified 925-pair dataset and cleaned repository state (base commit `9a52f892`, December 8, 2026) for the complete $1 \le m \le 25,\; m < n \le 50$ campaign.*
+*Prepared as a self-contained reference source for manuscript drafting (with Greg Huber). Reflects the finalized, archival-verified 925-pair dataset (including the 8 `PenultStarOfHubs`/`PenultQuadW4` record upgrades, December 9, 2026) for the complete $1 \le m \le 25,\; m < n \le 50$ campaign.*
 
 ---
 
@@ -41,9 +41,9 @@ All local and global certificates in our pipeline are built on zero-assumption v
 
 ---
 
-## 3. Universal Analytic Crystal Families (`seed_crystals.py` & `q2_r1_trees.py`)
+## 3. Universal Analytic Crystal Families (`seed_crystals.py`, `star_hub_families.py`, & `q2_r1_trees.py`)
 
-Twelve infinite analytic families (plus block-diagonal `DirectSum` lifts) have been constructed in arbitrary-precision `mpmath` arithmetic (emitting up to 130-digit `U_str` seeds) and verified through the full unreduced 100-dps pipeline (`symmetry_reduced = false`):
+Fifteen infinite analytic families (plus block-diagonal `DirectSum` lifts) have been constructed in arbitrary-precision `mpmath` arithmetic (emitting up to 130-digit `U_str` seeds) and verified through the full unreduced 100-dps pipeline (`symmetry_reduced = false`):
 
 | # | Family | Regime | Key Structure / Algebraic Character |
 | :-: | :--- | :--- | :--- |
@@ -59,7 +59,10 @@ Twelve infinite analytic families (plus block-diagonal `DirectSum` lifts) have b
 | 10 | **`Codim1Staircase`** | $r = 1$ (codim-1 ladder) | Exact staircase construction for tiny-$\Delta$ codimension-1 instances, handed off via 130-digit `U_str` precision (`d40f624f`). |
 | 11 | **`MultiBranchStaircase`** | $r = 1$ (connected multi-branch) | Connected multi-branch staircase ladder closing intermediate $r = 1$ gaps where cross-branch $\Lambda_{pq}$ entries decouple in $A_{\mathrm{eq}}$ (`9abddf5b`). |
 | 12 | **`BinaryDeficitTree(m, q=2, r=1)`** | $(m, 2m + 1),\; m \ge 6$ | Exact rank-1 Gram-deficit ($I - U^T U = w w^T$) binary merge trees built from atomic blocks $\{P_2, P_1, P_0, K_2, K_3, K_4\}$ via 1-row merges $M_1$ and closed by root rows $[w_A, \pm w_B]/\sqrt{2}$ (`q2_r1_trees.py`, `3aff9f98`). |
-| 13 | **`DirectSum(m_0, n_0)^d`** | $\gcd(m, n) = d > 1$ | Block-diagonal lift of any certified workspace or analytic seed at $(m/d, n/d)$. |
+| 13 | **`PenultStarOfHubs(t, s)`** | $q = 2,\; m = (t+1)s + 2t + 1,\; r = m - (t+1)$ | Balanced 4-to-3 penultimate bridge-compression stars (`star_hub_families.py`); unifies globally proven `(3, 7)` ($t=1, s=0$), odd-$m$ $r=m-2$ winners, and `PenultSpider` ($s=0$). |
+| 14 | **`PenultQuadW4(k)`** | $q = 2,\; m = 4k + 5,\; r = m - 4$ | Five-variable weight-4 penultimate family (`star_hub_families.py`); matches `(9, 23)`, `(13, 35)` and upgrades `(17, 47)`. |
+| 15 | **`StarOfHubs(t, s)`** | $q \ge 3,\; m = (t+1)s + 2t + 1,\; r = m - (t+1)$ | Balanced weight-2 bridge-tree stars (`star_hub_families.py`); unifies `Spider` ($s=0$), `InvDoubleHub` ($t=1$), `SPIDER([1,3,...,3])` ($s=1$), and `TripleHub` ($t=2$). |
+| 16 | **`DirectSum(m_0, n_0)^d`** | $\gcd(m, n) = d > 1$ | Block-diagonal lift of any certified workspace or analytic seed at $(m/d, n/d)$. |
 
 ---
 
@@ -79,7 +82,7 @@ All major numerical, precision, and certification walls through $(25, 50)$ have 
     2. $\mu_i$-normalized zero-column LP solver (`_try_zero_col_scaled_kkt_mp`, `9abddf5b`) for connected multi-branch staircases,
     3. **Exact-nullspace $\mu_i$-normalized KKT LP** (`_try_nullspace_scaled_kkt_mp`, `3aff9f98`): computes an exact particular solution $y_0$ and right nullspace basis $N$ of $A_{\mathrm{eq}}$ via complete-pivoting RREF at full `mpmath` working precision (145 dps), then solves a $\mu_i$-normalized, column-equilibrated LP over nullspace coordinates $z \in \mathbb{R}^d$. This eliminates float64 HiGHS feasibility failures when $\mu_{\min} \lesssim 10^{-7}$, certifying down to $\mu_{\min} = 2.791 \times 10^{-23}$ at `(25, 26)` with KKT equality residuals $\le 4.89 \times 10^{-146}$.
 * **`run_global.py` / `solve_stratum.py` / `eliminate.py`:** Zero-empirical-data exact global proof pipeline (`Global/`).
-* **`seed_crystals.py`, `q2_r1_trees.py`, `run_m8_to_m25_ubuntu.py`, & `audit_table.py`:** Deterministic analytic seeder, 36-core AMD EPYC (`spencer`) campaign scheduler with live Lemma 1 peeling floors and post-wave `DirectSum` lifts, and automated `[I1]`–`[I5]` invariant auditing.
+* **`seed_crystals.py`, `star_hub_families.py`, `q2_r1_trees.py`, `run_m8_to_m25_ubuntu.py`, & `audit_table.py`:** Deterministic analytic seeder, 36-core AMD EPYC (`spencer`) campaign scheduler with live Lemma 1 peeling floors and post-wave `DirectSum` lifts, and automated `[I1]`–`[I5]` invariant auditing.
 
 ---
 
@@ -93,14 +96,15 @@ All major numerical, precision, and certification walls through $(25, 50)$ have 
 | **Epistemic Status Breakdown** | **121 / 132 / 672** | `121` `EXACT_GLOBAL_PROVEN`, `132` `EXACT_LOCAL_CERTIFIED`, `672` `NUMERICAL_ONLY` (`253 / 925` carry exact minimal polynomials `poly_lambda` and `elim_*.json`). |
 | **Worst Numerical Residuals** | **$\le 9.95 \times 10^{-116}$** | Worst Stiefel residual `9.948e-116` at `(17, 28)`; worst KKT equality residual `4.889e-146` at `(24, 49)`; smallest active $\mu_i = 2.791 \times 10^{-23}$ at `(25, 26)`. |
 | **`Merged` Invariant Audit ($m \le 25,\; n \le 50$)** | **950 entries, `0` violations** | `925` pairs ($m < n$) + `25` diagonal ($n = m$); `0` violations across `[I1]`–`[I5]` for `Local/`, `Global/`, and `Merged`. |
-| **Historical `ResultsCombinedOrig.txt` Audit** | **791 entries, `122` violations** | `15` `[I1]` monotonicity, `15` `[I2]` floor/trace, `34` `[I3]` forward peeling, `32` `[I4]` direct-sum floor, `26` `[I5]` analytic witness. |
-| **Head-to-Head vs. `ResultsCombinedOrig.txt`** | **195–0 (`NEW` wins)** | Across `767` overlapping pairs (`|dl| > 1e-8`): `195` strict `Local/`/`Global/` improvements (up to $\Delta\lambda = +6.134 \times 10^{-3}$ at `(15, 39)`), `572` ties within `1e-8` (max sub-threshold `|dl| = 7.273e-9`), `0` regressions (`LOCAL_BASIN_TRAP = 0`), plus `158` net-new pairs in $m < n \le 50$. |
+| **Historical `ResultsCombinedOrig.txt` Audit** | **791 entries, `135` violations** | `15` `[I1]` monotonicity, `15` `[I2]` floor/trace, `34` `[I3]` forward peeling, `0` `[I4]` direct-sum floor, `39` `[I5]` analytic witness. |
+| **Head-to-Head vs. `ResultsCombinedOrig.txt`** | **197–0 (`NEW` wins)** | Across `767` overlapping pairs (`|dl| > 1e-8`): `197` strict `Local/`/`Global/` improvements (up to $\Delta\lambda = +6.134 \times 10^{-3}$ at `(15, 39)`), `570` ties within `1e-8` (max sub-threshold `|dl| = 7.273e-9`), `0` regressions (`LOCAL_BASIN_TRAP = 0`), plus `158` net-new pairs in $m < n \le 50$. |
 | **`[I4]` Rational Scale-Invariance** | **950 / 950** | `composite > reduced sub-block: 0` across the entire $m \le 25,\; n \le 50$ table. |
 
 ### Notable Concrete Discoveries
 * **Exact `BinaryDeficitTree` ($q = 2, r = 1$) ladder on $(m, 2m + 1)$:**
   * The 4-column atomic block $K_4(P_2, P_1)$ reproduces the numerically discovered `(16, 33)` vertex to full 50-digit storage precision (`|diff| = 3.38e-50`) and strictly improves previous numerical vertices at `(17, 35)` and `(18, 37)` ($\Delta = 2.390 \times 10^{-7}$, `+1.525e-06` over historical).
   * Closed all 6 previously uncertified top-of-ladder pairs `(19, 39)`–`(24, 49)` at 100 dps (`REGIME_A_SHARP_VERTEX`, Stiefel residuals $\sim 10^{-130}$) with smooth geometric decay ($\Delta_{m-1}/\Delta_m \approx 1.50\text{--}1.60$): `(19, 39)` $\Delta = 1.496 \times 10^{-7}$, `(20, 41)` $\Delta = 9.546 \times 10^{-8}$, `(21, 43)` $\Delta = 6.111 \times 10^{-8}$, `(22, 45)` $\Delta = 4.055 \times 10^{-8}$, `(23, 47)` $\Delta = 2.624 \times 10^{-8}$, and `(24, 49)` $\Delta = 1.747 \times 10^{-8}$.
+* **Balanced multi-hub unification & 8 new $q = 2$ records (`star_hub_families.py`):** `PenultStarOfHubs(t, s)` and `PenultQuadW4(k)` unify globally proven `(3, 7)` with 19 existing $q = 2$ vertices and strictly upgrade 8 pairs at 100 dps (`REGIME_A_SHARP_VERTEX`, Stiefel residuals $\le 2.6 \times 10^{-120}$): `(11, 31)` (`+2.742e-3`), `(13, 37)` (`+2.304e-3`), `(15, 43)` (`+1.981e-3`), `(17, 42)` (`+1.312e-3`), `(17, 45)` (`+2.763e-3`), `(17, 47)` (`+3.829e-4`), `(17, 48)` (`+2.874e-3`), and `(17, 49)` (`+1.732e-3`); `StarOfHubs(t, s)` unifies all balanced $q \ge 3$ multi-hub bridge trees.
 * **7 new coprime analytic records at $m = 9, 11$:** `(9, 31)`, `(9, 40)`, `(9, 49)` via `Spider(9, r=4)` ($\Delta = 140 - 24\sqrt{34}$); `(9, 34)`, `(9, 43)` via `InvDoubleHub(9, r=7)`; `(11, 38)` via `Spider(11, r=5)`; `(11, 42)` via `InvDoubleHub(11, r=9)`.
 * **Even-$m$ bridge-tree crystals at $m = 8$:** `(8, 37)` (`nnz=(1:23 2:14)`, $\Delta\lambda = +2.057 \times 10^{-3}$) and `(8, 43)` (`nnz=(1:29 2:14)`, $\Delta\lambda = +7.550 \times 10^{-4}$), both with exactly $2(m - 1) = 14$ weight-2 bridge rows.
 * **Tiny-$\Delta$ floor-collapse repairs ($m = 12 \dots 25$):** Every historical floor-collapse and monotonicity failure (`(12, 25)`, `(12, 37)`, `(13, 27)`, `(13, 40)`, `(14, 29)`, `(14, 43)`, `(15, 31)`, `(16, 33)`, `(17, 20)`, `(17, 35)`, `(18, 37)`, `(20, 23)`, and the codimension-1 staircase through `(25, 26)`) is certified strictly above $\sqrt{q}$ with Stiefel residuals $\le 10^{-115}$.

@@ -3,20 +3,18 @@ Local Discovery & Certification Card: (m=17, n=45) [q=2, r=11]
 ========================================================================
 Run directory : Local/rupert_017_045
 Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 1/160
-Floor check   : peel(17,28)+1=2.1542046564
+Basin hits    : 0/160 (seeded: PenultStarOfHubs(17,t=5,s=1)) | Flags: SEEDED_ANALYTIC
 Inactive |J|  : 0
-Row nnz       : 1:18 2:16 3:11
+Row nnz       : 1:18 2:17 3:10
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=38, rank=38
-KKT / Gamma   : satisfied=True, rank=17, PD=False
-Stage timing  : {'find': 109.27, 'ideal': 1.99, 'cert': 26.53}
+Reduced cone  : vars=37, rank=37
+KKT / Gamma   : satisfied=True, rank=17, PD=True
+Stage timing  : {'seed': 0.008, 'ideal': 1.095, 'cert': 6.852}
 
-lambda = f(m,n)^2 = 2.1565688308514160011564284902329810639661716427244
-delta  = lam - q  = 0.156568830851416
-M      = 1/f(m,n) = 0.68095488225341425935181178488565815057116751745171
-Residuals         : stiefel=4.00417e-146, poly_k=None
+lambda = f(m,n)^2 = 2.1593313526856675954044261427176322420971252207053
+delta  = lam - q  = 0.159331352685668
+M      = 1/f(m,n) = 0.68051915598743306334969341922923204436990364630483
+Residuals         : stiefel=6.65703e-121, poly_k=None
 
 Notes:
-  - Triggers: MISSING | target_floor=peel(17,28)+1=2.1542046564
-  - Adaptive stop at R=160/160 (hits=1/160, best_lam=2.156568830851, rem=['hits(1<2)', 'rugged(146cl,0.6%)'])
+  - Constructed via seed_crystals.py (PenultStarOfHubs(17,t=5,s=1)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
