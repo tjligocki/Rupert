@@ -11,8 +11,8 @@ GENERALIZED PRINCE RUPERT TABLE & INVARIANT AUDIT REPORT
 CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl| > 1.0e-8)
 ================================================================================================================
   Overlapping (m, n) pairs : 767
-  Within |dl| <= 1.0e-8   : 572 (max sub-threshold |dl| = 7.273e-09)
-  Significant (|dl| > tol) : 195
+  Within |dl| <= 1.0e-8   : 570 (max sub-threshold |dl| = 7.273e-09)
+  Significant (|dl| > tol) : 197
 
     (m,n)  (q,r) winner category                       old_lam         new_lam   dl=new-old         dlam
   ----------------------------------------------------------------------------------------------------------
@@ -182,6 +182,8 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
       -> Old matches suboptimal cluster cand#100 (lam=2.0303176257, hits=1/512, |old-cand|=1.07e-06); New hits=20/512 nnz=(1:13 2:3 3:6 4:2 5:2)
   (11,28)  (2,6) NEW    DISTINCT_SUBOPT_BASIN     2.1250039117    2.1257068088   +2.411e-04   +7.029e-04
       -> Old matches suboptimal cluster cand#177 (lam=2.1250041090, hits=1/512, |old-cand|=1.97e-07); New hits=3/512 nnz=(1:12 2:12 4:4)
+  (11,31)  (2,9) NEW    DISTINCT_SUBOPT_BASIN     2.3049203221    2.3076620140   +9.027e-04   +2.742e-03
+      -> Old matches suboptimal cluster cand#1 (lam=2.3049203221, hits=0, |old-cand|=7.54e-12); New hits=- nnz=(1:12 2:17 3:2)
   (11,34)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0000005101    3.0000592504   +1.696e-05   +5.874e-05
       -> Old matches suboptimal cluster cand#134 (lam=3.0000000000, hits=1/1024, |old-cand|=5.10e-07); New hits=1/1024 nnz=(1:22 2:6 3:1 5:1 6:2 8:2)
   (11,35)  (3,2) NEW    DISTINCT_SUBOPT_BASIN     3.0011843112    3.0025237404   +3.865e-04   +1.339e-03
@@ -258,6 +260,8 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
       -> Old matches suboptimal cluster cand#1 (lam=2.1436967836, hits=1/256, |old-cand|=2.02e-11); New hits=2/256 nnz=(1:15 2:11 3:6 4:2)
   (13,35)  (2,9) NEW    DISTINCT_SUBOPT_BASIN     2.2020436310    2.2033064947   +4.255e-04   +1.263e-03
       -> Old matches suboptimal cluster cand#70 (lam=2.2020436398, hits=1/256, |old-cand|=8.83e-09); New hits=2/256 nnz=(1:15 2:16 4:4)
+  (13,37) (2,11) NEW    DISTINCT_SUBOPT_BASIN     2.3388429752    2.3411471015   +7.531e-04   +2.304e-03
+      -> Old matches suboptimal cluster cand#1 (lam=2.3388429752, hits=0, |old-cand|=4.92e-12); New hits=- nnz=(1:14 2:21 3:2)
   (13,40)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     2.9999992507    3.0000222913   +6.651e-06   +2.304e-05
       -> Old matches suboptimal cluster cand#59 (lam=3.0000000000, hits=1/512, |old-cand|=7.49e-07); New hits=6/512 nnz=(1:24 2:10 3:1 4:1 6:1 7:1 13:2)
   (13,41)  (3,2) NEW    DISTINCT_SUBOPT_BASIN     3.0000078649    3.0012888132   +3.697e-04   +1.281e-03
@@ -435,14 +439,14 @@ INVARIANT AUDIT: Global (Global) (109 entries) | total violations = 0
   [I5] analytic witness (<) : 0
 
 ================================================================================================================
-INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (791 entries) | total violations = 122
+INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (791 entries) | total violations = 135
 ================================================================================================================
   [I1] n-monotonicity       : 15
   [I2] floor / trace bound  : 15
   [I3] forward peeling      : 34
   [I3] reverse peeling      : 0
   [I4] direct-sum floor (<) : 32  (info: composite > reduced sub-block: 0)
-  [I5] analytic witness (<) : 26
+  [I5] analytic witness (<) : 39
 
   --- [I1] n-Monotonicity Violations (15) ---
     (12, 25) l=1.414213517902 <= (12, 24) l=1.414213562373  (dl=-4.447e-08) [ResultsCombined]
@@ -534,8 +538,8 @@ INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (791 entries) | total
     (16, 36) l=1.416869270274 < (8,18)^(x2) l=1.416869282770  (dl=-1.250e-08, dlam=-3.541e-08) [ResultsCombined]
     ... (7 more omitted; use --max-violations to expand)
 
-  --- [I5] Below Exact Analytic Witness Lower Bound (26) ---
-    ( 5, 47) l=3.007463707334 < Spider(5,r=2) l=3.007463719593  (dl=-1.226e-08, dlam=-7.374e-08) [ResultsCombined]
+  --- [I5] Below Exact Analytic Witness Lower Bound (39) ---
+    ( 5, 47) l=3.007463707334 < StarOfHubs(5,t=2,s=0) l=3.007463719593  (dl=-1.226e-08, dlam=-7.374e-08) [ResultsCombined]
     ( 7, 26) l=1.792820510142 < InvDoubleHub(7,r=5) l=1.793219524546  (dl=-3.990e-04, dlam=-1.431e-03) [ResultsCombined]
     ( 7, 31) l=2.012957246638 < Spider(7,r=3) l=2.012957312106  (dl=-6.547e-08, dlam=-2.636e-07) [ResultsCombined]
     ( 7, 33) l=2.052852985870 < InvDoubleHub(7,r=5) l=2.053201466786  (dl=-3.485e-04, dlam=-1.431e-03) [ResultsCombined]
@@ -546,21 +550,21 @@ INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (791 entries) | total
     ( 7, 44) l=2.452902949594 < DoubleHub(7,r=2) l=2.453159154483  (dl=-2.562e-04, dlam=-1.257e-03) [ResultsCombined]
     ( 7, 45) l=2.460080689690 < Spider(7,r=3) l=2.460080718262  (dl=-2.857e-08, dlam=-1.406e-07) [ResultsCombined]
     ( 7, 46) l=2.476447171147 < InvSpider(7,r=4) l=2.476582168509  (dl=-1.350e-04, dlam=-6.686e-04) [ResultsCombined]
+    ( 8, 29) l=1.774906498144 < StarOfHubs(8,t=2,s=1) l=1.775180241599  (dl=-2.737e-04, dlam=-9.718e-04) [ResultsCombined]
+    ( 8, 37) l=2.036960473122 < StarOfHubs(8,t=2,s=1) l=2.037465310174  (dl=-5.048e-04, dlam=-2.057e-03) [ResultsCombined]
     ( 8, 42) l=2.239107913059 < InvHubStar(4,r=1)^2 l=2.239356743746  (dl=-2.488e-04, dlam=-1.114e-03) [ResultsCombined]
-    ( 9, 31) l=1.748081473470 < Spider(9,r=4) l=1.748472054027  (dl=-3.906e-04, dlam=-1.366e-03) [ResultsCombined]
-    ( 9, 34) l=1.807386034585 < InvDoubleHub(9,r=7) l=1.807697842935  (dl=-3.118e-04, dlam=-1.127e-03) [ResultsCombined]
-    ( 9, 39) l=2.007554950597 < InvHubStar(3,r=1)^3 l=2.008325285631  (dl=-7.703e-04, dlam=-3.094e-03) [ResultsCombined]
-    ( 9, 40) l=2.013898914470 < Spider(9,r=4) l=2.014237951115  (dl=-3.390e-04, dlam=-1.366e-03) [ResultsCombined]
-    ( 9, 43) l=2.065585698540 < InvDoubleHub(9,r=7) l=2.065858536142  (dl=-2.728e-04, dlam=-1.127e-03) [ResultsCombined]
-    ( 9, 48) l=2.242827939145 < InvHubStar(3,r=1)^3 l=2.243517428705  (dl=-6.895e-04, dlam=-3.093e-03) [ResultsCombined]
-    ( 9, 49) l=2.248343636434 < Spider(9,r=4) l=2.248811802644  (dl=-4.682e-04, dlam=-2.105e-03) [ResultsCombined]
-    (10, 36) l=1.772685534040 < InvSpider(5,r=3)^2 l=1.773235983014  (dl=-5.504e-04, dlam=-1.952e-03) [ResultsCombined]
-    (10, 44) l=2.010809149789 < Spider(5,r=2)^2 l=2.011178267750  (dl=-3.691e-04, dlam=-1.485e-03) [ResultsCombined]
-    (10, 46) l=2.035292126193 < InvSpider(5,r=3)^2 l=2.035771561707  (dl=-4.794e-04, dlam=-1.952e-03) [ResultsCombined]
-    (11, 38) l=1.749162219825 < Spider(11,r=5) l=1.749614519197  (dl=-4.523e-04, dlam=-1.582e-03) [ResultsCombined]
-    (11, 42) l=1.818697889704 < InvDoubleHub(11,r=9) l=1.818952781601  (dl=-2.549e-04, dlam=-9.272e-04) [ResultsCombined]
-    (12, 40) l=1.740769007353 < InvHubStar(3,r=1)^4 l=1.741657386774  (dl=-8.884e-04, dlam=-3.094e-03) [ResultsCombined]
-    ... (1 more omitted; use --max-violations to expand)
+    ( 8, 45) l=2.269186631493 < StarOfHubs(8,t=2,s=1) l=2.269639815073  (dl=-4.532e-04, dlam=-2.057e-03) [ResultsCombined]
+    ( 9, 23) l=1.458286961390 < PenultQuadW4(9,k=1) l=1.458360541250  (dl=-7.358e-05, dlam=-2.146e-04) [ResultsCombined]
+    ( 9, 31) l=1.748081473470 < StarOfHubs(9,t=4,s=0) l=1.748472054027  (dl=-3.906e-04, dlam=-1.366e-03) [ResultsCombined]
+    ( 9, 32) l=1.767873401141 < PenultQuadW4(9,k=1) l=1.768280370381  (dl=-4.070e-04, dlam=-1.439e-03) [ResultsCombined]
+    ( 9, 34) l=1.807386034585 < StarOfHubs(9,t=1,s=3) l=1.807697842935  (dl=-3.118e-04, dlam=-1.127e-03) [ResultsCombined]
+    ( 9, 39) l=2.007554950597 < StarOfHubs(3,t=1,s=0)^3 l=2.008325285631  (dl=-7.703e-04, dlam=-3.094e-03) [ResultsCombined]
+    ( 9, 40) l=2.013898914470 < StarOfHubs(9,t=4,s=0) l=2.014237951115  (dl=-3.390e-04, dlam=-1.366e-03) [ResultsCombined]
+    ( 9, 41) l=2.031305555617 < PenultQuadW4(9,k=1) l=2.031456489388  (dl=-1.509e-04, dlam=-6.132e-04) [ResultsCombined]
+    ( 9, 43) l=2.065585698540 < StarOfHubs(9,t=1,s=3) l=2.065858536142  (dl=-2.728e-04, dlam=-1.127e-03) [ResultsCombined]
+    ( 9, 48) l=2.242827939145 < StarOfHubs(3,t=1,s=0)^3 l=2.243517428705  (dl=-6.895e-04, dlam=-3.093e-03) [ResultsCombined]
+    ( 9, 49) l=2.248343636434 < StarOfHubs(9,t=4,s=0) l=2.248811802644  (dl=-4.682e-04, dlam=-2.105e-03) [ResultsCombined]
+    ... (14 more omitted; use --max-violations to expand)
 
 ================================================================================================================
 INVARIANT AUDIT: Merged Best-of-All-Sources (950 entries) | total violations = 0
