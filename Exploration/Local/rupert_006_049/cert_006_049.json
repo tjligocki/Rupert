@@ -1,24 +1,70 @@
 {
   "m": 6,
   "n": 49,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
     "imposed_equalities": []
   },
   "precision_dps": 100,
-  "wall_seconds": 285.521,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 1.7156,
+  "backend": {
+    "name": "sympy_reduced_crystal",
+    "family": "BalancedStaircase(6,r=1,part=(2,1,1,1))",
+    "recovery_method": "exact_reduced_crystal_elimination"
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 16,
+    "irreducible": true,
+    "coeffs_asc": [
+      "10000",
+      "0",
+      "-1068000",
+      "0",
+      "48272216",
+      "0",
+      "-1207523480",
+      "0",
+      "18314683169",
+      "0",
+      "-172813565752",
+      "0",
+      "992883259736",
+      "0",
+      "-3183005255264",
+      "0",
+      "4368960601360"
+    ],
+    "expr_sympy": "4368960601360*M**16 - 3183005255264*M**14 + 992883259736*M**12 - 172813565752*M**10 + 18314683169*M**8 - 1207523480*M**6 + 48272216*M**4 - 1068000*M**2 + 10000",
+    "expr_mathematica": "4368960601360*M^16 - 3183005255264*M^14 + 992883259736*M^12 - 172813565752*M^10 + 18314683169*M^8 - 1207523480*M^6 + 48272216*M^4 - 1068000*M^2 + 10000"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 8,
+    "irreducible": true,
+    "coeffs_asc": [
+      "4368960601360",
+      "-3183005255264",
+      "992883259736",
+      "-172813565752",
+      "18314683169",
+      "-1207523480",
+      "48272216",
+      "-1068000",
+      "10000"
+    ],
+    "expr_sympy": "10000*k**8 - 1068000*k**7 + 48272216*k**6 - 1207523480*k**5 + 18314683169*k**4 - 172813565752*k**3 + 992883259736*k**2 - 3183005255264*k + 4368960601360",
+    "expr_mathematica": "10000*k^8 - 1068000*k^7 + 48272216*k^6 - 1207523480*k^5 + 18314683169*k^4 - 172813565752*k^3 + 992883259736*k^2 - 3183005255264*k + 4368960601360"
+  },
   "primal_verification": {
     "passed": true,
-    "newton_max_residual": "6.00625e-146",
-    "stiefel_max_residual": "3.00312e-146",
-    "active_l1_max_residual": "0.0",
-    "minpoly_M_residual": null,
-    "minpoly_lambda_residual": null,
+    "newton_max_residual": "6.82831e-159",
+    "stiefel_max_residual": "4.55221e-159",
+    "active_l1_max_residual": "5.69026e-160",
+    "minpoly_M_residual": "5.03438e-153",
+    "minpoly_lambda_residual": "6.00625e-146",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.3534442973354702349321707042916318544443152326878",
@@ -430,14 +476,14 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 61,
     "kkt_num_unknowns": 70,
-    "kkt_eq_max_residual": "2.46303e-148",
-    "trace_Gamma_residual": "0.0",
-    "stationarity_max_residual": "3.12825e-148",
+    "kkt_eq_max_residual": "6.94795e-164",
+    "trace_Gamma_residual": "1.13805e-159",
+    "stationarity_max_residual": "2.22276e-162",
     "Gamma_eigs_float": [
-      0.0093671376,
       0.0100763278,
+      0.0674766619,
+      0.1896768232,
       0.2192037137,
-      0.2477863476,
       0.2567832367,
       0.2567832367
     ],
@@ -495,7 +541,7 @@
       0.00117753329092687,
       0.00117753329092687
     ],
-    "max_zero_subgrad_abs_float": 0.32580468343867275,
+    "max_zero_subgrad_abs_float": 0.3258046834386726,
     "strict_complementarity_rows": true,
     "strict_subgradient_interior_zeros": true
   },
@@ -503,11 +549,13 @@
     "critical_cone_dim": 0,
     "linear_subspace_nullity": 0,
     "critical_cone_matrix_rank": 294,
-    "critical_cone_min_sv_float": 0.010178464477077015,
+    "reduced_cone_vars": 11,
+    "reduced_cone_rank": 11,
+    "critical_cone_min_sv_float": 0.02424286001911034,
     "certification_type": "REGIME_A_SHARP_VERTEX",
     "sonc_passed": true,
     "sosc_passed": true,
-    "reason": "Forced linear constraints on C(V) have full column rank n*m; C(V) = {0} (Theorem 3(1))."
+    "reason": "Reduced-space critical cone matrix A_red (21x11) has full column rank 11 (equivalent to rank(A_C) = 294); C(V) = {0} (Theorem 3(1))."
   },
   "global_bounds": {
     "proven_lower_bound_lambda": "8.0049392832695160400943725294951307204079201011069",
