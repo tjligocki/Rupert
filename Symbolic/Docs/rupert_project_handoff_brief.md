@@ -93,7 +93,7 @@ All major numerical, precision, and certification walls through $(25, 50)$ have 
 | **`Global/` (exact global proofs)** | **109** | `0` invariant violations across `[I1]`–`[I5]`. |
 | **`Local/` (100-dps unreduced certs)** | **925 / 925 (100%)** | Complete coverage of $1 \le m \le 25,\; m < n \le 50$; `0` missing; uniform `precision_dps = 100`. |
 | **Certification & Regime Breakdown** | **925 / 925 `REGIME_A_SHARP_VERTEX`** | `local_optimality_certified = True` for all 925 pairs; `0` primal, Theorem A, KKT, SONC, or SOSC failures. |
-| **Epistemic Status Breakdown** | **121 / 174 / 630** | `121` `EXACT_GLOBAL_PROVEN`, `174` `EXACT_LOCAL_CERTIFIED`, `630` `NUMERICAL_ONLY` (`295 / 925` carry exact minimal polynomials `poly_lambda` and `elim_*.json`, including `295 / 322` in $m \le 7$). |
+| **Epistemic Status Breakdown** | **121 / 185 / 619** | `121` `EXACT_GLOBAL_PROVEN`, `185` `EXACT_LOCAL_CERTIFIED`, `619` `NUMERICAL_ONLY` (`306 / 925` carry exact minimal polynomials `poly_lambda` and `elim_*.json`, including `306 / 322` in $m \le 7$ and 100% of $r \ne 1$). |
 | **Worst Numerical Residuals** | **$\le 9.95 \times 10^{-116}$** | Worst Stiefel residual `9.948e-116` at `(17, 28)`; worst KKT equality residual `4.889e-146` at `(24, 49)`; smallest active $\mu_i = 2.791 \times 10^{-23}$ at `(25, 26)`. |
 | **`Merged` Invariant Audit ($m \le 25,\; n \le 50$)** | **950 entries, `0` violations** | `925` pairs ($m < n$) + `25` diagonal ($n = m$); `0` violations across `[I1]`–`[I5]` for `Local/`, `Global/`, and `Merged`. |
 | **Historical `ResultsCombinedOrig.txt` Audit** | **791 entries, `135` violations** | `15` `[I1]` monotonicity, `15` `[I2]` floor/trace, `34` `[I3]` forward peeling, `32` `[I4]` direct-sum floor, `39` `[I5]` analytic witness. |
@@ -115,7 +115,7 @@ All major numerical, precision, and certification walls through $(25, 50)$ have 
 
 Both `spencer` and the local laptop are synced to `origin/main` (base dataset commit `9a52f892`, zero `backup_*` subdirectories or superseded wave audits remaining):
 
-* **`Local/rupert_XXX_YYY/` (`925` directories, ~656 MB):** Uniform archival workspaces containing `cert_*.json`, `ideal_*.json`, `find_*.json`, and `summary_*.txt` for every pair $1 \le m \le 25,\; m < n \le 50$, plus `295` `elim_*.json` files for $m \le 7$.
+* **`Local/rupert_XXX_YYY/` (`925` directories, ~656 MB):** Uniform archival workspaces containing `cert_*.json`, `ideal_*.json`, `find_*.json`, and `summary_*.txt` for every pair $1 \le m \le 25,\; m < n \le 50$, plus `306` `elim_*.json` files for $m \le 7$.
 * **`Local/rupert_m1_to_m25_n50_archival.csv`:** Machine-readable 925-row summary table with exact 50-digit $\lambda^*$ and $l^*$, epistemic status, `REGIME_A_SHARP_VERTEX` flag, residuals, $\mu_{\min}$, and `has_poly_lambda`.
 * **`Local/audit_m1_to_m25_n50_complete.txt`:** Final `[I1]`–`[I5]` invariant audit and 195–0 historical cross-source comparison report.
 * **`Global/` (`109` exact global certificates):** Verified exact global proofs (`0` violations).

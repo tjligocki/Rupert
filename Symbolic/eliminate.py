@@ -701,11 +701,23 @@ def extract_poly_M_from_msolve_rur(parsed, target_var, M_float, init_vals=None):
     M_sym = sp.Symbol(target_var)
     t_sym = sp.Symbol("_msolve_t")
 
-    # Case 1: direct generic position on target_var
-    if len(lin_form) == 0 and var_names[-1] == target_var:
+    # Case 1: direct generic position on target_var (empty or trivial [0,...,0,c] lin_form)
+    is_trivial_lin_form = (
+        len(lin_form) == 0
+        or (
+            len(lin_form) == len(var_names)
+            and all(c == 0 for c in lin_form[:-1])
+            and lin_form[-1] != 0
+        )
+    )
+    if is_trivial_lin_form and var_names[-1] == target_var:
+        c_scale = lin_form[-1] if len(lin_form) > 0 else 1
         prod_expr = sp.Integer(1)
         for lw, _lwp, _param in rurs:
-            prod_expr *= _univariate_from_msolve_pair(lw, M_sym)
+            poly_expr = _univariate_from_msolve_pair(lw, M_sym)
+            if c_scale != 1:
+                poly_expr = poly_expr.subs(M_sym, c_scale * M_sym)
+            prod_expr *= poly_expr
         return sp.expand(prod_expr), M_sym, {"used_separating_form": False}
 
     # Case 2: separating linear form or variable reorder -> factored number-field Krylov
