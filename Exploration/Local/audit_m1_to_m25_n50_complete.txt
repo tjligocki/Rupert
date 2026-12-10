@@ -19,13 +19,13 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
    (5,11)  (2,1) NEW    OLD_DP_KINK_STALL         2.0027891601    2.0027892320   +2.541e-08   +7.191e-08
       -> No suboptimal cluster matches old lam=2.0027891601; gap dlam=+7.191e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=2.0013538988, gap=1.44e-03)
    (5,16)  (3,1) NEW    OLD_DP_KINK_STALL         3.0043750246    3.0043755285   +1.454e-07   +5.039e-07
-      -> No suboptimal cluster matches old lam=3.0043750246; gap dlam=+5.039e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=3.0038652529, gap=5.10e-04)
+      -> No suboptimal cluster matches old lam=3.0043750246; gap dlam=+5.039e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=3.0038652529, gap=5.10e-04)
    (5,26)  (5,1) NEW    OLD_DP_KINK_STALL         5.0072245524    5.0072246480   +2.136e-08   +9.560e-08
       -> No suboptimal cluster matches old lam=5.0072245524; gap dlam=+9.560e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=5.0069449522, gap=2.80e-04)
    (5,47)  (9,2) NEW    OLD_DP_KINK_STALL         9.0448379509    9.0448380247   +1.226e-08   +7.374e-08
       -> No suboptimal cluster matches old lam=9.0448379509; gap dlam=+7.374e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=9.0433534391, gap=1.48e-03)
    (6,13)  (2,1) NEW    OLD_DP_KINK_STALL         2.0007938761    2.0007940994   +7.894e-08   +2.233e-07
-      -> No suboptimal cluster matches old lam=2.0007938761; gap dlam=+2.233e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0006815321, gap=1.12e-04)
+      -> No suboptimal cluster matches old lam=2.0007938761; gap dlam=+2.233e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=2.0006815321, gap=1.12e-04)
    (6,19)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0019728384    3.0021164727   +4.145e-05   +1.436e-04
       -> Old matches suboptimal cluster cand#1 (lam=3.0019776531, hits=56/1600, |old-cand|=4.81e-06); New hits=4/1600 nnz=(1:13 2:2 4:4)
    (6,25)  (4,1) NEW    OLD_DP_KINK_STALL         4.0028321952    4.0028343191   +5.308e-07   +2.124e-06
@@ -415,7 +415,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
     (15, 37) [q= 2,r=7]  dl=+7.273e-09  dlam=+2.090e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
     (10, 43) [q= 4,r=3]  dl=+6.632e-09  dlam=+2.659e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
     (13, 32) [q= 2,r=6]  dl=+6.488e-09  dlam=+1.863e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
-    ( 6, 31) [q= 5,r=1]  dl=+5.833e-09  dlam=+2.609e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    ( 6, 31) [q= 5,r=1]  dl=+5.833e-09  dlam=+2.609e-08  (old=HISTORICAL_DP, new=EXACT_LOCAL_CERTIFIED)
     (17, 29) [q= 1,r=12]  dl=+3.539e-09  dlam=+7.770e-09  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
 
 ================================================================================================================
