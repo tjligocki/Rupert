@@ -9,7 +9,7 @@
     "derivation_note": "Solved via msolve_flint_crt_krylov_delta with symmetry reductions ['BalancedStaircase(6,(5)) recurrence']; verified unreduced in certify.py."
   },
   "precision_dps": 100,
-  "wall_seconds": 1.126,
+  "wall_seconds": 1.0089,
   "backend": {
     "name": "msolve_flint_crt_krylov_delta",
     "version": "0.11.0",
@@ -1528,9 +1528,11 @@
     "passed": true,
     "newton_max_residual": "9.06251e-204",
     "stiefel_max_residual": "9.06251e-204",
-    "active_l1_max_residual": "7.92153e-615",
+    "active_l1_max_residual": "1.14418e-246",
     "minpoly_M_residual": "3.4784e-253",
+    "minpoly_M_rel_residual": "3.34034e-493",
     "minpoly_lambda_residual": "2.48179e+94",
+    "minpoly_lambda_rel_residual": "3.34034e-493",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.44704311365674327812026900682020682070456835190825",
@@ -1798,7 +1800,7 @@
     "unique_multiplier": true,
     "kkt_linear_system_rank": 52,
     "kkt_num_unknowns": 52,
-    "kkt_eq_max_residual": "3.10905e-619",
+    "kkt_eq_max_residual": "6.63476e-251",
     "trace_Gamma_residual": "2.59473e-204",
     "stationarity_max_residual": "0.0",
     "Gamma_eigs_float": [

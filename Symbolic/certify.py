@@ -1539,7 +1539,7 @@ def main():
                     max_coeff_digits = d_len
 
     has_ideal = "ideal" in data and data["ideal"] is not None
-    work_dps = max(args.dps + 45 + max_coeff_digits, 140)
+    work_dps = max(args.dps + 45 + min(max_coeff_digits, 100), 140)
     eff_dps = args.dps if has_ideal else 14
 
     with mp.workdps(work_dps):
@@ -1605,16 +1605,30 @@ def main():
                         sign_ok = False
 
         poly_M_res = None
+        poly_M_rel = None
         poly_lam_res = None
+        poly_lam_rel = None
         poly_ok = True
+        def _eval_poly_res_rel(clist, x_val):
+            ax = abs(x_val)
+            log_x = float(mp.log10(ax)) if ax > 1 else 0.0
+            bound_log10 = max(
+                (len(str(abs(c))) + j * log_x for j, c in enumerate(clist) if c != 0),
+                default=1.0,
+            )
+            p_dps = max(work_dps, int(bound_log10) + eff_dps + 60)
+            with mp.workdps(p_dps):
+                xv = mp.mpf(x_val)
+                res_v = abs(_poly_eval_mp(clist, xv))
+                bnd_v = max(mp.mpf(1), _poly_abs_bound_mp(clist, xv))
+                rel_v = res_v / bnd_v
+            return res_v, rel_v
         if coeffs_M is not None:
-            poly_M_res = abs(_poly_eval_mp(coeffs_M, M_mp))
-            poly_M_rel = poly_M_res / max(mp.mpf(1), _poly_abs_bound_mp(coeffs_M, M_mp))
+            poly_M_res, poly_M_rel = _eval_poly_res_rel(coeffs_M, M_mp)
             if poly_M_res > eq_tol and poly_M_rel > eq_tol:
                 poly_ok = False
         if coeffs_lam is not None:
-            poly_lam_res = abs(_poly_eval_mp(coeffs_lam, lam_mp))
-            poly_lam_rel = poly_lam_res / max(mp.mpf(1), _poly_abs_bound_mp(coeffs_lam, lam_mp))
+            poly_lam_res, poly_lam_rel = _eval_poly_res_rel(coeffs_lam, lam_mp)
             if poly_lam_res > eq_tol and poly_lam_rel > eq_tol:
                 poly_ok = False
 
@@ -1735,7 +1749,9 @@ def main():
                 "stiefel_max_residual": mp.nstr(stiefel_res, 6),
                 "active_l1_max_residual": mp.nstr(active_l1_res, 6),
                 "minpoly_M_residual": None if poly_M_res is None else mp.nstr(poly_M_res, 6),
+                "minpoly_M_rel_residual": None if poly_M_rel is None else mp.nstr(poly_M_rel, 6),
                 "minpoly_lambda_residual": None if poly_lam_res is None else mp.nstr(poly_lam_res, 6),
+                "minpoly_lambda_rel_residual": None if poly_lam_rel is None else mp.nstr(poly_lam_rel, 6),
                 "sign_consistency": bool(sign_ok),
                 "min_inactive_slack": None if min_inactive_slack is None else mp.nstr(min_inactive_slack, 10),
                 "M_exact_str": mp.nstr(M_mp, emit_d),

@@ -29,7 +29,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
    (6,19)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0019728384    3.0021164727   +4.145e-05   +1.436e-04
       -> Old matches suboptimal cluster cand#1 (lam=3.0019776531, hits=56/1600, |old-cand|=4.81e-06); New hits=4/1600 nnz=(1:13 2:2 4:4)
    (6,25)  (4,1) NEW    OLD_DP_KINK_STALL         4.0028321952    4.0028343191   +5.308e-07   +2.124e-06
-      -> No suboptimal cluster matches old lam=4.0028321952; gap dlam=+2.124e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=4.0025613812, gap=2.71e-04)
+      -> No suboptimal cluster matches old lam=4.0028321952; gap dlam=+2.124e-06 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=4.0025613812, gap=2.71e-04)
    (6,37)  (6,1) NEW    DISTINCT_SUBOPT_BASIN     6.0043066784    6.0043470443   +8.237e-06   +4.037e-05
       -> Old matches suboptimal cluster cand#1 (lam=6.0043066981, hits=5/3200, |old-cand|=1.97e-08); New hits=21/3200 nnz=(1:30 2:2 3:3 4:2)
    (6,49)  (8,1) NEW    DISTINCT_SUBOPT_BASIN     8.0045751846    8.0049392833   +6.435e-05   +3.641e-04
