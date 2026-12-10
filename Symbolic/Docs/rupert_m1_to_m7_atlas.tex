@@ -1,36 +1,29 @@
 \documentclass[11pt, a4paper]{article}
 
-% --- UNIVERSAL PREAMBLE BLOCK ---
-\usepackage[a4paper, top=2.1cm, bottom=2.1cm, left=1.7cm, right=1.7cm]{geometry}
-\usepackage{fontspec}
-
-\usepackage[english, bidi=basic, provide=*]{babel}
-
-\babelprovide[import, onchar=ids fonts]{english}
-
-\babelfont{rm}{Noto Sans}
-
-% --- MATHEMATICAL & FORMATTING PACKAGES ---
+\usepackage[a4paper, top=2.0cm, bottom=2.0cm, left=1.6cm, right=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
+\usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{enumitem}
-\usepackage[hidelinks, pdftitle={Generalized Prince Rupert Problem: Tree of Knowledge and Family Atlas (m=1..7, n<=50)}]{hyperref}
+\usepackage[hidelinks, pdftitle={Generalized Prince Rupert Problem: Tree of Knowledge and Exact Algebraic Family Atlas (m=1..7, n<=50)}]{hyperref}
 
-% --- COLORS & TYPOGRAPHY ---
 \definecolor{accent}{RGB}{24, 62, 108}
 \definecolor{rulegray}{RGB}{190, 200, 212}
 
-\setlength{\parskip}{0.4em}
-\setlength{\emergencystretch}{1.8em}
-\setlist[enumerate]{leftmargin=1.8em, itemsep=0.22em, topsep=0.22em}
-\setlist[itemize]{leftmargin=1.6em, itemsep=0.22em, topsep=0.22em}
+\setlength{\parskip}{0.38em}
+\setlength{\emergencystretch}{2.0em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.20em, topsep=0.20em}
+\setlist[itemize]{leftmargin=1.6em, itemsep=0.20em, topsep=0.20em}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-% --- THEOREM ENVIRONMENTS ---
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -39,20 +32,20 @@
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 
-\title{\textcolor{accent}{\textbf{The Generalized Prince Rupert Problem ($m = 1 \dots 7,\; m < n \le 50$):\\Tree of Knowledge, Structural Laws, and Audited Family Atlas}}}
+\title{\textcolor{accent}{\textbf{The Generalized Prince Rupert Problem ($m = 1 \dots 7,\; m < n \le 50$):\\Tree of Knowledge, Exact Minimal Polynomials, and Audited Family Atlas}}}
 \author{Generalized Prince Rupert Problem --- Rigorous \& Local Exploration Program}
-\date{\today}
+\date{December 10, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We consolidate the complete mathematical theory, exact algebraic minimal polynomials, and audited computational atlas for the Generalized Prince Rupert Problem across all $322$ instances with $1 \le m \le 7$ and $m < n \le 50$. Maintaining strict epistemic separation between unconditionally proven global results ($m \in \{1, 2, 3\}$ for all $n \ge m$, and all $m \mid n$) and zero-symmetry-assumption Layer~1 local sharp-vertex certificates ($m \in \{4, 5, 6, 7\}$, $r \neq 0$), every one of the $322$ instances certifies at $100$-digit precision as strictly all-active ($|\mathcal{J}| = 0$) and first-order sharp (\texttt{REGIME\_A\_SHARP\_VERTEX}), achieving \textbf{zero violations} across all five mathematical invariants (\texttt{[I1]}--\texttt{[I5]}) and a \textbf{29--0} record against the historical table \texttt{ResultsCombinedOrig.txt} ($19$ new higher basins and $10$ double-precision $\ell_1$-kink stall fixes, plus a new record at $(7, 50)$). Eight unified organizing laws emerge: (1)~complete confirmation of composite direct-sum decoupling (Rational Scale-Invariance Conjecture); (2)~frustrated-to-crystallized phase transitions stabilizing at $\deg P_\Delta \le 4$ across every residue of $m \le 7$; (3)~universal all-$m$ $K_{1, m-1}$ Hub-Star and Inverted Hub-Star quadratics; (4)~the universal $k$-Leg Spider theorem for all odd $(2k+1, k)$ ($q \ge 3$); (5)~two dual quartic bridge-tree pairs (Double-Hub and Spider $S(2, 2, 2)$) governing all intermediate coprime residues of $m = 7$; (6)~a new closed-form odd-$(m, 2m - 2)$ quadratic family yielding exact rational sharp vertices at every $m = s^2 + s + 1$ (confirmed at $(7, 12) \to \lambda = \frac{98}{81}$ to $50$ digits and $(13, 24) \to \frac{162}{121}$); (7)~the Universal Balanced Staircase-Partition Law proved via strict convexity of the hub cost $M(s)$ and verified $15/15$ across $m = 3 \dots 7$; and (8)~asymptotic $9^{-m}$ scaling of the $(m, m + 1)$ lower-triangular staircase.
+We consolidate the complete mathematical theory, \textbf{100\% exact algebraic minimal polynomials ($322 / 322$)}, and audited computational atlas for the Generalized Prince Rupert Problem across all $322$ instances with $1 \le m \le 7$ and $m < n \le 50$. Maintaining strict epistemic separation between unconditionally proven global results ($121$ instances: $m \in \{1, 2, 3\}$ for all $n \ge m$, and all $m \mid n$) and zero-symmetry-assumption Layer~1 exact algebraic local certificates ($201$ instances across $m \in \{4, 5, 6, 7\}$, $r \neq 0$, retiring all \texttt{NUMERICAL\_ONLY} entries in $m \le 7$), every instance certifies at $100$-digit precision as strictly all-active ($|\mathcal{J}| = 0$) and first-order sharp (\texttt{REGIME\_A\_SHARP\_VERTEX}), achieving \textbf{zero violations} across all five invariants (\texttt{[I1]}--\texttt{[I5]}) and a \textbf{29--0} record against \texttt{ResultsCombinedOrig.txt} in $m \le 7$ (\textbf{197--0} across the full $925$-pair $m \le 25$ archive). Across shift-invariance $P_\Delta(\Delta) = P_\lambda(\Delta + q)$, all $322$ minimal polynomials collapse to exactly \textbf{$59$ unique algebraic surpluses}, spanning degrees $1$ to $2048$ (and coefficient heights up to $1185$ digits at $(7, 43)$). Nine unified organizing laws emerge, including exact odd-$m$ staircase degree laws ($\deg P_\lambda = 2^{2m-4}$ on $(m, m+1)$ and $\deg P_\lambda = \deg P_M = 2^{2m-3}$ monic-in-$\Delta$ on $(m, m^2 - m + 1)$), the $q = m - 2$ \texttt{Leaf2Staircase} and $q = 2$ \texttt{BinaryDeficitTree} algebraic ladders, and universal crystallization onto $\deg P_\Delta \le 4$ across every residue of $m \le 7$.
 \end{abstract}
 
-\vspace{0.15em}
+\vspace{0.12em}
 {\color{rulegray}\noindent\rule{\linewidth}{0.6pt}}
-\vspace{0.15em}
+\vspace{0.12em}
 
 \section{Formulation, Epistemic Boundaries, and Audit Summary}
 
@@ -64,29 +57,27 @@ For integers $1 \le m \le n$, write $n = mq + r$ with $q = \lfloor n / m \rfloor
   \qquad
   \lambda^*(m, n) := f(m, n)^2 = \frac{1}{(M^*(m, n))^2}.
 \]
-Rescaling $\hat{U} := U / M$ yields the maximization $\lambda^*(m, n) = \max\{\lambda : \hat{U}^T \hat{U} = \lambda I_m,\; \|\hat{u}_i\|_1 \le 1\}$. We denote the excess over the integer floor by $\Delta := \lambda - q$, the inactive-row set by $\mathcal{J} := \{i : \|\hat{u}_i\|_1 < 1\}$, and the primitive $\mathbb{Q}$-irreducible minimal polynomial of $\lambda$ (with positive leading coefficient) by $P_\lambda(k) \in \mathbb{Z}[k]$.
+Rescaling $\hat{U} := U / M$ yields $\lambda^*(m, n) = \max\{\lambda : \hat{U}^T \hat{U} = \lambda I_m,\; \|\hat{u}_i\|_1 \le 1\}$. We denote the excess over the integer floor by $\Delta := \lambda - q$, the inactive-row set by $\mathcal{J} := \{i : \|\hat{u}_i\|_1 < 1\}$, and the primitive $\mathbb{Q}$-irreducible minimal polynomials (positive leading coefficient) by $P_\lambda(k) \in \mathbb{Z}[k]$, $P_\Delta(\Delta) := P_\lambda(\Delta + q) \in \mathbb{Z}[\Delta]$, and $P_M(M) \in \mathbb{Z}[M]$.
 
-\paragraph{Strict Epistemic Tiers.}
-Every entry in this atlas belongs to one of three strictly separated provenance tiers:
+\paragraph{Strict Epistemic Tiers ($322 / 322$ Exact in $m \le 7$).}
 \begin{itemize}
-  \item \textbf{\texttt{EXACT\_GLOBAL\_PROVEN}:} Unconditionally proven globally for all $n \ge m$ at $m \in \{1, 2, 3\}$ (Universal Theorem~B, finite base $3 \le n \le 14$, Milestones~1--4, and the audited $126$-core closure certificate $\mathcal{E}_{126}$) and for all $m \mid n$ ($r = 0$, $m \ge 1$).
-  \item \textbf{\texttt{EXACT\_LOCAL\_CERTIFIED}:} Zero-symmetry-assumption \texttt{msolve} elimination plus $100$-dps verification of primal feasibility, Theorem~1 KKT, and Theorem~3(1) Regime~A sharpness ($\mathcal{C}(U^*) = \{0\}$). Proves strict local optimality and an exact lower bound $\lambda^*(m, n) \ge \lambda$, not global optimality.
-  \item \textbf{\texttt{NUMERICAL\_ONLY} ($100$-dps \texttt{SHARP\_VTX} + Analytic Witnesses):} Unreduced $100$-dps Regime~A sharp vertices (Stiefel residual $\lesssim 10^{-116}$) where unreduced \texttt{msolve} was skipped or timed out. When a closed-form analytic construction matches all $50$ certified digits and the exact support structure, it is explicitly labeled as an analytic witness. Four narrow-basin $m = 7$ cases---$(7, 37)$, $(7, 43)$, $(7, 44)$, and $(7, 50)$---were initialized from exact analytic constructions and passed through the full unreduced \texttt{build\_ideal.py} $\to$ \texttt{certify.py --dps 100} pipeline (\texttt{symmetry\_reduced = false}, \texttt{seeded\_analytic = true}, \texttt{hit\_count = 0}).
+  \item \textbf{\texttt{EXACT\_GLOBAL\_PROVEN} ($121 / 322$):} Unconditionally proven globally for all $n \ge m$ at $m \in \{1, 2, 3\}$ (Universal Theorem~B, finite base $3 \le n \le 14$, Milestones~1--4, and the audited $126$-core closure certificate $\mathcal{E}_{126}$) and for all $m \mid n$ ($r = 0$, $m \ge 1$).
+  \item \textbf{\texttt{EXACT\_LOCAL\_CERTIFIED} ($201 / 322$):} Exact primitive $\mathbb{Q}$-irreducible minimal polynomials $P_\lambda(k)$ and $P_M(M)$ extracted via \texttt{msolve} Gr\"obner/RUR elimination (augmented where needed with Rabinowitsch $\Delta \neq 0$ saturation, $\mathbb{Z}/2\mathbb{Z}$-quotient recurrences, C-speed \texttt{python-flint} factorization, parallel FLINT Wiedemann / Pad\'e-GCD CRT Krylov recovery, and Legendre-norm field-split verification) and verified \emph{unreduced} (\texttt{symmetry\_reduced = false}) at $100$-dps in \texttt{certify.py} for primal feasibility, scale-invariant polynomial residuals ($\le 10^{-80}$, reaching $1.38 \times 10^{-1264}$ at $(7, 43)$), Theorem~1 KKT, and Theorem~3(1) Regime~A sharpness ($\mathcal{C}(U^*) = \{0\}$). These prove strict local optimality and exact algebraic lower bounds $\lambda^*(m, n) \ge \lambda$, not global optimality.
+  \item \textbf{\texttt{NUMERICAL\_ONLY} ($0 / 322$ in $m \le 7$):} Completely retired across $1 \le m \le 7,\; m < n \le 50$.
 \end{itemize}
 
-\paragraph{Zero-Violation Audit Ledger ($322 / 322$ Complete).}
-Across all $322$ instances ($49, 48, 47, 46, 45, 44, 43$ for $m = 1 \dots 7$), \texttt{audit\_table.py} confirms:
-\begin{itemize}
-  \item \textbf{$100\%$ all-active sharp vertices:} $|\mathcal{J}| = 0$ and \texttt{REGIME\_A\_SHARP\_VERTEX} on all $322 / 322$ workspaces.
-  \item \textbf{$0$ invariant violations} across \texttt{[I1]} ($n$-monotonicity), \texttt{[I2]} (floor/trace bound), \texttt{[I3]} (forward and reverse pure-row peeling), \texttt{[I4]} (direct-sum floor), and \texttt{[I5]} (exact analytic witnesses) in \texttt{Local/} ($322$), \texttt{Global/} ($109$), and \texttt{Merged} ($505$), resolving all $17$ historical violations in \texttt{ResultsCombinedOrig.txt}.
-  \item \textbf{29--0 unbeaten vs.\ \texttt{ResultsCombinedOrig.txt}} ($320$ overlaps, threshold $|\Delta l| > 10^{-8}$): $19$ genuinely new higher basins, $10$ double-precision $\ell_1$-kink stall improvements, $0$ losses, and $291$ exact agreements (with all top-$5$ sub-threshold differences positive up to $+5.83 \times 10^{-9}$).
-\end{itemize}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{rupert_poly_degree_map.pdf}
+\caption{Complete $322 / 322$ minimal polynomial degree map by $(m, r)$ congruence class (left) and log--log degree-vs-height distribution of all $59$ unique algebraic surpluses $P_\Delta$ across $1 \le m \le 7,\; m < n \le 50$ (right), showing the empirical height law $\log_{10}\|P_\Delta\|_\infty \approx 0.55\,\deg P_\Delta$.}
+\label{fig:deg_map}
+\end{figure}
 
-\section{The Eight Organizing Laws (Tree of Knowledge)}
+\section{The Nine Organizing Laws (Tree of Knowledge)}
 
 \subsection{Law 1: Composite Direct-Sum Decoupling and Rational Scale-Invariance}
 
-Whenever $d := \gcd(m, n) = \gcd(m, r) > 1$, block-diagonal direct sums $U^{\oplus d}$ establish $\lambda^*(d m_0, d n_0) \ge \lambda^*(m_0, n_0)$. Across all $322$ audited cases ($m \le 7, n \le 50$), every composite entry attains this direct-sum bound with \emph{zero} exceptions---both in crystallized regimes ($(4, 4q+2) = (2, 2q+1)^{\oplus 2}$ for $q = 1 \dots 12$; $(6, 6q+3) = (2, 2q+1)^{\oplus 3}$ and $(6, 6q+4) = (3, 3q+2)^{\oplus 2}$ for $q = 1 \dots 7$; $(6, 6q+2) = (3, 3q+1)^{\oplus 2}$ for $q = 3 \dots 8$) and in frustrated regimes ($(6, 8) = (3, 4)^{\oplus 2}$ and $(6, 14) = (3, 7)^{\oplus 2}$).
+Whenever $d := \gcd(m, n) = \gcd(m, r) > 1$, block-diagonal direct sums $U^{\oplus d}$ establish $\lambda^*(d m_0, d n_0) \ge \lambda^*(m_0, n_0)$. Across all $322$ audited cases in $m \le 7$ (and all $950$ merged entries through $m \le 25$), every composite entry attains this direct-sum bound with \emph{zero} exceptions---both in crystallized regimes ($(4, 4q+2) = (2, 2q+1)^{\oplus 2}$; $(6, 6q+3) = (2, 2q+1)^{\oplus 3}$; $(6, 6q+4) = (3, 3q+2)^{\oplus 2}$; $(6, 6q+2) = (3, 3q+1)^{\oplus 2}$ for $q \ge 3$) and in frustrated regimes ($(6, 8) = (3, 4)^{\oplus 2}$ and $(6, 14) = (3, 7)^{\oplus 2}$).
 
 \begin{conjecture}[Rational Scale-Invariance]
 For every integer $d \ge 1$ and $1 \le m_0 \le n_0$, $\lambda^*(d m_0, d n_0) = \lambda^*(m_0, n_0)$. Equivalently, $\lambda^*(m, n)$ is a function of the reduced rational ratio $n/m \in \mathbb{Q}_{\ge 1}$, and genuinely new algebraic families occur exclusively at coprime pairs $\gcd(m, r) = 1$.
@@ -94,7 +85,7 @@ For every integer $d \ge 1$ and $1 \le m_0 \le n_0$, $\lambda^*(d m_0, d n_0) = 
 
 \subsection{Law 2: Frustrated-to-Crystallized Phase Transitions and Degree Plateaus}
 
-Along any coprime residue class $(m, r)$, an all-$2$-nonzero bridge tree with column pure-row deficits $d_k = q - p_k \ge 0$ becomes feasible at $q_{\mathrm{crit}} = \max_k d_k$. For $q < q_{\mathrm{crit}}$ (frustrated regime), higher-support rows couple into sharp vertices whose algebraic degree often peaks well above $q = 1$ ($\deg P_\lambda = 8$ at $(3, 7)$, $28$ at $(4, 13)$ and $(5, 11)$, $16$ at $(5, 13)$). For $q \ge q_{\mathrm{crit}}$ (crystallized regime), exact pure-row peeling freezes the mixed core, making $P_\lambda(k; q) = P_\Delta(k - q)$ shift-invariant. Crucially, the completed $m = 7$ survey answers our prime-dimension degree question: \emph{every} crystallized family across $m = 1 \dots 7$ stabilizes at $\deg P_\Delta \in \{1, 2, 4\}$, because symmetric diameter-$\le 4$ trees strictly outperform $3$-edge-class paths such as $P_7$.
+Along any coprime residue class $(m, r)$, an all-$2$-nonzero bridge tree with column pure-row deficits $d_k = q - p_k \ge 0$ becomes feasible at $q_{\mathrm{crit}} = \max_k d_k$. For $q < q_{\mathrm{crit}}$ (frustrated regime), higher-support rows couple into sharp vertices whose algebraic degree climbs dramatically before collapsing: peaking at $\deg P_\lambda = 8$ at $(3, 7)$, $28$ at $(4, 13)$, $128$ at $(5, 21)$, $496$ at $(6, 31)$, and $2048$ ($1185$-digit $P_\Delta$ height) at $(7, 43)$ (Figure~\ref{fig:deg_map}). For $q \ge q_{\mathrm{crit}}$ (crystallized regime), exact pure-row peeling freezes the mixed core, making $P_\lambda(k; q) = P_\Delta(k - q)$ shift-invariant; \emph{every} crystallized family across $m = 1 \dots 7$ stabilizes at $\deg P_\Delta \in \{1, 2, 4\}$.
 
 \subsection{Law 3: Universal All-\texorpdfstring{$m$}{m} Hub-Star Laws (\texorpdfstring{$r = m - 1$}{r = m - 1} and \texorpdfstring{$r = 1$}{r = 1})}
 
@@ -107,14 +98,14 @@ For every $m \ge 2$, the extreme coprime residues admit exact all-active $2(m - 
     \qquad
     (m - 2)^2 \Delta^2 - 2(m - 1)(m + 2)\Delta + (m - 1)^2 = 0.
   \]
-  Verified across $100\%$ of $m = 2 \dots 7, n \le 50$; collapses to rational $\lambda$ whenever $2m = s^2$ ($m = 2, 8, 18, 32, \dots$).
+  Verified across $100\%$ of $m = 2 \dots 7, n \le 50$ (and all $110$ pairs through $m = 25$); collapses to rational $\lambda$ whenever $2m = s^2$ ($m = 2, 8, 18, 32, \dots$).
   \item \textbf{Delayed Inverted Hub-Star ($r = 1$, $q \ge q_{\mathrm{crit}} = 2m - 3$):} Pure counts $(q, \dots, q, q - (2m - 3))$ achieve $\Delta_-(2) = \frac{1}{8}$ and, for $m \ge 3$,
   \[
     \Delta_-(m) = \frac{(4m^2 - 9m + 6) - 2(m - 1)\sqrt{4m^2 - 10m + 8}}{(m - 2)^2},
     \qquad
     (m - 2)^2 \Delta^2 - 2(4m^2 - 9m + 6)\Delta + 1 = 0.
   \]
-  Confirmed at $m = 2$ ($q \ge 1$), $m = 3$ ($q \ge 3$), $m = 4$ ($q \ge 5$, all $8$ multiples $n = 21 \dots 49$), and $m = 5$ ($q \ge 7$, all $3$ multiples $n = 36, 41, 46$); predicts exact onset at $(6, 55)$ and $(7, 78)$.
+  Confirmed through $m = 5$ ($n = 36, 41, 46$); predicts exact onset at $(6, 55)$ and $(7, 78)$.
 \end{enumerate}
 \end{proposition}
 
@@ -127,12 +118,12 @@ For every integer $k \ge 1$, set $m = 2k + 1$ and $r = k$. For every $q \ge 3$ (
   \qquad
   \Delta(k) = 2k\,a(k)^2 \xrightarrow{k \to \infty} \frac{1}{8}^-,
 \]
-whose minimal polynomial $P_\Delta(\Delta)$ is quadratic when $k = s^2$ is a square, $\Delta^2 - 2s^2(4s^2 + 8s + 3)\Delta + s^4 = 0$ ($k = 1$: $m = 3, r = 1$; $k = 4$: predicts a new quadratic record $\Delta = 140 - 24\sqrt{34} \approx 0.05715452$ at $(9, 31)$ and $(9, 40)$), and quartic otherwise, $(\Delta^2 - 2k(4k + 3)\Delta + k^2)^2 - 256 k^3 \Delta^2 = 0$ (confirmed identically at $k = 2$: $m = 5, r = 2$ and $k = 3$: $m = 7, r = 3$).
+whose minimal polynomial $P_\Delta(\Delta)$ is quadratic when $k = s^2$ is a square, $\Delta^2 - 2s^2(4s^2 + 8s + 3)\Delta + s^4 = 0$ ($k = 1$: $m = 3, r = 1$; $k = 4$: confirmed at $(9, 31)$, $(9, 40)$, $(9, 49)$ with $\Delta = 140 - 24\sqrt{34}$), and quartic otherwise, $(\Delta^2 - 2k(4k + 3)\Delta + k^2)^2 - 256 k^3 \Delta^2 = 0$ (confirmed identically at $m = 5, r = 2$, $m = 7, r = 3$, and $(11, 38)$).
 \end{proposition}
 
 \subsection{Law 5: Prime-\texorpdfstring{$m = 7$}{m = 7} Symmetric Dual Bridge Trees (\texorpdfstring{$r \in \{2, 3, 4, 5\}$}{r in {2, 3, 4, 5}})}
 
-All four intermediate coprime residues of $m = 7$ crystallize onto two dual pairs of $12$-bridge diameter-$\le 4$ quartic trees, each verified to all $50$ decimal digits as an unreduced Regime~A sharp vertex:
+All four intermediate coprime residues of $m = 7$ crystallize onto two dual pairs of $12$-bridge diameter-$\le 4$ quartic trees, each \texttt{EXACT\_LOCAL\_CERTIFIED}:
 \begin{itemize}
   \item \textbf{$r = 2$ (Double-Hub, $q \ge 5$, deficits $(0^5, 5, 5)$):} $81\Delta^4 - 2376\Delta^3 + 9304\Delta^2 - 1056\Delta + 16 = 0$, $\Delta = \frac{66 + 32\sqrt{2} - \sqrt{6368 + 4224\sqrt{2}}}{9} \approx 0.017989837225$.
   \item \textbf{$r = 3$ (Spider $S(2, 2, 2)$, $q \ge 3$, deficits $(0^4, 3^3)$):} $\Delta^4 - 180\Delta^3 + 1206\Delta^2 - 1620\Delta + 81 = 0$, $\Delta = 45 + 24\sqrt{3} - 30\sqrt{2} - 18\sqrt{6} \approx 0.051997140363$.
@@ -143,61 +134,63 @@ All four intermediate coprime residues of $m = 7$ crystallize onto two dual pair
 \subsection{Law 6: Odd-\texorpdfstring{$(m, 2m - 2)$}{(m, 2m-2)} Quadratic Family and Exact Rational Optima (\texorpdfstring{$m = s^2 + s + 1$}{m = s**2 + s + 1})}
 
 \begin{proposition}[Exact Odd-$(m, 2m - 2)$ Family and Infinite Rational Subfamily]
-For every odd integer $m \ge 5$ at $(m, 2m - 2)$ ($q = 1, r = m - 2$), taking $2$ pure hub rows ($e_0, e_1$), $(m - 3)/2$ leaf pairs on col~$0$ and $(m - 5)/2$ leaf pairs on col~$1$ with magnitudes $(a, \pm(1 - a))$, and $4$ three-nonzero rows on $(0, 1, m - 2)$ and $(0, 1, m - 1)$ with magnitudes $(\frac{a}{4}, \pm\frac{3a}{4}, \pm(1 - a))$ (\texttt{1:2 2:(2m-8) 3:4}) yields an exact all-active feasible matrix with
+For every odd integer $m \ge 5$ at $(m, 2m - 2)$ ($q = 1, r = m - 2$), taking $2$ pure hub rows, $(m - 3)/2$ leaf pairs on col~$0$, $(m - 5)/2$ leaf pairs on col~$1$, and $4$ weight-$3$ rows (\texttt{1:2 2:(2m-8) 3:4}) yields
 \[
   a(m) = \frac{2}{\sqrt{4m - 3} + 4},
   \qquad
   \lambda(m, 2m - 2) = 2\left(\frac{\sqrt{4m - 3} + 2}{\sqrt{4m - 3} + 4}\right)^2,
 \]
-annihilated by $(4m - 19)^2 \lambda^2 - 4(16m^2 - 72m + 109)\lambda + 4(4m - 7)^2 = 0$. At $m = 5$ this recovers $(5, 8)$ ($\lambda = 298 - 72\sqrt{17}$). Whenever $m = s^2 + s + 1$ ($s \ge 2$), $\sqrt{4m - 3} = 2s + 1 \in \mathbb{Z}$, yielding exact rational sharp vertices $\lambda(s^2 + s + 1,\, 2s^2 + 2s) = 2\big(\frac{2s + 3}{2s + 5}\big)^2 \in \mathbb{Q}$---verified to $50$ digits at $(7, 12) \to \frac{98}{81}$ ($s = 2$) and confirmed in \texttt{ResultsCombinedOrig.txt} at $(13, 24) \to \frac{162}{121}$ ($s = 3$).
+annihilated by $(4m - 19)^2 \lambda^2 - 4(16m^2 - 72m + 109)\lambda + 4(4m - 7)^2 = 0$. Whenever $m = s^2 + s + 1$ ($s \ge 2$), $\sqrt{4m - 3} = 2s + 1 \in \mathbb{Z}$, yielding exact rational sharp vertices $\lambda = 2\big(\frac{2s + 3}{2s + 5}\big)^2 \in \mathbb{Q}$---certified at $(7, 12) \to \frac{98}{81}$, $(13, 24) \to \frac{162}{121}$, and $(21, 40) \to \frac{242}{169}$.
 \end{proposition}
 
 \subsection{Law 7: The Universal Balanced Staircase-Partition Law (\texorpdfstring{$r = 1,\; m - 1 \le q \le 2m - 3$}{r = 1, m - 1 <= q <= 2m - 3})}
 
-For $n = mq + 1$ with $m - 1 \le q \le 2m - 3$, placing pure counts $(q, \dots, q, 0)$ leaves $q + 1$ mixed rows organized into $k := q - m + 2 \in \{1, \dots, m - 1\}$ disjoint spoke-staircase blocks of sizes $s_1 + \dots + s_k = m - 1$ (each size-$s$ block occupying $s + 1$ mixed rows). Setting $\varepsilon := \sqrt{\Delta} \ll 1$, backward orthogonality inside a size-$s$ block gives $r$-th spoke $\ell_1$-mass $2\sqrt{\frac{r}{r + 1}}\,\varepsilon$ ($2 \le r \le s$) above the bottom pair $\sqrt{2}\,\varepsilon$, so the total hub $\ell_1$-cost is $M(s)\,\varepsilon$ with
-\[
-  M(s) := \sqrt{2} + \sum_{r = 2}^{s} 2\sqrt{\frac{r}{r + 1}},
-  \qquad
-  \Delta \approx \frac{1}{4\Big(\sum_{i = 1}^{k} M(s_i)\Big)^2}.
-\]
-Because the marginal cost $M(r) - M(r - 1) = 2\sqrt{r / (r + 1)}$ is strictly increasing in $r$, $M(s)$ is \emph{strictly convex}, proving that $\sum_i M(s_i)$ is uniquely minimized---and $\Delta$ uniquely maximized---by the \textbf{balanced equipartition} of $m - 1$ into $k$ parts. Table~\ref{tab:staircase_part} confirms a $15 / 15$ match across $m = 3 \dots 7$.
+For $n = mq + 1$ with $m - 1 \le q \le 2m - 3$, placing pure counts $(q, \dots, q, 0)$ leaves $q + 1$ mixed rows organized into $k := q - m + 2 \in \{1, \dots, m - 1\}$ disjoint spoke-staircase blocks of sizes $s_1 + \dots + s_k = m - 1$. Setting $\varepsilon := \sqrt{\Delta} \ll 1$, the hub $\ell_1$-cost is $M(s)\,\varepsilon$ with strictly convex $M(s) := \sqrt{2} + \sum_{r = 2}^{s} 2\sqrt{r / (r + 1)}$, proving that $\Delta \approx \big(4(\sum_i M(s_i))^2\big)^{-1}$ is uniquely maximized by the \textbf{balanced equipartition} of $m - 1$ into $k$ parts. All $15 / 15$ cases in Table~\ref{tab:staircase_part} carry exact minimal polynomials, establishing exact $k = 1$ degree laws: odd $m$ follows $\deg P_\lambda = \deg P_M = 2^{2m-3} \in \{8, 128, 2048\}$ with monic $P_\Delta$ ($\mathrm{lc} = 1$) and exact field collapse $\mathbb{Q}(M) = \mathbb{Q}(\lambda)$, while even $m$ doubles \texttt{Codim1Staircase} ($\deg P_\lambda \in \{28, 496\}$, $\deg P_M = 2\deg P_\lambda$).
 
 \begin{table}[htbp]
 \centering
-\caption{Complete $15$-for-$15$ verification of the Balanced Staircase-Partition Law for $r = 1$, $m - 1 \le q \le 2m - 3$ ($m = 3 \dots 7$).}
+\caption{Complete $15$-for-$15$ exact algebraic verification of the Balanced Staircase-Partition Law ($r = 1$, $m - 1 \le q \le 2m - 3$, $m = 3 \dots 7$).}
 \label{tab:staircase_part}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}cccccccl@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ccccccrrl@{}}
 \toprule
-$(m, n)$ & $q$ & $k = q - m + 2$ & Balanced Part. & Certified \texttt{row\_nnz} & Certified $\Delta$ & Status / Note \\
+$(m, n)$ & $q$ & $k$ & Balanced Part. & Certified \texttt{row\_nnz} & Certified $\Delta$ & $\deg P_\lambda$ & $\deg P_M$ & $h(P_\Delta)$ / Note \\
 \midrule
-$(3, 7)$  & $2$ & $1$ & $(2)$          & \texttt{1:4 2:1 3:2}                 & $0.0302763684$ & \texttt{Global} ($\deg 8$) \\
-$(3, 10)$ & $3$ & $2$ & $(1, 1)$       & \texttt{1:6 2:4}                     & $0.0333704529$ & \texttt{Global} ($\deg 2$, $K_{1,2}$) \\
-$(4, 13)$ & $3$ & $1$ & $(3)$          & \texttt{1:9 2:1 3:1 4:2}             & $0.0121398138$ & \texttt{Local} ($\deg 28$) \\
-$(4, 17)$ & $4$ & $2$ & $(2, 1)$       & \texttt{1:12 2:3 3:2}                & $0.0136041075$ & \texttt{Local} ($\deg 6$) \\
-$(4, 21)$ & $5$ & $3$ & $(1, 1, 1)$    & \texttt{1:15 2:6}                    & $0.0147186258$ & \texttt{Local} ($\deg 2$, $K_{1,3}$) \\
-$(5, 21)$ & $4$ & $1$ & $(4)$          & \texttt{1:16 2:1 3:1 4:1 5:2}        & $0.0063155732$ & \texttt{Local} (\texttt{SHARP\_VTX}) \\
-$(5, 26)$ & $5$ & $2$ & $(2, 2)$       & \texttt{1:20 2:2 3:4}                & $0.0072246480$ & \texttt{Local} ($\deg 8$) \\
-$(5, 31)$ & $6$ & $3$ & $(2, 1, 1)$    & \texttt{1:24 2:5 3:2}                & $0.0076933083$ & \texttt{Local} ($\deg 8$) \\
-$(5, 36)$ & $7$ & $4$ & $(1, 1, 1, 1)$ & \texttt{1:28 2:8}                    & $0.0082016837$ & \texttt{Local} ($\deg 2$, $K_{1,4}$) \\
-$(6, 31)$ & $5$ & $1$ & $(5)$          & \texttt{1:25 2:1 3:1 4:1 5:1 6:2}    & $0.0038142708$ & \texttt{Local} (\texttt{SHARP\_VTX}) \\
-$(6, 37)$ & $6$ & $2$ & $(3, 2)$       & \texttt{1:30 2:2 3:3 4:2}            & $0.0043470443$ & \textbf{New basin record} ($+4.04 \times 10^{-5}$) \\
-$(6, 43)$ & $7$ & $3$ & $(2, 2, 1)$    & \texttt{1:35 2:4 3:4}                & $0.0046865090$ & \texttt{Local} (\texttt{SHARP\_VTX}) \\
-$(6, 49)$ & $8$ & $4$ & $(2, 1, 1, 1)$ & \texttt{1:40 2:7 3:2}                & $0.0049392833$ & \textbf{New basin record} ($+3.64 \times 10^{-4}$) \\
-$(7, 43)$ & $6$ & $1$ & $(6)$          & \texttt{1:36 2:1 3:1 4:1 5:1 6:1 7:2}& $0.0025337911$ & \textbf{Seeded new record} ($+1.96 \times 10^{-5}$) \\
-$(7, 50)$ & $7$ & $2$ & $(3, 3)$       & \texttt{1:42 2:2 3:2 4:4}            & $0.002892789$  & \textbf{Seeded new record} ($+3.27 \times 10^{-5}$ vs.\ $(4, 2)$) \\
+$(3, 7)$ & $2$ & $1$ & $(2)$ & \texttt{1:4 2:1 3:2} & $0.0302763684$ & $8$ & $8$ & $3$d, monic (\texttt{Global}) \\
+$(3, 10)$ & $3$ & $2$ & $(1, 1)$ & \texttt{1:6 2:4} & $0.0333704529$ & $2$ & $2$ & $2$d, (\texttt{Global}, $K_{1,2}$) \\
+$(4, 13)$ & $3$ & $1$ & $(3)$ & \texttt{1:9 2:1 3:1 4:2} & $0.0121398138$ & $28$ & $56$ & $17$d, (\texttt{EXACT\_LOCAL}) \\
+$(4, 17)$ & $4$ & $2$ & $(2, 1)$ & \texttt{1:12 2:3 3:2} & $0.0136041075$ & $6$ & $12$ & $5$d, (\texttt{EXACT\_LOCAL}) \\
+$(4, 21)$ & $5$ & $3$ & $(1, 1, 1)$ & \texttt{1:15 2:6} & $0.0147186258$ & $2$ & $4$ & $2$d, ($K_{1,3}$) \\
+$(5, 21)$ & $4$ & $1$ & $(4)$ & \texttt{1:16 2:1 3:1 4:1 5:2} & $0.0063155732$ & $128$ & $128$ & $55$d, monic in $\Delta$ \\
+$(5, 26)$ & $5$ & $2$ & $(2, 2)$ & \texttt{1:20 2:2 3:4} & $0.0072246480$ & $8$ & $16$ & $7$d, (\texttt{EXACT\_LOCAL}) \\
+$(5, 31)$ & $6$ & $3$ & $(2, 1, 1)$ & \texttt{1:24 2:5 3:2} & $0.0076933083$ & $8$ & $16$ & $6$d, (\texttt{EXACT\_LOCAL}) \\
+$(5, 36)$ & $7$ & $4$ & $(1, 1, 1, 1)$ & \texttt{1:28 2:8} & $0.0082016837$ & $2$ & $4$ & $3$d, ($K_{1,4}$) \\
+$(6, 31)$ & $5$ & $1$ & $(5)$ & \texttt{1:25 2:1 3:1 4:1 5:1 6:2} & $0.0038142708$ & $496$ & $992$ & $358$d, (\texttt{EXACT\_LOCAL}) \\
+$(6, 37)$ & $6$ & $2$ & $(3, 2)$ & \texttt{1:30 2:2 3:3 4:2} & $0.0043470443$ & $28$ & $56$ & $26$d, (new basin record) \\
+$(6, 43)$ & $7$ & $3$ & $(2, 2, 1)$ & \texttt{1:35 2:4 3:4} & $0.0046865090$ & $6$ & $12$ & $6$d, (\texttt{EXACT\_LOCAL}) \\
+$(6, 49)$ & $8$ & $4$ & $(2, 1, 1, 1)$ & \texttt{1:40 2:7 3:2} & $0.0049392833$ & $8$ & $16$ & $8$d, (new basin record) \\
+$(7, 43)$ & $6$ & $1$ & $(6)$ & \texttt{1:36 2:1 3:1 4:1 5:1 6:1 7:2} & $0.0025337911$ & $2048$ & $2048$ & $1185$d, \textbf{monic} (atlas peak) \\
+$(7, 50)$ & $7$ & $2$ & $(3, 3)$ & \texttt{1:42 2:2 3:2 4:4} & $0.0028927895$ & $32$ & $32$ & $28$d, $\mathbb{Q}(M)=\mathbb{Q}(\lambda)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Law 8: Asymptotic \texorpdfstring{$9^{-m}$}{9**(-m)} Scaling of the \texorpdfstring{$(m, m + 1)$}{(m, m + 1)} Staircase}
+\subsection{Law 8: \texorpdfstring{$9^{-m}$}{9**(-m)} Scaling and \texorpdfstring{$2^{2m-4}$}{2**(2m-4)} Degrees of \texorpdfstring{$(m, m + 1)$}{(m, m + 1)}}
 
-At $q = 1, r = 1$ ($n = m + 1$), every dimension $m = 2 \dots 7$ attains the lower-triangular staircase \texttt{1:1 2:1 ... (m-1):1 m:2} with $\Delta(m, m + 1)$ decaying asymptotically by a factor of $9$ per dimension: $9^m \Delta(m, m + 1) = 10.12500,\, 10.88017,\, 11.01985,\, 11.03956,\, 11.04217,\, 11.04250$ for $m = 2, 3, 4, 5, 6, 7$ (with consecutive ratio $\Delta(6, 7)/\Delta(7, 8) = 8.99973$).
+At $q = 1, r = 1$ ($n = m + 1$), every dimension $m = 2 \dots 7$ attains the lower-triangular staircase \texttt{1:1 2:1 ... (m-1):1 m:2} with $9^m \Delta(m, m + 1) = 10.12500,\, 10.88017,\, 11.01985,\, 11.03956,\, 11.04217,\, 11.04250$ ($\Delta(6,7)/\Delta(7,8) = 8.99973$). Every minimal polynomial has constant term $c_0(P_\Delta) = 1$ and $\deg P_M = 2\deg P_\lambda$, with exact degrees $\deg P_\lambda = 1, 4, 14, 64, 248, 1024$ (following $\deg P_\lambda = 2^{2m-4}$ on odd $m = 3, 5, 7$) and $P_\Delta$ heights $1, 2, 6, 29, 119, 483$ digits.
 
-\section{Complete Audited Family Tables (\texorpdfstring{$m = 1 \dots 7,\; m < n \le 50$}{m = 1..7, m < n <= 50})}
+\subsection{Law 9: Exact \texttt{Leaf2Staircase} (\texorpdfstring{$q = m - 2$}{q = m - 2}) and \texttt{BinaryDeficitTree} (\texorpdfstring{$q = 2$}{q = 2}) Ladders}
 
-Tables~\ref{tab:m123_v7}--\ref{tab:m7_v7} summarize all $322$ completed instances grouped by residue class $(m, r)$.
+Two additional $r = 1$ families govern the intermediate frustrated corridor $2 \le q \le m - 2$:
+\begin{itemize}
+  \item \textbf{\texttt{Leaf2Staircase($m, q = m - 2$)}:} A rank-$1$ staircase terminated by a $2$-column leaf block eliminates algebraically via $s = \sqrt{2(1 + \Delta)}$ and $\widehat{M} = 1/\sqrt{\Delta}$ to $m$ variables $(c_0, \dots, c_{m-3}, s, \widehat{M})$ with $c_0^2 = 1 + q\widehat{M}^2$, $\widehat{M}^2(s^2 - 2) = 2$, and $((s-1)c_{m-3})^2 = 2((s-1)\widehat{M} - 1)^2$. Proven exact minimal polynomials reach $\deg P_\lambda = 80$ ($\deg P_M = 80$, $41$d) at $(5, 16)$, $256$ ($\deg P_M = 512$, $120$d) at $(6, 25)$, and $1088$ ($\deg P_M = 2176$, $735$d) at $(7, 36)$.
+  \item \textbf{\texttt{BinaryDeficitTree($m, q = 2$)}:} Rank-$1$ Gram-deficit ($I - U^T U = w w^T$) binary merge trees built from atomic blocks $\{P_2, P_1, P_0, K_2, K_3, K_4\}$ govern $(m, 2m + 1)$ from $m = 6$ through $m = 24$. Exact elimination proves $\deg P_\lambda = 448$ ($\deg P_M = 896$, $216$d) at $(6, 13)$ and $\deg P_\lambda = 200$ (exact field collapse $\deg P_M = 200$, $101$d) at $(7, 15)$.
+\end{itemize}
+
+\section{Complete Exact Family Tables (\texorpdfstring{$m = 1 \dots 7,\; m < n \le 50$}{m = 1..7, m < n <= 50} --- 322 / 322)}
+
+Tables~\ref{tab:m123_v7}--\ref{tab:m7_v7} summarize all $322$ exact minimal polynomials grouped by $(m, r)$. Full exact base-$10$ coefficient arrays (\texttt{coeffs\_asc}) for all $322$ polynomials are archived in \texttt{Local/rupert\_MMM\_NNN/\{elim,cert\}\_MMM\_NNN.json}.
 
 \begin{table}[htbp]
 \centering
@@ -205,7 +198,7 @@ Tables~\ref{tab:m123_v7}--\ref{tab:m7_v7} summarize all $322$ completed instance
 \label{tab:m123_v7}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.2}
+\renewcommand{\arraystretch}{1.18}
 \begin{tabularx}{\textwidth}{@{}c c c l c c Y@{}}
 \toprule
 $(m, n)$ & $(q, r)$ & \texttt{row\_nnz} & $\lambda^*(m, n)$ & $\Delta$ & $\deg$ & Exact Minimal Polynomial $P_\lambda(k)$ \\
@@ -219,7 +212,7 @@ $(3, 3q)$      & $(q, 0)$ & \texttt{1:3q}         & $q$                     & $0
 $(3, 4)$       & $(1, 1)$ & \texttt{1:1 2:1 3:2}  & $1.014924789378$        & $0.0149247894$ & $4$ & $4k^4 - 28k^3 - 7k^2 + 16k + 16$ \\
 $(3, 7)$       & $(2, 1)$ & \texttt{1:4 2:1 3:2}  & $2.030276368396$        & $0.0302763684$ & $8$ & $k^8 - 24k^7 + 212k^6 - 896k^5 + 1910k^4 - 1912k^3 + 740k^2 - 464k + 625$ \\
 $(3, 3q + 1)$  & $(q, 1)$ & \texttt{1:(3q-3) 2:4} & $q + 15 - 4\sqrt{14}$   & $0.0333704529$ & $2$ & $k^2 - 2(q + 15)k + (q^2 + 30q + 1)$ ($q \ge 3$; conf.\ $q = 3..16$) \\
-$(3, 3q + 2)$  & $(q, 2)$ & \texttt{1:(3q-2) 2:4} & $q + 10 - 4\sqrt{6}$    & $0.2020410289$ & $2$ & $k^2 - 2(q + 10)k + (q^2 + 20q + 4)$ ($q \ge 1$; conf.\ $q = 1..16$; $\deg P_M = 2$ at $n = 47$) \\
+$(3, 3q + 2)$  & $(q, 2)$ & \texttt{1:(3q-2) 2:4} & $q + 10 - 4\sqrt{6}$    & $0.2020410289$ & $2$ & $k^2 - 2(q + 10)k + (q^2 + 20q + 4)$ ($q \ge 1$; $\deg P_M = 2$ at $n = 47$) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -230,18 +223,18 @@ $(3, 3q + 2)$  & $(q, 2)$ & \texttt{1:(3q-2) 2:4} & $q + 10 - 4\sqrt{6}$    & $0
 \label{tab:m4_v7}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.16}
 \begin{tabularx}{\textwidth}{@{}c c c l c c Y@{}}
 \toprule
 $(4, n)$ & $(q, r)$ & \texttt{row\_nnz} & $\lambda$ & $\Delta$ & $\deg$ & Exact Minimal Polynomial $P_\lambda(k)$ \\
 \midrule
-$(4, 4q)$     & $(q, 0)$ & \texttt{1:4q}            & $q$                       & $0$            & $1$  & $k - q$ ($q = 2..12$) \\
+$(4, 4q)$     & $(q, 0)$ & \texttt{1:4q}            & $q$                       & $0$            & $1$  & $k - q$ ($q = 2..12$, global) \\
 $(4, 5)$      & $(1, 1)$ & \texttt{1:1 2:1 3:1 4:2} & $1.001679598390$          & $0.0016795984$ & $14$ & $16384k^{14} - 311296k^{13} + 1953792k^{12} - \dots - 21600k + 10000$ \\
 $(4, 9)$      & $(2, 1)$ & \texttt{1:5 2:2 4:2}     & $2.007518613992$          & $0.0075186140$ & $14$ & $65536k^{14} - 2228224k^{13} + 30457856k^{12} - \dots - 2222764498k + 274598041$ \\
 $(4, 13)$     & $(3, 1)$ & \texttt{1:9 2:1 3:1 4:2} & $3.012139813752$          & $0.0121398138$ & $28$ & $268435456k^{28} - 20937965568k^{27} + \dots + 128344235888121365025$ \\
 $(4, 17)$     & $(4, 1)$ & \texttt{1:12 2:3 3:2}    & $4.013604107520$          & $0.0136041075$ & $6$  & $1024k^6 - 36928k^5 + 529121k^4 - 3898328k^3 + 15696472k^2 - 32931936k + 28242192$ \\
-$(4, 4q + 1)$ & $(q, 1)$ & \texttt{1:(4q-5) 2:6}    & $q + (17 - 12\sqrt{2})/2$ & $0.0147186258$ & $2$  & $4k^2 - 4(2q + 17)k + (4q^2 + 68q + 1)$ ($q = 5..12$, all certified) \\
-$(4, 4q + 2)$ & $(q, 2)$ & \texttt{1:(4q-2) 2:4}    & $q + 1/8$                 & $0.1250000000$ & $1$  & $8k - (8q + 1)$ ($q = 1..12$; direct sum $(2, 2q + 1)^{\oplus 2}$) \\
+$(4, 4q + 1)$ & $(q, 1)$ & \texttt{1:(4q-5) 2:6}    & $q + (17 - 12\sqrt{2})/2$ & $0.0147186258$ & $2$  & $4k^2 - 4(2q + 17)k + (4q^2 + 68q + 1)$ ($q = 5..12$) \\
+$(4, 4q + 2)$ & $(q, 2)$ & \texttt{1:(4q-2) 2:4}    & $q + 1/8$                 & $0.1250000000$ & $1$  & $8k - (8q + 1)$ ($q = 1..12$; $(2, 2q + 1)^{\oplus 2}$) \\
 $(4, 4q + 3)$ & $(q, 3)$ & \texttt{1:(4q-3) 2:6}    & $q + (9 - 6\sqrt{2})/2$   & $0.2573593129$ & $2$  & $4k^2 - 4(2q + 9)k + (4q^2 + 36q + 9)$ ($q = 1..11$; $K_{1,3}$; $\deg P_M = 2$ at $n = 7, 23$) \\
 \bottomrule
 \end{tabularx}
@@ -249,112 +242,112 @@ $(4, 4q + 3)$ & $(q, 3)$ & \texttt{1:(4q-3) 2:6}    & $q + (9 - 6\sqrt{2})/2$   
 
 \begin{table}[htbp]
 \centering
-\caption{Complete $m = 5$ family table ($n = 6 \dots 50$; $r = 0$ proven global, $r \neq 0$ local certified or \texttt{NUM\_ONLY} \texttt{SHARP\_VTX}).}
+\caption{Complete $m = 5$ exact algebraic family table ($n = 6 \dots 50$; $r = 0$ proven global, all $r \neq 0$ \texttt{EXACT\_LOCAL\_CERTIFIED}).}
 \label{tab:m5_v7}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.16}
-\begin{tabularx}{\textwidth}{@{}c c c l c c Y@{}}
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}c c c l c r Y@{}}
 \toprule
-$(5, n)$ & $(q, r)$ & \texttt{row\_nnz} & $\lambda$ & $\Delta$ & $\deg$ & Exact Minimal Polynomial $P_\lambda(k)$ / Status \\
+$(5, n)$ & $(q, r)$ & \texttt{row\_nnz} & $\lambda$ & $\Delta$ & $\deg$ & Exact Minimal Polynomial $P_\lambda(k)$ / $P_\Delta(\Delta)$ \\
 \midrule
-$(5, 5q)$     & $(q, 0)$ & \texttt{1:5q}                 & $q$                       & $0$            & $1$  & $k - q$ ($q = 2..10$) \\
-$(5, 6)$      & $(1, 1)$ & \texttt{1:1 2:1 3:1 4:1 5:2}  & $1.000186955890$          & $0.0001869559$ & ---  & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}, $5\mathrm{D}$ staircase) \\
-$(5, 11)$     & $(2, 1)$ & \texttt{1:6 2:2 3:1 5:2}      & $2.002789231972$          & $0.0027892320$ & $28$ & $4096k^{28} - 270336k^{27} + \dots + 90788921344$ ($\deg P_M = 28$) \\
-$(5, 16)$     & $(3, 1)$ & \texttt{1:11 2:2 3:1 5:2}     & $3.004375528501$          & $0.0043755285$ & ---  & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}) \\
-$(5, 21)$     & $(4, 1)$ & \texttt{1:16 2:1 3:1 4:1 5:2} & $4.006315573235$          & $0.0063155732$ & ---  & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}, balanced $(4)$) \\
-$(5, 26)$     & $(5, 1)$ & \texttt{1:20 2:2 3:4}         & $5.007224647975$          & $0.0072246480$ & $8$  & $625k^8 - 26800k^7 + 459120k^6 - \dots + 384160000$ \\
-$(5, 31)$     & $(6, 1)$ & \texttt{1:24 2:5 3:2}         & $6.007693308269$          & $0.0076933083$ & $8$  & $16k^8 - 1728k^7 + 74856k^6 - \dots + 2566674097$ \\
-$(5, 5q + 1)$ & $(q, 1)$ & \texttt{1:(5q-7) 2:8}         & $q + (61 - 8\sqrt{58})/9$ & $0.0082016837$ & $2$  & $9k^2 - (18q + 122)k + (9q^2 + 122q + 1)$ ($q = 7, 8, 9$; $K_{1,4}$ certified) \\
-$(5, 7)$      & $(1, 2)$ & \texttt{1:1 2:2 3:4}          & $1.024350640340$          & $0.0243506403$ & $8$  & $625k^8 - 13800k^7 + 61100k^6 - \dots + 2401$ \\
-$(5, 12)$     & $(2, 2)$ & \texttt{1:6 2:2 3:4}          & $2.041696179020$          & $0.0416961790$ & $8$  & $625k^8 - 21800k^7 + 222520k^6 - \dots + 102400$ \\
-$(5, 5q + 2)$ & $(q, 2)$ & \texttt{1:(5q-6) 2:8}         & $q + 0.0448380247$        & $0.0448380247$ & $4$  & $(k - q)^4 - 88(k - q)^3 - 104(k - q)^2 - 352(k - q) + 16$ (Path $P_5$, $q = 3..9$) \\
-$(5, 8)$      & $(1, 3)$ & \texttt{1:2 2:2 3:4}          & $298 - 72\sqrt{17}$       & $0.1363949555$ & $2$  & $k^2 - 596k + 676$ (odd-$(m, 2m - 2)$ family) \\
-$(5, 13)$     & $(2, 3)$ & \texttt{1:6 2:5 3:2}          & $2.142414002608$          & $0.1424140026$ & $16$ & $k^{16} - 240k^{15} + \dots + 214081110721$ ($\deg P_M = 16$) \\
-$(5, 5q + 3)$ & $(q, 3)$ & \texttt{1:(5q-5) 2:8}         & $q + 0.1443658515$        & $0.1443658515$ & $4$  & $(k - q)^4 - 44(k - q)^3 - 1386(k - q)^2 - 12108(k - q) + 1777$ (Path $P_5$, $q = 3..9$) \\
-$(5, 5q + 4)$ & $(q, 4)$ & \texttt{1:(5q-4) 2:8}         & $q + (28 - 8\sqrt{10})/9$ & $0.3001976354$ & $2$  & $9k^2 - (18q + 56)k + (9q^2 + 56q + 16)$ ($q = 1..9$; $K_{1,4}$) \\
+$(5, 5q)$ & $(q, 0)$ & \texttt{1:5q} & $q$ & $0$ & $1$ & $k - q$ ($q = 2..10$, global) \\
+$(5, 6)$ & $(1, 1)$ & \texttt{1:1 2:1 3:1 4:1 5:2} & $1.000186955890$ & $0.0001869559$ & $64$ & \texttt{Codim1Staircase(5)}; $P_\Delta$ ($h=29$d, $\mathrm{lc}=1099511627776$, $c_0=1$, $\deg P_M = 128$) \\
+$(5, 11)$ & $(2, 1)$ & \texttt{1:6 2:2 3:1 5:2} & $2.002789231972$ & $0.0027892320$ & $28$ & Frustrated Stage 2; $P_\Delta$ ($h=12$d, $\mathrm{lc}=4096$, $c_0=256$, $\deg P_M = \deg P_\lambda$) \\
+$(5, 16)$ & $(3, 1)$ & \texttt{1:11 2:2 3:1 5:2} & $3.004375528501$ & $0.0043755285$ & $80$ & \texttt{Leaf2Staircase(5,3)}; $P_\Delta$ ($h=41$d, $\mathrm{lc}=2^{48}$, $c_0=1.214\times 10^{20}$, $\deg P_M = \deg P_\lambda$) \\
+$(5, 21)$ & $(4, 1)$ & \texttt{1:16 2:1 3:1 4:1 5:2} & $4.006315573235$ & $0.0063155732$ & $128$ & Balanced $(4)$, monic; $P_\Delta$ ($h=55$d, $\mathrm{lc}=1$, $c_0=3.418\times 10^{34}$, $\deg P_M = \deg P_\lambda$) \\
+$(5, 26)$ & $(5, 1)$ & \texttt{1:20 2:2 3:4} & $5.007224647975$ & $0.0072246480$ & $8$ & $625k^8 - 26800k^7 + \dots + 384160000$ (bal.\ $(2,2)$, $\deg P_M=16$) \\
+$(5, 31)$ & $(6, 1)$ & \texttt{1:24 2:5 3:2} & $6.007693308269$ & $0.0076933083$ & $8$ & $16k^8 - 1728k^7 + \dots + 2566674097$ (bal.\ $(2,1,1)$, $\deg P_M=16$) \\
+$(5, 5q+1)$ & $(q, 1)$ & \texttt{1:(5q-7) 2:8} & $q + (61 - 8\sqrt{58})/9$ & $0.0082016837$ & $2$ & $9k^2 - (18q+122)k + (9q^2+122q+1)$ ($q=7..9$, $K_{1,4}$) \\
+$(5, 7)$ & $(1, 2)$ & \texttt{1:1 2:2 3:4} & $1.024350640340$ & $0.0243506403$ & $8$ & $625k^8 - 13800k^7 + 61100k^6 - \dots + 2401$ \\
+$(5, 12)$ & $(2, 2)$ & \texttt{1:6 2:2 3:4} & $2.041696179020$ & $0.0416961790$ & $8$ & $625k^8 - 21800k^7 + 222520k^6 - \dots + 102400$ \\
+$(5, 5q+2)$ & $(q, 2)$ & \texttt{1:(5q-6) 2:8} & $q + 0.0448380247$ & $0.0448380247$ & $4$ & $\Delta^4 - 88\Delta^3 - 104\Delta^2 - 352\Delta + 16 = 0$ (Path $P_5$, $q=3..9$) \\
+$(5, 8)$ & $(1, 3)$ & \texttt{1:2 2:2 3:4} & $298 - 72\sqrt{17}$ & $0.1363949555$ & $2$ & $k^2 - 596k + 676$ (\texttt{Odd2m2(5)}) \\
+$(5, 13)$ & $(2, 3)$ & \texttt{1:6 2:5 3:2} & $2.142414002608$ & $0.1424140026$ & $16$ & Frustrated Stage 2; $P_\Delta$ ($h=12$d, $\mathrm{lc}=1$, $c_0=1700545409$, $\deg P_M = \deg P_\lambda$) \\
+$(5, 5q+3)$ & $(q, 3)$ & \texttt{1:(5q-5) 2:8} & $q + 0.1443658515$ & $0.1443658515$ & $4$ & $\Delta^4 - 44\Delta^3 - 1386\Delta^2 - 12108\Delta + 1777 = 0$ (Path $P_5$, $q=3..9$) \\
+$(5, 5q+4)$ & $(q, 4)$ & \texttt{1:(5q-4) 2:8} & $q + (28 - 8\sqrt{10})/9$ & $0.3001976354$ & $2$ & $9k^2 - (18q+56)k + (9q^2+56q+16)$ ($q=1..9$, $K_{1,4}$) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete $m = 6$ family table ($n = 7 \dots 50$; $r = 0$ proven global, $r \in \{2, 3, 4\}$ local certified direct sums, $r \in \{1, 5\}$ $100$-dps \texttt{SHARP\_VTX}).}
+\caption{Complete $m = 6$ exact algebraic family table ($n = 7 \dots 50$; $r = 0$ proven global, all $r \neq 0$ \texttt{EXACT\_LOCAL\_CERTIFIED}).}
 \label{tab:m6_v7}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.16}
-\begin{tabularx}{\textwidth}{@{}c c c l c c Y@{}}
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}c c c l c r Y@{}}
 \toprule
-$(6, n)$ & $(q, r)$ & \texttt{row\_nnz} & $\lambda$ & $\Delta$ & $\deg$ & Exact Minimal Polynomial $P_\lambda(k)$ / Status \\
+$(6, n)$ & $(q, r)$ & \texttt{row\_nnz} & $\lambda$ & $\Delta$ & $\deg$ & Exact Minimal Polynomial $P_\lambda(k)$ / $P_\Delta(\Delta)$ \\
 \midrule
-$(6, 6q)$     & $(q, 0)$ & \texttt{1:6q}                    & $q$                       & $0$            & $1$     & $k - q$ ($q = 2..8$) \\
-$(6, 7)$      & $(1, 1)$ & \texttt{1:1 2:1 3:1 4:1 5:1 6:2} & $1.000020777783$          & $0.0000207778$ & ---     & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}, $6\mathrm{D}$ staircase) \\
-$(6, 13)$     & $(2, 1)$ & \texttt{1:6 2:4 3:1 6:2}         & $2.000794099439$          & $0.0007940994$ & ---     & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}) \\
-$(6, 19)$     & $(3, 1)$ & \texttt{1:13 2:2 4:4}            & $3.002116472675$          & $0.0021164727$ & ---     & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}, new basin record) \\
-$(6, 25)$     & $(4, 1)$ & \texttt{1:19 2:2 3:1 4:1 6:2}    & $4.002834319143$          & $0.0028343191$ & ---     & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}) \\
-$(6, 31)$     & $(5, 1)$ & \texttt{1:25 2:1 3:1 4:1 5:1 6:2}& $5.003814270816$          & $0.0038142708$ & ---     & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}, balanced $(5)$) \\
-$(6, 37)$     & $(6, 1)$ & \texttt{1:30 2:2 3:3 4:2}        & $6.004347044332$          & $0.0043470443$ & ---     & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}, balanced $(3, 2)$, new record) \\
-$(6, 43)$     & $(7, 1)$ & \texttt{1:35 2:4 3:4}            & $7.004686509038$          & $0.0046865090$ & ---     & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}, balanced $(2, 2, 1)$) \\
-$(6, 49)$     & $(8, 1)$ & \texttt{1:40 2:7 3:2}            & $8.004939283270$          & $0.0049392833$ & ---     & \texttt{NUM\_ONLY} (\texttt{SHARP\_VTX}, balanced $(2, 1, 1, 1)$, new record) \\
-$(6, 8)$      & $(1, 2)$ & \texttt{1:2 2:2 3:4}             & $1.014924789378$          & $0.0149247894$ & $4$     & $4k^4 - 28k^3 - 7k^2 + 16k + 16$ (exact $(3, 4)^{\oplus 2}$) \\
-$(6, 14)$     & $(2, 2)$ & \texttt{1:8 2:2 3:4}             & $2.030276368396$          & $0.0302763684$ & $8$     & $k^8 - 24k^7 + \dots + 625$ (exact $(3, 7)^{\oplus 2}$) \\
-$(6, 6q + 2)$ & $(q, 2)$ & \texttt{1:(6q-6) 2:8}            & $q + 15 - 4\sqrt{14}$     & $0.0333704529$ & $2$     & $k^2 - 2(q + 15)k + (q^2 + 30q + 1)$ ($q = 3..8$; exact $(3, 3q+1)^{\oplus 2}$) \\
-$(6, 6q + 3)$ & $(q, 3)$ & \texttt{1:(6q-3) 2:6}            & $q + 1/8$                 & $0.1250000000$ & $1$     & $8k - (8q + 1)$ ($q = 1..7$; exact $(2, 2q+1)^{\oplus 3}$) \\
-$(6, 6q + 4)$ & $(q, 4)$ & \texttt{1:(6q-4) 2:8}            & $q + 10 - 4\sqrt{6}$      & $0.2020410289$ & $2$     & $k^2 - 2(q + 10)k + (q^2 + 20q + 4)$ ($q = 1..7$; exact $(3, 3q+2)^{\oplus 2}$) \\
-$(6, 6q + 5)$ & $(q, 5)$ & \texttt{1:(6q-5) 2:10}           & $q + 5(2 - \sqrt{3})/4$   & $0.3349364905$ & $(2)^*$ & \texttt{SHARP\_VTX} ($q = 1..7$); matches $16k^2 - (32q+80)k + (16q^2+80q+25)$ ($K_{1,5}$) \\
+$(6, 6q)$ & $(q, 0)$ & \texttt{1:6q} & $q$ & $0$ & $1$ & $k - q$ ($q = 2..8$, global) \\
+$(6, 7)$ & $(1, 1)$ & \texttt{1:1 2:1 3:1 4:1 5:1 6:2} & $1.000020777783$ & $0.0000207778$ & $248$ & \texttt{Codim1Staircase(6)}; $P_\Delta$ ($h=119$d, $\mathrm{lc}=2^{184}$, $c_0=1$, $\deg P_M = 496$) \\
+$(6, 13)$ & $(2, 1)$ & \texttt{1:6 2:4 3:1 6:2} & $2.000794099439$ & $0.0007940994$ & $448$ & \texttt{BinaryDeficitTree(6,2)}; $P_\Delta$ ($h=216$d, $\mathrm{lc}=3.402\times 10^{102}$, $c_0=5.097\times 10^{95}$, $\deg P_M = 896$) \\
+$(6, 19)$ & $(3, 1)$ & \texttt{1:13 2:2 4:4} & $3.002116472675$ & $0.0021164727$ & $6$ & Stage 3; $1024\Delta^6 + 3328\Delta^5 + 3856\Delta^4 + 1504\Delta^3 - 232\Delta^2 - 472\Delta + 1 = 0$ ($\deg P_M = \deg P_\lambda$) \\
+$(6, 25)$ & $(4, 1)$ & \texttt{1:19 2:2 3:1 4:1 6:2} & $4.002834319143$ & $0.0028343191$ & $256$ & \texttt{Leaf2Staircase(6,4)}; $P_\Delta$ ($h=120$d, $\mathrm{lc}=2^{64}$, $c_0=1.168\times 10^{69}$, $\deg P_M = 512$) \\
+$(6, 31)$ & $(5, 1)$ & \texttt{1:25 2:1 3:1 4:1 5:1 6:2} & $5.003814270816$ & $0.0038142708$ & $496$ & Balanced $(5)$; $P_\Delta$ ($h=358$d, $\mathrm{lc}=2^{368}$, $c_0=1.474\times 10^{296}$, $\deg P_M = 992$) \\
+$(6, 37)$ & $(6, 1)$ & \texttt{1:30 2:2 3:3 4:2} & $6.004347044332$ & $0.0043470443$ & $28$ & Balanced $(3,2)$; $P_\Delta$ ($h=26$d, $\mathrm{lc}=68719476736$, $c_0=4.304\times 10^{15}$, $\deg P_M = 56$) \\
+$(6, 43)$ & $(7, 1)$ & \texttt{1:35 2:4 3:4} & $7.004686509038$ & $0.0046865090$ & $6$ & Balanced $(2,2,1)$; $1024\Delta^6 - 8448\Delta^5 + 7952\Delta^4 + 39520\Delta^3 + 8024\Delta^2 - 133400\Delta + 625 = 0$ ($\deg P_M = 12$) \\
+$(6, 49)$ & $(8, 1)$ & \texttt{1:40 2:7 3:2} & $8.004939283270$ & $0.0049392833$ & $8$ & Balanced $(2,1,1,1)$; $P_\Delta$ ($h=8$d, $\mathrm{lc}=10000$, $c_0=16$, $\deg P_M = 16$) \\
+$(6, 8)$ & $(1, 2)$ & \texttt{1:2 2:2 3:4} & $1.014924789378$ & $0.0149247894$ & $4$ & $4k^4 - 28k^3 - 7k^2 + 16k + 16$ (exact $(3,4)^{\oplus 2}$) \\
+$(6, 14)$ & $(2, 2)$ & \texttt{1:8 2:2 3:4} & $2.030276368396$ & $0.0302763684$ & $8$ & $k^8 - 24k^7 + \dots + 625$ (exact $(3,7)^{\oplus 2}$) \\
+$(6, 6q+2)$ & $(q, 2)$ & \texttt{1:(6q-6) 2:8} & $q + 15 - 4\sqrt{14}$ & $0.0333704529$ & $2$ & $k^2 - 2(q+15)k + (q^2+30q+1)$ ($q=3..8$, $(3,3q+1)^{\oplus 2}$) \\
+$(6, 6q+3)$ & $(q, 3)$ & \texttt{1:(6q-3) 2:6} & $q + 1/8$ & $0.1250000000$ & $1$ & $8k - (8q+1)$ ($q=1..7$, $(2,2q+1)^{\oplus 3}$) \\
+$(6, 6q+4)$ & $(q, 4)$ & \texttt{1:(6q-4) 2:8} & $q + 10 - 4\sqrt{6}$ & $0.2020410289$ & $2$ & $k^2 - 2(q+10)k + (q^2+20q+4)$ ($q=1..7$, $(3,3q+2)^{\oplus 2}$) \\
+$(6, 6q+5)$ & $(q, 5)$ & \texttt{1:(6q-5) 2:10} & $q + 5(2 - \sqrt{3})/4$ & $0.3349364905$ & $2$ & $16k^2 - (32q+80)k + (16q^2+80q+25)$ ($q=1..7$, $K_{1,5}$) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete $m = 7$ family table ($n = 8 \dots 50$; $r = 0$ proven global, $r \neq 0$ unreduced $100$-dps \texttt{SHARP\_VTX} with analytic witness polynomials).}
+\caption{Complete $m = 7$ exact algebraic family table ($n = 8 \dots 50$; $r = 0$ proven global, all $r \neq 0$ \texttt{EXACT\_LOCAL\_CERTIFIED}).}
 \label{tab:m7_v7}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}c c c l c Y@{}}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabularx}{\textwidth}{@{}c c c l c r Y@{}}
 \toprule
-$(7, n)$ & $(q, r)$ & \texttt{row\_nnz} & $\lambda$ & $\Delta$ & Analytic Witness Polynomial / Structure \\
+$(7, n)$ & $(q, r)$ & \texttt{row\_nnz} & $\lambda$ & $\Delta$ & $\deg$ & Exact Minimal Polynomial $P_\lambda(k)$ / $P_\Delta(\Delta)$ \\
 \midrule
-$(7, 7q)$     & $(q, 0)$ & \texttt{1:7q}                        & $q$                     & $0$            & $k - q$ ($q = 2..7$, \textbf{proven global}) \\
+$(7, 7q)$ & $(q, 0)$ & \texttt{1:7q} & $q$ & $0$ & $1$ & $k - q$ ($q=2..7$, \textbf{proven global}) \\
 \midrule
-$(7, 8)$      & $(1, 1)$ & \texttt{1:1 2:1 3:1 4:1 5:1 6:1 7:2} & $1.000002308713$        & $0.0000023087$ & $7\mathrm{D}$ staircase ($9^7 \Delta = 11.04250$) \\
-$(7, 15)$     & $(2, 1)$ & \texttt{1:6 2:6 4:1 7:2}             & $2.000308315717$        & $0.0003083157$ & Frustrated Stage 2 (new basin record) \\
-$(7, 22)$     & $(3, 1)$ & \texttt{1:15 2:3 3:1 5:1 7:2}        & $3.001070498836$        & $0.0010704988$ & Frustrated Stage 3 (new basin record) \\
-$(7, 29)$     & $(4, 1)$ & \texttt{1:22 2:3 5:4}                & $4.001550994266$        & $0.0015509943$ & Frustrated Stage 4 (new basin record) \\
-$(7, 36)$     & $(5, 1)$ & \texttt{1:29 2:2 3:1 4:1 5:1 7:2}    & $5.001975560004$        & $0.0019755600$ & Frustrated Stage 5 (new basin record) \\
-$(7, 43)$     & $(6, 1)$ & \texttt{1:36 2:1 3:1 4:1 5:1 6:1 7:2}& $6.002533791080$        & $0.0025337911$ & Balanced $(6)$ staircase (seeded new record) \\
-$(7, 50)$     & $(7, 1)$ & \texttt{1:42 2:2 3:2 4:4}            & $7.002892789$           & $0.002892789$  & Balanced $(3, 3)$ staircase (seeded new record) \\
+$(7, 8)$ & $(1, 1)$ & \texttt{1:1 2:1 3:1 4:1 5:1 6:1 7:2} & $1.000002308713$ & $0.0000023087$ & $1024$ & \texttt{Codim1Staircase(7)}; $P_\Delta$ ($h=483$d, $\mathrm{lc}=2^{672}$, $c_0=1$, $\deg P_M = 2048$) \\
+$(7, 15)$ & $(2, 1)$ & \texttt{1:6 2:6 4:1 7:2} & $2.000308315717$ & $0.0003083157$ & $200$ & \texttt{BinaryDeficitTree(7,2)}; $P_\Delta$ ($h=101$d, $\mathrm{lc}=4.743\times 10^{36}$, $c_0=1.864\times 10^{59}$, $\deg P_M = \deg P_\lambda$) \\
+$(7, 22)$ & $(3, 1)$ & \texttt{1:15 2:3 3:1 5:1 7:2} & $3.001070498836$ & $0.0010704988$ & $128$ & Stage 3; $P_\Delta$ ($h=64$d, $\mathrm{lc}=2^{64}$, $c_0=1.214\times 10^{20}$, $\deg P_M = 256$) \\
+$(7, 29)$ & $(4, 1)$ & \texttt{1:22 2:3 5:4} & $4.001550994266$ & $0.0015509943$ & $24$ & Stage 4; $P_\Delta$ ($h=12$d, $\mathrm{lc}=256$, $c_0=256$, $\deg P_M = \deg P_\lambda$) \\
+$(7, 36)$ & $(5, 1)$ & \texttt{1:29 2:2 3:1 4:1 5:1 7:2} & $5.001975560004$ & $0.0019755600$ & $1088$ & \texttt{Leaf2Staircase(7,5)}; $P_\Delta$ ($h=735$d, $\mathrm{lc}=2^{704}$, $c_0=2.174\times 10^{592}$, $\deg P_M = 2176$) \\
+$(7, 43)$ & $(6, 1)$ & \texttt{1:36 2:1 3:1 4:1 5:1 6:1 7:2} & $6.002533791080$ & $0.0025337911$ & $2048$ & Balanced $(6)$, monic; $P_\Delta$ ($h=1185$d, $\mathrm{lc}=1$, $c_0=3.801\times 10^{984}$, $\deg P_M = \deg P_\lambda$) \\
+$(7, 50)$ & $(7, 1)$ & \texttt{1:42 2:2 3:2 4:4} & $7.002892789478$ & $0.0028927895$ & $32$ & Balanced $(3,3)$; $P_\Delta$ ($h=28$d, $\mathrm{lc}=6975757441$, $c_0=1.298\times 10^{19}$, $\deg P_M = \deg P_\lambda$) \\
 \midrule
-$(7, 9)$      & $(1, 2)$ & \texttt{1:1 2:2 3:2 4:4}             & $1.002752887804$        & $0.0027528878$ & Two glued $(4, 5)$ staircases sharing hub col~$0$ \\
-$(7, 16)$     & $(2, 2)$ & \texttt{1:8 2:4 4:4}                 & $2.010649854576$        & $0.0106498546$ & Frustrated Stage 2 \\
-$(7, 23)$     & $(3, 2)$ & \texttt{1:15 3:8}                    & $3.015429482220$        & $0.0154294822$ & \textbf{Pure $3$-nz quadratic:} $49k^2 - 554k + 1225 = 0$ ($50$-dps match) \\
-$(7, 30)$     & $(4, 2)$ & \texttt{1:20 2:6 3:4}                & $4.016935842462$        & $0.0169358425$ & Frustrated Stage 4 ($0$-hub precursor) \\
-$(7, 7q + 2)$ & $(q, 2)$ & \texttt{1:(7q-10) 2:12}              & $q + 0.017989837225$    & $0.0179898372$ & \textbf{Double-Hub quartic} ($81\Delta^4 - 2376\Delta^3 + 9304\Delta^2 - 1056\Delta + 16 = 0$, $q = 5, 6$ seeded) \\
+$(7, 9)$ & $(1, 2)$ & \texttt{1:1 2:2 3:2 4:4} & $1.002752887804$ & $0.0027528878$ & $32$ & \texttt{MultiBranch}; $P_\Delta$ ($h=23$d, $\mathrm{lc}=6975757441$, $c_0=4294967296$, $\deg P_M = 64$) \\
+$(7, 16)$ & $(2, 2)$ & \texttt{1:8 2:4 4:4} & $2.010649854576$ & $0.0106498546$ & $24$ & Stage 2; $P_\Delta$ ($h=12$d, $\mathrm{lc}=1$, $c_0=65536$, $\deg P_M = 48$) \\
+$(7, 23)$ & $(3, 2)$ & \texttt{1:15 3:8} & $3.015429482220$ & $0.0154294822$ & $2$ & \textbf{Pure $3$-nz:} $49k^2 - 554k + 1225 = 0$ ($\deg P_M=2$) \\
+$(7, 30)$ & $(4, 2)$ & \texttt{1:20 2:6 3:4} & $4.016935842462$ & $0.0169358425$ & $8$ & Stage 4; $P_\Delta$ ($h=8$d, $\mathrm{lc}=1$, $c_0=4096$, $\deg P_M = 16$) \\
+$(7, 7q+2)$ & $(q, 2)$ & \texttt{1:(7q-10) 2:12} & $q + 0.017989837225$ & $0.0179898372$ & $4$ & \textbf{Double-Hub:} $81\Delta^4 - 2376\Delta^3 + 9304\Delta^2 - 1056\Delta + 16 = 0$ ($q=5,6$) \\
 \midrule
-$(7, 10)$     & $(1, 3)$ & \texttt{1:1 2:3 3:6}                 & $1.031199911789$        & $0.0311999118$ & $S_3$-symmetric Spider Stage 1 \\
-$(7, 17)$     & $(2, 3)$ & \texttt{1:8 2:3 3:6}                 & $2.048971348033$        & $0.0489713480$ & $S_3$-symmetric Spider Stage 2 \\
-$(7, 7q + 3)$ & $(q, 3)$ & \texttt{1:(7q-9) 2:12}               & $q + 0.051997140363$    & $0.0519971404$ & \textbf{Spider $S(2, 2, 2)$ quartic} ($\Delta^4 - 180\Delta^3 + 1206\Delta^2 - 1620\Delta + 81 = 0$, $q = 3..6$) \\
+$(7, 10)$ & $(1, 3)$ & \texttt{1:1 2:3 3:6} & $1.031199911789$ & $0.0311999118$ & $8$ & $S_3$ Stage 1; $P_\Delta$ ($h=6$d, $\mathrm{lc}=4096$, $c_0=6561$, $\deg P_M = \deg P_\lambda$) \\
+$(7, 17)$ & $(2, 3)$ & \texttt{1:8 2:3 3:6} & $2.048971348033$ & $0.0489713480$ & $8$ & $S_3$ Stage 2; $P_\Delta$ ($h=6$d, $\mathrm{lc}=256$, $c_0=6561$, $\deg P_M = 16$) \\
+$(7, 7q+3)$ & $(q, 3)$ & \texttt{1:(7q-9) 2:12} & $q + 0.051997140363$ & $0.0519971404$ & $4$ & \textbf{Spider $S(2,2,2)$:} $\Delta^4 - 180\Delta^3 + 1206\Delta^2 - 1620\Delta + 81 = 0$ ($q=3..6$) \\
 \midrule
-$(7, 11)$     & $(1, 4)$ & \texttt{1:2 2:4 3:3 4:2}             & $1.126883347827$        & $0.1268833478$ & Frustrated Stage 1 (new basin record) \\
-$(7, 18)$     & $(2, 4)$ & \texttt{1:9 2:5 3:2 4:2}             & $2.129630777086$        & $0.1296307771$ & Frustrated Stage 2 \\
-$(7, 25)$     & $(3, 4)$ & \texttt{1:15 2:7 3:1 4:2}            & $3.131923013304$        & $0.1319230133$ & Frustrated Stage 3 (new basin record) \\
-$(7, 32)$     & $(4, 4)$ & \texttt{1:21 2:9 3:2}                & $4.132790591505$        & $0.1327905915$ & Penultimate $4$-to-$3$ compression (new basin record) \\
-$(7, 7q + 4)$ & $(q, 4)$ & \texttt{1:(7q-8) 2:12}               & $q + 0.133459237376$    & $0.1334592374$ & \textbf{Inv.\ Spider $S(2, 2, 2)$ quartic} ($\Delta^4 - 112\Delta^3 - 3360\Delta^2 - 64768\Delta + 8704 = 0$, $q = 5, 6$) \\
+$(7, 11)$ & $(1, 4)$ & \texttt{1:2 2:4 3:3 4:2} & $1.126883347827$ & $0.1268833478$ & $28$ & Stage 1; $P_\Delta$ ($h=19$d, $\mathrm{lc}=83521$, $c_0=419833053184$, $\deg P_M = \deg P_\lambda$) \\
+$(7, 18)$ & $(2, 4)$ & \texttt{1:9 2:5 3:2 4:2} & $2.129630777086$ & $0.1296307771$ & $48$ & Stage 2; $P_\Delta$ ($h=32$d, $\mathrm{lc}=1$, $c_0=4.219\times 10^{18}$, $\deg P_M = 96$) \\
+$(7, 25)$ & $(3, 4)$ & \texttt{1:15 2:7 3:1 4:2} & $3.131923013304$ & $0.1319230133$ & $64$ & Stage 3; $P_\Delta$ ($h=50$d, $\mathrm{lc}=1$, $c_0=2.469\times 10^{43}$, $\deg P_M = 128$) \\
+$(7, 32)$ & $(4, 4)$ & \texttt{1:21 2:9 3:2} & $4.132790591505$ & $0.1327905915$ & $16$ & Penult.\ $4$-to-$3$; $P_\Delta$ ($h=15$d, $\mathrm{lc}=1$, $c_0=2014433050624$, $\deg P_M = 32$) \\
+$(7, 7q+4)$ & $(q, 4)$ & \texttt{1:(7q-8) 2:12} & $q + 0.133459237376$ & $0.1334592374$ & $4$ & \textbf{Inv.\ Spider:} $\Delta^4 - 112\Delta^3 - 3360\Delta^2 - 64768\Delta + 8704 = 0$ ($q=5,6$) \\
 \midrule
-$(7, 12)$     & $(1, 5)$ & \texttt{1:2 2:6 3:4}                 & $98/81$                 & $17/81$        & \textbf{Exact rational crystal} ($81k - 98 = 0$, odd-$(m, 2m-2)$, $50$-dps match) \\
-$(7, 19)$     & $(2, 5)$ & \texttt{1:8 2:9 3:2}                 & $2.214205381598$        & $0.2142053816$ & Penultimate $4$-to-$3$ compression \\
-$(7, 7q + 5)$ & $(q, 5)$ & \texttt{1:(7q-7) 2:12}               & $q + 0.215636263214$    & $0.2156362632$ & \textbf{Inv.\ Double-Hub quartic} ($81\Delta^4 - 540\Delta^3 - 3962\Delta^2 - 43868\Delta + 9649 = 0$, $q = 3..6$) \\
+$(7, 12)$ & $(1, 5)$ & \texttt{1:2 2:6 3:4} & $98/81$ & $17/81$ & $1$ & \textbf{Exact rational:} $81k - 98 = 0$ (\texttt{Odd2m2(7)}, $\deg P_M=2$) \\
+$(7, 19)$ & $(2, 5)$ & \texttt{1:8 2:9 3:2} & $2.214205381598$ & $0.2142053816$ & $16$ & Penult.\ $4$-to-$3$; $P_\Delta$ ($h=9$d, $\mathrm{lc}=1$, $c_0=2308577$, $\deg P_M = \deg P_\lambda$) \\
+$(7, 7q+5)$ & $(q, 5)$ & \texttt{1:(7q-7) 2:12} & $q + 0.215636263214$ & $0.2156362632$ & $4$ & \textbf{Inv.\ Double-Hub:} $81\Delta^4 - 540\Delta^3 - 3962\Delta^2 - 43868\Delta + 9649 = 0$ ($q=3..6$) \\
 \midrule
-$(7, 7q + 6)$ & $(q, 6)$ & \texttt{1:(7q-6) 2:12}               & $q + 6(9 - 2\sqrt{14})/25$ & $0.3640044543$ & \textbf{Hub-Star $K_{1,6}$ quadratic} ($25\Delta^2 - 108\Delta + 36 = 0$, $q = 1..6$) \\
+$(7, 7q+6)$ & $(q, 6)$ & \texttt{1:(7q-6) 2:12} & $q + 6(9 - 2\sqrt{14})/25$ & $0.3640044543$ & $2$ & \textbf{Hub-Star $K_{1,6}$:} $25\Delta^2 - 108\Delta + 36 = 0$ ($q=1..6$) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{Forward Program Beyond \texorpdfstring{$m = 7$}{m = 7}}
 
-With all $322$ instances for $1 \le m \le 7, m < n \le 50$ certified with zero invariant violations, the immediate next milestones are: (1)~upgrading \texttt{certify.py} to a reduced-space critical cone (removing the $O((mn)^3)$ bottleneck before scaling into $8 \le m \le 25, n \le 50$); (2)~expanding \texttt{audit\_table.py}'s \texttt{[I5]} witnesses with the Universal $k$-Leg Spider and odd-$(m, 2m - 2)$ families to audit \texttt{ResultsCombinedOrig.txt} through $m = 25$; and (3)~proving the Universal Inverted $k$-Leg Spider family, the $9^{-m}$ staircase asymptotics, and Universal Theorem~B for $m = 4$.
+With all $322 / 322$ exact minimal polynomials for $1 \le m \le 7,\; m < n \le 50$ proven and the complete $925$-pair $1 \le m \le 25,\; m < n \le 50$ dataset certified at $100$ dps with zero invariant violations (\texttt{Docs/rupert\_m1\_to\_m25\_n50\_tables.pdf}), the active next milestones are: (1)~extending the \texttt{msolve} + FLINT Wiedemann/CRT pipeline into $m = 8$ and higher coprime crystals; (2)~proving the exact odd-$m$ staircase degree laws ($2^{2m-4}$ and $2^{2m-3}$), the $9^{-m}$ staircase constant $C \approx 11.0425$, and Rational Scale-Invariance; and (3)~drafting Papers~1 and~2 from this finalized baseline.
 
 \end{document}

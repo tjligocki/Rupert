@@ -1,6 +1,6 @@
 # Generalized Prince Rupert Problem — Research State & Handoff Brief
 
-*Prepared as a self-contained reference source for manuscript drafting (with Greg Huber). Reflects the finalized, archival-verified 925-pair dataset (including the 8 `PenultStarOfHubs`/`PenultQuadW4` record upgrades, December 9, 2026) for the complete $1 \le m \le 25,\; m < n \le 50$ campaign.*
+*Prepared as a self-contained reference source for manuscript drafting (with Greg Huber). Reflects the finalized, archival-verified **925-pair** dataset for $1 \le m \le 25,\; m < n \le 50$ AND the **100% complete (`322 / 322`) exact algebraic minimal polynomial closure for $1 \le m \le 7,\; m < n \le 50$** (December 10, 2026).*
 
 ---
 
@@ -14,7 +14,8 @@ where $u_i \in \mathbb{R}^m$ denotes the $i$-th row of $U$. The primary reported
 * **Rupert side length:** $l(m, n) = f(m, n) = 1 / M^*(m, n)$,
 * **Squared Rupert number:** $\lambda^*(m, n) = f(m, n)^2 = 1 / M^*(m, n)^2$,
 * **Quotient–remainder decomposition:** $n = q m + r$ with $q = \lfloor n / m \rfloor \ge 1$ and $0 \le r < m$,
-* **Excess over the integer floor:** $\Delta(m, n) = \lambda^*(m, n) - q \ge 0$ (with $\Delta = 0$ if and only if $r = 0$, i.e., $m \mid n$).
+* **Excess over the integer floor:** $\Delta(m, n) = \lambda^*(m, n) - q \ge 0$ (with $\Delta = 0$ if and only if $r = 0$, i.e., $m \mid n$),
+* **Primitive $\mathbb{Q}$-irreducible minimal polynomials:** $P_\lambda(k) \in \mathbb{Z}[k]$, $P_\Delta(\Delta) = P_\lambda(\Delta + q) \in \mathbb{Z}[\Delta]$, and $P_M(M) \in \mathbb{Z}[M]$ (positive leading coefficients).
 
 In normalized row coordinates $\hat{u}_i = u_i / M$, every active row satisfies $\|\hat{u}_i\|_1 = 1$, every inactive row satisfies $\|\hat{u}_i\|_1 < 1$, and $\hat{U}^T \hat{U} = \lambda I_m$.
 
@@ -43,57 +44,59 @@ All local and global certificates in our pipeline are built on zero-assumption v
 
 ## 3. Universal Analytic Crystal Families (`seed_crystals.py`, `star_hub_families.py`, & `q2_r1_trees.py`)
 
-Fifteen infinite analytic families (plus block-diagonal `DirectSum` lifts) have been constructed in arbitrary-precision `mpmath` arithmetic (emitting up to 130-digit `U_str` seeds) and verified through the full unreduced 100-dps pipeline (`symmetry_reduced = false`):
+Sixteen infinite analytic families (plus block-diagonal `DirectSum` lifts) have been constructed in arbitrary-precision `mpmath` arithmetic (emitting up to 130-digit `U_str` seeds) and verified through the full unreduced 100-dps pipeline (`symmetry_reduced = false`):
 
 | # | Family | Regime | Key Structure / Algebraic Character |
 | :-: | :--- | :--- | :--- |
 | 1 | **`Pure(m \| n)`** | $r = 0,\; q \ge 1$ | Exact global optimum $\lambda = q$ (trace bound). |
 | 2 | **`HubStar(m, r = m - 1)`** | $m \ge 2,\; q \ge 1$ | Universal $K_{1, m-1}$ star with $2(m-1)$ bridges; exact quadratic (exact rational whenever $2m$ is a square, e.g. `(18, 35) = 49/32`). |
 | 3 | **`InvHubStar(m, r = 1)`** | $m \ge 2,\; q \ge 2m - 3$ | Delayed inverted $K_{1, m-1}$ star; exact quadratic. |
-| 4 | **`Spider(2k+1, r = k)`** | odd $m = 2k+1,\; q \ge 3$ | Universal $k$-leg Spider $S(2,\dots,2)$; exact quadratic when $k$ is a square (e.g. $m = 9, k = 4$: $\Delta = 140 - 24\sqrt{34}$). |
+| 4 | **`Spider(2k+1, r = k)`** | odd $m = 2k+1,\; q \ge 3$ | Universal $k$-leg Spider $S(2,\dots,2)$; exact quadratic when $k$ is a square (e.g. $m = 9, k = 4$: $\Delta = 140 - 24\sqrt{34}$), quartic otherwise. |
 | 5 | **`InvSpider(2k+1, r = k+1)`** | odd $m = 2k+1,\; q \ge 2k - 1$ | Inverted $k$-leg Spider; quartic/algebraic. |
-| 6 | **`DoubleHub(2k+1, r = 2)`** | odd $m \ge 5,\; q \ge 2k - 1$ | Symmetric Double-Hub bridge tree. |
-| 7 | **`InvDoubleHub(2k+1, r = m-2)`** | odd $m \ge 5,\; q \ge 3$ | Inverted Double-Hub bridge tree (quartic). |
-| 8 | **`Odd2m2(m, r = m - 2)`** | odd $m \ge 5,\; q \ge 1$ | Quadratic family with 4 weight-3 rows; turns **exact rational** whenever $m = s^2 + s + 1$ (e.g. `(13, 24) = 162/121`, `(21, 40) = 242/169`). |
-| 9 | **`BalancedStaircase(m, r = 1)`** | $m \ge 3,\; m - 1 \le q \le 2m - 4$ | Equipartition of $m - 1$ spokes into $k = q - m + 2$ disjoint staircase blocks. |
-| 10 | **`Codim1Staircase`** | $r = 1$ (codim-1 ladder) | Exact staircase construction for tiny-$\Delta$ codimension-1 instances, handed off via 130-digit `U_str` precision (`d40f624f`). |
-| 11 | **`MultiBranchStaircase`** | $r = 1$ (connected multi-branch) | Connected multi-branch staircase ladder closing intermediate $r = 1$ gaps where cross-branch $\Lambda_{pq}$ entries decouple in $A_{\mathrm{eq}}$ (`9abddf5b`). |
-| 12 | **`BinaryDeficitTree(m, q=2, r=1)`** | $(m, 2m + 1),\; m \ge 6$ | Exact rank-1 Gram-deficit ($I - U^T U = w w^T$) binary merge trees built from atomic blocks $\{P_2, P_1, P_0, K_2, K_3, K_4\}$ via 1-row merges $M_1$ and closed by root rows $[w_A, \pm w_B]/\sqrt{2}$ (`q2_r1_trees.py`, `3aff9f98`). |
-| 13 | **`PenultStarOfHubs(t, s)`** | $q = 2,\; m = (t+1)s + 2t + 1,\; r = m - (t+1)$ | Balanced 4-to-3 penultimate bridge-compression stars (`star_hub_families.py`); unifies globally proven `(3, 7)` ($t=1, s=0$), odd-$m$ $r=m-2$ winners, and `PenultSpider` ($s=0$). |
-| 14 | **`PenultQuadW4(k)`** | $q = 2,\; m = 4k + 5,\; r = m - 4$ | Five-variable weight-4 penultimate family (`star_hub_families.py`); matches `(9, 23)`, `(13, 35)` and upgrades `(17, 47)`. |
-| 15 | **`StarOfHubs(t, s)`** | $q \ge 3,\; m = (t+1)s + 2t + 1,\; r = m - (t+1)$ | Balanced weight-2 bridge-tree stars (`star_hub_families.py`); unifies `Spider` ($s=0$), `InvDoubleHub` ($t=1$), `SPIDER([1,3,...,3])` ($s=1$), and `TripleHub` ($t=2$). |
-| 16 | **`DirectSum(m_0, n_0)^d`** | $\gcd(m, n) = d > 1$ | Block-diagonal lift of any certified workspace or analytic seed at $(m/d, n/d)$. |
+| 6 | **`DoubleHub(2k+1, r = 2)`** | odd $m \ge 5,\; q \ge 2k - 1$ | Symmetric Double-Hub bridge tree (quartic at $m = 7$). |
+| 7 | **`InvDoubleHub(2k+1, r = m-2)`** | odd $m \ge 5,\; q \ge 3$ | Inverted Double-Hub bridge tree (quartic at $m = 7$). |
+| 8 | **`Odd2m2(m, r = m - 2)`** | odd $m \ge 5,\; q \ge 1$ | Quadratic family with 4 weight-3 rows; turns **exact rational** whenever $m = s^2 + s + 1$ (e.g. `(7, 12) = 98/81`, `(13, 24) = 162/121`, `(21, 40) = 242/169`). |
+| 9 | **`BalancedStaircase(m, r = 1)`** | $m \ge 3,\; m - 1 \le q \le 2m - 4$ | Equipartition of $m - 1$ spokes into $k = q - m + 2$ disjoint staircase blocks. At $q = m - 1$, odd $m$ follows $\deg P_\lambda = \deg P_M = 2^{2m-3}$ (`8, 128, 2048` for $m = 3, 5, 7$, monic in $\Delta$); even $m$ doubles `Codim1Staircase` (`28, 496` for $m = 4, 6$). |
+| 10 | **`Codim1Staircase(m)`** | $(m, m + 1)$ ($q = 1, r = 1$) | Exact lower-triangular staircase with $9^{-m}$ decay; odd $m$ follows $\deg P_\lambda = 2^{2m-4}$ (`4, 64, 1024`), even $m$ hits `1, 14, 248`, all with $c_0(P_\Delta) = 1$ and $\deg P_M = 2\deg P_\lambda$. |
+| 11 | **`Leaf2Staircase(m, q = m - 2)`** | $q = m - 2,\; r = 1$ ($m \ge 5$) | Rank-1 staircase terminated by a 2-column leaf block (`(5, 16)` $\deg 80$, `(6, 25)` $\deg 256$, `(7, 36)` $\deg 1088$), collapsing algebraically to $m$ variables $(c_0, \dots, c_{m-3}, s, \widehat{M})$ via $s = \sqrt{2(1+\Delta)}$. |
+| 12 | **`MultiBranchStaircase`** | $r \ge 1$ (connected multi-branch) | Connected multi-branch staircase ladder closing intermediate $r = 1$ and $r \ge 2$ gaps (`(7, 9)`, `(7, 10)`, etc.). |
+| 13 | **`BinaryDeficitTree(m, q=2, r=1)`** | $(m, 2m + 1),\; m \ge 6$ | Exact rank-1 Gram-deficit ($I - U^T U = w w^T$) binary merge trees over atomic blocks $\{P_2, P_1, P_0, K_2, K_3, K_4\}$ (`q2_r1_trees.py`); exact minimal polynomials proven at `(6, 13)` ($\deg 448$) and `(7, 15)` ($\deg 200$, $\deg P_M = 200$). |
+| 14 | **`PenultStarOfHubs(t, s)`** | $q = 2,\; m = (t+1)s + 2t + 1,\; r = m - (t+1)$ | Balanced 4-to-3 penultimate bridge-compression stars (`star_hub_families.py`); unifies globally proven `(3, 7)` ($t=1, s=0$), odd-$m$ $r=m-2$ winners, and `PenultSpider` ($s=0$). |
+| 15 | **`PenultQuadW4(k)`** | $q = 2,\; m = 4k + 5,\; r = m - 4$ | Five-variable weight-4 penultimate family (`star_hub_families.py`); matches `(9, 23)`, `(13, 35)` and upgrades `(17, 47)`. |
+| 16 | **`StarOfHubs(t, s)`** | $q \ge 3,\; m = (t+1)s + 2t + 1,\; r = m - (t+1)$ | Balanced weight-2 bridge-tree stars (`star_hub_families.py`); unifies `Spider` ($s=0$), `InvDoubleHub` ($t=1$), `SPIDER([1,3,...,3])` ($s=1$), and `TripleHub` ($t=2$). |
+| 17 | **`DirectSum(m_0, n_0)^d`** | $\gcd(m, n) = d > 1$ | Block-diagonal lift of any certified workspace or analytic seed at $(m/d, n/d)$. |
 
 ---
 
-## 4. Upgraded Computational & Certification Stack
+## 4. Upgraded Computational, Symbolic Elimination & Certification Stack
 
-All major numerical, precision, and certification walls through $(25, 50)$ have been resolved:
+All major numerical, symbolic elimination, precision, and certification walls through $(25, 50)$ (and exact minimal polynomials through $m = 7$) have been resolved:
 
 * **`find_opt.py` (Riemannian Smooth-Max L-BFGS + Newton-SLP):**
   * *Phase 1:* $O(n m^2)$ Riemannian L-BFGS on $V_m(\mathbb{R}^n)$ with polar retraction, projected vector transport, and a 7-stage $(\beta, \varepsilon)$ homotopy down to $\varepsilon \sim 2 \times 10^{-7}$.
   * *Phase 2:* Dimensionless $r_{\mathrm{tr}}$-scaled, zero-extra-row split-variable Tangent-SLP in HiGHS, paired with **quadratic Newton-SLP Stiefel feasibility restoration** to eliminate the Maratos effect on curved tiny-$\Delta$ valleys.
 * **`build_ideal.py` (130-Digit Seed Handoff & Tightened Ideal Extraction):**
-  * Accepts exact 130-digit `U_str` seeds directly from `seed_crystals.py` and `q2_r1_trees.py`, preserving active-set and zero-entry separation on vertices with $\Delta \sim 10^{-8}\text{--}10^{-23}$ without float64 truncation (`d40f624f`, `eda0c9e6`).
-* **`certify.py` (Reduced-Space 100-dps Certifier & Multi-Tier Exact KKT Solver):**
+  * Accepts exact 130-digit `U_str` seeds directly from `seed_crystals.py` and `q2_r1_trees.py`, preserving active-set and zero-entry separation on vertices with $\Delta \sim 10^{-8}\text{--}10^{-23}$ without float64 truncation.
+* **Exact Symbolic Elimination & High-Degree Minimal Polynomial Recovery (`eliminate.py` + `msolve` + `python-flint`):**
+  * Uses `msolve` Gröbner/RUR computation paired with Rabinowitsch $\Delta \ne 0$ saturation (`sat_M_and_pure_q`, stripping spurious positive-dimensional $\Delta = 0$ boundary manifolds), exact $\mathbb{Z}/2\mathbb{Z}$-quotient staircase recurrences ($u = M^2$, $z_j = c_j / M^{p_j}$, $u \cdot s_u = 1$), and C-speed `python-flint` (`fmpz_poly.factor()`, `nmod_poly`).
+  * For degree-$2048$ non-generic RURs (`(7, 8)`, `(7, 43)`), uses an **8-core parallel FLINT Wiedemann / Padé-GCD CRT Krylov solver** with Paterson–Stockmeyer baby-step/giant-step modular verification and a **Legendre-norm field-split test** (proving $\sqrt{\lambda} \notin \mathbb{Q}(\lambda)$ when $\deg P_M = 2\deg P_\lambda$, or recovering $P_M(M)$ directly inside $\mathbb{Q}(z_1)$ when $\mathbb{Q}(M) = \mathbb{Q}(\lambda)$).
+* **`certify.py` (Reduced-Space 100-dps Certifier, Multi-Tier Exact KKT & Scaled Polynomial Evaluation):**
   * *Reduced-space critical cone:* Eliminates locked zeros and one pivot column per active row before assembling $A_{\mathrm{red}} = A_{\mathrm{stief}} E$, shrinking dense linear algebra from $nm$ (up to $1250$) to $d_{\mathrm{red}} \in [0, 126]$ with RRQR singular-value bounds.
-  * *Three-tier arbitrary-precision KKT solver (`verify_theorem_1_kkt_mp`):*
-    1. Connected-component / block-diagonal KKT decomposition (`_try_block_diagonal_kkt_mp`, `d40f624f`),
-    2. $\mu_i$-normalized zero-column LP solver (`_try_zero_col_scaled_kkt_mp`, `9abddf5b`) for connected multi-branch staircases,
-    3. **Exact-nullspace $\mu_i$-normalized KKT LP** (`_try_nullspace_scaled_kkt_mp`, `3aff9f98`): computes an exact particular solution $y_0$ and right nullspace basis $N$ of $A_{\mathrm{eq}}$ via complete-pivoting RREF at full `mpmath` working precision (145 dps), then solves a $\mu_i$-normalized, column-equilibrated LP over nullspace coordinates $z \in \mathbb{R}^d$. This eliminates float64 HiGHS feasibility failures when $\mu_{\min} \lesssim 10^{-7}$, certifying down to $\mu_{\min} = 2.791 \times 10^{-23}$ at `(25, 26)` with KKT equality residuals $\le 4.89 \times 10^{-146}$.
-* **`run_global.py` / `solve_stratum.py` / `eliminate.py`:** Zero-empirical-data exact global proof pipeline (`Global/`).
-* **`seed_crystals.py`, `star_hub_families.py`, `q2_r1_trees.py`, `run_m8_to_m25_ubuntu.py`, & `audit_table.py`:** Deterministic analytic seeder, 36-core AMD EPYC (`spencer`) campaign scheduler with live Lemma 1 peeling floors and post-wave `DirectSum` lifts, and automated `[I1]`–`[I5]` invariant auditing.
+  * *Three-tier arbitrary-precision KKT solver (`verify_theorem_1_kkt_mp`):* Block-diagonal decomposition $\to$ $\mu_i$-normalized zero-column LP $\to$ **exact-nullspace $\mu_i$-normalized KKT LP** via complete-pivoting RREF at full `mpmath` working precision, certifying down to $\mu_{\min} = 2.791 \times 10^{-23}$ at `(25, 26)` with KKT equality residuals $\le 4.89 \times 10^{-146}$.
+  * *High-degree / high-height polynomial verification:* Caps primal/KKT/RRQR `work_dps` at `max(dps + 45 + min(max_coeff_digits, 100), 140)` while evaluating `poly_lambda` and `poly_M` in a dedicated `poly_work_dps` sized to $\lceil \log_{10}(\text{term bound}) \rceil + \text{eff\_dps} + 60$, recording scale-invariant `minpoly_lambda_rel_residual` and `minpoly_M_rel_residual` (certifying up to `(7, 43)`'s degree-`2048`, `1586`-digit $P_\lambda$ to relative residual `1.38e-1264` in `3.4 s`).
+* **`run_global.py` / `solve_stratum.py` / `verify_certs.py`:** Zero-empirical-data exact global proof pipeline (`Global/`).
+* **`seed_crystals.py`, `star_hub_families.py`, `q2_r1_trees.py`, `run_m8_to_m25_ubuntu.py`, `generate_tables.py`, & `audit_table.py`:** Deterministic analytic seeder, 36-core AMD EPYC (`spencer`) campaign scheduler, archival LaTeX table generator, and automated `[I1]`–`[I5]` invariant auditing.
 
 ---
 
-## 5. Verified Dataset Snapshot (Finalized Complete $1 \le m \le 25,\; m < n \le 50$ Campaign)
+## 5. Verified Dataset Snapshot (Finalized $1 \le m \le 25,\; m < n \le 50$ & 100% $m \le 7$ Polynomial Closure)
 
 | Source / Metric | Verified Result | Notes |
 | :--- | :---: | :--- |
 | **`Global/` (exact global proofs)** | **109** | `0` invariant violations across `[I1]`–`[I5]`. |
 | **`Local/` (100-dps unreduced certs)** | **925 / 925 (100%)** | Complete coverage of $1 \le m \le 25,\; m < n \le 50$; `0` missing; uniform `precision_dps = 100`. |
 | **Certification & Regime Breakdown** | **925 / 925 `REGIME_A_SHARP_VERTEX`** | `local_optimality_certified = True` for all 925 pairs; `0` primal, Theorem A, KKT, SONC, or SOSC failures. |
-| **Epistemic Status Breakdown** | **121 / 201 / 603** | `121` `EXACT_GLOBAL_PROVEN`, `201` `EXACT_LOCAL_CERTIFIED`, and `603` `NUMERICAL_ONLY` (`322 / 925` carry exact minimal polynomials `poly_lambda` and `elim_*.json`, achieving **100% closure (`322 / 322`)** across all pairs in $1 \le m \le 7,\; m < n \le 50$). |
+| **Epistemic Status Breakdown** | **121 / 201 / 603** | `121` `EXACT_GLOBAL_PROVEN`, `201` `EXACT_LOCAL_CERTIFIED`, and `603` `NUMERICAL_ONLY` (`322 / 925` carry exact minimal polynomials `poly_lambda` and `elim_*.json`, achieving **100% closure (`322 / 322`)** across all pairs in $1 \le m \le 7,\; m < n \le 50$, collapsing to **`59` unique algebraic surpluses $P_\Delta$**). |
 | **Worst Numerical Residuals** | **$\le 9.95 \times 10^{-116}$** | Worst Stiefel residual `9.948e-116` at `(17, 28)`; worst KKT equality residual `4.889e-146` at `(24, 49)`; smallest active $\mu_i = 2.791 \times 10^{-23}$ at `(25, 26)`. |
 | **`Merged` Invariant Audit ($m \le 25,\; n \le 50$)** | **950 entries, `0` violations** | `925` pairs ($m < n$) + `25` diagonal ($n = m$); `0` violations across `[I1]`–`[I5]` for `Local/`, `Global/`, and `Merged`. |
 | **Historical `ResultsCombinedOrig.txt` Audit** | **791 entries, `135` violations** | `15` `[I1]` monotonicity, `15` `[I2]` floor/trace, `34` `[I3]` forward peeling, `32` `[I4]` direct-sum floor, `39` `[I5]` analytic witness. |
@@ -101,32 +104,37 @@ All major numerical, precision, and certification walls through $(25, 50)$ have 
 | **`[I4]` Rational Scale-Invariance** | **950 / 950** | `composite > reduced sub-block: 0` across the entire $m \le 25,\; n \le 50$ table. |
 
 ### Notable Concrete Discoveries
+* **Complete 322 / 322 exact minimal polynomial closure for $1 \le m \le 7,\; m < n \le 50$ (`59` unique $P_\Delta$):**
+  * **Exact odd-$m$ staircase power-of-two laws:** `Codim1Staircase(m)` satisfies $\deg P_\lambda = 2^{2m-4}$ (`4, 64, 1024` for $m = 3, 5, 7$) with $\deg P_M = 2\deg P_\lambda$ and $c_0(P_\Delta) = 1$; `BalancedStaircase(m, (m-1))` satisfies $\deg P_\lambda = 2^{2m-3}$ (`8, 128, 2048` for $m = 3, 5, 7$), is **monic in $\Delta$** ($\mathrm{lc}(P_\Delta) = 1$), and exhibits exact field collapse $\mathbb{Q}(M) = \mathbb{Q}(\lambda)$ ($\deg P_M = \deg P_\lambda$). Peak polynomial in the atlas is `(7, 43)` with $\deg P_\lambda = \deg P_M = 2048$ and `1185`-digit $P_\Delta$ height (`1586`-digit $P_\lambda$ height).
+  * **Even-$m$ staircase doubling:** `BalancedStaircase(m, (m-1))` exactly doubles `Codim1Staircase(m)` at both $m = 4$ (`14 → 28`) and $m = 6$ (`248 → 496`, `358`-digit $P_\Delta$ height).
+  * **`Leaf2Staircase(m, q = m - 2)` exact algebraic ladder:** `(5, 16)` $\deg 80$ ($\deg P_M = 80$), `(6, 25)` $\deg 256$ ($\deg P_M = 512$), and `(7, 36)` $\deg 1088$ ($\deg P_M = 2176$, `735`-digit $P_\Delta$ height).
+  * **Low-degree crystallized ceiling:** Every crystallized residue across $1 \le m \le 7$ collapses to $\deg P_\Delta \in \{1, 2, 4\}$.
 * **Exact `BinaryDeficitTree` ($q = 2, r = 1$) ladder on $(m, 2m + 1)$:**
-  * The 4-column atomic block $K_4(P_2, P_1)$ reproduces the numerically discovered `(16, 33)` vertex to full 50-digit storage precision (`|diff| = 3.38e-50`) and strictly improves previous numerical vertices at `(17, 35)` and `(18, 37)` ($\Delta = 2.390 \times 10^{-7}$, `+1.525e-06` over historical).
-  * Closed all 6 previously uncertified top-of-ladder pairs `(19, 39)`–`(24, 49)` at 100 dps (`REGIME_A_SHARP_VERTEX`, Stiefel residuals $\sim 10^{-130}$) with smooth geometric decay ($\Delta_{m-1}/\Delta_m \approx 1.50\text{--}1.60$): `(19, 39)` $\Delta = 1.496 \times 10^{-7}$, `(20, 41)` $\Delta = 9.546 \times 10^{-8}$, `(21, 43)` $\Delta = 6.111 \times 10^{-8}$, `(22, 45)` $\Delta = 4.055 \times 10^{-8}$, `(23, 47)` $\Delta = 2.624 \times 10^{-8}$, and `(24, 49)` $\Delta = 1.747 \times 10^{-8}$.
-* **Balanced multi-hub unification & 8 new $q = 2$ records (`star_hub_families.py`):** `PenultStarOfHubs(t, s)` and `PenultQuadW4(k)` unify globally proven `(3, 7)` with 19 existing $q = 2$ vertices and strictly upgrade 8 pairs at 100 dps (`REGIME_A_SHARP_VERTEX`, Stiefel residuals $\le 2.6 \times 10^{-120}$): `(11, 31)` (`+2.742e-3`), `(13, 37)` (`+2.304e-3`), `(15, 43)` (`+1.981e-3`), `(17, 42)` (`+1.312e-3`), `(17, 45)` (`+2.763e-3`), `(17, 47)` (`+3.829e-4`), `(17, 48)` (`+2.874e-3`), and `(17, 49)` (`+1.732e-3`); `StarOfHubs(t, s)` unifies all balanced $q \ge 3$ multi-hub bridge trees.
+  * Proven exact minimal polynomials at `(6, 13)` ($\deg P_\lambda = 448$, $\deg P_M = 896$, `216`-digit $P_\Delta$) and `(7, 15)` ($\deg P_\lambda = \deg P_M = 200$, `101`-digit $P_\Delta$).
+  * The 4-column atomic block $K_4(P_2, P_1)$ reproduces the numerically discovered `(16, 33)` vertex to full 50-digit storage precision (`|diff| = 3.38e-50`), strictly improves `(17, 35)` and `(18, 37)` ($\Delta = 2.390 \times 10^{-7}$), and certifies `(19, 39)`–`(24, 49)` at 100 dps ($\Delta = 1.496 \times 10^{-7} \to 1.747 \times 10^{-8}$, smooth decay $\Delta_{m-1}/\Delta_m \approx 1.50\text{--}1.60$).
+* **Balanced multi-hub unification & 8 new $q = 2$ records (`star_hub_families.py`):** `PenultStarOfHubs(t, s)` and `PenultQuadW4(k)` unify globally proven `(3, 7)` with 19 existing $q = 2$ vertices and strictly upgrade 8 pairs at 100 dps: `(11, 31)`, `(13, 37)`, `(15, 43)`, `(17, 42)`, `(17, 45)`, `(17, 47)`, `(17, 48)`, and `(17, 49)`; `StarOfHubs(t, s)` unifies all balanced $q \ge 3$ multi-hub bridge trees.
 * **7 new coprime analytic records at $m = 9, 11$:** `(9, 31)`, `(9, 40)`, `(9, 49)` via `Spider(9, r=4)` ($\Delta = 140 - 24\sqrt{34}$); `(9, 34)`, `(9, 43)` via `InvDoubleHub(9, r=7)`; `(11, 38)` via `Spider(11, r=5)`; `(11, 42)` via `InvDoubleHub(11, r=9)`.
-* **Even-$m$ bridge-tree crystals at $m = 8$:** `(8, 37)` (`nnz=(1:23 2:14)`, $\Delta\lambda = +2.057 \times 10^{-3}$) and `(8, 43)` (`nnz=(1:29 2:14)`, $\Delta\lambda = +7.550 \times 10^{-4}$), both with exactly $2(m - 1) = 14$ weight-2 bridge rows.
-* **Tiny-$\Delta$ floor-collapse repairs ($m = 12 \dots 25$):** Every historical floor-collapse and monotonicity failure (`(12, 25)`, `(12, 37)`, `(13, 27)`, `(13, 40)`, `(14, 29)`, `(14, 43)`, `(15, 31)`, `(16, 33)`, `(17, 20)`, `(17, 35)`, `(18, 37)`, `(20, 23)`, and the codimension-1 staircase through `(25, 26)`) is certified strictly above $\sqrt{q}$ with Stiefel residuals $\le 10^{-115}$.
+* **Even-$m$ bridge-tree crystals at $m = 8$:** `(8, 37)` (`nnz=(1:23 2:14)`) and `(8, 43)` (`nnz=(1:29 2:14)`), both with $2(m - 1) = 14$ weight-2 bridge rows.
+* **Tiny-$\Delta$ floor-collapse repairs ($m = 12 \dots 25$):** Every historical floor-collapse and monotonicity failure through `(25, 26)` is certified strictly above $\sqrt{q}$ with Stiefel residuals $\le 10^{-115}$.
 
 ---
 
 ## 6. Archival Repository State & Key Artifacts (`Symbolic/`)
 
-Both `spencer` and the local laptop are synced to `origin/main` (base dataset commit `9a52f892`, zero `backup_*` subdirectories or superseded wave audits remaining):
+The repository on `origin/main` holds the finalized dataset and documentation cleanly synchronized:
 
-* **`Local/rupert_XXX_YYY/` (`925` directories, ~656 MB):** Uniform archival workspaces containing `cert_*.json`, `ideal_*.json`, `find_*.json`, and `summary_*.txt` for every pair $1 \le m \le 25,\; m < n \le 50$, plus all `322 / 322` `elim_*.json` files for $m \le 7$.
-* **`Local/rupert_m1_to_m25_n50_archival.csv`:** Machine-readable 925-row summary table with exact 50-digit $\lambda^*$ and $l^*$, epistemic status, `REGIME_A_SHARP_VERTEX` flag, residuals, $\mu_{\min}$, and `has_poly_lambda`.
-* **`Local/audit_m1_to_m25_n50_complete.txt`:** Final `[I1]`–`[I5]` invariant audit and 195–0 historical cross-source comparison report.
-* **`Global/` (`109` exact global certificates):** Verified exact global proofs (`0` violations).
-* **`Docs/`:** Complete LaTeX/PDF milestone library (`generalized_rupert_m1`, `m2`, `m3_milestone1`–`4`, `rupert_m3_summary`, `rupert_m1_to_m7_atlas`, `research_notes_algebraic_rupert`, `rupert_master_roadmap.md`, `m4_feasibility_assessment.md`, and this handoff brief).
+* **`Local/rupert_XXX_YYY/` (`925` directories):** Uniform archival workspaces containing `cert_*.json`, `ideal_*.json`, `find_*.json`, and `summary_*.txt` for every pair $1 \le m \le 25,\; m < n \le 50$, plus all **`322 / 322`** `elim_*.json` files for $m \le 7$.
+* **`Local/rupert_m1_to_m25_n50_archival.csv`:** Machine-readable 925-row summary table with exact 50-digit $\lambda^*$ and $l^*$, epistemic status (`121 / 201 / 603`), `REGIME_A_SHARP_VERTEX` flag, residuals, $\mu_{\min}$, and `has_poly_lambda` (`322 / 925`).
+* **`Local/audit_m1_to_m25_n50_complete.txt`:** Final `[I1]`–`[I5]` invariant audit (`0` violations across `950` merged entries) and **197–0** historical cross-source comparison report.
+* **`Global/` (`109` exact global certificates):** Verified exact global proofs (`0` violations), plus `Global/m3_126_cores/` (`126/126` `EXACT_126_CORES_PROVEN`).
+* **`Docs/`:** Complete LaTeX/PDF milestone library (`generalized_rupert_m1`, `m2`, `m3_milestone1`–`4`, `rupert_m3_summary`, updated `rupert_m1_to_m7_atlas.{md,tex,pdf}`, `rupert_m1_to_m25_n50_tables.{tex,pdf}` + modular `Docs/tables/*.tex`, `rupert_poly_degree_map.{pdf,png}`, `research_notes_algebraic_rupert`, `rupert_master_roadmap.md`, `m4_feasibility_assessment.md`, and this handoff brief).
 
 ---
 
 ## 7. Context for the Two Collaborative Papers (with Greg Huber)
 
-* **Campaign status:** The $1 \le m \le 25,\; m < n \le 50$ computational and 100-dps certification campaign is **complete and archival-ready**, providing a clean frozen baseline for manuscript drafting, theorem polishing, and table generation.
+* **Campaign status:** Both the $1 \le m \le 25,\; m < n \le 50$ local certification campaign (`925 / 925`) and the $1 \le m \le 7,\; m < n \le 50$ exact minimal polynomial closure (`322 / 322`) are **complete and archival-ready**, providing a clean frozen baseline for manuscript drafting, theorem polishing, and table generation.
 * **Open editorial decisions for the Papers chat:**
   1. Finalize the exact thematic boundary and division of theorems/tables between **Paper 1** and **Paper 2**.
-  2. Choose the exact dataset presentation scope (e.g., $m \le 7$ complete algebraic/local catalog + universal analytic families for all $m$, supplemented by the complete $925$-pair $m \le 25,\; n \le 50$ invariant audit, Rational Scale-Invariance evidence, and `BinaryDeficitTree` ladder).
+  2. Choose the exact dataset presentation scope (e.g., complete `322 / 322` $m \le 7$ exact algebraic catalog + `59` unique $P_\Delta$ degree map + universal analytic families for all $m$, supplemented by the complete `925`-pair $m \le 25,\; n \le 50$ invariant audit, Rational Scale-Invariance evidence, and `BinaryDeficitTree` ladder).
   3. Align notation ($f(m,n)$ vs. $l(m,n)$ vs. $\lambda(m,n)$, $M^*(m,n)$, active-set/bridge-tree/deficit-tree terminology) with Greg's existing drafts.
