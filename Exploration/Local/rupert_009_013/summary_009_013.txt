@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=9, n=13) [q=1, r=4]
 ========================================================================
 Run directory : Local/rupert_009_013
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 43/64
 Floor check   : hist(9,13)=1.0365417207
 Inactive |J|  : 0
@@ -15,7 +15,15 @@ Stage timing  : {'find': 8.05, 'ideal': 1.32, 'cert': 3.42}
 lambda = f(m,n)^2 = 1.0365417207040028993230044246253127883165724264003
 delta  = lam - q  = 0.036541720704003
 M      = 1/f(m,n) = 0.9822151000399427546587300618164182635251922727689
-Residuals         : stiefel=3.80318e-118, poly_k=None
+Residuals         : stiefel=3.80318e-118, poly_k_rel=1.23613e-119
+
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 14641*k**8 - 756008*k**7 + 4458876*k**6 - 7418200*k**5 + 3578758*k**4 - 614552*k**3 + 563900*k**2 + 209560*k + 28561
+  Mathematica: 14641*k^8 - 756008*k^7 + 4458876*k^6 - 7418200*k^5 + 3578758*k^4 - 614552*k^3 + 563900*k^2 + 209560*k + 28561
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 28561*M**16 + 209560*M**14 + 563900*M**12 - 614552*M**10 + 3578758*M**8 - 7418200*M**6 + 4458876*M**4 - 756008*M**2 + 14641
+  Mathematica: 28561*M^16 + 209560*M^14 + 563900*M^12 - 614552*M^10 + 3578758*M^8 - 7418200*M^6 + 4458876*M^4 - 756008*M^2 + 14641
 
 Notes:
   - Triggers: MISSING | target_floor=hist(9,13)=1.0365417207

@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=20, n=37) [q=1, r=17]
 ========================================================================
 Run directory : Local/rupert_020_037
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 1/160
 Floor check   : q=1
 Inactive |J|  : 0
@@ -15,7 +15,15 @@ Stage timing  : {'find': 75.6, 'ideal': 1.91, 'cert': 22.64}
 lambda = f(m,n)^2 = 1.3412085773075169276484113338345979005863677551526
 delta  = lam - q  = 0.341208577307517
 M      = 1/f(m,n) = 0.86347911734807096115021174031150132399931393630886
-Residuals         : stiefel=5.00521e-146, poly_k=None
+Residuals         : stiefel=3.81867e-152, poly_k_rel=5.2227e-155
+
+P_lambda(k) [deg 4, irred=True]:
+  SymPy      : 10000*k**4 - 112672*k**3 + 421848*k**2 - 635464*k + 332929
+  Mathematica: 10000*k^4 - 112672*k^3 + 421848*k^2 - 635464*k + 332929
+
+P_M(M)      [deg 8, irred=True]:
+  SymPy      : 332929*M**8 - 635464*M**6 + 421848*M**4 - 112672*M**2 + 10000
+  Mathematica: 332929*M^8 - 635464*M^6 + 421848*M^4 - 112672*M^2 + 10000
 
 Notes:
   - Triggers: MISSING | target_floor=q=1

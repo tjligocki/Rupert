@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=10, n=34) [q=3, r=4]
 ========================================================================
 Run directory : Local/rupert_010_034
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 0/0 (seeded: DirectSum(Local(5,17))^2) | Flags: SEEDED_ANALYTIC
 Inactive |J|  : 0
 Row nnz       : 1:18 2:16
@@ -14,7 +14,15 @@ Stage timing  : {'seed': 0.006, 'ideal': 1.001, 'cert': 2.331}
 lambda = f(m,n)^2 = 3.0448380246680893669604586455223050768709584118611
 delta  = lam - q  = 0.044838024668089
 M      = 1/f(m,n) = 0.57308349752827954908376256820069631679432786119941
-Residuals         : stiefel=2.40425e-130, poly_k=None
+Residuals         : stiefel=2.40425e-130, poly_k_rel=6.41515e-132
+
+P_lambda(k) [deg 4, irred=True]:
+  SymPy      : k**4 - 100*k**3 + 742*k**2 - 2212*k + 2593
+  Mathematica: k^4 - 100*k^3 + 742*k^2 - 2212*k + 2593
+
+P_M(M)      [deg 8, irred=True]:
+  SymPy      : 2593*M**8 - 2212*M**6 + 742*M**4 - 100*M**2 + 1
+  Mathematica: 2593*M^8 - 2212*M^6 + 742*M^4 - 100*M^2 + 1
 
 Notes:
   - Constructed via seed_crystals.py (DirectSum(Local(5,17))^2); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

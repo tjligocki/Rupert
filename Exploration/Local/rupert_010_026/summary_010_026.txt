@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=10, n=26) [q=2, r=6]
 ========================================================================
 Run directory : Local/rupert_010_026
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 0/0 (seeded: DirectSum(Local(5,13))^2) | Flags: SEEDED_ANALYTIC
 Inactive |J|  : 0
 Row nnz       : 1:12 2:10 3:4
@@ -14,7 +14,15 @@ Stage timing  : {'seed': 0.004, 'ideal': 1.078, 'cert': 2.064}
 lambda = f(m,n)^2 = 2.1424140026083416292881615074979434286999076724932
 delta  = lam - q  = 0.142414002608342
 M      = 1/f(m,n) = 0.68320069725283962430382384859779165402954904818816
-Residuals         : stiefel=5.13799e-132, poly_k=None
+Residuals         : stiefel=5.13799e-132, poly_k_rel=1.60087e-135
+
+P_lambda(k) [deg 16, irred=True]:
+  SymPy      : k**16 - 240*k**15 + 19064*k**14 - 630032*k**13 + 10794204*k**12 - 158780272*k**11 + 1533691336*k**10 - 9258998032*k**9 + 35587254662*k**8 - 78734592848*k**7 + 59802873928*k**6 + 87865090640*k**5 - 109582448804*k**4 - 172296982608*k**3 + 282438948600*k**2 - 212942390320*k + 214081110721
+  Mathematica: k^16 - 240*k^15 + 19064*k^14 - 630032*k^13 + 10794204*k^12 - 158780272*k^11 + 1533691336*k^10 - 9258998032*k^9 + 35587254662*k^8 - 78734592848*k^7 + 59802873928*k^6 + 87865090640*k^5 - 109582448804*k^4 - 172296982608*k^3 + 282438948600*k^2 - 212942390320*k + 214081110721
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 462689*M**16 - 152592*M**15 - 204952*M**14 + 516256*M**13 + 89564*M**12 - 94512*M**11 + 172664*M**10 + 192*M**9 - 156122*M**8 - 57712*M**7 + 21272*M**6 + 16032*M**5 + 2332*M**4 - 336*M**3 - 120*M**2 + 1
+  Mathematica: 462689*M^16 - 152592*M^15 - 204952*M^14 + 516256*M^13 + 89564*M^12 - 94512*M^11 + 172664*M^10 + 192*M^9 - 156122*M^8 - 57712*M^7 + 21272*M^6 + 16032*M^5 + 2332*M^4 - 336*M^3 - 120*M^2 + 1
 
 Notes:
   - Constructed via seed_crystals.py (DirectSum(Local(5,13))^2); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
