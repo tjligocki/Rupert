@@ -77,7 +77,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
    (8,17)  (2,1) NEW    NEW_HIGHER_BASIN          2.0000030852    2.0001262282   +4.354e-05   +1.231e-04
       -> New strictly beats old by dlam=+1.231e-04 (dl=+4.354e-05); old basin not among top find_opt clusters (nearest subopt cand#16 at lam=2.0000631042, gap=6.00e-05)
    (8,18)  (2,2) NEW    OLD_DP_KINK_STALL         2.0075185645    2.0075186140   +1.748e-08   +4.954e-08
-      -> No suboptimal cluster matches old lam=2.0075185645; gap dlam=+4.954e-08 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+      -> No suboptimal cluster matches old lam=2.0075185645; gap dlam=+4.954e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (only 1 cluster(s) in find_opt, none near old)
    (8,19)  (2,3) NEW    DISTINCT_SUBOPT_BASIN     2.0320982215    2.0322977285   +6.998e-05   +1.995e-04
       -> Old matches suboptimal cluster cand#3 (lam=2.0320982319, hits=2/64, |old-cand|=1.04e-08); New hits=8/64 nnz=(1:9 2:4 3:4 4:2)
    (8,25)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0000162523    3.0004351955   +1.209e-04   +4.189e-04
@@ -109,7 +109,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
    (9,19)  (2,1) NEW    NEW_HIGHER_BASIN          2.0000023133    2.0000534760   +1.809e-05   +5.116e-05
       -> New strictly beats old by dlam=+5.116e-05 (dl=+1.809e-05); old basin not among top find_opt clusters (nearest subopt cand#24 at lam=2.0000196713, gap=1.74e-05)
    (9,20)  (2,2) NEW    OLD_DP_KINK_STALL         2.0036170085    2.0036214837   +1.581e-06   +4.475e-06
-      -> No suboptimal cluster matches old lam=2.0036170085; gap dlam=+4.475e-06 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0035479129, gap=6.91e-05)
+      -> No suboptimal cluster matches old lam=2.0036170085; gap dlam=+4.475e-06 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=2.0035479129, gap=6.91e-05)
    (9,23)  (2,5) NEW    DISTINCT_SUBOPT_BASIN     2.1266008618    2.1268154683   +7.358e-05   +2.146e-04
       -> Old matches suboptimal cluster cand#3 (lam=2.1266028971, hits=2/128, |old-cand|=2.04e-06); New hits=7/128 nnz=(1:11 2:8 4:4)
    (9,28)  (3,1) NEW    NEW_HIGHER_BASIN          3.0000013073    3.0002086708   +5.986e-05   +2.074e-04
@@ -147,7 +147,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (10,22)  (2,2) NEW    NEW_HIGHER_BASIN          2.0027810253    2.0027892320   +2.899e-06   +8.207e-06
       -> New strictly beats old by dlam=+8.207e-06 (dl=+2.899e-06); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
   (10,23)  (2,3) NEW    OLD_DP_KINK_STALL         2.0126126680    2.0126130526   +1.355e-07   +3.846e-07
-      -> No suboptimal cluster matches old lam=2.0126126680; gap dlam=+3.846e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0121927934, gap=4.20e-04)
+      -> No suboptimal cluster matches old lam=2.0126126680; gap dlam=+3.846e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=2.0121927934, gap=4.20e-04)
   (10,31)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     3.0000013631    3.0001166874   +3.329e-05   +1.153e-04
       -> Old matches suboptimal cluster cand#136 (lam=3.0000000000, hits=1/1024, |old-cand|=1.36e-06); New hits=27/1024 nnz=(1:18 2:9 4:1 7:1 10:2)
   (10,32)  (3,2) NEW    NEW_HIGHER_BASIN          3.0043511820    3.0043755285   +7.023e-06   +2.435e-05
@@ -211,7 +211,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (11,48)  (4,4) NEW    DISTINCT_SUBOPT_BASIN     4.0333728421    4.0344852635   +2.769e-04   +1.112e-03
       -> Old matches suboptimal cluster cand#70 (lam=4.0333724217, hits=1/768, |old-cand|=4.20e-07); New hits=2/768 nnz=(1:31 2:13 3:1 4:1 5:2)
   (12,17)  (1,5) NEW    OLD_DP_KINK_STALL         1.0253170288    1.0253170701   +2.042e-08   +4.136e-08
-      -> No suboptimal cluster matches old lam=1.0253170288; gap dlam=+4.136e-08 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0250201909, gap=2.97e-04)
+      -> No suboptimal cluster matches old lam=1.0253170288; gap dlam=+4.136e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=1.0250201909, gap=2.97e-04)
   (12,19)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.1275015461    1.1276912788   +8.934e-05   +1.897e-04
       -> Old matches suboptimal cluster cand#7 (lam=1.1275018527, hits=7/256, |old-cand|=3.07e-07); New hits=8/256 nnz=(1:3 2:8 4:8)
   (12,25)  (2,1) NEW    NEW_HIGHER_BASIN          1.9999998742    2.0000072665   +2.614e-06   +7.392e-06
@@ -219,7 +219,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (12,26)  (2,2) NEW    NEW_HIGHER_BASIN          2.0000094789    2.0007940994   +2.774e-04   +7.846e-04
       -> New strictly beats old by dlam=+7.846e-04 (dl=+2.774e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
   (12,27)  (2,3) NEW    OLD_DP_KINK_STALL         2.0075185533    2.0075186140   +2.141e-08   +6.068e-08
-      -> No suboptimal cluster matches old lam=2.0075185533; gap dlam=+6.068e-08 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+      -> No suboptimal cluster matches old lam=2.0075185533; gap dlam=+6.068e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (only 1 cluster(s) in find_opt, none near old)
   (12,29)  (2,5) NEW    NEW_HIGHER_BASIN          2.0429272501    2.0429428466   +5.456e-06   +1.560e-05
       -> New strictly beats old by dlam=+1.560e-05 (dl=+5.456e-06); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=2.0427632812, gap=1.64e-04)
   (12,37)  (3,1) NEW    DISTINCT_SUBOPT_BASIN     2.9999983777    3.0000369061   +1.112e-05   +3.853e-05
@@ -235,7 +235,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (12,43)  (3,7) NEW    DISTINCT_SUBOPT_BASIN     3.1328456470    3.1336532579   +2.281e-04   +8.076e-04
       -> Old matches suboptimal cluster cand#3 (lam=3.1327003910, hits=1/384, |old-cand|=1.45e-04); New hits=3/384 nnz=(1:25 2:12 3:2 4:4)
   (13,18)  (1,5) NEW    OLD_DP_KINK_STALL         1.0171274028    1.0171275339   +6.501e-08   +1.311e-07
-      -> No suboptimal cluster matches old lam=1.0171274028; gap dlam=+1.311e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0168399162, gap=2.87e-04)
+      -> No suboptimal cluster matches old lam=1.0171274028; gap dlam=+1.311e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=1.0168399162, gap=2.87e-04)
   (13,20)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.1250002254    1.1250574663   +2.698e-05   +5.724e-05
       -> Old matches suboptimal cluster cand#137 (lam=1.1250002547, hits=1/256, |old-cand|=2.93e-08); New hits=10/256 nnz=(1:4 2:5 3:7 7:4)
   (13,21)  (1,8) NEW    NEW_HIGHER_BASIN          1.1374027365    1.1374085315   +2.717e-06   +5.795e-06
@@ -283,7 +283,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (14,31)  (2,3) NEW    DISTINCT_SUBOPT_BASIN     2.0027827207    2.0029276741   +5.121e-05   +1.450e-04
       -> Old matches suboptimal cluster cand#21 (lam=2.0027892320, hits=1/48, |old-cand|=6.51e-06); New hits=2/48 nnz=(1:14 2:8 3:3 5:4 6:2)
   (14,32)  (2,4) NEW    OLD_DP_KINK_STALL         2.0106495049    2.0106498546   +1.233e-07   +3.497e-07
-      -> No suboptimal cluster matches old lam=2.0106495049; gap dlam=+3.497e-07 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+      -> No suboptimal cluster matches old lam=2.0106495049; gap dlam=+3.497e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (only 1 cluster(s) in find_opt, none near old)
   (14,33)  (2,5) NEW    DISTINCT_SUBOPT_BASIN     2.0302767556    2.0304630720   +6.538e-05   +1.863e-04
       -> Old matches suboptimal cluster cand#112 (lam=2.0302768065, hits=1/256, |old-cand|=5.08e-08); New hits=2/256 nnz=(1:14 2:8 3:9 6:2)
   (14,39) (2,11) NEW    DISTINCT_SUBOPT_BASIN     2.2689226838    2.2703399418   +4.704e-04   +1.417e-03
@@ -309,9 +309,9 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (15,41) (2,11) NEW    NEW_HIGHER_BASIN          2.2215973941    2.2221297102   +1.786e-04   +5.323e-04
       -> New strictly beats old by dlam=+5.323e-04 (dl=+1.786e-04); old basin not among top find_opt clusters (nearest subopt cand#1 at lam=2.2211953744, gap=4.02e-04)
   (16,22)  (1,6) NEW    OLD_DP_KINK_STALL         1.0163093972    1.0163094863   +4.418e-08   +8.908e-08
-      -> No suboptimal cluster matches old lam=1.0163093972; gap dlam=+8.908e-08 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+      -> No suboptimal cluster matches old lam=1.0163093972; gap dlam=+8.908e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (only 1 cluster(s) in find_opt, none near old)
   (16,23)  (1,7) NEW    OLD_DP_KINK_STALL         1.0319361045    1.0319361992   +4.658e-08   +9.464e-08
-      -> No suboptimal cluster matches old lam=1.0319361045; gap dlam=+9.464e-08 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0317091293, gap=2.27e-04)
+      -> No suboptimal cluster matches old lam=1.0319361045; gap dlam=+9.464e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=1.0317091293, gap=2.27e-04)
   (16,25)  (1,9) NEW    DISTINCT_SUBOPT_BASIN     1.1250084042    1.1257684490   +3.582e-04   +7.600e-04
       -> Old matches suboptimal cluster cand#168 (lam=1.1250104189, hits=1/256, |old-cand|=2.01e-06); New hits=3/256 nnz=(1:5 2:8 3:4 5:8)
   (16,27) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.2020498333    1.2022520900   +9.223e-05   +2.023e-04
@@ -325,9 +325,9 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (16,35)  (2,3) NEW    NEW_HIGHER_BASIN          2.0000437271    2.0012693754   +4.333e-04   +1.226e-03
       -> New strictly beats old by dlam=+1.226e-03 (dl=+4.333e-04); old basin not among top find_opt clusters (nearest subopt cand#174 at lam=2.0003175846, gap=2.74e-04)
   (16,36)  (2,4) NEW    OLD_DP_KINK_STALL         2.0075185290    2.0075186140   +2.998e-08   +8.495e-08
-      -> No suboptimal cluster matches old lam=2.0075185290; gap dlam=+8.495e-08 below NUMERICAL_ONLY sharp vertex (only 1 cluster(s) in find_opt, none near old)
+      -> No suboptimal cluster matches old lam=2.0075185290; gap dlam=+8.495e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (only 1 cluster(s) in find_opt, none near old)
   (16,37)  (2,5) NEW    OLD_DP_KINK_STALL         2.0150925931    2.0150930027   +1.443e-07   +4.096e-07
-      -> No suboptimal cluster matches old lam=2.0150925931; gap dlam=+4.096e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=2.0148467052, gap=2.46e-04)
+      -> No suboptimal cluster matches old lam=2.0150925931; gap dlam=+4.096e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=2.0148467052, gap=2.46e-04)
   (16,38)  (2,6) NEW    NEW_HIGHER_BASIN          2.0314924643    2.0322977285   +2.825e-04   +8.053e-04
       -> New strictly beats old by dlam=+8.053e-04 (dl=+2.825e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
   (16,39)  (2,7) NEW    DISTINCT_SUBOPT_BASIN     2.0492937112    2.0498682405   +2.007e-04   +5.745e-04
@@ -359,7 +359,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (18,23)  (1,5) NEW    NEW_HIGHER_BASIN          1.0001692756    1.0019295119   +8.797e-04   +1.760e-03
       -> New strictly beats old by dlam=+1.760e-03 (dl=+8.797e-04); old basin not among top find_opt clusters (nearest subopt cand#19 at lam=1.0016795984, gap=1.51e-03)
   (18,25)  (1,7) NEW    OLD_DP_KINK_STALL         1.0176991440    1.0176993842   +1.191e-07   +2.402e-07
-      -> No suboptimal cluster matches old lam=1.0176991440; gap dlam=+2.402e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0174843107, gap=2.15e-04)
+      -> No suboptimal cluster matches old lam=1.0176991440; gap dlam=+2.402e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=1.0174843107, gap=2.15e-04)
   (18,28) (1,10) NEW    NEW_HIGHER_BASIN          1.1250078813    1.1255668035   +2.634e-04   +5.589e-04
       -> New strictly beats old by dlam=+5.589e-04 (dl=+2.634e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
   (18,29) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.1363953729    1.1366372728   +1.135e-04   +2.419e-04
@@ -377,7 +377,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (19,26)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.0149252424    1.0152297222   +1.511e-04   +3.045e-04
       -> Old matches suboptimal cluster cand#116 (lam=1.0149252336, hits=1/160, |old-cand|=8.85e-09); New hits=1/160 nnz=(1:3 2:5 3:6 4:4 5:8)
   (19,27)  (1,8) NEW    OLD_DP_KINK_STALL         1.0258945501    1.0258947145   +8.116e-08   +1.644e-07
-      -> No suboptimal cluster matches old lam=1.0258945501; gap dlam=+1.644e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0256906989, gap=2.04e-04)
+      -> No suboptimal cluster matches old lam=1.0258945501; gap dlam=+1.644e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=1.0256906989, gap=2.04e-04)
   (19,29) (1,10) NEW    DISTINCT_SUBOPT_BASIN     1.1249998457    1.1250036044   +1.772e-06   +3.759e-06
       -> Old matches suboptimal cluster cand#139 (lam=1.1250000000, hits=1/160, |old-cand|=1.54e-07); New hits=2/160 nnz=(1:5 2:9 3:8 4:1 6:2 10:4)
   (19,30) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.1264321827    1.1270600058   +2.957e-04   +6.278e-04
@@ -393,7 +393,7 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (20,27)  (1,7) NEW    DISTINCT_SUBOPT_BASIN     1.0149245274    1.0149299671   +2.700e-06   +5.440e-06
       -> Old matches suboptimal cluster cand#137 (lam=1.0149247894, hits=1/160, |old-cand|=2.62e-07); New hits=1/160 nnz=(1:3 2:7 3:9 5:2 7:2 8:4)
   (20,29)  (1,9) NEW    OLD_DP_KINK_STALL         1.0371322585    1.0371323851   +6.216e-08   +1.266e-07
-      -> No suboptimal cluster matches old lam=1.0371322585; gap dlam=+1.266e-07 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.0367763525, gap=3.56e-04)
+      -> No suboptimal cluster matches old lam=1.0371322585; gap dlam=+1.266e-07 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=1.0367763525, gap=3.56e-04)
   (20,31) (1,11) NEW    DISTINCT_SUBOPT_BASIN     1.1250004420    1.1252236955   +1.052e-04   +2.233e-04
       -> Old matches suboptimal cluster cand#130 (lam=1.1250000000, hits=1/160, |old-cand|=4.42e-07); New hits=2/160 nnz=(1:6 2:9 3:8 6:8)
   (20,34) (1,14) NEW    NEW_HIGHER_BASIN          1.2022769857    1.2039676350   +7.707e-04   +1.691e-03
@@ -405,18 +405,18 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
   (21,33) (1,12) NEW    NEW_HIGHER_BASIN          1.1252340474    1.1268833478   +7.771e-04   +1.649e-03
       -> New strictly beats old by dlam=+1.649e-03 (dl=+7.771e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
   (21,34) (1,13) NEW    OLD_DP_KINK_STALL         1.1379945774    1.1379946024   +1.171e-08   +2.498e-08
-      -> No suboptimal cluster matches old lam=1.1379945774; gap dlam=+2.498e-08 below NUMERICAL_ONLY sharp vertex (nearest subopt cand#1 at lam=1.1377296500, gap=2.65e-04)
+      -> No suboptimal cluster matches old lam=1.1379945774; gap dlam=+2.498e-08 below EXACT_LOCAL_CERTIFIED sharp vertex (nearest subopt cand#1 at lam=1.1377296500, gap=2.65e-04)
   (22,30)  (1,8) NEW    NEW_HIGHER_BASIN          1.0149248188    1.0151385064   +1.060e-04   +2.137e-04
       -> New strictly beats old by dlam=+2.137e-04 (dl=+1.060e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
   (22,31)  (1,9) NEW    DISTINCT_SUBOPT_BASIN     1.0243506438    1.0244129597   +3.078e-05   +6.232e-05
       -> Old matches suboptimal cluster cand#41 (lam=1.0243506438, hits=1/128, |old-cand|=8.31e-11); New hits=3/128 nnz=(1:3 2:6 3:13 4:4 5:3 6:2)
 
   --- Top 5 Sub-Threshold Differences (Double-Precision Noise Floor Check) ---
-    (15, 37) [q= 2,r=7]  dl=+7.273e-09  dlam=+2.090e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
-    (10, 43) [q= 4,r=3]  dl=+6.632e-09  dlam=+2.659e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
-    (13, 32) [q= 2,r=6]  dl=+6.488e-09  dlam=+1.863e-08  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    (15, 37) [q= 2,r=7]  dl=+7.273e-09  dlam=+2.090e-08  (old=HISTORICAL_DP, new=EXACT_LOCAL_CERTIFIED)
+    (10, 43) [q= 4,r=3]  dl=+6.632e-09  dlam=+2.659e-08  (old=HISTORICAL_DP, new=EXACT_LOCAL_CERTIFIED)
+    (13, 32) [q= 2,r=6]  dl=+6.488e-09  dlam=+1.863e-08  (old=HISTORICAL_DP, new=EXACT_LOCAL_CERTIFIED)
     ( 6, 31) [q= 5,r=1]  dl=+5.833e-09  dlam=+2.609e-08  (old=HISTORICAL_DP, new=EXACT_LOCAL_CERTIFIED)
-    (17, 29) [q= 1,r=12]  dl=+3.539e-09  dlam=+7.770e-09  (old=HISTORICAL_DP, new=NUMERICAL_ONLY)
+    (17, 29) [q= 1,r=12]  dl=+3.539e-09  dlam=+7.770e-09  (old=HISTORICAL_DP, new=EXACT_LOCAL_CERTIFIED)
 
 ================================================================================================================
 INVARIANT AUDIT: Local (Local) (925 entries) | total violations = 0

@@ -1,24 +1,53 @@
 {
   "m": 13,
   "n": 38,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
-    "imposed_equalities": []
+    "imposed_equalities": [],
+    "derivation_note": "Tier-1 HubStar(13); verified unreduced in certify.py."
   },
   "precision_dps": 100,
-  "wall_seconds": 3.3455,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 2.4709,
+  "backend": {
+    "name": "analytic_hubstar"
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 4,
+    "irreducible": true,
+    "coeffs_asc": [
+      "121",
+      "0",
+      "-844",
+      "0",
+      "1348"
+    ],
+    "expr_sympy": "1348*M**4 - 844*M**2 + 121",
+    "expr_mathematica": "1348*M^4 - 844*M^2 + 121"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "1348",
+      "-844",
+      "121"
+    ],
+    "expr_sympy": "121*k**2 - 844*k + 1348",
+    "expr_mathematica": "121*k^2 - 844*k + 1348"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "8.50016e-133",
     "stiefel_max_residual": "8.50016e-133",
     "active_l1_max_residual": "0.0",
-    "minpoly_M_residual": null,
-    "minpoly_lambda_residual": null,
+    "minpoly_M_residual": "7.39236e-131",
+    "minpoly_M_rel_residual": "1.08443e-133",
+    "minpoly_lambda_residual": "4.53277e-130",
+    "minpoly_lambda_rel_residual": "1.08443e-133",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.63548415403870843094552391349919253541009656820079",
@@ -608,7 +637,7 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 63,
     "kkt_num_unknowns": 129,
-    "kkt_eq_max_residual": "6.21692e-148",
+    "kkt_eq_max_residual": "2.06234e-154",
     "trace_Gamma_residual": "7.47904e-133",
     "stationarity_max_residual": "0.0",
     "Gamma_eigs_float": [
@@ -669,7 +698,7 @@
       0.0191697326568491,
       0.0191697326568491
     ],
-    "max_zero_subgrad_abs_float": 8.598596098244875e-292,
+    "max_zero_subgrad_abs_float": 1.1672057505510547e-152,
     "strict_complementarity_rows": true,
     "strict_subgradient_interior_zeros": true
   },

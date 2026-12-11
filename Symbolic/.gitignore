@@ -37,3 +37,8 @@ Global/rupert_003_011/strata_*.json
 Global/rupert_003_012/strata_*.json
 Global/rupert_003_013/strata_*.json
 Global/rupert_003_014/strata_*.json
+
+# Heavy regenerable CRT checkpoints & duplicate high-degree elim dumps
+Local/crt_*.jsonl
+Local/crt_*.meta.json
+Local/rupert_*/elim_*.json
