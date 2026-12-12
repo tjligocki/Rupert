@@ -1,7 +1,7 @@
 {
   "m": 18,
   "n": 20,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
@@ -9,9 +9,52 @@
   },
   "precision_dps": 100,
   "wall_seconds": 37.2002,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "backend": {
+    "name": "composite_direct_sum_lift",
+    "source": "(9,10)",
+    "gcd": 2
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 32768,
+    "irreducible": true,
+    "coeffs_asc_omitted": "derivable_via_M^(2d)*P_lambda(1/M^2)",
+    "field_split_proof": "Hensel lift of simple roots r=92068 (P'(r)=13498 mod 100003) and r=73398 (P'(r)=5027 mod 100109), lc!=0 mod p, Legendre(r/p)=-1",
+    "legendre_witnesses": [
+      {
+        "p": 100003,
+        "root": 92068,
+        "P_mod_p": 0,
+        "dP_mod_p": 13498,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100109,
+        "root": 73398,
+        "P_mod_p": 0,
+        "dP_mod_p": 5027,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      }
+    ]
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 16384,
+    "irreducible": true,
+    "coeffs_asc_file": "Local/rupert_009_010/poly_lambda_009_010.json.gz",
+    "coeffs_asc_gz_bytes": 47001079,
+    "coeffs_asc_sha256_gz": "b03a16cb32fe9606089fcdd6c40531a11db3c30da7cc37af10012096482371c1",
+    "coeffs_asc_sha256_raw": "b1d0bbd11072e332a129e8bd6ad134ac2f8252f048f126741643ad50e392d0d2",
+    "max_coeff_digits": 7378,
+    "delta_max_coeff_digits": 7777,
+    "delta_lc_desc": "2^10880",
+    "delta_c0": "1",
+    "poly_delta_rel_res": "9.33263618503e-303"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "9.27115e-121",
