@@ -2,6 +2,7 @@
 """Generate Docs/rupert_poly_degree_map.{pdf,png} with full-spectrum log degree color scaling."""
 
 import argparse
+import gzip
 import json
 import math
 import sys
@@ -91,14 +92,27 @@ def load_degree_data(local_dir: Path, m_max: int, n_max: int):
             cd = json.load((local_dir / f"rupert_{tag}" / f"cert_{tag}.json").open(encoding="utf-8"))
             poly = cd.get("poly_lambda")
             c = poly.get("coeffs_asc") if isinstance(poly, dict) else (poly if isinstance(poly, list) else None)
-            if not c:
+            c_file = poly.get("coeffs_asc_file") if isinstance(poly, dict) else None
+            if not c and not c_file:
                 open_pairs.append((m, n))
                 continue
-            coeffs = [int(x) for x in c]
-            d = len(coeffs) - 1
+            if c:
+                coeffs = [int(x) for x in c]
+                d = len(coeffs) - 1
+                p_delta = shift_poly_asc(coeffs, q)
+                max_dig = max(0.5, math.log10(max(abs(x) for x in p_delta)))
+            elif poly.get("delta_max_coeff_digits") is not None and poly.get("coeffs_asc_sha256_raw"):
+                d = int(poly["degree"])
+                p_delta = ("GZ_EXT", poly["coeffs_asc_sha256_raw"], q)
+                max_dig = float(poly["delta_max_coeff_digits"])
+            else:
+                ext_data = json.loads(gzip.open(c_file, "rt", encoding="utf-8").read())
+                coeffs = [int(x) for x in ext_data["coeffs_asc"]]
+                d = len(coeffs) - 1
+                p_delta = shift_poly_asc(coeffs, q)
+                max_dig = max(0.5, math.log10(max(abs(x) for x in p_delta)))
             deg_hist[d] += 1
-            p_delta = shift_poly_asc(coeffs, q)
-            rec = {"m": m, "n": n, "q": q, "r": rem, "deg": d, "p_delta": p_delta}
+            rec = {"m": m, "n": n, "q": q, "r": rem, "deg": d, "p_delta": p_delta, "max_dig": max_dig}
             poly_map[(m, n)] = rec
             unique_deltas[p_delta].append(rec)
 
@@ -149,9 +163,13 @@ def draw_panel_a(ax, poly_map, open_pairs, m_min: int, m_max: int, n_max: int, m
                 d = poly_map[(m, n)]["deg"]
                 txt_col = contrast_text_color(cmap_deg(norm_deg(d)))
                 if compact:
-                    fs = 3.0 if d >= 1000 else (3.4 if d >= 100 else 3.9)
+                    fs = 2.4 if d >= 10000 else (3.0 if d >= 1000 else (3.4 if d >= 100 else 3.9))
                 else:
-                    fs = (3.8 if d >= 1000 else (4.4 if d >= 100 else 5.0)) if n_rows > 45 else (4.4 if d >= 1000 else (5.1 if d >= 100 else 5.8))
+                    fs = (
+                        (3.1 if d >= 10000 else (3.8 if d >= 1000 else (4.4 if d >= 100 else 5.0)))
+                        if n_rows > 45
+                        else (3.7 if d >= 10000 else (4.4 if d >= 1000 else (5.1 if d >= 100 else 5.8)))
+                    )
                 ax.text(n, y, str(d), ha="center", va="center", fontsize=fs, color=txt_col, fontweight="bold", zorder=4)
             else:
                 ax.text(n, y, "?", ha="center", va="center", fontsize=3.7 if compact else (4.6 if n_rows > 45 else 5.8), color="#555555", fontweight="bold", zorder=4)
@@ -201,15 +219,15 @@ def build_degree_map(local_dir: Path, out_dir: Path, m_max: int, n_max: int, cma
 
     sorted_groups = sorted(
         unique_deltas.items(),
-        key=lambda kv: (len(kv[0]) - 1, min((r["m"], r["n"]) for r in kv[1])),
+        key=lambda kv: (kv[1][0]["deg"], min((r["m"], r["n"]) for r in kv[1])),
     )
     xs, ys, cs, labels = [], [], [], []
     for p_delta, recs in sorted_groups:
-        d = len(p_delta) - 1
+        prim = sorted(recs, key=lambda r: (r["m"], r["n"]))[0]
+        d = prim["deg"]
         if d == 1 and p_delta == (0, 1):
             continue
-        prim = sorted(recs, key=lambda r: (r["m"], r["n"]))[0]
-        max_dig = max(0.5, math.log10(max(abs(c) for c in p_delta)))
+        max_dig = prim["max_dig"]
         xs.append(d)
         ys.append(max_dig)
         cs.append(prim["m"])
@@ -240,6 +258,7 @@ def build_degree_map(local_dir: Path, out_dir: Path, m_max: int, n_max: int, cma
         "(7,15)": (5, -6),
         "(13,47)": (-48, 4),
         "(8,19)": (-44, -9),
+        "(9,10)": (-44, -10),
     }
     for d, yv, lbl, pm in labels:
         if d >= 256 or lbl in custom_offsets:

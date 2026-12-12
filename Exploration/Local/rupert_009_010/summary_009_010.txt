@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=9, n=10) [q=1, r=1]
 ========================================================================
 Run directory : Local/rupert_009_010
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 42/64
 Floor check   : hist(9,10)=1.0000000285
 Inactive |J|  : 0
@@ -15,7 +15,13 @@ Stage timing  : {'find': 6.92, 'ideal': 3.11, 'cert': 7.44}
 lambda = f(m,n)^2 = 1.0000000285027474065471850811648692615378583942348
 delta  = lam - q  = 0.000000028502747
 M      = 1/f(m,n) = 0.99999998574862660137887886876098142385408277641439
-Residuals         : stiefel=1.10115e-145, poly_k=None
+Residuals         : stiefel=1.10115e-145, poly_k=None, poly_delta_rel=9.33263618503e-303
+
+P_lambda(k) [deg 16384, irred=True]:
+  External   : Local/rupert_009_010/poly_lambda_009_010.json.gz (47.00 MB gzip, h_k=7378d, h_D=7777d, lc_D=2^10880, c0_D=1)
+
+P_M(M)      [deg 32768, irred=True]:
+  Derivation : M^32768 * P_lambda(1/M^2); irreducibility proven via Legendre/Hensel witness (p=100003, r=92068)
 
 Notes:
   - Triggers: MISSING | target_floor=hist(9,10)=1.0000000285
