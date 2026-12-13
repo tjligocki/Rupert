@@ -42,3 +42,9 @@ Global/rupert_003_014/strata_*.json
 Local/crt_*.jsonl
 Local/crt_*.meta.json
 Local/rupert_*/elim_*.json
+
+# External polynomial blobs & CRT scratch (stored in ~/RupertData/polys/)
+Local/**/poly_*_*.json.gz
+Local/crt_primes_*.bin
+Local/crt_primes_*.jsonl
+Local/crt_result_*.json.gz
