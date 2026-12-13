@@ -8,6 +8,7 @@ import math
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+import poly_io
 
 import matplotlib
 matplotlib.use("Agg")
@@ -106,7 +107,7 @@ def load_degree_data(local_dir: Path, m_max: int, n_max: int):
                 p_delta = ("GZ_EXT", poly["coeffs_asc_sha256_raw"], q)
                 max_dig = float(poly["delta_max_coeff_digits"])
             else:
-                ext_data = json.loads(gzip.open(c_file, "rt", encoding="utf-8").read())
+                ext_data = json.loads(gzip.open(poly_io.resolve_blob_path(c_file), "rt", encoding="utf-8").read())
                 coeffs = [int(x) for x in ext_data["coeffs_asc"]]
                 d = len(coeffs) - 1
                 p_delta = shift_poly_asc(coeffs, q)

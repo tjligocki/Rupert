@@ -24,6 +24,7 @@ import resource
 import sys
 import time
 from pathlib import Path
+import poly_io
 
 import flint
 import sympy as sp
@@ -162,7 +163,7 @@ def run_calibration_89():
         return
     t0 = time.time()
     c8 = json.loads(c8_path.read_text(encoding="utf-8"))
-    cs = [flint.fmpz(s) for s in c8["poly_lambda"]["coeffs_asc"]]
+    cs = [flint.fmpz(s) for s in poly_io.load_poly_coeffs(8, 9, kind="lambda")]
     d8 = len(cs) - 1
     primes = select_candidate_primes(12)
     cur = (1 << (d8 + 1)) - 1

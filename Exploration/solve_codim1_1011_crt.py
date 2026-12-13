@@ -26,6 +26,7 @@ import struct
 import sys
 import time
 from pathlib import Path
+import poly_io
 
 import flint
 import sympy as sp
@@ -518,7 +519,7 @@ def run_self_test():
     c8_path = Path("Local/rupert_008_009/cert_008_009.json")
     if c8_path.exists():
         c8 = json.loads(c8_path.read_text(encoding="utf-8"))
-        fp8 = flint.fmpz_poly([flint.fmpz(s) for s in c8["poly_lambda"]["coeffs_asc"]])
+        fp8 = flint.fmpz_poly([flint.fmpz(s) for s in poly_io.load_poly_coeffs(8, 9, kind="lambda")])
         t2 = time.time()
         stats8, wit8 = fast_legendre_field_split(fp8, primes_per_rem=3)
         print(f"  3. Frobenius GCD on (8,9) deg=4064 in {time.time()-t2:.2f}s -> witnesses={len(wit8)}", flush=True)

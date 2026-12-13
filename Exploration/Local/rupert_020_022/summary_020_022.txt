@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=20, n=22) [q=1, r=2]
 ========================================================================
 Run directory : Local/rupert_020_022
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 0/0 (seeded: DirectSum(Codim1Staircase(10,r=1))^2) | Flags: SEEDED_ANALYTIC
 Inactive |J|  : 0
 Row nnz       : 1:2 2:2 3:2 4:2 5:2 6:2 7:2 8:2 9:2 10:4
@@ -14,7 +14,14 @@ Stage timing  : {'seed': 0.492, 'ideal': 8.044, 'cert': 68.667}
 lambda = f(m,n)^2 = 1.0000000031669721194196121586449240878135028134144
 delta  = lam - q  = 0.000000003166972
 M      = 1/f(m,n) = 0.99999999841651394405133606269427568914287862552049
-Residuals         : stiefel=5.20288e-121, poly_k=None
+Residuals         : stiefel=5.20288e-121, poly_k=None, arb_200d_diff_f=[7.404717796e-201 +/- 4.79e-211]
+
+P_lambda(k) [deg 65408, irred=True]:
+  External   : polys/poly_lambda_010_011.json.gz (751.10 MB gzip in $RUPERT_DATA_DIR, h_k=29528d, h_D=31136d, lc_D=2^43904, c0_D=1)
+  Irred proof: modular_subset_sum_intersection (4-prime witness p in [23, 59, 71, 101]; Local/rupert_010_011/irred_proof_010_011.json)
+
+P_M(M)      [deg 130816, irred=True]:
+  Derivation : M^130816 * P_lambda(1/M^2); irreducibility proven via 6 Legendre/Hensel witnesses (p in {100003, 100019, 100043}, e.g. p=100003, r=18130)
 
 Notes:
   - Constructed via seed_crystals.py (DirectSum(Codim1Staircase(10,r=1))^2); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

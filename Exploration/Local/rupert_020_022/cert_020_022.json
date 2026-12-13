@@ -1,7 +1,7 @@
 {
   "m": 20,
   "n": 22,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
@@ -10,8 +10,125 @@
   "precision_dps": 100,
   "wall_seconds": 67.7875,
   "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "poly_M": {
+    "variable": "M",
+    "degree": 130816,
+    "irreducible": true,
+    "coeffs_asc_omitted": "derivable_via_M^(2d)*P_lambda(1/M^2)",
+    "field_split_proof": "Hensel lift of 6 simple roots across p in {100003, 100019, 100043} (e.g. r=18130 with P'(r)=26268 mod 100003; r=63799 with P'(r)=85915 mod 100019; r=45142 with P'(r)=54856 mod 100043), lc!=0 mod p, Legendre(r/p)=-1",
+    "legendre_stats": {
+      "p_mod8_3": {
+        "primes": 6,
+        "sq": 0,
+        "nonsq": 8
+      },
+      "p_mod8_5": {
+        "primes": 6,
+        "sq": 0,
+        "nonsq": 7
+      },
+      "p_mod8_7": {
+        "primes": 6,
+        "sq": 8,
+        "nonsq": 0
+      }
+    },
+    "legendre_witnesses": [
+      {
+        "p": 100003,
+        "p_mod_8": 3,
+        "root": 18130,
+        "P_mod_p": 0,
+        "dP_mod_p": 26268,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100003,
+        "p_mod_8": 3,
+        "root": 934,
+        "P_mod_p": 0,
+        "dP_mod_p": 97535,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100019,
+        "p_mod_8": 3,
+        "root": 63799,
+        "P_mod_p": 0,
+        "dP_mod_p": 85915,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100019,
+        "p_mod_8": 3,
+        "root": 51444,
+        "P_mod_p": 0,
+        "dP_mod_p": 89137,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100019,
+        "p_mod_8": 3,
+        "root": 4559,
+        "P_mod_p": 0,
+        "dP_mod_p": 5969,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100043,
+        "p_mod_8": 3,
+        "root": 45142,
+        "P_mod_p": 0,
+        "dP_mod_p": 54856,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      }
+    ]
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 65408,
+    "irreducible": true,
+    "irreducibility_proof": "modular_subset_sum_intersection",
+    "irred_proof_file": "Local/rupert_010_011/irred_proof_010_011.json",
+    "irred_witness_primes": [
+      23,
+      59,
+      71,
+      101
+    ],
+    "coeffs_asc_file": "polys/poly_lambda_010_011.json.gz",
+    "coeffs_asc_gz_bytes": 751097436,
+    "coeffs_asc_sha256_gz": "2d95245ee4ab533607bfdd5e03c24091b2f704496b35731617c506c05e32e0cd",
+    "coeffs_asc_sha256_raw": "1857de19b2aaa81257d72b60435d23f277114bf05bb30e11dd9fdaf8b6703b1f",
+    "gz_bytes": 751097436,
+    "gz_sha256": "2d95245ee4ab533607bfdd5e03c24091b2f704496b35731617c506c05e32e0cd",
+    "raw_sha256": "1857de19b2aaa81257d72b60435d23f277114bf05bb30e11dd9fdaf8b6703b1f",
+    "delta_coeffs_asc_file": "polys/poly_delta_010_011.json.gz",
+    "delta_gz_bytes": 748619331,
+    "delta_gz_sha256": "9c6cd76e72fa52193b921f0eff76cf42714cf504b235eefb4d3879a7aaf36479",
+    "delta_raw_sha256": "dce957ede56164bf4ee2b6664f3ca4226f7d408f30f419d2ae1d7b78658ea6b2",
+    "max_coeff_digits": 29528,
+    "delta_max_coeff_digits": 31136,
+    "delta_lc_desc": "2^43904",
+    "delta_c0": "1",
+    "arb_200d_P_Delta_val": "[1.53179840803e-192 +/- 3.03e-204]",
+    "arb_200d_ivt_1e188": true,
+    "arb_200d_diff_f": "[7.404717796e-201 +/- 4.79e-211]",
+    "arb_200d_diff_D": "[1.480943562e-200 +/- 3.60e-210]",
+    "meta_file": "Local/rupert_010_011/meta_010_011.json"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "5.20288e-121",

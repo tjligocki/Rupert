@@ -109,21 +109,23 @@ def load_poly_coeffs(
             coeffs = json.load(fh)["coeffs_asc"]
         return [int(c) for c in coeffs] if as_int else coeffs
 
-    # 2. Fall back to cert_MMM_NNN.json (inline or coeffs_asc_file pointer)
+    # 2. Fall back to cert_MMM_NNN.json (inline or external pointer for lambda/delta)
     cert_path = sdir / "Local" / f"rupert_{tag}" / f"cert_{tag}.json"
-    if kind == "lambda" and cert_path.exists():
+    if kind in ("lambda", "delta") and cert_path.exists():
         cert = json.loads(cert_path.read_text(encoding="utf-8"))
         pl = cert.get("poly_lambda")
         if isinstance(pl, dict):
-            if "coeffs_asc" in pl and pl["coeffs_asc"]:
+            if kind == "lambda" and pl.get("coeffs_asc"):
                 coeffs = pl["coeffs_asc"]
                 return [int(c) for c in coeffs] if as_int else coeffs
-            if "coeffs_asc_file" in pl:
-                blob = resolve_blob_path(pl["coeffs_asc_file"], symbolic_dir=sdir, data_dir=data_dir)
-                if verify_sha256 and pl.get("gz_sha256"):
+            file_key = "coeffs_asc_file" if kind == "lambda" else "delta_coeffs_asc_file"
+            sha_key = "gz_sha256" if kind == "lambda" else "delta_gz_sha256"
+            if pl.get(file_key):
+                blob = resolve_blob_path(pl[file_key], symbolic_dir=sdir, data_dir=data_dir)
+                if verify_sha256 and pl.get(sha_key):
                     got = sha256_file(blob)
-                    if got != pl["gz_sha256"]:
-                        raise ValueError(f"SHA-256 mismatch for {blob}: {got} != {pl['gz_sha256']}")
+                    if got != pl[sha_key]:
+                        raise ValueError(f"SHA-256 mismatch for {blob}: {got} != {pl[sha_key]}")
                 with gzip.open(blob, "rt", encoding="utf-8") as fh:
                     coeffs = json.load(fh)["coeffs_asc"]
                 return [int(c) for c in coeffs] if as_int else coeffs
