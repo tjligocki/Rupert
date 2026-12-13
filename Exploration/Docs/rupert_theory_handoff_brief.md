@@ -160,21 +160,23 @@ The smallest fractional core for residue $r \in \{1, \dots, m - 1\}$ borrows one
 ### 4.3 Exact Algebraic Laws on the Codimension-1 Staircase $(m, m + 1)$
 For $(m, m + 1)$, the codimension-1 lower-triangular staircase (`Codim1Staircase(m)`) yields a polynomial recurrence whose exact reduced bivariate step polynomial (after factoring out $(1 + x^2)$) is
 $$F_{\mathrm{red}}(x, y) = (1 + x^2) y^2 - 4 M x y + M^2 (1 + x^2) - (1 - x^2)^2.$$
-Exact certified minimal polynomials for $m = 3 \dots 9$ (with `(9, 10)` proven $\mathbb{Z}$-irreducible by FLINT and independently cross-verified to **1,000,000 decimal digits** against fixed-point iteration via rigorous Arb IVT bracketing, and `(10, 11)` confirmed mod a 60-bit prime with full CRT reconstruction running on `spencer`) obey four striking laws:
+Exact unconditionally proven minimal polynomials for $m = 3 \dots 10$ — including `(9, 10)` proven $\mathbb{Z}$-irreducible by FLINT and cross-verified to **1,000,000 decimal digits** against fixed-point iteration via rigorous Arb IVT bracketing, and **`(10, 11)`** reconstructed from `1,760` 60-bit primes via exact $\ell_L^{32}(1+D)^{32768}(1+2D)^{32768}$ pure interpolation, verified on `2` fresh 60-bit primes and against the 200-digit fixed-point $f(10, 11)$ ($|f_{\mathrm{root}} - f_{\mathrm{ref}}| = 7.40 \times 10^{-201}$), and proven $\mathbb{Z}$- and $\mathbb{Q}$-irreducible via a 4-prime modular subset-sum certificate ($p \in \{23, 59, 71, 101\}$) — obey four striking laws:
 
-| $m$ | Pair | Parity Law for $\deg P_\lambda$ | Certified $\deg P_\lambda$ | $\deg P_M$ | $c_0(P_\Delta)$ | $\mathrm{lc}(P_\Delta)$ | $h(P_\Delta)$ (digits) |
+| $m$ | Pair | Parity Law for $\deg P_\lambda$ | Certified $\deg P_\lambda$ | Proven $\deg P_M$ | $c_0(P_\Delta)$ | $\mathrm{lc}(P_\Delta)$ | $h(P_\Delta)$ / $h(P_\lambda)$ (digits) |
 | :-: | :--- | :--- | --: | --: | :-: | :--- | --: |
-| 3 | $(3, 4)$ | $2^{2m-4}$ (odd) | `4` | `8` | `1` | $2^2$ | `2` |
-| 4 | $(4, 5)$ | $2^{2m-4} - 2^{m-3}$ (even) | `14` | `28` | `1` | $2^{14}$ | `6` |
-| 5 | $(5, 6)$ | $2^{2m-4}$ (odd) | `64` | `128` | `1` | $2^{40}$ | `30` |
-| 6 | $(6, 7)$ | $2^{2m-4} - 2^{m-3}$ (even) | `248` | `496` | `1` | $2^{184}$ | `119` |
-| 7 | $(7, 8)$ | $2^{2m-4}$ (odd) | `1,024` | `2,048` | `1` | $2^{672}$ | `483` |
-| 8 | $(8, 9)$ | $2^{2m-4} - 2^{m-3}$ (even) | `4,064` | `8,128` | `1` | $2^{2784}$ | `1,937` |
-| 9 | $(9, 10)$ | $2^{2m-4}$ (odd) | `16,384` | `32,768` | `1` | $2^{10880}$ | `7,777` |
-| 10 | $(10, 11)$ | *(mod $p$ verified; CRT running)* | `65,408` | `130,816` *(pred.)* | `1` *(pred.)* | $2^{43904}$ *(mod $p$)* | `~31,100` *(pred.)* |
+| 3 | $(3, 4)$ | $2^{2m-4}$ (odd) | `4` | `8` | `1` | $2^2$ | `2` / `2` |
+| 4 | $(4, 5)$ | $2^{2m-4} - 2^{m-3}$ (even) | `14` | `28` | `1` | $2^{14}$ | `6` / `6` |
+| 5 | $(5, 6)$ | $2^{2m-4}$ (odd) | `64` | `128` | `1` | $2^{40}$ | `30` / `29` |
+| 6 | $(6, 7)$ | $2^{2m-4} - 2^{m-3}$ (even) | `248` | `496` | `1` | $2^{184}$ | `119` / `113` |
+| 7 | $(7, 8)$ | $2^{2m-4}$ (odd) | `1,024` | `2,048` | `1` | $2^{672}$ | `483` / `460` |
+| 8 | $(8, 9)$ | $2^{2m-4} - 2^{m-3}$ (even) | `4,064` | `8,128` | `1` | $2^{2784}$ | `1,937` / `1,837` |
+| 9 | $(9, 10)$ | $2^{2m-4}$ (odd) | `16,384` | `32,768` | `1` | $2^{10880}$ | `7,777` / `7,378` |
+| 10 | $(10, 11)$ | $2^{2m-4} - 2^{m-3}$ (even) | `65,408` | `130,816` | `1` | $2^{43904}$ | `31,136` / `29,528` |
 
-* **Leading-coefficient exponent law:** Even-$m$ exponents match $e_{2k} = 2^{2k-3}(4^k + 5)/3$ (`14, 184, 2784, 43904`).
-* **Quadratic field-split law ($\mathbb{Q}(M) = \mathbb{Q}(\lambda, \sqrt{2})$):** For `(8, 9)` and `(9, 10)`, Frobenius-GCD / Legendre root tests across $p \equiv 3, 5, 7 \pmod 8$ found every root mod $p \equiv 3, 5 \pmod 8$ to be a quadratic non-residue and every root mod $p \equiv 7 \pmod 8$ to be a square (e.g., `32/32` non-squares and `12/12` squares at `(9, 10)`). Simple Hensel-lifted roots mod $p \equiv 3, 5 \pmod 8$ rigorously prove $\deg P_M = 2 \deg P_\lambda$, and the $p \bmod 8$ dichotomy indicates $\sqrt{2\lambda} \in \mathbb{Q}(\lambda)$, i.e., $\mathbb{Q}(M) = \mathbb{Q}(\lambda, \sqrt{2})$.
+* **Leading-coefficient exponent law:** Even-$m$ exponents match $e_{2k} = 2^{2k-3}(4^k + 5)/3$ (`14, 184, 2784, 43904`) identically through $m = 10$; height scales linearly at $h(P_\Delta)/\deg \approx 0.475\text{--}0.476$ and $h(P_\lambda)/\deg \approx 0.451$.
+* **Quadratic field-split & Galois structure ($\mathbb{Q}(M) = \mathbb{Q}(\lambda, \sqrt{2})$ with $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$):**
+  * Across `(8, 9)`, `(9, 10)`, and `(10, 11)`, Frobenius-GCD / Legendre root tests across $p \equiv 3, 5, 7 \pmod 8$ found **every** root mod $p \equiv 3, 5 \pmod 8$ to be a quadratic non-residue and **every** root mod $p \equiv 7 \pmod 8$ to be a square (`0` sq / `15` nonsq and `8` sq / `0` nonsq at `(10, 11)`). Together with $\mathbb{Z}$-irreducibility of $P_\lambda$, the simple Hensel witnesses rigorously prove $\deg P_M = 2 \deg P_\lambda$ through $m = 10$ (`130,816` at `(10, 11)`), and the $p \bmod 8$ dichotomy indicates $\sqrt{2\lambda} \in \mathbb{Q}(\lambda)$, i.e., $\mathbb{Q}(M) = \mathbb{Q}(\lambda, \sqrt{2})$.
+  * Modular factorizations of $P_\Delta \bmod p$ for $p \equiv 1, 7 \pmod 8$ produce irreducible factors of degree strictly exceeding $\frac{1}{2}\deg P_\Delta$ (e.g., `3,100 > 2,032` at $p = 7$ for `(8, 9)`; `34,489 > 32,704` at $p = 23$ and `39,197 > 32,704` at $p = 71$ for `(10, 11)`), confirming that $\mathbb{Q}(\sqrt{2})$ is **not** a subfield of $\mathbb{Q}(\lambda)$.
 * **Sharp contrast with `BalancedStaircase(m, m-1)` (odd $m = 3, 5, 7$):** At $q = m - 1, r = 1$, $P_\Delta$ is **monic** with $\deg P_\lambda = \deg P_M = 2^{2m-3}$ (`8, 128, 2048`) — exact field collapse $\mathbb{Q}(M) = \mathbb{Q}(\lambda)$.
 * **Asymptotic decay:** $\Delta(m, m + 1) \approx 11.0425 \cdot 9^{-m}$ holds with striking precision down to $m = 25$ ($\Delta \sim 10^{-23}$).
 

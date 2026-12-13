@@ -1,24 +1,54 @@
 {
   "m": 21,
   "n": 25,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
-    "imposed_equalities": []
+    "imposed_equalities": [],
+    "derivation_note": "Solved via ratio-cluster + rank-2 (rc_raw, 16v->10v) + msolve + FLINT; verified unreduced in certify.py."
   },
   "precision_dps": 100,
-  "wall_seconds": 49.926,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 57.6536,
+  "backend": {
+    "recovery_method": "quot_generic_D",
+    "tot_deg": 512,
+    "sat": "rc_raw",
+    "stats": {
+      "pair_lin": 0,
+      "ratio_sub": 3,
+      "mono_strip": 6,
+      "indiv_fac": 0,
+      "lin_elim": 0
+    },
+    "msolve_sec": 21.347,
+    "name": "msolve_ratio_cluster_range_flint"
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 1024,
+    "irreducible": true,
+    "coeffs_asc_omitted": "derivable_via_M^(2d)*P_lambda(1/M^2)"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 512,
+    "irreducible": true,
+    "var": "k",
+    "coeffs_asc_file": "polys/poly_lambda_021_025.json.gz",
+    "gz_bytes": 95270,
+    "gz_sha256": "d98b97b4cfc196fc0234d026d5ea6b4e68b6c576d7a5e19df34345695521baf4",
+    "raw_sha256": "e1801a82f8e6630b0e9946c924e5f8bc8c467c2578705b30530ff733b4f98787"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "1.02711e-131",
     "stiefel_max_residual": "1.02711e-131",
-    "active_l1_max_residual": "1.00104e-146",
-    "minpoly_M_residual": null,
-    "minpoly_lambda_residual": null,
+    "active_l1_max_residual": "2.28836e-246",
+    "minpoly_M_residual": "5.961e+180",
+    "minpoly_M_rel_residual": "1.8226e-277",
+    "minpoly_lambda_residual": "6.12035e+180",
+    "minpoly_lambda_rel_residual": "1.8226e-277",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.99997423793256468625299782289150326665509489766689",
@@ -613,9 +643,9 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 106,
     "kkt_num_unknowns": 256,
-    "kkt_eq_max_residual": "2.41332e-150",
+    "kkt_eq_max_residual": "2.8461e-250",
     "trace_Gamma_residual": "2.56066e-132",
-    "stationarity_max_residual": "3.05494e-151",
+    "stationarity_max_residual": "6.98351e-251",
     "Gamma_eigs_float": [
       3.30537e-05,
       3.30537e-05,

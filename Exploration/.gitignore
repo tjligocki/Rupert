@@ -48,3 +48,7 @@ Local/**/poly_*_*.json.gz
 Local/crt_primes_*.bin
 Local/crt_primes_*.jsonl
 Local/crt_result_*.json.gz
+
+# Regenerable continuous-search & strata dumps (archived in ~/RupertData/archives/)
+Local/**/find_*.json
+Global/**/strata_*.json
