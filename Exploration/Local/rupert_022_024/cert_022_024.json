@@ -1,7 +1,7 @@
 {
   "m": 22,
   "n": 24,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
@@ -10,8 +10,142 @@
   "precision_dps": 100,
   "wall_seconds": 106.128,
   "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "poly_M": {
+    "variable": "M",
+    "degree": 524288,
+    "irreducible": true,
+    "coeffs_asc_omitted": "derivable_via_M^(2d)*P_lambda(1/M^2)",
+    "field_split_proof": "Hensel lift of 6 simple roots across p in {100003, 100019, 100043, 100291, 100363} (e.g. r=54902 with P'(r)=47499 mod 100003; r=96675 with P'(r)=58056 mod 100019; r=96661 with P'(r)=19300 mod 100043), lc!=0 mod p, Legendre(r/p)=-1",
+    "legendre_stats": {
+      "p_mod8_3": {
+        "primes": 6,
+        "sq": 0,
+        "nonsq": 6
+      },
+      "p_mod8_5": {
+        "primes": 6,
+        "sq": 0,
+        "nonsq": 7
+      },
+      "p_mod8_7": {
+        "primes": 6,
+        "sq": 3,
+        "nonsq": 0
+      }
+    },
+    "legendre_witnesses": [
+      {
+        "p": 100003,
+        "p_mod_8": 3,
+        "root": 54902,
+        "P_mod_p": 0,
+        "dP_mod_p": 47499,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100019,
+        "p_mod_8": 3,
+        "root": 96675,
+        "P_mod_p": 0,
+        "dP_mod_p": 58056,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100019,
+        "p_mod_8": 3,
+        "root": 23903,
+        "P_mod_p": 0,
+        "dP_mod_p": 51045,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100043,
+        "p_mod_8": 3,
+        "root": 96661,
+        "P_mod_p": 0,
+        "dP_mod_p": 19300,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100291,
+        "p_mod_8": 3,
+        "root": 60650,
+        "P_mod_p": 0,
+        "dP_mod_p": 81868,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      },
+      {
+        "p": 100363,
+        "p_mod_8": 3,
+        "root": 25842,
+        "P_mod_p": 0,
+        "dP_mod_p": 53747,
+        "simple": true,
+        "lc_nonzero": true,
+        "legendre": -1
+      }
+    ]
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 262144,
+    "irreducible": true,
+    "irreducibility_proof": "modular_subset_sum_intersection",
+    "irred_proof_file": "Local/rupert_011_012/irred_proof_011_012.json",
+    "irred_witness_primes": [
+      17,
+      29,
+      61,
+      73
+    ],
+    "sqrt2_not_subfield_proven": true,
+    "sqrt2_not_subfield_witnesses": [
+      {
+        "p": 47,
+        "p_mod_8": 7,
+        "sqfree": true,
+        "max_deg": 159883
+      },
+      {
+        "p": 17,
+        "p_mod_8": 1,
+        "sqfree": true,
+        "max_deg": 159425
+      }
+    ],
+    "coeffs_asc_file": "polys/poly_lambda_011_012.json.gz",
+    "coeffs_asc_gz_bytes": 12029444109,
+    "coeffs_asc_sha256_gz": "2b01625f1444f20538e6729bf7e21c91802c7baab7b5c93da70e9f2beb5b0736",
+    "coeffs_asc_sha256_raw": "11f08cfe12b63bb1767477424a1f66c06cfb81a13252bbec0f88404e7655565b",
+    "gz_bytes": 12029444109,
+    "gz_sha256": "2b01625f1444f20538e6729bf7e21c91802c7baab7b5c93da70e9f2beb5b0736",
+    "raw_sha256": "11f08cfe12b63bb1767477424a1f66c06cfb81a13252bbec0f88404e7655565b",
+    "delta_coeffs_asc_file": "polys/poly_delta_011_012.json.gz",
+    "delta_gz_bytes": 12001708980,
+    "delta_gz_sha256": "75518a6d44cee1369f18120fa86c41b2de043dcbb12983443de2a77b76c0b417",
+    "delta_raw_sha256": "43618eff2b36d6c0049b55942223ddffc2634e5da1918be02c8d56cb7a187861",
+    "max_coeff_digits": 118141,
+    "delta_max_coeff_digits": 124639,
+    "delta_lc_desc": "2^174592",
+    "delta_c0": "1",
+    "arb_P_Delta_val": "[1.38987975776e-41 +/- 2.28e-53]",
+    "arb_ivt_ok": true,
+    "arb_diff_f": "[9.463139962e-51 +/- 4.96e-61]",
+    "arb_diff_D": "[1.892627993e-50 +/- 3.67e-60]",
+    "arb_polished_f_200d": "[1.0000000001759428967620896007374850734535916670528021187310649706819676023357387666857236716521501353328743522655295132065559302454021704823499655813098083059105841271145631852544983353353389799847769 +/- 2.66e-200]",
+    "arb_polished_D_200d": "[3.5188579355513510439600546621843761281821892627992633851494982455217843659337298933638071197503011579832261383518140636103447896489718338231370515137076699185542468100057258144091808114373748934514790e-10 +/- 3.16e-210]",
+    "meta_file": "Local/rupert_011_012/meta_011_012.json"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "4.56384e-121",

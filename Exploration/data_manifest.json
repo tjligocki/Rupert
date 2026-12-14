@@ -774,6 +774,50 @@
       "raw_sha256": "7cb49536c9001fc27453fd2473882e40694ce7493c59cd47a549c246a61fa040",
       "source_cert": "Local/rupert_025_046/cert_025_046.json",
       "archive_url": null
+    },
+    "polys/poly_delta_011_012.json.gz": {
+      "m": 11,
+      "n": 12,
+      "kind": "delta",
+      "var": "D",
+      "degree": 262144,
+      "gz_bytes": 12001708980,
+      "gz_sha256": "75518a6d44cee1369f18120fa86c41b2de043dcbb12983443de2a77b76c0b417",
+      "raw_sha256": "43618eff2b36d6c0049b55942223ddffc2634e5da1918be02c8d56cb7a187861",
+      "source_meta": "Local/rupert_011_012/meta_011_012.json",
+      "archive_url": null,
+      "shared_by": [
+        [
+          11,
+          12
+        ],
+        [
+          22,
+          24
+        ]
+      ]
+    },
+    "polys/poly_lambda_011_012.json.gz": {
+      "m": 11,
+      "n": 12,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 262144,
+      "gz_bytes": 12029444109,
+      "gz_sha256": "2b01625f1444f20538e6729bf7e21c91802c7baab7b5c93da70e9f2beb5b0736",
+      "raw_sha256": "11f08cfe12b63bb1767477424a1f66c06cfb81a13252bbec0f88404e7655565b",
+      "source_meta": "Local/rupert_011_012/meta_011_012.json",
+      "archive_url": null,
+      "shared_by": [
+        [
+          11,
+          12
+        ],
+        [
+          22,
+          24
+        ]
+      ]
     }
   },
   "default_data_dir_env": "RUPERT_DATA_DIR",

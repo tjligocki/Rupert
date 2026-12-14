@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=11, n=12) [q=1, r=1]
 ========================================================================
 Run directory : Local/rupert_011_012
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 9/64
 Floor check   : hist(11,12)=1.0000000004
 Inactive |J|  : 0
@@ -15,8 +15,9 @@ Stage timing  : {'find': 8.46, 'ideal': 10.54, 'cert': 49.3}
 lambda = f(m,n)^2 = 1.0000000003518857935551351043960054662184376128182
 delta  = lam - q  = 0.000000000351886
 M      = 1/f(m,n) = 0.99999999982405710326886630217810377462680789448983
-Residuals         : stiefel=3.26886e-133, poly_k=None
+Residuals         : stiefel=3.26886e-133, poly_k=EXACT(deg=262144,deg_M=524288,irred_p=[17, 29, 61, 73])
 
 Notes:
   - Triggers: MISSING | target_floor=hist(11,12)=1.0000000004
   - Adaptive stop at R=64/1024 (hits=9/64, best_lam=1.000000000352, rem=['converged'])
+  - Exact degree-262144 P_Delta/P_lambda (deg P_M=524288) reconstructed via 60-bit CRT, Arb IVT verified, Z-irreducibility proven via modular subset-sum intersection (witnesses [17, 29, 61, 73]), and stored externally in ~/RupertData/polys/.

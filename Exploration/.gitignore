@@ -52,3 +52,6 @@ Local/crt_result_*.json.gz
 # Regenerable continuous-search & strata dumps (archived in ~/RupertData/archives/)
 Local/**/find_*.json
 Global/**/strata_*.json
+
+# Compiled C shared libraries (sources *.c are tracked)
+*.so
