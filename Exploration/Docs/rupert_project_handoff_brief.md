@@ -1,6 +1,6 @@
 # Generalized Prince Rupert Problem — Research State & Handoff Brief
 
-*Prepared as a self-contained reference source for manuscript drafting (with Greg Huber). Reflects the finalized, archival-verified **925-pair** dataset for $1 \le m \le 25,\; m < n \le 50$, the consolidated **`803 / 925` (`86.8%`, `290` unique $P_\Delta$)** exact algebraic minimal polynomial archive (including **100% closure for $1 \le m \le 8$ (`364 / 364`)**, **`546 / 559` (`97.7%`) for $m \le 13$**, and **`257 / 366` (`70.2%`) for $m > 13$**), and the archival checkpoint prior to focusing exclusively on the remaining `13` pairs in $m \le 13$ (December 11, 2026).*
+*Prepared as a self-contained reference source for manuscript drafting (with Greg Huber). Reflects the finalized, archival-verified **925-pair** dataset for $1 \le m \le 25,\; m < n \le 50$, the consolidated **`810 / 925` (`87.6%`, `294` unique $P_\Delta$)** exact algebraic minimal polynomial archive (including **100% closure for $1 \le m \le 10$ (`445 / 445`)**, **`482 / 484` (`99.6%`) for $m \le 11$**, **`550 / 559` (`98.4%`, `178` unique $P_\Delta$) for $m \le 13$**, and **`260 / 366` (`71.0%`) for $m > 13$**), unconditional certification of `(9, 10)`–`(11, 12)` up to $\deg P_\lambda = 262{,}144$ / $\deg P_M = 524{,}288$, and the off-repo `~/RupertData/` external blob layer (December 13, 2026).*
 
 ---
 
@@ -49,7 +49,7 @@ Sixteen infinite analytic families (plus block-diagonal `DirectSum` lifts) have 
 | # | Family | Regime | Key Structure / Algebraic Character |
 | :-: | :--- | :--- | :--- |
 | 1 | **`Pure(m \| n)`** | $r = 0,\; q \ge 1$ | Exact global optimum $\lambda = q$ (trace bound). |
-| 2 | **`HubStar(m, r = m - 1)`** | $m \ge 2,\; q \ge 1$ | Universal $K_{1, m-1}$ star with $2(m-1)$ bridges; exact quadratic (exact rational whenever $2m$ is a square, e.g. `(18, 35) = 49/32`). |
+| 2 | **`HubStar(m, r = m - 1)`** | $m \ge 2,\; q \ge 1$ | Universal $K_{1, m-1}$ star with $2(m-1)$ bridges; unified formula $\lambda = q + (m-1)/(\sqrt{m}+\sqrt{2})^2$; exact quadratic (exact rational whenever $2m$ is a square, e.g. `(18, 35) = 49/32`). |
 | 3 | **`InvHubStar(m, r = 1)`** | $m \ge 2,\; q \ge 2m - 3$ | Delayed inverted $K_{1, m-1}$ star; exact quadratic. |
 | 4 | **`Spider(2k+1, r = k)`** | odd $m = 2k+1,\; q \ge 3$ | Universal $k$-leg Spider $S(2,\dots,2)$; exact quadratic when $k$ is a square (e.g. $m = 9, k = 4$: $\Delta = 140 - 24\sqrt{34}$), quartic otherwise. |
 | 5 | **`InvSpider(2k+1, r = k+1)`** | odd $m = 2k+1,\; q \ge 2k - 1$ | Inverted $k$-leg Spider; quartic/algebraic. |
@@ -57,47 +57,49 @@ Sixteen infinite analytic families (plus block-diagonal `DirectSum` lifts) have 
 | 7 | **`InvDoubleHub(2k+1, r = m-2)`** | odd $m \ge 5,\; q \ge 3$ | Inverted Double-Hub bridge tree (quartic at $m = 7$). |
 | 8 | **`Odd2m2(m, r = m - 2)`** | odd $m \ge 5,\; q \ge 1$ | Quadratic family with 4 weight-3 rows; turns **exact rational** whenever $m = s^2 + s + 1$ (e.g. `(7, 12) = 98/81`, `(13, 24) = 162/121`, `(21, 40) = 242/169`). |
 | 9 | **`BalancedStaircase(m, r = 1)`** | $m \ge 3,\; m - 1 \le q \le 2m - 4$ | Equipartition of $m - 1$ spokes into $k = q - m + 2$ disjoint staircase blocks. At $q = m - 1$, odd $m$ follows $\deg P_\lambda = \deg P_M = 2^{2m-3}$ (`8, 128, 2048` for $m = 3, 5, 7$, monic in $\Delta$); even $m$ doubles `Codim1Staircase` (`28, 496` for $m = 4, 6$). |
-| 10 | **`Codim1Staircase(m)`** | $(m, m + 1)$ ($q = 1, r = 1$) | Exact lower-triangular staircase with $9^{-m}$ decay; odd $m$ follows $\deg P_\lambda = 2^{2m-4}$ (`4, 64, 1024`), even $m$ extends $2^{2m-4} - 2^{m-3}$ across $m = 4, 6, 8$ (`14, 248, 4064`), all with $c_0(P_\Delta) = 1$ and $\deg P_M = 2\deg P_\lambda$. |
+| 10 | **`Codim1Staircase(m)`** | $(m, m + 1)$ ($q = 1, r = 1$) | Exact lower-triangular staircase with $9^{-m}$ decay; unconditionally proven through $m = 11$: odd $m$ follows $\deg P_\lambda = 2^{2m-4}$ (`4, 64, 1024, 16384, 262144`) and even $m$ follows $2^{2m-4} - 2^{m-3}$ (`14, 248, 4064, 65408`), all with $c_0(P_\Delta) = 1$, $\mathrm{lc}(P_\Delta) = 2^{e_m}$, $\deg P_M = 2\deg P_\lambda$, and $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$. |
 | 11 | **`Leaf2Staircase(m, q = m - 2)`** | $q = m - 2,\; r = 1$ ($m \ge 5$) | Rank-1 staircase terminated by a 2-column leaf block $L_2$: `(5, 16)` $\deg 80$, `(6, 25)` $\deg 256$, `(7, 36)` $\deg 1088$, and `(8, 49)` $\deg 4096$ ($\deg P_M = 8192$, `2400`-digit $P_\Delta$). |
 | 12 | **`MultiBranchStaircase`** | $r \ge 1$ (connected multi-branch) | Connected multi-branch staircase ladder closing intermediate $r = 1$ and $r \ge 2$ gaps (`(7, 9)`, `(7, 10)`, etc.). |
 | 13 | **`BinaryDeficitTree(m, q, r=1)`** | $(m, qm + 1),\; m \ge 6$ | Exact rank-1 Gram-deficit ($I - U^T U = w w^T$) merge trees over atomic blocks $\{S_1, L_2, K_3, K_4, P_2, P_1, P_0, B_{\mathrm{sym}}\}$ (`q2_r1_trees.py`, `Local/universal_F_K3.json`); exact polynomials proven at `(6, 13)` ($\deg 448$), `(7, 15)` ($\deg 200$), `(10, 21)` ($\deg 4096$), `(10, 41)` ($\deg 4864$), and `(12, 49)` ($\deg 7168$). |
 | 14 | **`PenultStarOfHubs(t, s)`** | $q = 2,\; m = (t+1)s + 2t + 1,\; r = m - (t+1)$ | Balanced 4-to-3 penultimate bridge-compression stars (`star_hub_families.py`); unifies globally proven `(3, 7)` ($t=1, s=0$), odd-$m$ $r=m-2$ winners, and `PenultSpider` ($s=0$). |
 | 15 | **`PenultQuadW4(k)`** | $q = 2,\; m = 4k + 5,\; r = m - 4$ | Five-variable weight-4 penultimate family (`star_hub_families.py`); matches `(9, 23)`, `(13, 35)` and upgrades `(17, 47)`. |
 | 16 | **`StarOfHubs(t, s)`** | $q \ge 3,\; m = (t+1)s + 2t + 1,\; r = m - (t+1)$ | Balanced weight-2 bridge-tree stars (`star_hub_families.py`); unifies `Spider` ($s=0$), `InvDoubleHub` ($t=1$), `SPIDER([1,3,...,3])` ($s=1$), and `TripleHub` ($t=2$). |
-| 17 | **`DirectSum(m_0, n_0)^d`** | $\gcd(m, n) = d > 1$ | Block-diagonal lift of any certified workspace or analytic seed at $(m/d, n/d)$ (e.g. `(16, 18)`, `(20, 42)`, `(24, 27)`). |
+| 17 | **`DirectSum(m_0, n_0)^d`** | $\gcd(m, n) = d > 1$ | Block-diagonal lift of any certified workspace or analytic seed at $(m/d, n/d)$ (e.g. `(16, 18)`, `(18, 20)`, `(20, 22)`, `(22, 24)`). |
 
 ---
 
 ## 4. Upgraded Computational, Symbolic Elimination & Certification Stack
 
-All major numerical, precision, certification, and high-degree elimination walls through $(25, 50)$ have been resolved:
+All major numerical, precision, certification, and ultra-high-degree elimination walls through $(25, 50)$ have been resolved:
 
 * **`find_opt.py` (Riemannian Smooth-Max L-BFGS + Newton-SLP):**
   * *Phase 1:* $O(n m^2)$ Riemannian L-BFGS on $V_m(\mathbb{R}^n)$ with polar retraction, projected vector transport, and a 7-stage $(\beta, \varepsilon)$ homotopy down to $\varepsilon \sim 2 \times 10^{-7}$.
   * *Phase 2:* Dimensionless $r_{\mathrm{tr}}$-scaled, zero-extra-row split-variable Tangent-SLP in HiGHS, paired with **quadratic Newton-SLP Stiefel feasibility restoration** to eliminate the Maratos effect on curved tiny-$\Delta$ valleys.
 * **`build_ideal.py` (130-Digit Seed Handoff & Tightened Ideal Extraction):**
   * Accepts exact 130-digit `U_str` seeds directly from `seed_crystals.py` and `q2_r1_trees.py`, preserving active-set and zero-entry separation on vertices with $\Delta \sim 10^{-8}\text{--}10^{-23}$ without float64 truncation.
-* **Exact Symbolic Elimination & High-Degree Minimal Polynomial Recovery (`eliminate.py`, `sweep_exact_range.py`, `solve_wchain_matrix_crt.py`, `solve_codim1_89_crt.py`):**
-  * *Modular `msolve` + FLINT CRT:* Combines Rabinowitsch $\Delta \ne 0$ saturation, $\mathbb{Z}/2\mathbb{Z}$-quotient and wide ratio-cluster reductions, multi-core `msolve` modular F4/RUR evaluation, parallel rational reconstruction, and C-speed `python-flint` (`fmpz_poly.factor()`, `nmod_poly`) verification (handling up to `deg_k = 2560` systems such as `(11, 35)`, `(18, 43)`, `(18, 49)` and `(13, 15)` `deg_k = 2048`).
-  * *Pure-FLINT `w`-Chain, Commuting-Matrix Schur-Complement & Staircase Padé-CRT:* Bypasses Gröbner bases altogether on rank-1 merge trees and staircases by pushing monic polynomials through quadratic merge / closure recurrences or $32 \times 32$ commuting-matrix companion blocks over the universal degree-8 $K_3$ block polynomial `Local/universal_F_K3.json` (plus a validated quotient-field resultant engine over $\mathbb{F}_p[w]/(f_j(w))$). Fast subproduct-tree interpolation + Padé rational reconstruction over primes $p \equiv 3 \pmod 4$ (or $p \equiv 7 \pmod 8$) certified `(8, 9)` ($\deg 4064$, `12.1 min`), `(8, 49)` ($\deg 4096$, `6.3 min`), `(10, 21)` ($\deg 4096$, `23.4 min`), and `(12, 49)` ($\deg 7168$, `59.8 min`) on an 8-core laptop.
+* **Exact Symbolic Elimination, High-Degree CRT & Irreducibility Proving (`eliminate.py`, `sweep_exact_range.py`, `solve_wchain_matrix_crt.py`, `solve_codim1_*_crt.py`, `codim1_1112_worker.c`, `ddf_1112.c`, `prove_irred_*.py`):**
+  * *Modular `msolve` + FLINT CRT:* Combines Rabinowitsch $\Delta \ne 0$ saturation, $\mathbb{Z}/2\mathbb{Z}$-quotient and wide ratio-cluster reductions, multi-core `msolve` modular F4/RUR evaluation, parallel rational reconstruction, and C-speed `python-flint` verification (handling up to `deg_k = 2560` systems such as `(11, 35)`, `(11, 37)`, `(18, 43)`, `(18, 49)` and `(13, 15)` `deg_k = 2048`).
+  * *Pure-FLINT `w`-Chain, Commuting-Matrix Schur-Complement & C-FLINT MITM-CRT:* Bypasses Gröbner bases altogether on rank-1 merge trees and staircases by pushing monic polynomials through quadratic merge/closure recurrences or $32 \times 32$ commuting-matrix companion blocks over `Local/universal_F_K3.json`, and at `(11, 12)` via C-FLINT 5+3 meet-in-the-middle evaluation over `6,920` 60-bit primes + chunked CRT + Arb IVT bracketing (`solve_codim1_1112_crt.py`, `codim1_1112_worker.c`).
+  * *Parallel C-FLINT Distinct-Degree Factorization (DDF) Irreducibility:* Proves $\mathbb{Z}$-irreducibility via modular subset-sum degree intersection and simultaneously certifies $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$ on split primes $p \equiv 1, 7 \pmod{8}$ (`prove_irred_1011.py`, `prove_irred_1112.py`, `ddf_1112.c`).
 * **`certify.py` (Reduced-Space 100-dps Certifier, Multi-Tier Exact KKT & Scaled Polynomial Evaluation):**
   * *Reduced-space critical cone:* Eliminates locked zeros and one pivot column per active row before assembling $A_{\mathrm{red}} = A_{\mathrm{stief}} E$, shrinking dense linear algebra from $nm$ (up to $1250$) to $d_{\mathrm{red}} \in [0, 126]$ with RRQR singular-value bounds.
   * *Three-tier arbitrary-precision KKT solver (`verify_theorem_1_kkt_mp`):* Block-diagonal decomposition $\to$ $\mu_i$-normalized zero-column LP $\to$ **exact-nullspace $\mu_i$-normalized KKT LP** via complete-pivoting RREF at full `mpmath` working precision, certifying down to $\mu_{\min} = 2.791 \times 10^{-23}$ at `(25, 26)` with KKT equality residuals $\le 4.89 \times 10^{-146}$.
-  * *High-degree / high-height polynomial verification:* Caps primal/KKT/RRQR `work_dps` while evaluating `poly_lambda` and `poly_M` in a dedicated `poly_work_dps`, certifying up to `(12, 49)`'s degree-`7168`, `5802`-digit $P_\lambda$ to relative residual `1.45e-5904`.
+* **Off-Repo Data Layer (`poly_io.py`, `data_manifest.json`, `sync_rupert_data.sh`, `register_1112.py`):**
+  * Externalizes all $\deg > 256$ polynomial blobs (`64` `.json.gz` files, up to `12.0 GB` each) into `~/RupertData/polys/` with strict SHA-256 verification and safe resumable `rsync` syncing between `spencer` and laptop.
 * **`run_global.py` / `solve_stratum.py` / `verify_certs.py`:** Zero-empirical-data exact global proof pipeline (`Global/`).
-* **`seed_crystals.py`, `star_hub_families.py`, `q2_r1_trees.py`, `run_m8_to_m25_ubuntu.py`, `generate_tables.py`, `plot_poly_degree_map.py`, `plot_lambda_families.py`, & `audit_table.py`:** Deterministic analytic seeder, 36-core AMD EPYC (`spencer`) campaign scheduler, archival LaTeX table generator, degree-map/family plotters, and automated `[I1]`–`[I5]` invariant auditing.
+* **`seed_crystals.py`, `star_hub_families.py`, `q2_r1_trees.py`, `generate_tables.py`, `plot_poly_degree_map.py`, `plot_lambda_families.py`, & `audit_table.py`:** Deterministic analytic seeder, archival LaTeX table generator, degree-map/family plotters, and automated `[I1]`–`[I5]` invariant auditing.
 
 ---
 
-## 5. Verified Dataset Snapshot (Finalized $1 \le m \le 25,\; m < n \le 50$ & `803 / 925` Polynomial Archive)
+## 5. Verified Dataset Snapshot (Finalized $1 \le m \le 25,\; m < n \le 50$ & `810 / 925` Polynomial Archive)
 
 | Source / Metric | Verified Result | Notes |
 | :--- | :---: | :--- |
 | **`Global/` (exact global proofs)** | **109** | `0` invariant violations across `[I1]`–`[I5]`. |
 | **`Local/` (100-dps unreduced certs)** | **925 / 925 (100%)** | Complete coverage of $1 \le m \le 25,\; m < n \le 50$; `0` missing; uniform `precision_dps = 100`. |
 | **Certification & Regime Breakdown** | **925 / 925 `REGIME_A_SHARP_VERTEX`** | `local_optimality_certified = True` for all 925 pairs; `0` primal, Theorem A, KKT, SONC, or SOSC failures. |
-| **Epistemic Status Breakdown** | **157 / 646 / 122** | `157` `EXACT_GLOBAL_PROVEN`, `646` `EXACT_LOCAL_CERTIFIED`, and `122` `NUMERICAL_ONLY` (**`803 / 925`** = `86.8%` carry exact minimal polynomials `poly_lambda`, collapsing to **`290` unique algebraic surpluses $P_\Delta$**). |
-| **Polynomial Coverage by Subdomain** | **$m \le 8$: `364/364` · $m \le 13$: `546/559` · $m > 13$: `257/366`** | **100%** closed through $m = 8$; **`97.7%`** (`174` unique $P_\Delta$, `13` open) for $m \le 13$; **`70.2%`** archived for $m > 13$. |
+| **Epistemic Status Breakdown** | **`157` / `653` / `115`** | `157` `EXACT_GLOBAL_PROVEN`, `653` `EXACT_LOCAL_CERTIFIED`, and `115` `NUMERICAL_ONLY` (**`810 / 925`** = `87.6%` carry exact minimal polynomials `poly_lambda`, collapsing to **`294` unique algebraic surpluses $P_\Delta$**). |
+| **Polynomial Coverage by Subdomain** | **$m \le 10$: `445/445` · $m \le 11$: `482/484` · $m \le 13$: `550/559` · $m > 13$: `260/366`** | **100%** closed through $m = 10$; **`99.6%`** through $m = 11$; **`98.4%`** (`178` unique $P_\Delta$, `9` open) for $m \le 13$; **`71.0%`** for $m > 13$. |
 | **Worst Numerical Residuals** | **$\le 9.95 \times 10^{-116}$** | Worst Stiefel residual `9.948e-116` at `(17, 28)`; worst KKT equality residual `4.889e-146` at `(24, 49)`; smallest active $\mu_i = 2.791 \times 10^{-23}$ at `(25, 26)`. |
 | **`Merged` Invariant Audit ($m \le 25,\; n \le 50$)** | **950 entries, `0` violations** | `925` pairs ($m < n$) + `25` diagonal ($n = m$); `0` violations across `[I1]`–`[I5]` for `Local/`, `Global/`, and `Merged`. |
 | **Historical `ResultsCombinedOrig.txt` Audit** | **791 entries, `135` violations** | `15` `[I1]` monotonicity, `15` `[I2]` floor/trace, `34` `[I3]` forward peeling, `32` `[I4]` direct-sum floor, `39` `[I5]` analytic witness. |
@@ -105,12 +107,16 @@ All major numerical, precision, certification, and high-degree elimination walls
 | **`[I4]` Rational Scale-Invariance** | **950 / 950** | `composite > reduced sub-block: 0` across the entire $m \le 25,\; n \le 50$ table. |
 
 ### Notable Concrete Discoveries
-* **100% Exact Minimal Polynomial Closure Through $m \le 8$ (`364 / 364`) & `97.7%` Through $m \le 13$ (`546 / 559`):**
-  * **Peak certified polynomial:** `(12, 49)` ($L_2 + K_3^3$) achieves $\deg P_\lambda = 7168$, $\deg P_M = 14336$, `3760`-digit $P_\Delta$ height (`5802`-digit $P_\lambda$ height), proven $\mathbb{Z}$-irreducible by FLINT (`stiefel = 5.35e-196`, `rel_k = 1.45e-5904`).
-  * **Staircase degree laws extended to $m = 8$:** `Codim1Staircase(m)` satisfies $\deg P_\lambda = 2^{2m-4}$ for odd $m \in \{3, 5, 7\}$ (`4, 64, 1024`) and $2^{2m-4} - 2^{m-3}$ for even $m \in \{4, 6, 8\}$ (`14, 248, 4064`, with `(8, 9)` certified at `h_D = 1937d` and lifted to `(16, 18)` and `(24, 27)`); `BalancedStaircase(m, m - 1)` hits `8, 128, 2048` (monic in $\Delta$, $\mathbb{Q}(M) = \mathbb{Q}(\lambda)$) for odd $m = 3, 5, 7$ and doubles `Codim1Staircase` at $m = 4, 6$ (`28, 496`).
+* **100% Exact Minimal Polynomial Closure Through $m \le 10$ (`445 / 445`), `99.6%` Through $m \le 11$ (`482 / 484`), & `98.4%` Through $m \le 13$ (`550 / 559`):**
+  * **Peak certified polynomial — `(11, 12)` (lifted to `(22, 24)`):** $\deg P_\Delta = \deg P_\lambda = 262{,}144$, $\deg P_M = 524{,}288 = 2^{19}$, $c_0(P_\Delta) = 1$, $\mathrm{lc}(P_\Delta) = 2^{174592}$, `124,639`-digit $P_\Delta$ height (`118,141`-digit $P_\lambda$ height), reconstructed from `6,920` 60-bit primes via C-FLINT 5+3 MITM + chunked CRT, Arb IVT verified and polished to 200 digits, proven $\mathbb{Z}$-irreducible via 4-prime FLINT DDF subset-sum intersection ($p \in \{17, 29, 61, 73\}$), with $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$ certified by split primes $p = 47$ (`max_deg = 159,883`) and $p = 17$ (`max_deg = 159,425`).
+  * **Complete `Codim1Staircase(m)` exact algebraic laws through $m = 11$:**
+    * Odd $m \in \{3, 5, 7, 9, 11\}$: $\deg P_\lambda = 2^{2m-4}$ (`4, 64, 1024, 16384, 262144`), $\mathrm{lc}(P_\Delta) = 2^{e_{2k+1}}$ with $e_{2k+1} = 2^{2k-1}(4^k - 1)/3$ (`2, 40, 672, 10880, 174592`).
+    * Even $m \in \{4, 6, 8, 10\}$: $\deg P_\lambda = 2^{2m-4} - 2^{m-3}$ (`14, 248, 4064, 65408`), $\mathrm{lc}(P_\Delta) = 2^{e_{2k}}$ with $e_{2k} = 2^{2k-3}(4^k + 5)/3$ (`14, 184, 2784, 43904`).
+    * Universal invariants across $m = 3 \dots 11$: $c_0(P_\Delta) = 1$, linear height scaling $h(P_\Delta)/\deg \approx 0.475\text{--}0.476$, $\deg P_M = 2\deg P_\lambda$, and $\mathbb{Q}(M) = \mathbb{Q}(\lambda, \sqrt{2})$ with $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$ (contrast with monic odd `BalancedStaircase(m, m-1)`, where $\deg P_M = \deg P_\lambda = 2^{2m-3}$ gives exact field collapse $\mathbb{Q}(M) = \mathbb{Q}(\lambda)$).
+    * Certified direct-sum lifts: `(16, 18)` = `(8, 9)^2`, `(18, 20)` = `(9, 10)^2`, `(20, 22)` = `(10, 11)^2`, `(22, 24)` = `(11, 12)^2`, `(24, 27)` = `(8, 9)^3`.
   * **`Leaf2Staircase(m, q = m - 2)` exact algebraic ladder:** `(5, 16)` $\deg 80$ ($\deg P_M = 80$), `(6, 25)` $\deg 256$ ($\deg P_M = 512$), `(7, 36)` $\deg 1088$ ($\deg P_M = 2176$), and `(8, 49)` $\deg 4096$ ($\deg P_M = 8192$, `2400`-digit $P_\Delta$).
-  * **High-degree $m = 9 \dots 25$ milestones:** `(10, 41)` ($\deg 4864$), `(10, 21)` & `(20, 42)` ($K_3^2 + L_2$, $\deg 4096$, `2026`-digit $P_\Delta$), `(11, 35)` / `(18, 43)` / `(18, 49)` ($\deg 2560$), `(13, 15)` ($\deg 2048$, `1498`-digit $P_\Delta$), `(18, 41)` ($\deg 1920$), `(9, 28)` ($\deg 1568$), `(9, 19)` ($\deg 1520$), `(8, 25)` ($\deg 1264$), `(13, 33)` ($\deg 896$), and `(15, 23)` ($\deg 780$).
-  * **Remaining `13` open pairs in $m \le 13$:** Five `Codim1Staircase` boundary pairs `(9, 10)`–`(13, 14)`, two non-$r = 1$ pairs `(11, 37)` (running on `spencer`, target $\deg 2560$) and `(13, 28)`, and six $r = 1, q \ge 2$ trees `(11, 23)`, `(11, 34)`, `(12, 25)`, `(12, 37)`, `(13, 27)`, and `(13, 40)` — of which `(11, 34)`, `(13, 40)`, `(12, 25)`, and `(13, 27)` have exact closed-form $\{S_1, L_2, K_3, B_{\mathrm{sym}}\}$ tree equations verified to ~46–47 digits (`7.3e-47` to `9.8e-46`).
+  * **High-degree non-codim-1 milestones ($m = 8 \dots 25$):** `(12, 49)` ($L_2 + K_3^3$, $\deg 7168$, $\deg P_M = 14336$, `5802`-digit $P_\lambda$), `(10, 41)` ($\deg 4864$), `(10, 21)` & `(20, 42)` ($K_3^2 + L_2$, $\deg 4096$), `(11, 35)` / `(11, 37)` / `(18, 43)` / `(18, 49)` ($\deg 2560$), `(13, 15)` ($\deg 2048$), `(18, 41)` ($\deg 1920$), `(9, 28)` ($\deg 1568$), `(9, 19)` ($\deg 1520$), `(8, 25)` ($\deg 1264$), `(13, 33)` ($\deg 896$), and `(15, 23)` ($\deg 780$).
+  * **Remaining `9` open pairs in $m \le 13$:** Two $m = 11$ trees `(11, 23)` and `(11, 34)`, two codim-1 staircases `(12, 13)` and `(13, 14)`, one $r = 2$ pair `(13, 28)`, and four $r = 1, q \ge 2$ trees `(12, 25)`, `(12, 37)`, `(13, 27)`, and `(13, 40)`.
 * **Exact `BinaryDeficitTree` ($q = 2, r = 1$) ladder on $(m, 2m + 1)$:**
   * Proven exact minimal polynomials at `(6, 13)` ($\deg 448$), `(7, 15)` ($\deg 200$), `(8, 17)`, `(9, 19)` ($\deg 1520$), and `(10, 21)` ($\deg 4096$).
   * The 4-column atomic block $K_4(P_2, P_1)$ reproduces `(16, 33)` to full 50-digit precision (`3.38e-50`), strictly improves `(17, 35)` and `(18, 37)` ($\Delta = 2.390 \times 10^{-7}$), and certifies `(19, 39)`–`(24, 49)` at 100 dps ($\Delta = 1.496 \times 10^{-7} \to 1.747 \times 10^{-8}$, smooth decay $\Delta_{m-1}/\Delta_m \approx 1.50\text{--}1.60$).
@@ -119,23 +125,24 @@ All major numerical, precision, certification, and high-degree elimination walls
 
 ---
 
-## 6. Archival Repository State & Key Artifacts (`Symbolic/`)
+## 6. Archival Repository State & Key Artifacts (`Exploration/` + `~/RupertData/`)
 
-The repository on `origin/main` holds the consolidated `803 / 925` dataset, compact certificates, tables, figures, and documentation:
+The repository on `origin/main` holds the consolidated `810 / 925` dataset, lightweight certificates, proofs, tables, figures, and documentation, paired with an off-repo `~/RupertData/` blob store for multi-MB/multi-GB polynomials:
 
-* **`Local/rupert_XXX_YYY/` (`925` directories):** Uniform archival workspaces containing `cert_*.json`, `ideal_*.json`, `find_*.json`, and `summary_*.txt` for every pair $1 \le m \le 25,\; m < n \le 50$ (`803 / 925` with exact `poly_lambda`; `deg > 64` certificates stored in lossless Compact B format keeping max file size at `35.19 MB`; heavy regenerable `Local/crt_*` checkpoints and duplicate high-degree `elim_*.json` dumps are gitignored).
+* **`Local/rupert_XXX_YYY/` (`925` directories):** Uniform archival workspaces containing `cert_*.json`, `ideal_*.json`, and `summary_*.txt` for every pair $1 \le m \le 25,\; m < n \le 50$ (`810 / 925` with exact `poly_lambda`), plus `meta_*.json` and `irred_proof_*.json` for high-degree CRT/DDF certifications (regenerable `find_*.json`, `strata_*.json`, `elim_*.json`, and `crt_*` intermediates are archived/gitignored).
+* **`data_manifest.json`, `poly_io.py`, & `sync_rupert_data.sh`:** Manifest of `64` SHA-256-verified `.json.gz` polynomial blobs (`deg > 256`) stored in `~/RupertData/polys/` (including `poly_delta_011_012.json.gz` and `poly_lambda_011_012.json.gz`, `~12.0 GB` each, `shared_by=[[11, 12], [22, 24]]`), transparent loader/verifier (`poly_io.py`), and resumable `rsync` sync helper (`sync_rupert_data.sh`).
 * **`Local/universal_F_K3.json`:** Exact universal degree-8 polynomial $F_{K3}(w, \Delta)$ for the 3-column $K_3$ Gram-deficit block.
-* **`Local/rupert_m1_to_m25_n50_archival.csv`:** Machine-readable 925-row summary table with exact 50-digit $\lambda^*$ and $l^*$, epistemic status (`157 / 646 / 122`), `REGIME_A_SHARP_VERTEX` flag, residuals, $\mu_{\min}$, and `has_poly_lambda` (`803 / 925`).
+* **`Local/rupert_m1_to_m25_n50_archival.csv`:** Machine-readable 925-row summary table with exact 50-digit $\lambda^*$ and $l^*$, epistemic status (`157 / 653 / 115`), `REGIME_A_SHARP_VERTEX` flag, residuals, $\mu_{\min}$, and `has_poly_lambda` (`810 / 925`).
 * **`Local/audit_m1_to_m25_n50_complete.txt`:** Final `[I1]`–`[I5]` invariant audit (`0` violations across `950` merged entries) and **197–0** historical cross-source comparison report.
 * **`Global/` (`109` exact global certificates):** Verified exact global proofs (`0` violations), plus `Global/m3_126_cores/` (`126/126` `EXACT_126_CORES_PROVEN`).
-* **`Docs/`:** Complete LaTeX/PDF milestone library (`generalized_rupert_m1`, `m2`, `m3_milestone1`–`4`, `rupert_m3_summary`, `rupert_m1_to_m7_atlas.{md,tex,pdf}`, `rupert_m1_to_m25_n50_tables.{tex,pdf}` + modular `Docs/tables/*.tex`, `rupert_poly_degree_map.{pdf,png}` [$m \le 25$], `rupert_poly_degree_map_m13.{pdf,png}` [$m \le 13$], `rupert_lambda_by_mr_{combined,panels}.{pdf,png}`, `research_notes_algebraic_rupert`, `rupert_master_roadmap.md`, `m4_feasibility_assessment.md`, and this handoff brief).
+* **`Docs/`:** Complete LaTeX/PDF milestone library (`generalized_rupert_m1`, `m2`, `m3_milestone1`–`4`, `rupert_m3_summary`, `rupert_m1_to_m7_atlas.{md,tex,pdf}`, `rupert_m1_to_m25_n50_tables.{tex,pdf}` + modular `Docs/tables/*.tex`, `rupert_poly_degree_map.{pdf,png}` [$m \le 25$], `rupert_poly_degree_map_m13.{pdf,png}` [$m \le 13$], `rupert_lambda_by_mr_{combined,panels}.{pdf,png}`, `research_notes_algebraic_rupert`, `rupert_master_roadmap.md`, `m4_feasibility_assessment.md`, `rupert_theory_handoff_brief.md`, and this handoff brief).
 
 ---
 
 ## 7. Context for the Two Collaborative Papers (with Greg Huber)
 
-* **Campaign status:** The $1 \le m \le 25,\; m < n \le 50$ local certification campaign (`925 / 925`) and the consolidated **`803 / 925`** exact minimal polynomial archive (**100%** through $m \le 8$, **`97.7%`** through $m \le 13$, **`70.2%`** for $m > 13$) are **archived and publication-ready**, while targeted algebraic work continues only on the last `13` pairs in $m \le 13$.
+* **Campaign status:** The $1 \le m \le 25,\; m < n \le 50$ local certification campaign (`925 / 925`) and the consolidated **`810 / 925`** exact minimal polynomial archive (**100%** through $m \le 10$, **`99.6%`** through $m \le 11$, **`98.4%`** through $m \le 13$, **`71.0%`** for $m > 13$) are **archived and publication-ready**.
 * **Open editorial decisions for the Papers chat:**
   1. Finalize the exact thematic boundary and division of theorems/tables between **Paper 1** and **Paper 2**.
-  2. Choose the exact dataset presentation scope (e.g., complete $m \le 8$ exact algebraic catalog + $m \le 13$ / $m \le 25$ degree maps + `290` unique $P_\Delta$ + universal analytic families, supplemented by the complete `925`-pair $m \le 25,\; n \le 50$ invariant audit, Rational Scale-Invariance evidence, and `BinaryDeficitTree` ladder).
+  2. Choose the exact dataset presentation scope (e.g., complete $m \le 10$ exact algebraic catalog + `(11, 12)` staircase peak + $m \le 13$ / $m \le 25$ degree maps + `294` unique $P_\Delta$ + universal analytic families, supplemented by the complete `925`-pair $m \le 25,\; n \le 50$ invariant audit, Rational Scale-Invariance evidence, and `BinaryDeficitTree` ladder).
   3. Align notation ($f(m,n)$ vs. $l(m,n)$ vs. $\lambda(m,n)$, $M^*(m,n)$, active-set/bridge-tree/deficit-tree terminology) with Greg's existing drafts.
