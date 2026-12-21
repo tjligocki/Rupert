@@ -2,7 +2,7 @@
 
 Zero-assumption variational certification, exact symbolic minimal-polynomial elimination, and global proof artifacts for the **Generalized Prince Rupert Problem** across $1 \le m \le 25,\; m < n \le 50$.
 
-## Current Dataset Snapshot (December 13, 2026)
+## Current Dataset Snapshot (December 21, 2026)
 
 | Metric | Verified Status |
 | :--- | :--- |
@@ -10,7 +10,8 @@ Zero-assumption variational certification, exact symbolic minimal-polynomial eli
 | **Exact global proofs (`Global/`)** | **`109`** base certificates + **`126 / 126`** $m = 3$ residual cores (`0` violations) |
 | **Exact minimal polynomial archive** | **`810 / 925` (`87.6%`, `294` unique $P_\Delta$)** — `157` `EXACT_GLOBAL_PROVEN`, `653` `EXACT_LOCAL_CERTIFIED`, `115` `NUMERICAL_ONLY` |
 | **Subdomain closure** | **$m \le 10$:** `445 / 445` (`100%`) · **$m \le 11$:** `482 / 484` (`99.6%`) · **$m \le 13$:** `550 / 559` (`98.4%`) · **$m > 13$:** `260 / 366` (`71.0%`) |
-| **Peak unconditionally proven polynomial** | **`(11, 12)`** & lift `(22, 24)`: $\deg P_\Delta = \deg P_\lambda = 262{,}144$, $\deg P_M = 524{,}288$, $\mathrm{lc}(P_\Delta) = 2^{174592}$, `124,639`-digit $P_\Delta$ height, $\mathbb{Z}$-irreducible ($p \in \{17, 29, 61, 73\}$), $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$ ($p = 47, 17$) |
+| **Peak full-CRT polynomial** | **`(11, 12)`** & lift `(22, 24)`: $\deg P_\Delta = \deg P_\lambda = 262{,}144$, $\deg P_M = 524{,}288$, $\mathrm{lc}(P_\Delta) = 2^{174592}$, `124,639`-digit $P_\Delta$ height, $\mathbb{Z}$-irreducible ($p \in \{17, 29, 61, 73\}$), $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$ ($p = 47, 17$) |
+| **Peak modular DDF & Galois proof** | **`(12, 13)`** (without full CRT): $\deg P_\Delta = \deg P_\lambda = 1{,}048{,}064$, $\deg P_M = 2{,}096{,}128$, $\mathrm{lc}(P_\Delta) = 2^{699904}$ (18 primes), 3-prime $\mathbb{Q}$-irreducibility ($p \in \{5000263, 5000299, 5000087\}$, paired with $\deg R_{12} \le 1{,}048{,}064$), `9` Hensel non-square witnesses, $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$ ($p = 5000111$, `max_deg = 676,266`), no quadratic/quartic subfields, $\mathrm{Gal}(P_\Delta/\mathbb{Q}) \not\subset A_{1,048,064}$ |
 | **Invariant audit (`[I1]`–`[I5]`)** | **`0` violations** across `950` merged entries (`925` pairs + `25` diagonals); **197–0** strict wins vs. historical `ResultsCombinedOrig.txt`; **`950 / 950`** Rational Scale-Invariance |
 
 ## Off-Repo Polynomial Data Layer (`~/RupertData/`)
@@ -31,7 +32,7 @@ All analysis and plotting scripts resolve blobs transparently via `poly_io.py`.
 
 * **Discovery, ideal extraction & 100-dps certification:** `find_opt.py`, `build_ideal.py`, `certify.py`, `seed_crystals.py`, `star_hub_families.py`, `q2_r1_trees.py`
 * **Global proof pipeline:** `run_global.py`, `solve_stratum.py`, `eliminate.py`, `verify_certs.py`
-* **High-degree CRT elimination & irreducibility provers:** `sweep_exact_range.py`, `solve_wchain_matrix_crt.py`, `solve_codim1_1011_crt.py`, `solve_codim1_1112_crt.py`, `codim1_1112_worker.c`, `prove_irred_1011.py`, `prove_irred_1112.py`, `ddf_1112.c`, `register_1112.py`
+* **High-degree CRT elimination & irreducibility provers:** `sweep_exact_range.py`, `solve_wchain_matrix_crt.py`, `solve_codim1_1011_crt.py`, `solve_codim1_1112_crt.py`, `codim1_1112_worker.c`, `codim1_1213_worker.c`, `prove_irred_1011.py`, `prove_irred_1112.py`, `ddf_1112.c`, `probe_field_split_1213.py`, `prove_ddf_1213.py`, `register_1112.py`
 * **Auditing, tables & plots:** `audit_table.py`, `export_audited_table.py`, `generate_tables.py`, `plot_poly_degree_map.py`, `plot_lambda_families.py`
 
 ## Documentation & Archival Artifacts (`Docs/` & `Local/`)

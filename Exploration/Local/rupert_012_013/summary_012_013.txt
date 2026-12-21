@@ -18,3 +18,4 @@ Residuals         : stiefel=7.02449e-131, poly_k=None
 
 Notes:
   - Constructed via seed_crystals.py (Codim1Staircase(12,r=1)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+  - Modular algebraic & DDF certification (no full CRT): 18-prime sweep (field_split_1213.json) confirms deg P_Delta = 1,048,064, deg P_M = 2,096,128, lc = 2^699904, and 9 Hensel non-square witnesses; 4-prime C-FLINT DDF (ddf_1213_proof.json, 165.47h) closes Q-irreducibility via p in {5000263, 5000299, 5000087} (under deg R_12 <= 1,048,064), witnesses Q(sqrt(2)) not subset Q(lambda) via p = 5000111 (max_deg = 676,266), excludes all quadratic/quartic subfields, and proves Gal(P_Delta/Q) not subset A_d.
