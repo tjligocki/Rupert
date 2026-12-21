@@ -1,0 +1,143 @@
+{
+  "m": 12,
+  "n": 13,
+  "deg_lambda": 1048064,
+  "deg_M": 2096128,
+  "lc_D_desc": "2^699904",
+  "method": "modular_DDF_subset_sum_without_full_CRT",
+  "note_unconditional_bridge": "Modular DDF proves Q-irreducibility of the cleared resultant R_12(D) unconditionally once paired with the algebraic degree bound deg(R_12) <= 1,048,064.",
+  "mod_p_irreducibility_closed": true,
+  "remaining_subset_sums": 2,
+  "irred_witness_primes": [
+    5000263,
+    5000299,
+    5000087
+  ],
+  "sqrt2_not_subfield_witnessed": true,
+  "sqrt2_witnesses": [
+    {
+      "p": 5000111,
+      "p_mod_8": 7,
+      "max_deg": 676266,
+      "n_factors": 17
+    }
+  ],
+  "hensel_nonsq_witness_count": 9,
+  "primes_completed": 4,
+  "total_wall_s": 595666.85,
+  "per_prime": [
+    {
+      "p": 5000087,
+      "p_mod_8": 7,
+      "rc": 0,
+      "sqfree": true,
+      "n_factors": 15,
+      "max_deg": 472683,
+      "sum_deg": 1048064,
+      "degs": [
+        472683,
+        337463,
+        148917,
+        69670,
+        10655,
+        7486,
+        595,
+        282,
+        189,
+        47,
+        36,
+        16,
+        16,
+        8,
+        1
+      ],
+      "elapsed_s": 590551.66,
+      "rss_mb": 28712.8,
+      "finished_utc": "2026-12-21T05:16:33Z"
+    },
+    {
+      "p": 5000111,
+      "p_mod_8": 7,
+      "rc": 0,
+      "sqfree": true,
+      "n_factors": 17,
+      "max_deg": 676266,
+      "sum_deg": 1048064,
+      "degs": [
+        676266,
+        236441,
+        106816,
+        14278,
+        11720,
+        1771,
+        471,
+        130,
+        88,
+        46,
+        15,
+        14,
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "elapsed_s": 595665.62,
+      "rss_mb": 29186.5,
+      "finished_utc": "2026-12-21T06:41:47Z"
+    },
+    {
+      "p": 5000263,
+      "p_mod_8": 7,
+      "rc": 0,
+      "sqfree": true,
+      "n_factors": 13,
+      "max_deg": 359362,
+      "sum_deg": 1048064,
+      "degs": [
+        359362,
+        306357,
+        205916,
+        118829,
+        24695,
+        17692,
+        9096,
+        5097,
+        434,
+        352,
+        157,
+        70,
+        7
+      ],
+      "elapsed_s": 519640.52,
+      "rss_mb": 28473.1,
+      "finished_utc": "2026-12-20T09:34:42Z"
+    },
+    {
+      "p": 5000299,
+      "p_mod_8": 3,
+      "rc": 0,
+      "sqfree": true,
+      "n_factors": 12,
+      "max_deg": 689043,
+      "sum_deg": 1048064,
+      "degs": [
+        689043,
+        143340,
+        142824,
+        41759,
+        20532,
+        4468,
+        4331,
+        1371,
+        297,
+        96,
+        2,
+        1
+      ],
+      "elapsed_s": 559356.25,
+      "rss_mb": 28497.5,
+      "finished_utc": "2026-12-20T20:36:38Z"
+    }
+  ]
+}
