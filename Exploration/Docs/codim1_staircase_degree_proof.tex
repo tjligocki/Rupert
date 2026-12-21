@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\cont}{cont}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\val}{val}
+
+\title{Exact Resultant Degree, Leading-Coefficient Law, and Unconditional Certification of $\mathrm{Codim1Staircase}(12, 13)$}
+\author{Generalized Prince Rupert Problem --- Symbolic \& Certification Workspace}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every integer $m \ge 3$, we reformulate the codimension-$1$ lower-triangular staircase system $\mathrm{Codim1Staircase}(m)$ for $(m, m+1)$ over $\mathbb{Z}[s, x]$ in the variable $s = \sqrt{2}\,M$, and prove unconditionally that its cleared resultant polynomial $R_m(D) \in \mathbb{Z}[D]$ (in the surplus $D = \lambda - 1 = M^{-2} - 1$) satisfies $R_m(\Delta^*(m, m+1)) = 0$ with exact degree
+\[
+\deg_D R_m(D) \;=\; d_m \;:=\; \begin{cases} 2^{2m-4} & \text{if } m \ge 3 \text{ is odd,} \\ 2^{2m-4} - 2^{m-3} & \text{if } m \ge 4 \text{ is even,} \end{cases}
+\]
+positive pure-power-of-$2$ endpoints $\lc(R_m) = Q_m(0)^2 > 0$ and $R_m(0) > 0$ with exact ratio $\lc(R_m)/R_m(0) = 2^{e_m}$ ($e_{2k+1} = 2^{2k-1}(4^k-1)/3$, $e_{2k} = 2^{2k-3}(4^k+5)/3$), good reduction at every odd prime $p$, and automatic field structure $\mathbb{Q}(M^*) = \mathbb{Q}(\lambda^*, \sqrt{2})$ whenever $R_m(D)$ is $\mathbb{Q}$-irreducible. We then audit the $6+3$ meet-in-the-middle modular evaluator in \texttt{codim1\_1213\_worker.c} and the C-FLINT distinct-degree factorization driver \texttt{prove\_ddf\_1213.py}, proving that the interpolated modular polynomial equals $C_0 R_{12}(D) \bmod p$ ($C_0 \in 2^{\mathbb{Z}} \subset \mathbb{F}_p^\times$) identically and alias-free. Paired with the completed 4-prime DDF and 18-prime Legendre certificates, this unconditionally proves $\mathbb{Q}$-irreducibility of $R_{12}(D)$, $\deg P_\lambda = 1{,}048{,}064$, $\deg P_M = 2{,}096{,}128$, $\mathbb{Q}(M^*) = \mathbb{Q}(\lambda^*, \sqrt{2})$ with $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda^*)$, absence of any quadratic or quartic subfield in $\mathbb{Q}(\lambda^*)$, and $\Gal(P_\Delta/\mathbb{Q}) \not\subset A_{1,048,064}$ without full CRT expansion.
+\end{abstract}
+
+\section{Integer Reformulation of $\mathrm{Codim1Staircase}(m)$ in $s = \sqrt{2}\,M$}
+
+For $m \ge 3$, the lower-triangular codimension-$1$ staircase frame $U \in V_m(\mathbb{R}^{m+1})$ with operator norm $M = \|U\|_{\infty\to\infty} \in (0, 1)$, squared Rupert constant $\lambda = M^{-2}$, and surplus $D = \lambda - 1 > 0$ is governed by $c_1 = \sqrt{1 - M^2} > 0$, the step recurrence
+\begin{equation}\label{eq:step-rec}
+t_k = \frac{M c_k + \sqrt{c_k^2 + 1 - M^2}}{1 + c_k^2}, \qquad c_{k+1} = M c_k + (1 - c_k^2) t_k \qquad (1 \le k \le m - 2),
+\end{equation}
+and the right boundary condition $c_{m-1} = \sqrt{2}\,M - 1$.
+
+\begin{lemma}[Reduced Step Polynomial and First Step]\label{lem:first-step}
+Every real solution of \eqref{eq:step-rec} with $M \in (0, 1)$ satisfies:
+\begin{enumerate}
+\item For all $1 \le k \le m - 2$, $F_{\mathrm{red}}(c_k, c_{k+1}; M) = 0$, where
+\begin{equation}\label{eq:Fred}
+F_{\mathrm{red}}(x, y; M) \;:=\; (1 + x^2) y^2 - 4 M x y + M^2(1 + x^2) - (1 - x^2)^2.
+\end{equation}
+\item Setting $s := \sqrt{2}\,M$ (so $M = s/\sqrt{2}$ and $s^2 = 2M^2 = \frac{2}{1+D}$),
+\begin{equation}\label{eq:c2sq}
+c_2 = \frac{\sqrt{2}\,M}{\sqrt{2} - M}\, c_1, \qquad c_2^2 = \frac{s^2(2 - s^2)}{(2 - s)^2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Multiplying $c_{k+1} = M c_k + (1 - c_k^2) t_k$ by $1 + c_k^2 > 0$ gives
+\[
+(1 + c_k^2) c_{k+1} - 2 M c_k = (1 - c_k^2)\sqrt{c_k^2 + 1 - M^2}.
+\]
+Squaring both sides, moving all terms to the left, and using the identity $4c_k^2 + (1 - c_k^2)^2 = (1 + c_k^2)^2$ yields $(1 + c_k^2) F_{\mathrm{red}}(c_k, c_{k+1}; M) = 0$; dividing by $1 + c_k^2 > 0$ proves (1).
+
+For $k = 1$, $c_1^2 = 1 - M^2$ implies $\sqrt{c_1^2 + 1 - M^2} = \sqrt{2}\,c_1$, so
+\[
+(2 - M^2) c_2 = (2M + \sqrt{2}\,M^2) c_1 = \sqrt{2}\,M(\sqrt{2} + M) c_1.
+\]
+Since $2 - M^2 = (\sqrt{2} - M)(\sqrt{2} + M)$ and $\sqrt{2} + M > 0$, dividing by $\sqrt{2} + M$ gives $c_2 = \frac{\sqrt{2}\,M}{\sqrt{2} - M} c_1$. Squaring and substituting $M = s/\sqrt{2}$ yields \eqref{eq:c2sq}.
+\end{proof}
+
+To eliminate all occurrences of $\sqrt{2}$, fix $m \ge 3$ and define parity weights for $2 \le k \le m - 1$:
+\[
+\alpha_k \;:=\; \begin{cases} 1 & \text{if } k \equiv m - 1 \pmod 2, \\ 2 & \text{if } k \not\equiv m - 1 \pmod 2, \end{cases}
+\qquad w_k \;:=\; \frac{c_k}{\sqrt{\alpha_k}}.
+\]
+Then $\alpha_{m-1} = 1$ and $\alpha_k \alpha_{k+1} = 2$ for every $2 \le k \le m - 2$. Substituting $c_k = \sqrt{\alpha_k}\,w_k$, $c_{k+1} = \sqrt{\alpha_{k+1}}\,w_{k+1}$, and $M = s/\sqrt{2}$ into \eqref{eq:c2sq} and $2 F_{\mathrm{red}}$ gives integer polynomials:
+\begin{align}
+P_2(x; s) &\;:=\; \alpha_2 (2 - s)^2 x^2 - s^2(2 - s^2) \;\in\; \mathbb{Z}[s, x], \label{eq:P2} \\
+G_k(x, y; s) &\;:=\; 2\alpha_{k+1}(1 + \alpha_k x^2) y^2 - 8 s x y + s^2(1 + \alpha_k x^2) - 2(1 - \alpha_k x^2)^2 \;\in\; \mathbb{Z}[s, x, y], \label{eq:Gk}
+\end{align}
+with $P_2(w_2; s) = 0$, $G_k(w_k, w_{k+1}; s) = 0$ ($2 \le k \le m - 2$), and $w_{m-1} = c_{m-1} = s - 1$.
+
+Define the iterated Sylvester resultant sequence $P_2, P_3, \dots, P_{m-1} \in \mathbb{Z}[s, x]$ by
+\begin{equation}\label{eq:Pk-rec}
+P_{k+1}(y; s) \;:=\; \Res_x\big(P_k(x; s),\; G_k(x, y; s)\big) \qquad (2 \le k \le m - 2),
+\end{equation}
+and set $Q_m^{\mathrm{raw}}(s) := P_{m-1}(s - 1; s) \in \mathbb{Z}[s]$. By the standard elimination property of the Sylvester resultant (if $P_k(w_k; s) = G_k(w_k, w_{k+1}; s) = 0$, then the specialized Sylvester matrix is singular), every solution of \eqref{eq:step-rec} satisfies $Q_m^{\mathrm{raw}}(\sqrt{2}\,M) = 0$.
+
+\section{Weighted Sylvester Degree Bound}
+
+\begin{lemma}[Total-Degree Bound for Sylvester Resultants]\label{lem:sylv-deg}
+Let $A(x; y, s) = \sum_{i=0}^{d_A} a_i(y, s) x^i$ and $B(x; y, s) = \sum_{j=0}^{d_B} b_j(y, s) x^j$ have total degrees at most $D_A$ and $D_B$ in $(x, y, s)$, so that $\deg_{\mathrm{tot}}(a_i) \le D_A - i$ and $\deg_{\mathrm{tot}}(b_j) \le D_B - j$. Then
+\[
+\deg_{\mathrm{tot}}\big(\Res_x(A, B)\big) \;\le\; d_B D_A + d_A D_B - d_A d_B.
+\]
+\end{lemma}
+
+\begin{proof}
+Index rows and columns of the $(d_A + d_B) \times (d_A + d_B)$ Sylvester matrix $S$ from $0$ to $d_A + d_B - 1$. Row $r$ ($0 \le r < d_B$) places $a_{d_A + r - c}$ in column $c$, with total degree at most $(D_A - d_A) - r + c$. Row $d_B + r'$ ($0 \le r' < d_A$) places $b_{d_B + r' - c}$ in column $c$, with total degree at most $(D_B - d_B) - r' + c$. For any permutation $\pi$ in the Leibniz expansion of $\det S$ with nonzero product, summing these entry-degree bounds yields
+\begin{align*}
+\sum_{r=0}^{d_B-1} (D_A - d_A - r) + \sum_{r'=0}^{d_A-1} (D_B - d_B - r') + \sum_{c=0}^{d_A+d_B-1} c
+&= d_B(D_A - d_A) + d_A(D_B - d_B) + d_A d_B \\
+&= d_B D_A + d_A D_B - d_A d_B,
+\end{align*}
+since $\frac{(d_A+d_B)(d_A+d_B-1)}{2} - \frac{d_A(d_A-1)}{2} - \frac{d_B(d_B-1)}{2} = d_A d_B$.
+\end{proof}
+
+\begin{proposition}[Exact $x$-Degree and $s = \sqrt{2}$ Specialization]\label{prop:deg-sqrt2}
+Let $d_k := 2^{k-1}$ for $k \ge 2$. Then for every $k \in \{2, \dots, m - 1\}$:
+\begin{enumerate}
+\item $\deg_x P_k(x; s) = d_k$ and $\deg_{\mathrm{tot}} P_k(x; s) \le 4^{k-1} = 2^{2k-2}$.
+\item At $s = \sqrt{2}$, $P_k(x; \sqrt{2}) = \gamma_k x^{d_k}$, where $\gamma_2 = \alpha_2(2 - \sqrt{2})^2$ and $\gamma_{k+1} = \gamma_k^4 (2\alpha_{k+1})^{d_k} \ne 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $k$. For $k = 2$, \eqref{eq:P2} gives $\deg_x P_2 = 2 = d_2$, $\deg_{\mathrm{tot}} P_2 = 4 = 4^1$, and $P_2(x; \sqrt{2}) = \alpha_2(2 - \sqrt{2})^2 x^2$.
+
+Assume the claims hold for $k$. In \eqref{eq:Gk}, $G_k(x, y; s)$ has $\deg_x G_k = 4$ with constant leading coefficient $[x^4] G_k = -2\alpha_k^2 \ne 0$, $\deg_y G_k = 2$, and $\deg_{\mathrm{tot}} G_k = 4$. In the Sylvester matrix for $P_{k+1} = \Res_x(P_k, G_k)$, the $4$ rows of $P_k$ have degree $0$ in $y$ and the $d_k$ rows of $G_k$ have degree at most $2$ in $y$, so $\deg_y P_{k+1} \le 2 d_k = d_{k+1}$. Applying Lemma~\ref{lem:sylv-deg} with $d_B = D_B = 4$ gives
+\[
+\deg_{\mathrm{tot}} P_{k+1} \;\le\; 4 \cdot 4^{k-1} + 4 d_k - 4 d_k \;=\; 4^k.
+\]
+Since $[x^{d_k}] P_k(x; \sqrt{2}) = \gamma_k \ne 0$ and $[x^4] G_k(x, y; \sqrt{2}) = -2\alpha_k^2 \ne 0$, specialization at $s = \sqrt{2}$ commutes with $\Res_x$. Because $G_k(0, y; \sqrt{2}) = 2\alpha_{k+1} y^2$, the specialized Sylvester matrix is lower triangular with determinant
+\[
+P_{k+1}(y; \sqrt{2}) \;=\; \Res_x\big(\gamma_k x^{d_k},\; G_k(x, y; \sqrt{2})\big) \;=\; \gamma_k^4 \cdot G_k(0, y; \sqrt{2})^{d_k} \;=\; \gamma_k^4 (2\alpha_{k+1})^{d_k} y^{2 d_k}.
+\]
+Hence $[y^{d_{k+1}}] P_{k+1}(y; \sqrt{2}) = \gamma_{k+1} \ne 0$, proving $\deg_y P_{k+1} = d_{k+1}$ exactly.
+\end{proof}
+
+Substituting $y = s - 1$ immediately yields $\deg_s Q_m^{\mathrm{raw}}(s) \le 4^{m-2} = 2^{2m-4}$ and
+\[
+Q_m^{\mathrm{raw}}(\sqrt{2}) \;=\; \gamma_{m-1} (\sqrt{2} - 1)^{2^{m-2}} \;\ne\; 0.
+\]
+
+\section{Exact $s = 0$ Specialization and Puiseux Root Valuations}
+
+Let $v(\cdot) := \val_s(\cdot)$ denote the $s$-adic valuation on the algebraically closed Puiseux field $\overline{\mathbb{Q}((s))}$ normalized by $v(s) = 1$, and write $\ell_k(s) := [x^{d_k}] P_k(x; s)$.
+
+\begin{proposition}[$s = 0$ Two-Cycle and Root Valuations]\label{prop:s0}
+For every $k \in \{2, \dots, m - 1\}$, $\ell_k(0) \ne 0$, and there exist positive integers $\beta_k$ given by
+\[
+\beta_2 = 4\alpha_2, \qquad
+\beta_{k+1} = \begin{cases} \beta_k^4\, 2^{d_k} & \text{if } k \text{ is even,} \\ \beta_k^4\, (4\alpha_k^2 \alpha_{k+1})^{d_k} & \text{if } k \text{ is odd,} \end{cases}
+\]
+such that:
+\begin{enumerate}
+\item \textbf{Even $k$:} $P_k(x; 0) = \beta_k x^{d_k}$, and every root $r \in \overline{\mathbb{Q}((s))}$ of $P_k(x; s) = 0$ satisfies $v(r) = 1$.
+\item \textbf{Odd $k$:} $P_k(x; 0) = \beta_k (\alpha_k x^2 - 1)^{d_k/2}$, and every root $r \in \overline{\mathbb{Q}((s))}$ of $P_k(x; s) = 0$ satisfies $v(\alpha_k r^2 - 1) \ge 2$ (hence $v(r - \varepsilon/\sqrt{\alpha_k}) \ge 2$ for a unique $\varepsilon \in \{+1, -1\}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By induction on $k$. At $k = 2$, $P_2(x; 0) = 4\alpha_2 x^2$, $\ell_2(0) = 4\alpha_2 \ne 0$, and $\alpha_2(2-s)^2 r^2 = s^2(2-s^2)$ forces $2 v(r) = 2$, so $v(r) = 1$.
+
+\emph{Even $k \to$ Odd $k + 1$:} Since $\ell_k(0) = \beta_k \ne 0$ and $[x^4] G_k = -2\alpha_k^2 \ne 0$, specialization at $s = 0$ commutes with $\Res_x$. With $G_k(0, y; 0) = 2(\alpha_{k+1} y^2 - 1)$,
+\[
+P_{k+1}(y; 0) = \beta_k^4 \big(2(\alpha_{k+1} y^2 - 1)\big)^{d_k} = \beta_{k+1}(\alpha_{k+1} y^2 - 1)^{d_{k+1}/2},
+\]
+so $\ell_{k+1}(0) = \beta_{k+1} \alpha_{k+1}^{d_{k+1}/2} \ne 0$. Hence every root $r'$ of $P_{k+1}(y; s) = 0$ satisfies $v(r') \ge 0$, and by the resultant property there is a root $r$ of $P_k(x; s) = 0$ (with $v(r) = 1$) such that $G_k(r, r'; s) = 0$, i.e.,
+\[
+2\big(\alpha_{k+1}(r')^2 - 1\big) = -2\alpha_{k+1}\alpha_k r^2 (r')^2 + 8 s r r' - s^2(1 + \alpha_k r^2) + 2(-2\alpha_k r^2 + \alpha_k^2 r^4).
+\]
+Every term on the right has valuation $\ge 2$, so $v(\alpha_{k+1}(r')^2 - 1) \ge 2$. Since $(\sqrt{\alpha_{k+1}}\,r' - 1)$ and $(\sqrt{\alpha_{k+1}}\,r' + 1)$ differ by $2$ (valuation $0$), one has valuation $0$ and the other has valuation $\ge 2$.
+
+\emph{Odd $k \to$ Even $k + 1$:} Since $\ell_k(0) = \beta_k \alpha_k^{d_k/2} \ne 0$, specialization at $s = 0$ commutes with $\Res_x$. At both roots $x = \pm 1/\sqrt{\alpha_k}$ of $\alpha_k x^2 - 1 = 0$, $G_k(\pm 1/\sqrt{\alpha_k}, y; 0) = 4\alpha_{k+1} y^2$. By the root-product formula for the resultant,
+\[
+P_{k+1}(y; 0) = \ell_k(0)^4 \cdot (4\alpha_{k+1} y^2)^{d_k} = \beta_k^4 \alpha_k^{2 d_k} (4\alpha_{k+1})^{d_k} y^{2 d_k} = \beta_{k+1} y^{d_{k+1}},
+\]
+giving $\ell_{k+1}(0) = \beta_{k+1} \ne 0$. Every root $r'$ of $P_{k+1}(y; s) = 0$ satisfies $A(r')^2 + B r' + C = 0$ for some root $r$ of $P_k(x; s) = 0$ (with $v(r) = 0$ and $v(1 - \alpha_k r^2) \ge 2$), where
+\[
+A = 2\alpha_{k+1}(1 + \alpha_k r^2) = 4\alpha_{k+1} + O(s^2), \qquad
+B = -8 s r, \qquad
+C = s^2(1 + \alpha_k r^2) - 2(1 - \alpha_k r^2)^2 = 2 s^2 + O(s^4).
+\]
+Thus $v(A) = 0$, $v(B) = 1$, and $v(C) = 2$. By the non-Archimedean triangle inequality, $A(r')^2 + Br' + C = 0$ forces $v(r') = 1$.
+\end{proof}
+
+\begin{corollary}[Exact $s = 0$ Factor and Cleared $Q_m(s)$]\label{cor:Qm}
+Let $d_m := 2^{2m-4}$ for odd $m \ge 3$ and $d_m := 2^{2m-4} - 2^{m-3}$ for even $m \ge 4$.
+\begin{enumerate}
+\item If $m \ge 3$ is odd, then $v(Q_m^{\mathrm{raw}}) = 0$. Setting $Q_m(s) := Q_m^{\mathrm{raw}}(s) \in \mathbb{Z}[s]$ gives $\deg_s Q_m \le d_m$ and $Q_m(0) = \beta_{m-1} > 0$.
+\item If $m \ge 4$ is even, then $v(Q_m^{\mathrm{raw}}) = 2^{m-3}$ exactly. Setting $Q_m(s) := Q_m^{\mathrm{raw}}(s) / s^{2^{m-3}} \in \mathbb{Z}[s]$ gives $\deg_s Q_m \le d_m$ and $Q_m(0) = \beta_{m-1} (-2)^{2^{m-3}} = \beta_{m-1} 2^{2^{m-3}} > 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Factor $P_{m-1}(y; s) = \ell_{m-1}(s) \prod_{j=1}^{2^{m-2}} (y - \rho_j(s))$ over $\overline{\mathbb{Q}((s))}$ with $v(\ell_{m-1}) = 0$. If $m$ is odd ($m-1$ even), every $\rho_j$ has $v(\rho_j) = 1$, so $(s - 1) - \rho_j(s) = -1 + O(s)$ and $Q_m(0) = \ell_{m-1}(0)(-1)^{2^{m-2}} = \beta_{m-1}$.
+
+If $m$ is even ($m-1$ odd, $\alpha_{m-1} = 1$), Proposition~\ref{prop:s0} shows that $P_{m-1}(y; 0) = \beta_{m-1}(y-1)^{2^{m-3}}(y+1)^{2^{m-3}}$: exactly $2^{m-3}$ roots satisfy $\rho_j(s) = 1 + O(s^2)$ (each contributing $(s - 1) - \rho_j(s) = -2 + O(s)$) and exactly $2^{m-3}$ roots satisfy $\rho_j(s) = -1 + O(s^2)$ (each contributing $(s - 1) - \rho_j(s) = s + O(s^2)$, exact valuation $1$ with leading coefficient $1$). Thus $v(Q_m^{\mathrm{raw}}) = 2^{m-3}$ and $Q_m(0) = \beta_{m-1}(-2)^{2^{m-3}} = \beta_{m-1} 2^{2^{m-3}}$ (since $2^{m-3}$ is even for all $m \ge 4$).
+\end{proof}
+
+\section{All-$m$ Resultant Degree, Leading-Coefficient, and Field-Split Theorem}
+
+Since $Q_m(s) Q_m(-s) \in \mathbb{Z}[s]$ is even of degree at most $2 d_m$, there is a unique polynomial $N_m(t) \in \mathbb{Z}[t]$ with $\deg_t N_m \le d_m$ such that $N_m(s^2) = Q_m(s) Q_m(-s)$. Clearing denominators under $t = s^2 = \frac{2}{1 + D}$ defines
+\begin{equation}\label{eq:Rm}
+R_m(D) \;:=\; (1 + D)^{d_m} N_m\!\left(\frac{2}{1 + D}\right) \;\in\; \mathbb{Z}[D].
+\end{equation}
+
+\begin{theorem}[All-$m$ Exact Resultant Theorem]\label{thm:all-m}
+For every integer $m \ge 3$, the cleared resultant $R_m(D) \in \mathbb{Z}[D]$ satisfies:
+\begin{enumerate}
+\item \textbf{Vanishing:} $R_m(\Delta^*(m, m+1)) = 0$.
+\item \textbf{Exact degree:} $\deg_D R_m(D) = d_m$, where $d_m = 2^{2m-4}$ (odd $m$) and $d_m = 2^{2m-4} - 2^{m-3}$ (even $m$).
+\item \textbf{Power-of-$2$ endpoints and exact $\lc / c_0$ ratio:} Both $\lc(R_m) = Q_m(0)^2$ and $R_m(0) = Q_m(\sqrt{2}) Q_m(-\sqrt{2})$ are positive pure powers of $2$, with
+\[
+\frac{\lc(R_m)}{R_m(0)} \;=\; 2^{e_m}, \qquad
+e_m \;=\; \begin{cases} 2^{2k-1}(4^k - 1)/3 & \text{if } m = 2k + 1, \\ 2^{2k-3}(4^k + 5)/3 & \text{if } m = 2k. \end{cases}
+\]
+In particular, $R_m(D)$ and its primitive part $P_\Delta(D)$ have good reduction at every odd prime $p$.
+\item \textbf{Automatic field structure upon irreducibility:} If $R_m(D)$ is irreducible over $\mathbb{Q}$, then $P_\Delta(D) = R_m(D)/\cont(R_m)$ is the minimal polynomial of $\Delta^*(m, m+1)$ over $\mathbb{Q}$, with $\deg P_\Delta = \deg P_\lambda = d_m$, $\lc(P_\Delta)/c_0(P_\Delta) = 2^{e_m}$, and $s^* = \sqrt{2}\,M^* \in \mathbb{Q}(\lambda^*)$, so $\mathbb{Q}(M^*) = \mathbb{Q}(\lambda^*, \sqrt{2})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $s^* = \sqrt{2}\,M^* > 0$ satisfies $Q_m^{\mathrm{raw}}(s^*) = 0$, we have $Q_m(s^*) = 0$, hence $N_m(2/(1 + \Delta^*)) = 0$ and $R_m(\Delta^*) = 0$.
+
+(2) Writing $N_m(t) = \sum_{j=0}^{d_m} n_j t^j$, \eqref{eq:Rm} gives $R_m(D) = \sum_{j=0}^{d_m} n_j 2^j (1 + D)^{d_m - j}$, so $\deg_D R_m \le d_m$ and $[D^{d_m}] R_m(D) = n_0 = N_m(0) = Q_m(0)^2 > 0$. Thus $\deg_D R_m(D) = d_m$ identically.
+
+(3) By Propositions~\ref{prop:deg-sqrt2}--\ref{prop:s0} and Corollary~\ref{cor:Qm}, $\beta_k$ and $\gamma_k \overline{\gamma_k}$ are positive pure powers of $2$ (since $\gamma_2\overline{\gamma_2} = 4\alpha_2^2$), and $((\sqrt{2}-1)(-\sqrt{2}-1))^{2^{m-2}} = (-1)^{2^{m-2}} = 1$. Hence both $\lc(R_m) = Q_m(0)^2$ and $R_m(0) = N_m(2) = Q_m(\sqrt{2})Q_m(-\sqrt{2})$ are positive pure powers of $2$.
+
+Set $a_k := v_2(\alpha_k) \in \{0, 1\}$ ($a_k + a_{k+1} = 1$), $B_k := v_2(\beta_k)$, $G_k := \tfrac{1}{2} v_2(\gamma_k \overline{\gamma_k})$, and $\Delta_k := B_k - G_k$. Then $B_2 = 2 + a_2$, $G_2 = 1 + a_2$, so $\Delta_2 = 1$, and $G_{k+1} = 4 G_k + (1 + a_{k+1}) d_k$. Subtracting from Proposition~\ref{prop:s0}'s recurrences for $B_{k+1}$ gives
+\[
+\Delta_{k+1} = 4\Delta_k - a_{k+1} d_k \quad (\text{even } k), \qquad
+\Delta_{k+1} = 4\Delta_k + (1 + 2 a_k) d_k \quad (\text{odd } k).
+\]
+For both parities of $m$ ($a_{\text{odd}} = 1$ when $m$ is odd; $a_{\text{odd}} = 0$ when $m$ is even), composing two steps ($2j-2 \to 2j-1 \to 2j$, with $d_{2j-1} = 2 d_{2j-2} = 4^{j-1}$) gives the single recurrence
+\[
+\Delta_{2j} = 16\Delta_{2j-2} + 4^{j-1} \implies \Delta_{2j} = \frac{4^{j-1}(4^j - 1)}{3}.
+\]
+\begin{itemize}
+\item For odd $m = 2k + 1$: $v_2(\lc(R_m)/R_m(0)) = 2(B_{2k} - G_{2k}) = 2\Delta_{2k} = 2^{2k-1}(4^k - 1)/3$.
+\item For even $m = 2k$: $a_{2k-1} = 0$ gives $\Delta_{2k-1} = 4\Delta_{2k-2}$. From Corollary~\ref{cor:Qm}, $v_2(Q_{2k}(0)^2) = 2 B_{2k-1} + 2^{2k-2}$, while dividing $Q_{2k}^{\mathrm{raw}}(\sqrt{2})Q_{2k}^{\mathrm{raw}}(-\sqrt{2})$ by $(-2)^{2^{2k-3}}$ gives $v_2(R_{2k}(0)) = 2 G_{2k-1} - 2^{2k-3}$. Subtracting yields
+\[
+v_2\!\left(\frac{\lc(R_{2k})}{R_{2k}(0)}\right) = 2\Delta_{2k-1} + 3 \cdot 2^{2k-3} = 8\Delta_{2k-2} + 3 \cdot 2^{2k-3} = 2^{2k-3}\frac{4^k + 5}{3}.
+\]
+\end{itemize}
+
+(4) If $R_m(D)$ is $\mathbb{Q}$-irreducible, then $[\mathbb{Q}(\lambda^*):\mathbb{Q}] = [\mathbb{Q}(\Delta^*):\mathbb{Q}] = d_m$. Since $\mathbb{Q}(\lambda^*) = \mathbb{Q}((s^*)^2) \subseteq \mathbb{Q}(s^*)$ and $Q_m(s^*) = 0$ has degree at most $d_m$, we must have $[\mathbb{Q}(s^*):\mathbb{Q}(\lambda^*)] = 1$, i.e., $s^* = \sqrt{2}\,M^* \in \mathbb{Q}(\lambda^*)$ and $\mathbb{Q}(M^*) = \mathbb{Q}(\lambda^*, \sqrt{2})$.
+\end{proof}
+
+\section{Code-to-Proof Audit and Unconditional Closure of $(12, 13)$}
+
+To bridge Theorem~\ref{thm:all-m} to the completed modular computations in \texttt{Local/rupert\_012\_013/}, we verify that the $6+3$ meet-in-the-middle (MITM) evaluator in \texttt{codim1\_1213\_worker.c} evaluates an exact nonzero scalar multiple of $R_{12}(D) \bmod p$.
+
+\begin{lemma}[Exact MITM Resultant-Composition Identity]\label{lem:mitm}
+Let $F(x, y) := F_{\mathrm{red}}(x, y; M)$ (so $\deg_x F = 4$, $[x^4]F = -1$, $\deg_y F = 2$). For polynomials $P(x)$ of degree $d$ (leading coefficient $\ell_P \ne 0$) and $H(y)$ of degree $h$ (leading coefficient $\ell_H \ne 0$), define $P_{\mathrm{next}}(y) := \Res_x(P(x), F(x, y))$ and $H_{\mathrm{prev}}(x) := \Res_y(H(y), F(x, y))$. Then
+\[
+\Res_y\big(P_{\mathrm{next}}(y),\; H(y)\big) \;=\; \ell_H^{2d} \ell_P^{4h} \prod_{P(\xi)=0}\prod_{H(\eta)=0} F(\xi, \eta) \;=\; \Res_x\big(P(x),\; H_{\mathrm{prev}}(x)\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides equal the same double root product up to signs; because $\deg_x F = 4$ and $\deg_y F = 2$ are even and $[x^{4h}] H_{\mathrm{prev}}(x) = (-1)^h \ell_H^2 \ne 0$, all sign factors equal $+1$.
+\end{proof}
+
+\begin{proposition}[Exact Algebraic Identity for \texttt{codim1\_1213\_worker.c}]\label{prop:worker}
+For every prime $p \equiv 3, 5, 7 \pmod 8$ ($4{,}500{,}000 \le p < 2^{60}$) and every accepted point $D \in \mathbb{F}_p$, the output \texttt{val\_out} of \texttt{eval\_1213\_point\_fp} ($p \equiv 7 \pmod 8$) and \texttt{eval\_1213\_point\_fp2} ($p \equiv 3, 5 \pmod 8$) satisfies
+\[
+\texttt{val\_out}(D) \;\equiv\; C_0\, R_{12}(D) \pmod p
+\]
+for a fixed constant $C_0 \in 2^{\mathbb{Z}} \subset \mathbb{F}_p^\times$ independent of $D$. Consequently, Lagrange interpolation on $n_{\mathrm{pts}} \ge 1{,}048{,}065$ distinct accepted points recovers $C_0 R_{12}(D) \bmod p$ uniquely and alias-free.
+\end{proposition}
+
+\begin{proof}
+Fix a valid $D \in \mathbb{F}_p$ ($D, 1+D, 1+2D \ne 0$, $M = (1+D)^{-1/2}$, $c_1 = M\sqrt{D}$) and a branch $s = \sigma M$ with $\sigma \in \{+\sqrt{2}, -\sqrt{2}\}$ in $\mathbb{F}_p$ or $\mathbb{F}_{p^2}$.
+\begin{enumerate}
+\item \emph{Forward 6 steps ($c_2 \to c_8$):} The code sets $c_2 = \frac{M(2+s)}{2-M^2} c_1$ (matching Lemma~\ref{lem:first-step}), $\ell = 1 + c_2^2$, and monic quadratic $P_a(y) = F_{\mathrm{red}}(c_2, y)/\ell$. Each of the $5$ calls to \texttt{push\_via\_res4} ($\deg = 2, 4, 8, 16, 32$) computes $r_A = \Res_x(P_{\mathrm{in}}, 1+x^2) = P_{\mathrm{in}}(i)P_{\mathrm{in}}(-i)$, evaluates $\Res_x(P_{\mathrm{in}}(x), -F_{\mathrm{red}}(x, \pm k)) = \Res_x(P_{\mathrm{in}}(x), F_{\mathrm{red}}(x, \pm k))$ (even degree) via the $4 \times 4$ companion determinant, normalizes by $r_A$, interpolates the monic degree-$2d$ resultant, and updates $\ell \leftarrow \ell^4 r_A$. Thus $\ell \cdot \texttt{curP}(c_8) = \tilde{P}_8^{(+c_2)}(c_8)$ ($\deg 64$). Since $F_{\mathrm{red}}(-x, -y) = F_{\mathrm{red}}(x, y)$, the conjugate $-c_2$ gives $\tilde{P}_8^{(-c_2)}(c_8) = \tilde{P}_8^{(+c_2)}(-c_8)$, and multiplicativity gives $\widehat{P}_8 = \tilde{P}_8^{(+c_2)} \tilde{P}_8^{(-c_2)}$ equal to the $6$-step resultant from $\widehat{P}_2(x) = x^2 - c_2^2$.
+\item \emph{Backward 3 steps ($c_{11} \to c_8$):} \texttt{Q\_plus} $= F_{\mathrm{red}}(c_{10}, y_0)$ ($y_0 = s - 1$, $\deg 4$). Each call to \texttt{back\_res\_quad\_fast} reduces $(1+x^2)^{g-1} G(y) \equiv u(x)y + v(x) \pmod{F_{\mathrm{red}}}$, computes $\Res_y(F_{\mathrm{red}}, uy+v) = (1+x^2)v^2 + 4Mxuv + (c_0 + c_2 x^2 - x^4)u^2$, and divides exactly by $(1+x^2)^{g-1}$, yielding the exact resultant $\Res_y(G, F_{\mathrm{red}})$. Hence \texttt{R\_Q2} ($\deg 64$, verified non-degenerate) is the exact $3$-step backward resultant from $c_{11} - y_0$.
+\item \emph{Meeting at $c_8$ and exact denominator cancellation:} Because $\deg \texttt{curP} = \deg R_{Q2} = \deg R_{Q2m} = 64$,
+\[
+\ell^{128} \Res(\texttt{curP}, R_{Q2})\Res(\texttt{curP}, R_{Q2m}) = \Res_{c_8}\big(\widehat{P}_8, R_{Q2}\big) = \widehat{P}_{11}(s - 1; s)
+\]
+by three applications of Lemma~\ref{lem:mitm}. Comparing $\widehat{P}_2(x) = x^2 - c_2^2$ with $P_2(x/\sqrt{\alpha_2}; s) = (2 - s)^2 \widehat{P}_2(x)$ across $9$ forward steps ($k = 2 \to 11$) multiplies by $\big((2-s)^2\big)^{4^9} = (2 - s)^{524,288}$ times a pure power of $2$, $2^{\kappa_{11}}$ (from $G_k = 2 F_{\mathrm{red}}$ and $c_k = \sqrt{\alpha_k} w_k$). Thus
+\[
+\widehat{P}_{11}(s - 1; s) \;=\; \frac{2^{-\kappa_{11}} s^{512} Q_{12}(s)}{(2 - s)^{524,288}}.
+\]
+Multiplying the two conjugate branches $\pm s$ (explicitly for $p \equiv 7 \pmod 8$, and via the $\mathbb{F}_{p^2}/\mathbb{F}_p$ norm for $p \equiv 3, 5 \pmod 8$) and substituting $s^2 = \frac{2}{1+D}$, $4 - s^2 = \frac{2(1+2D)}{1+D}$, and $Q_{12}(s)Q_{12}(-s) = (1+D)^{-1,048,064} R_{12}(D)$ yields
+\[
+\texttt{prod\_v}(D) \;=\; 2^{-2\kappa_{11} - 523,776} \frac{(1+D)^{524,288 - 512 - 1,048,064}}{(1+2D)^{524,288}}\, R_{12}(D) \;=\; C_0 \big((1+D)(1+2D)\big)^{-524,288} R_{12}(D),
+\]
+where $C_0 = 2^{-2\kappa_{11} - 523,776} \in \mathbb{F}_p^\times$. Multiplying by $\texttt{mult} = ((1+D)(1+2D))^{524,288}$ (\texttt{MULT\_EXP\_1213}) cancels every denominator identically. By Theorem~\ref{thm:all-m}, $\deg_D(C_0 R_{12}(D)) = 1{,}048{,}064$, so interpolation on $n_{\mathrm{pts}} \ge 1{,}048{,}065$ distinct points is exact.
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Unconditional Algebraic, Field-Split, and Galois Certification of $(12, 13)$]\label{thm:1213}
+Let $\lambda^* = 1/(M^*)^2 = 1 + \Delta^*$ be the exact squared Rupert constant of $\mathrm{Codim1Staircase}(12, 13)$. Unconditionally (without full CRT expansion):
+\begin{enumerate}
+\item $R_{12}(D) \in \mathbb{Z}[D]$ is $\mathbb{Q}$-irreducible of exact degree $1{,}048{,}064$, so its primitive part $P_\Delta(D)$ is the minimal polynomial of $\Delta^*$ over $\mathbb{Q}$, with $\deg P_\Delta = \deg P_\lambda = 1{,}048{,}064$ and $\lc(P_\Delta)/c_0(P_\Delta) = 2^{699,904}$.
+\item $\mathbb{Q}(M^*) = \mathbb{Q}(\lambda^*, \sqrt{2})$ with $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda^*)$, hence $\deg P_M = 2{,}096{,}128$.
+\item $\mathbb{Q}(\lambda^*)$ contains no quadratic subfield and no quartic subfield, and $\Gal(P_\Delta/\mathbb{Q}) \not\subset A_{1,048,064}$ (so $\disc(P_\Delta)$ is not a rational square).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:worker} and Theorem~\ref{thm:all-m}(3), normalizing the interpolated polynomial by $c_0^{-1} \bmod p$ recovers $R_{12}(0)^{-1} R_{12}(D) \bmod p$ at every odd prime $p$. Across all $18$ primes in \texttt{field\_split\_1213.json} ($p \approx 5 \times 10^6$, $6$ each in $p \equiv 3, 5, 7 \pmod 8$), the output is squarefree of exact degree $1{,}048{,}064$ with normalized leading coefficient $2^{699,904} \bmod p$ and passes $5$ fresh evaluation checks. Four cached reductions were factored by \texttt{ddf\_1112.c} / \texttt{prove\_ddf\_1213.py} (\texttt{ddf\_1213\_proof.json}, $165.47\text{ h}$):
+
+\begin{center}
+\begin{tabular}{r r r r l l}
+\toprule
+Prime $p$ & $p \bmod 8$ & Factors $k$ & Max deg & Top 3 degrees & Frobenius parity \\
+\midrule
+$5000263$ & $7$ & $13$ & $359{,}362$ & $359362,\; 306357,\; 205916$ & Odd \\
+$5000299$ & $3$ & $12$ & $689{,}043$ & $689043,\; 143340,\; 142824$ & Even \\
+$5000087$ & $7$ & $15$ & $472{,}683$ & $472683,\; 337463,\; 148917$ & Odd \\
+$5000111$ & $7$ & $17$ & $676{,}266$ & $676266,\; 236441,\; 106816$ & Odd \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{(1)} Any nontrivial factorization of $R_{12}(D)$ over $\mathbb{Q}$ induces a nontrivial factorization of $R_{12}(D) \bmod p$ for every good prime $p$. Intersecting the exact subset-sum degree bitmasks of $p = 5000263$ ($8{,}192$ sums), $p = 5000299$ ($26$ sums), and $p = 5000087$ leaves only $\{0, 1{,}048{,}064\}$. Hence $R_{12}(D)$ is $\mathbb{Q}$-irreducible, and Theorem~\ref{thm:all-m}(4) yields $\deg P_\Delta = \deg P_\lambda = 1{,}048{,}064$, $\lc(P_\Delta)/c_0(P_\Delta) = 2^{699,904}$, and $\mathbb{Q}(M^*) = \mathbb{Q}(\lambda^*, \sqrt{2})$.
+
+\noindent\textbf{(2)--(3)} Because $\lc(P_\Delta) \in 2^{\mathbb{Z}}$, for every odd prime $p$ the localized polynomial $g(D) := \lc(P_\Delta)^{-1} P_\Delta(D) \in \mathbb{Z}_{(p)}[D]$ is monic and squarefree modulo $p$. Thus $p \nmid \disc(g)$, $\mathbb{Z}_{(p)}[\Delta^*] = \mathcal{O}_{\mathbb{Q}(\lambda^*),(p)}$, and Dedekind--Kummer applies unconditionally at all four primes.
+\begin{itemize}
+\item If $\mathbb{Q}(\lambda^*)$ contained \emph{any} quadratic subfield $K$, every unramified prime $p$ would either split in $K$ (forcing all factor degrees $\le d_{12}/2 = 524{,}032$) or remain inert in $K$ (forcing all factor degrees even). Both $p = 5000111$ ($p \equiv 7 \pmod 8$, factor of degree $676{,}266 > 524{,}032$ plus odd factors such as $236{,}441$) and $p = 5000299$ (odd factor of degree $689{,}043 > 524{,}032$) refute both possibilities simultaneously. In particular, $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda^*)$ (independently confirmed by $9$ simple Hensel non-square witnesses at $p \equiv 3, 5 \pmod 8$ in \texttt{field\_split\_1213.json}), so $\deg P_M = 2\deg P_\lambda = 2{,}096{,}128$.
+\item If $\mathbb{Q}(\lambda^*)$ contained a quartic subfield $K$, every unramified prime $\mathfrak{p}$ of $K$ above $p$ would have residue degree $f \in \{1, 2, 3, 4\}$, forcing every irreducible factor of $P_\Delta \bmod p$ above $\mathfrak{p}$ to have degree divisible by $f$ and at most $f \cdot (d_{12}/4)$. At $p = 5000087$, the irreducible factor of degree $337{,}463$ exceeds $d_{12}/4 = 262{,}016$ (ruling out $f = 1$) and satisfies $\gcd(337{,}463, 6) = 1$ (ruling out $f \in \{2, 3, 4\}$).
+\item Since $d_{12} = 1{,}048{,}064$ is even, the Frobenius permutation at a prime with $k$ irreducible factors has sign $(-1)^{d_{12} - k} = (-1)^k$. The odd factor counts $k \in \{13, 15, 17\}$ at $p \in \{5000263, 5000087, 5000111\}$ exhibit odd permutations in $\Gal(P_\Delta/\mathbb{Q})$, proving $\Gal(P_\Delta/\mathbb{Q}) \not\subset A_{1,048,064}$.
+\end{itemize}
+\end{proof}
+
+\end{document}
