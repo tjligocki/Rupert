@@ -97,7 +97,7 @@ REMOTE_SRC="${REMOTE_HOST}:${REMOTE_DIR%/}/"
 if [[ $DO_PULL -eq 1 ]]; then
     mkdir -p "$LOCAL_DIR"
     echo "=== Pulling $REMOTE_SRC -> $LOCAL_SRC ==="
-    rsync "${RSYNC_FLAGS[@]}" "${EXTRA_RSYNC_ARGS[@]}" "$REMOTE_SRC" "$LOCAL_SRC"
+    rsync "${RSYNC_FLAGS[@]}" ${EXTRA_RSYNC_ARGS[@]+"${EXTRA_RSYNC_ARGS[@]}"} "$REMOTE_SRC" "$LOCAL_SRC"
 fi
 
 if [[ $DO_PUSH -eq 1 ]]; then
@@ -106,7 +106,7 @@ if [[ $DO_PUSH -eq 1 ]]; then
         exit 1
     fi
     echo "=== Pushing $LOCAL_SRC -> $REMOTE_SRC ==="
-    rsync "${RSYNC_FLAGS[@]}" "${EXTRA_RSYNC_ARGS[@]}" "$LOCAL_SRC" "$REMOTE_SRC"
+    rsync "${RSYNC_FLAGS[@]}" ${EXTRA_RSYNC_ARGS[@]+"${EXTRA_RSYNC_ARGS[@]}"} "$LOCAL_SRC" "$REMOTE_SRC"
 fi
 
 if [[ $DO_VERIFY -eq 1 ]]; then
