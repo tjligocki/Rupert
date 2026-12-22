@@ -977,6 +977,7 @@ def build_multibranch_staircase(m, n, work_dps=60):
 
 
 from q2_r1_trees import build_binary_deficit_tree
+from qr1_trees import build_qr1_deficit_tree
 
 
 import star_hub_families as _star_hub_families
@@ -1022,6 +1023,7 @@ ANALYTIC_BUILDERS = (
     build_codim1_staircase,
     build_multibranch_staircase,
     build_binary_deficit_tree,
+    build_qr1_deficit_tree,
     build_penult_star_of_hubs,
     build_penult_quad_w4,
     build_star_of_hubs,
