@@ -1,0 +1,20 @@
+========================================================================
+Local Discovery & Certification Card: (m=6, n=73) [q=12, r=1]
+========================================================================
+Run directory : Local/rupert_006_073
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 0/0 (seeded: InvHubStar(6,r=1)) | Flags: SEEDED_ANALYTIC
+Inactive |J|  : 0
+Row nnz       : 1:63 2:10
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+Reduced cone  : vars=10, rank=10
+KKT / Gamma   : satisfied=True, rank=6, PD=True
+Stage timing  : {'seed': 0.002, 'ideal': 0.926, 'cert': 5.239}
+
+lambda = f(m,n)^2 = 12.00521059585910057300320241979663260000411619762
+delta  = lam - q  = 0.005210595859101
+M      = 1/f(m,n) = 0.28861248127035742050648441513928142181125063633503
+Residuals         : stiefel=1.07589e-120, poly_k=None
+
+Notes:
+  - Constructed via seed_crystals.py (InvHubStar(6,r=1)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

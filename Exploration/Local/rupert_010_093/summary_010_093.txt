@@ -1,0 +1,7 @@
+Rupert (10, 93) — Bipartite Bridge-Tree Local Certificate
+Seed      : BipartiteBridgeTree(10,r=3,H=(3, 3, 3),L=(3, 1, 1, 1, 1, 1, 1))
+Status    : NUMERICAL_ONLY | REGIME_A_SHARP_VERTEX
+lambda*   : 9.0198255497568065235369200793967158904749834557609
+M*        : 0.33296679897407947380870739140671079830276742592507
+Stiefel   : 1.37861e-130
+dlam_old  : +6.347957e-04

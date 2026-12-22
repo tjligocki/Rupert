@@ -1,0 +1,22 @@
+========================================================================
+Local Discovery & Certification Card: (m=17, n=71) [q=4, r=3]
+========================================================================
+Run directory : Local/rupert_017_071
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 1/240
+Floor check   : peel(17,54)+1=4.0021784846
+Inactive |J|  : 0
+Row nnz       : 1:52 2:6 3:4 4:1 5:6 6:2
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+Reduced cone  : vars=51, rank=51
+KKT / Gamma   : satisfied=True, rank=17, PD=False
+Stage timing  : {'find': 1038.63, 'ideal': 6.67, 'cert': 179.07}
+
+lambda = f(m,n)^2 = 4.0030603230315479659602832900048567093869514595852
+delta  = lam - q  = 0.003060323031548
+M      = 1/f(m,n) = 0.49980883949345637395285118810727021680028117184776
+Residuals         : stiefel=2.00208e-146, poly_k=None
+
+Notes:
+  - Triggers: MISSING | target_floor=peel(17,54)+1=4.0021784846
+  - Adaptive stop at R=240/240 (hits=1/240, best_lam=4.003060323032, rem=['hits(1<2)', 'rugged(143cl,0.4%)'])

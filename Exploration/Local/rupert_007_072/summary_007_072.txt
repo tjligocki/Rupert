@@ -1,0 +1,20 @@
+========================================================================
+Local Discovery & Certification Card: (m=7, n=72) [q=10, r=2]
+========================================================================
+Run directory : Local/rupert_007_072
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 0/0 (seeded: DoubleHub(7,r=2)) | Flags: SEEDED_ANALYTIC
+Inactive |J|  : 0
+Row nnz       : 1:60 2:12
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+Reduced cone  : vars=12, rank=12
+KKT / Gamma   : satisfied=True, rank=7, PD=True
+Stage timing  : {'seed': 0.002, 'ideal': 1.025, 'cert': 5.729}
+
+lambda = f(m,n)^2 = 10.017989837225124934255521336314440447705992220561
+delta  = lam - q  = 0.017989837225125
+M      = 1/f(m,n) = 0.31594370492355898754371897757379377417503673802177
+Residuals         : stiefel=8.15494e-121, poly_k=None
+
+Notes:
+  - Constructed via seed_crystals.py (DoubleHub(7,r=2)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).

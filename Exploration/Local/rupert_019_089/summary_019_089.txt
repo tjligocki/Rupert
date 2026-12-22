@@ -1,0 +1,23 @@
+========================================================================
+Local Discovery & Certification Card: (m=19, n=89) [q=4, r=13]
+========================================================================
+Run directory : Local/rupert_019_089
+Status        : NUMERICAL_ONLY (local_certified=True)
+Basin hits    : 0/240 (seeded: Peel(19,70)+1)
+Floor check   : peel(19,70)+1=4.2024826195
+Inactive |J|  : 0
+Row nnz       : 1:59 2:24 3:2 5:4
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+Reduced cone  : vars=44, rank=44
+KKT / Gamma   : satisfied=True, rank=19, PD=False
+Stage timing  : {'find': 512.34, 'ideal': 1.23, 'cert': 33.56}
+
+lambda = f(m,n)^2 = 4.202482619546158291597732606210590437787375524168
+delta  = lam - q  = 0.202482619546158
+M      = 1/f(m,n) = 0.48780588676935927760586079714071270771524002372851
+Residuals         : stiefel=1.27038e-131, poly_k=None
+
+Notes:
+  - Triggers: MISSING | target_floor=peel(19,70)+1=4.2024826195
+  - Adaptive stop at R=240/240 (hits=1/240, best_lam=4.202447679276, rem=['below_floor', 'hits(1<2)', 'rugged(164cl,0.4%)'])
+  - Blind search (4.2024476793) fell below Lemma 1 peel(19,70)+1 (4.2024826195); injecting peeled seed (hit_count=0).
