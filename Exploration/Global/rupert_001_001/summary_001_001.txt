@@ -1,0 +1,30 @@
+========================================================================
+Generalized Prince Rupert Global Run: (m=1, n=1) [001_001]
+========================================================================
+Run directory : Global/rupert_001_001
+Engine        : symbolic
+Status        : EXACT_GLOBAL_PROVEN
+Total wall    : 1.63s
+Strata loaded : 1 / 1
+Stratum states: {'SOLVED_WITH_CANDIDATES': 1}
+Candidates    : total=1, certified=1, pruned=0, rejected=0, inconclusive=0
+
+--- Global Optimum ---
+lambda = f(m,n)^2 = 1.0
+M      = 1/f(m,n) = 1.0
+M exact box       = ['1', '1']
+
+P_lambda(k) [deg 1, irred=True]:
+  SymPy      : k - 1
+  Mathematica: k - 1
+  coeffs_asc : ['-1', '1']
+
+P_M(M)      [deg 1, irred=True]:
+  SymPy      : M - 1
+  Mathematica: M - 1
+  coeffs_asc : ['-1', '1']
+
+Optimal solutions: 1 (1 distinct magnitude orbit(s))
+
+  [Optimal Solution 0] stratum_id=0, solution_id=0, cert=REGIME_A_SHARP_VERTEX, stiefel_res=0.0, poly_k_res=0.0
+    [ 1.0 ]

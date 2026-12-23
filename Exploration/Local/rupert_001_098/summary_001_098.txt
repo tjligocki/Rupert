@@ -2,19 +2,25 @@
 Local Discovery & Certification Card: (m=1, n=98) [q=98, r=0]
 ========================================================================
 Run directory : Local/rupert_001_098
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_GLOBAL_PROVEN (local_certified=True)
 Basin hits    : 0/0 (seeded: Pure(1|98)) | Flags: SEEDED_ANALYTIC
 Inactive |J|  : 0
 Row nnz       : 1:98
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=0, rank=0
 KKT / Gamma   : satisfied=True, rank=1, PD=True
-Stage timing  : {'seed': 0.001, 'ideal': 0.79, 'cert': 4.509}
 
 lambda = f(m,n)^2 = 98.0
 delta  = lam - q  = 0.000000000000000
 M      = 1/f(m,n) = 0.10101525445522107491440633744354986275497656252692
-Residuals         : stiefel=2.55834e-120, poly_k=None
+Residuals         : stiefel=6.44848e-133, poly_k=6.31951e-131
+
+P_lambda(k) [deg 1, irred=True]:
+  SymPy      : k - 98
+  Mathematica: k - 98
+
+P_M(M)      [deg 2, irred=True]:
+  SymPy      : 98*M**2 - 1
+  Mathematica: 98*M^2 - 1
 
 Notes:
-  - Constructed via seed_crystals.py (Pure(1|98)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+  - Promoted to EXACT_GLOBAL_PROVEN from Global/rupert_001_098 (msolve 100-dps unreduced certification; symmetry_reduced=False).

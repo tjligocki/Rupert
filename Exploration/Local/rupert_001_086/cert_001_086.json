@@ -1,26 +1,52 @@
 {
   "m": 1,
   "n": 86,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_GLOBAL_PROVEN",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
     "imposed_equalities": []
   },
   "precision_dps": 100,
-  "wall_seconds": 2.4534,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 2.2314,
+  "backend": {
+    "name": "msolve",
+    "version": "univariate_exact_gcd",
+    "univariate_shortcut": true,
+    "wall_seconds": 0.0165
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-1",
+      "0",
+      "86"
+    ],
+    "expr_sympy": "86*M**2 - 1",
+    "expr_mathematica": "86*M^2 - 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 1,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-86",
+      "1"
+    ],
+    "expr_sympy": "k - 86",
+    "expr_mathematica": "k - 86"
+  },
   "primal_verification": {
     "passed": true,
-    "newton_max_residual": "3.3928e-121",
-    "stiefel_max_residual": "3.3928e-121",
+    "newton_max_residual": "9.8899e-133",
+    "stiefel_max_residual": "9.8899e-133",
     "active_l1_max_residual": "0.0",
-    "minpoly_M_residual": null,
-    "minpoly_M_rel_residual": null,
-    "minpoly_lambda_residual": null,
-    "minpoly_lambda_rel_residual": null,
+    "minpoly_M_residual": "9.8899e-133",
+    "minpoly_M_rel_residual": "4.94495e-133",
+    "minpoly_lambda_residual": "8.50531e-131",
+    "minpoly_lambda_rel_residual": "4.94495e-133",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.10783277320343841572693507062779272821236591758228",
@@ -298,8 +324,8 @@
     "unique_multiplier": true,
     "kkt_linear_system_rank": 87,
     "kkt_num_unknowns": 87,
-    "kkt_eq_max_residual": "3.7535e-150",
-    "trace_Gamma_residual": "3.3928e-121",
+    "kkt_eq_max_residual": "3.27252e-152",
+    "trace_Gamma_residual": "9.8899e-133",
     "stationarity_max_residual": "0.0",
     "Gamma_eigs_float": [
       1.0
@@ -415,6 +441,6 @@
     "proven_lower_bound_lambda": "86.0",
     "trivial_trace_upper_bound": "86.0",
     "non_global_witness": null,
-    "stage06_global_proof_ref": null
+    "stage06_global_proof_ref": "THEOREM_1_TRACE_BOUND_M_DIVIDES_N"
   }
 }
