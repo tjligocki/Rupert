@@ -8,15 +8,15 @@ Zero-assumption variational certification, exact symbolic minimal-polynomial eli
 | :--- | :--- |
 | **100-dps unreduced local certificates (`Local/`)** | **`925 / 925` (`100%`, $n \le 50$)** `REGIME_A_SHARP_VERTEX` (Stiefel $\le 9.95 \times 10^{-116}$, KKT $\le 4.89 \times 10^{-146}$); **`2,175 / 2,175`** total through $n \le 100$ |
 | **Exact global proofs (`Global/`)** | **`109`** base certificates + **`126 / 126`** $m = 3$ residual cores (`0` violations) |
-| **Exact minimal polynomial archive** | **`808 / 925` (`87.4%`, `291` unique $P_\Delta$)** — `157` `EXACT_GLOBAL_PROVEN`, `651` `EXACT_LOCAL_CERTIFIED`, `117` `NUMERICAL_ONLY` |
-| **Subdomain closure** | **$m \le 10$:** `443 / 445` (`99.6%`) · **$m \le 11$:** `481 / 484` (`99.4%`) · **$m \le 13$:** `547 / 559` (`97.9%`) · **$m > 13$:** `261 / 366` (`71.3%`) |
+| **Exact minimal polynomial archive** | **`815 / 925` (`88.1%`, `298` unique $P_\Delta$)** — `157` `EXACT_GLOBAL_PROVEN`, `658` `EXACT_LOCAL_CERTIFIED`, `110` `NUMERICAL_ONLY` |
+| **Subdomain closure** | **$m \le 10$:** `445 / 445` (`100%`) · **$m \le 11$:** `483 / 484` (`99.8%`) · **$m \le 13$:** `554 / 559` (`99.1%`) · **$m > 13$:** `261 / 366` (`71.3%`) |
 | **Peak full-CRT polynomial** | **`(11, 12)`** & lift `(22, 24)`: $\deg P_\Delta = \deg P_\lambda = 262{,}144$, $\deg P_M = 524{,}288$, $\mathrm{lc}(P_\Delta) = 2^{174592}$, `124,639`-digit $P_\Delta$ height, $\mathbb{Z}$-irreducible ($p \in \{17, 29, 61, 73\}$), $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda)$ ($p = 47, 17$) |
 | **Peak unconditionally proven degree** | **`(12, 13)`** (unconditional without full CRT, via `Docs/codim1_staircase_degree_proof.tex`): $\deg P_\Delta = \deg P_\lambda = 1{,}048{,}064$, $\deg P_M = 2{,}096{,}128$, $\mathrm{lc}(P_\Delta)/c_0(P_\Delta) = 2^{699904}$, 3-prime $\mathbb{Q}$-irreducibility ($p \in \{5000263, 5000299, 5000087\}$), $\mathbb{Q}(M^*) = \mathbb{Q}(\lambda^*, \sqrt{2})$ with $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda^*)$ ($p = 5000111$, `max_deg = 676,266`, plus `9` Hensel non-square witnesses), no quadratic/quartic subfields, $\mathrm{Gal}(P_\Delta/\mathbb{Q}) \not\subset A_{1,048,064}$ |
 | **Invariant audit (`[I1]`–`[I5]`)** | **`0` violations** across `950` merged entries (`925` pairs + `25` diagonals); **197–0** strict wins vs. historical `ResultsCombinedOrig.txt`; **`950 / 950`** Rational Scale-Invariance |
 
 ## Off-Repo Polynomial Data Layer (`~/RupertData/`)
 
-To keep the git repository lightweight, polynomial coefficient blobs with $\deg > 256$ (`63` `.json.gz` files, up to `12.0 GB` each for `(11, 12)`) are stored outside git in `~/RupertData/polys/` (override with `$RUPERT_DATA_DIR`) and indexed with SHA-256 checksums in `data_manifest.json`:
+To keep the git repository lightweight, polynomial coefficient blobs with $\deg > 256$ (`64` `.json.gz` files, up to `12.0 GB` each for `(11, 12)`) are stored outside git in `~/RupertData/polys/` (override with `$RUPERT_DATA_DIR`) and indexed with SHA-256 checksums in `data_manifest.json`:
 
 ```sh
 # Pull newer/missing blobs from spencer and verify SHA-256 digests
