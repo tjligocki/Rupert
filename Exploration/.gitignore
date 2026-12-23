@@ -41,6 +41,7 @@ Global/rupert_003_014/strata_*.json
 # Heavy regenerable CRT checkpoints & duplicate high-degree elim dumps
 Local/crt_*.jsonl
 Local/crt_*.meta.json
+Local/crt_*.cand.json
 Local/rupert_*/elim_*.json
 
 # External polynomial blobs & CRT scratch (stored in ~/RupertData/polys/)

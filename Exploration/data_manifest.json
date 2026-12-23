@@ -818,6 +818,64 @@
           24
         ]
       ]
+    },
+    "polys/poly_lambda_011_034.json.gz": {
+      "m": 11,
+      "n": 34,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 7360,
+      "gz_bytes": 15403984,
+      "gz_sha256": "0dffe3d39825663be9eaa4e8e9896924b305b09248790866c38a278d9a6d810d",
+      "raw_sha256": "e02b39b3febe02dca1b0ffa2aa1fe7092d24771ff2770ca98bb0415109a629a6",
+      "source_cert": "Local/rupert_011_034/cert_011_034.json",
+      "archive_url": null
+    },
+    "polys/poly_lambda_012_025.json.gz": {
+      "m": 12,
+      "n": 25,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 22144,
+      "gz_bytes": 124990328,
+      "gz_sha256": "3f1b0f103054738d8679ff2a2c7ac44a88f3b140eaa98d568169aab08fe18e6c",
+      "raw_sha256": "20f17d8337f857f33826091e9c5ecc87329a88a10d45c1e0ceb3efb5235dcdec",
+      "source_cert": "Local/rupert_012_025/cert_012_025.json",
+      "archive_url": null,
+      "shared_by": [
+        [
+          12,
+          25
+        ],
+        [
+          24,
+          50
+        ]
+      ]
+    },
+    "polys/poly_lambda_012_037.json.gz": {
+      "m": 12,
+      "n": 37,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 11264,
+      "gz_bytes": 40087251,
+      "gz_sha256": "1f1a9f7f4a21513eb0e9ea9ac2c252adcbedec720f51386db4dedf90a4d1805b",
+      "raw_sha256": "3c637a224d2222f82d64ba3d701f5456c0e97f7b3c5843b5ebbee0f87c38b134",
+      "source_cert": "Local/rupert_012_037/cert_012_037.json",
+      "archive_url": null
+    },
+    "polys/poly_lambda_013_040.json.gz": {
+      "m": 13,
+      "n": 40,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 13312,
+      "gz_bytes": 57476588,
+      "gz_sha256": "78ccd47138abf003dbe2bb2d3591825d2629931dc23d26f4fb0e822dd40463e0",
+      "raw_sha256": "cb5c0955177b89b4940d9216b383c1bc204f52a324e199cf6edf0ccf0c2b20c5",
+      "source_cert": "Local/rupert_013_040/cert_013_040.json",
+      "archive_url": null
     }
   },
   "default_data_dir_env": "RUPERT_DATA_DIR",
