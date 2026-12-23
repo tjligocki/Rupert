@@ -3,8 +3,8 @@ GENERALIZED PRINCE RUPERT TABLE & INVARIANT AUDIT REPORT
 ================================================================================================================
   Loaded ResultsCombined : 1914 entries (ResultsCombinedOrig.txt)
   Loaded Global/         :  109 entries (Global)
-  Loaded Local/          :  925 entries (Local)
-  Merged unique (m, n)   : 2073 entries
+  Loaded Local/          : 2175 entries (Local)
+  Merged unique (m, n)   : 3053 entries
   Tolerances             : sig_tol=1.0e-08, inv_tol=1.0e-08 | m_filter=1..25 (25) | n_max=50
 
 ================================================================================================================
@@ -94,8 +94,8 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
       -> New strictly beats old by dlam=+4.371e-04 (dl=+1.088e-04); old basin not among top find_opt clusters
    (8,37)  (4,5) NEW    NEW_HIGHER_BASIN          4.1492079691    4.1512648902   +5.048e-04   +2.057e-03
       -> New strictly beats old by dlam=+2.057e-03 (dl=+5.048e-04); old basin not among top find_opt clusters
-   (8,41)  (5,1) NEW    NEW_HIGHER_BASIN          5.0000289421    5.0011173623   +2.434e-04   +1.088e-03
-      -> New strictly beats old by dlam=+1.088e-03 (dl=+2.434e-04); old basin not among top find_opt clusters
+   (8,41)  (5,1) NEW    NEW_HIGHER_BASIN          5.0000289421    5.0011795540   +2.573e-04   +1.151e-03
+      -> New strictly beats old by dlam=+1.151e-03 (dl=+2.573e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
    (8,42)  (5,2) NEW    NEW_HIGHER_BASIN          5.0136042463    5.0147186258   +2.488e-04   +1.114e-03
       -> New strictly beats old by dlam=+1.114e-03 (dl=+2.488e-04); old basin not among top find_opt clusters
    (8,43)  (5,3) NEW    NEW_HIGHER_BASIN          5.0359543360    5.0367093719   +1.682e-04   +7.550e-04
@@ -112,8 +112,8 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
       -> No suboptimal cluster matches old lam=2.0036170085; gap dlam=+4.475e-06 below EXACT_LOCAL_CERTIFIED sharp vertex
    (9,23)  (2,5) NEW    NEW_HIGHER_BASIN          2.1266008618    2.1268154683   +7.358e-05   +2.146e-04
       -> New strictly beats old by dlam=+2.146e-04 (dl=+7.358e-05); old basin not among top find_opt clusters
-   (9,28)  (3,1) NEW    NEW_HIGHER_BASIN          3.0000013073    3.0002086708   +5.986e-05   +2.074e-04
-      -> New strictly beats old by dlam=+2.074e-04 (dl=+5.986e-05); old basin not among top find_opt clusters
+   (9,28)  (3,1) NEW    NEW_HIGHER_BASIN          3.0000013073    3.0002204071   +6.325e-05   +2.191e-04
+      -> New strictly beats old by dlam=+2.191e-04 (dl=+6.325e-05); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
    (9,29)  (3,2) NEW    NEW_HIGHER_BASIN          3.0054520856    3.0057297028   +8.007e-05   +2.776e-04
       -> New strictly beats old by dlam=+2.776e-04 (dl=+8.007e-05); old basin not among top find_opt clusters
    (9,31)  (3,4) NEW    NEW_HIGHER_BASIN          3.0557888379    3.0571545237   +3.906e-04   +1.366e-03
@@ -230,10 +230,10 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
       -> New strictly beats old by dlam=+1.376e-04 (dl=+3.965e-05); old basin not among top find_opt clusters
   (12,40)  (3,4) NEW    NEW_HIGHER_BASIN          3.0302767370    3.0333704529   +8.884e-04   +3.094e-03
       -> New strictly beats old by dlam=+3.094e-03 (dl=+8.884e-04); old basin not among top find_opt clusters
-  (12,41)  (3,5) NEW    NEW_HIGHER_BASIN          3.0433714046    3.0453074117   +5.548e-04   +1.936e-03
-      -> New strictly beats old by dlam=+1.936e-03 (dl=+5.548e-04); old basin not among top find_opt clusters
-  (12,43)  (3,7) NEW    NEW_HIGHER_BASIN          3.1328456470    3.1336532579   +2.281e-04   +8.076e-04
-      -> New strictly beats old by dlam=+8.076e-04 (dl=+2.281e-04); old basin not among top find_opt clusters
+  (12,41)  (3,5) NEW    NEW_HIGHER_BASIN          3.0433714046    3.0463751118   +8.607e-04   +3.004e-03
+      -> New strictly beats old by dlam=+3.004e-03 (dl=+8.607e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
+  (12,43)  (3,7) NEW    NEW_HIGHER_BASIN          3.1328456470    3.1336587879   +2.297e-04   +8.131e-04
+      -> New strictly beats old by dlam=+8.131e-04 (dl=+2.297e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
   (13,18)  (1,5) NEW    OLD_DP_KINK_STALL         1.0171274028    1.0171275339   +6.501e-08   +1.311e-07
       -> No suboptimal cluster matches old lam=1.0171274028; gap dlam=+1.311e-07 below EXACT_LOCAL_CERTIFIED sharp vertex
   (13,20)  (1,7) NEW    NEW_HIGHER_BASIN          1.1250002254    1.1250574663   +2.698e-05   +5.724e-05
@@ -268,8 +268,8 @@ CROSS-SOURCE COMPARISON: ResultsCombined.txt vs Local/ & Global/ (threshold |dl|
       -> New strictly beats old by dlam=+1.281e-03 (dl=+3.697e-04); old basin not among top find_opt clusters
   (13,42)  (3,3) NEW    NEW_HIGHER_BASIN          3.0060083287    3.0065107026   +1.449e-04   +5.024e-04
       -> New strictly beats old by dlam=+5.024e-04 (dl=+1.449e-04); old basin not among top find_opt clusters
-  (13,44)  (3,5) NEW    NEW_HIGHER_BASIN          3.0359890686    3.0367132462   +2.078e-04   +7.242e-04
-      -> New strictly beats old by dlam=+7.242e-04 (dl=+2.078e-04); old basin not among top find_opt clusters
+  (13,44)  (3,5) NEW    NEW_HIGHER_BASIN          3.0359890686    3.0369391652   +2.726e-04   +9.501e-04
+      -> New strictly beats old by dlam=+9.501e-04 (dl=+2.726e-04); old basin not among top find_opt clusters (only 1 cluster(s) in find_opt, none near old)
   (14,17)  (1,3) NEW    NEW_HIGHER_BASIN          1.0000002994    1.0002044582   +1.021e-04   +2.042e-04
       -> New strictly beats old by dlam=+2.042e-04 (dl=+1.021e-04); old basin not among top find_opt clusters
   (14,19)  (1,5) NEW    NEW_HIGHER_BASIN          1.0149265063    1.0149906824   +3.185e-05   +6.418e-05
@@ -508,7 +508,15 @@ INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (791 entries) | total
     (14, 29) l=1.414213162195 < peel(14,15)+1 l=1.414213562373  (dl=-4.002e-07, dlam=-1.132e-06) [ResultsCombined]
     (15, 31) l=1.414212712737 < peel(15,16)+1 l=1.414213562373  (dl=-8.496e-07, dlam=-2.403e-06) [ResultsCombined]
     (15, 32) l=1.414213688405 < peel(15,17)+1 l=1.414213711156  (dl=-2.275e-08, dlam=-6.435e-08) [ResultsCombined]
-    ... (9 more omitted; use --max-violations to expand)
+    (15, 33) l=1.414219968826 < peel(15,18)+1 l=1.414279659717  (dl=-5.969e-05, dlam=-1.688e-04) [ResultsCombined]
+    (15, 39) l=1.461601725393 < peel(15,24)+1 l=1.461641185452  (dl=-3.946e-05, dlam=-1.154e-04) [ResultsCombined]
+    (16, 33) l=1.414213130100 < peel(16,17)+1 l=1.414213562373  (dl=-4.323e-07, dlam=-1.223e-06) [ResultsCombined]
+    (16, 34) l=1.414213402460 < peel(16,18)+1 l=1.414213653068  (dl=-2.506e-07, dlam=-7.088e-07) [ResultsCombined]
+    (16, 35) l=1.414229022136 < peel(16,19)+1 l=1.414229065910  (dl=-4.377e-08, dlam=-1.238e-07) [ResultsCombined]
+    (17, 35) l=1.414213211380 < peel(17,18)+1 l=1.414213562373  (dl=-3.510e-07, dlam=-9.928e-07) [ResultsCombined]
+    (17, 36) l=1.414213240426 < peel(17,19)+1 l=1.414213578905  (dl=-3.385e-07, dlam=-9.574e-07) [ResultsCombined]
+    (18, 37) l=1.414213107808 < peel(18,19)+1 l=1.414213562373  (dl=-4.546e-07, dlam=-1.286e-06) [ResultsCombined]
+    (18, 38) l=1.414213476102 < peel(18,20)+1 l=1.414213572450  (dl=-9.635e-08, dlam=-2.725e-07) [ResultsCombined]
 
   --- [I4] Direct-Sum Floor Violations (l(m,n) < l(m/c, n/c)) (32) ---
     ( 8, 18) l=1.416869282770 < (4,9)^(x2) l=1.416869300229  (dl=-1.746e-08, dlam=-4.947e-08) [ResultsCombined]
@@ -536,7 +544,13 @@ INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (791 entries) | total
     (16, 22) l=1.008121717465 < (8,11)^(x2) l=1.008121761293  (dl=-4.383e-08, dlam=-8.837e-08) [ResultsCombined]
     (16, 34) l=1.414213402460 < (8,17)^(x2) l=1.414214653173  (dl=-1.251e-06, dlam=-3.538e-06) [ResultsCombined]
     (16, 36) l=1.416869270274 < (8,18)^(x2) l=1.416869282770  (dl=-1.250e-08, dlam=-3.541e-08) [ResultsCombined]
-    ... (7 more omitted; use --max-violations to expand)
+    (16, 36) l=1.416869270274 < (4,9)^(x4) l=1.416869300229  (dl=-2.996e-08, dlam=-8.489e-08) [ResultsCombined]
+    (16, 38) l=1.425304340926 < (8,19)^(x2) l=1.425516826119  (dl=-2.125e-04, dlam=-6.058e-04) [ResultsCombined]
+    (18, 28) l=1.060663887037 < (9,14)^(x2) l=1.060790744761  (dl=-1.269e-04, dlam=-2.691e-04) [ResultsCombined]
+    (18, 38) l=1.414213476102 < (9,19)^(x2) l=1.414214380257  (dl=-9.042e-07, dlam=-2.557e-06) [ResultsCombined]
+    (20, 34) l=1.096483919497 < (10,17)^(x2) l=1.097254589221  (dl=-7.707e-04, dlam=-1.691e-03) [ResultsCombined]
+    (21, 33) l=1.060770497065 < (7,11)^(x3) l=1.061506317104  (dl=-7.358e-04, dlam=-1.562e-03) [ResultsCombined]
+    (22, 30) l=1.007434771473 < (11,15)^(x2) l=1.007436060643  (dl=-1.289e-06, dlam=-2.598e-06) [ResultsCombined]
 
   --- [I5] Below Exact Analytic Witness Lower Bound (39) ---
     ( 5, 47) l=3.007463707334 < StarOfHubs(5,t=2,s=0) l=3.007463719593  (dl=-1.226e-08, dlam=-7.374e-08) [ResultsCombined]
@@ -564,7 +578,20 @@ INVARIANT AUDIT: ResultsCombined (ResultsCombinedOrig.txt) (791 entries) | total
     ( 9, 43) l=2.065585698540 < StarOfHubs(9,t=1,s=3) l=2.065858536142  (dl=-2.728e-04, dlam=-1.127e-03) [ResultsCombined]
     ( 9, 48) l=2.242827939145 < StarOfHubs(3,t=1,s=0)^3 l=2.243517428705  (dl=-6.895e-04, dlam=-3.093e-03) [ResultsCombined]
     ( 9, 49) l=2.248343636434 < StarOfHubs(9,t=4,s=0) l=2.248811802644  (dl=-4.682e-04, dlam=-2.105e-03) [ResultsCombined]
-    ... (14 more omitted; use --max-violations to expand)
+    (10, 36) l=1.772685534040 < InvSpider(5,r=3)^2 l=1.773235983014  (dl=-5.504e-04, dlam=-1.952e-03) [ResultsCombined]
+    (10, 44) l=2.010809149789 < StarOfHubs(5,t=2,s=0)^2 l=2.011178267750  (dl=-3.691e-04, dlam=-1.485e-03) [ResultsCombined]
+    (10, 46) l=2.035292126193 < InvSpider(5,r=3)^2 l=2.035771561707  (dl=-4.794e-04, dlam=-1.952e-03) [ResultsCombined]
+    (11, 31) l=1.518196404324 < PenultStarOfHubs(11,t=1,s=4) l=1.519099079724  (dl=-9.027e-04, dlam=-2.742e-03) [ResultsCombined]
+    (11, 38) l=1.749162219825 < StarOfHubs(11,t=5,s=0) l=1.749614519197  (dl=-4.523e-04, dlam=-1.582e-03) [ResultsCombined]
+    (11, 40) l=1.776040494449 < StarOfHubs(11,t=3,s=1) l=1.776406972784  (dl=-3.665e-04, dlam=-1.302e-03) [ResultsCombined]
+    (11, 41) l=1.794160908459 < StarOfHubs(11,t=2,s=2) l=1.794588603596  (dl=-4.277e-04, dlam=-1.535e-03) [ResultsCombined]
+    (11, 42) l=1.818697889704 < InvDoubleHub(11,r=9) l=1.818952781601  (dl=-2.549e-04, dlam=-9.272e-04) [ResultsCombined]
+    (12, 40) l=1.740769007353 < StarOfHubs(3,t=1,s=0)^4 l=1.741657386774  (dl=-8.884e-04, dlam=-3.094e-03) [ResultsCombined]
+    (13, 35) l=1.483928445366 < PenultQuadW4(13,k=2) l=1.484353898073  (dl=-4.255e-04, dlam=-1.263e-03) [ResultsCombined]
+    (13, 37) l=1.529327621931 < PenultStarOfHubs(13,t=1,s=5) l=1.530080749990  (dl=-7.531e-04, dlam=-2.304e-03) [ResultsCombined]
+    (14, 39) l=1.506294354970 < PenultStarOfHubs(14,t=2,s=3) l=1.506764726754  (dl=-4.704e-04, dlam=-1.417e-03) [ResultsCombined]
+    (15, 39) l=1.461601725393 < PenultStarOfHubs(5,t=1,s=1)^3 l=1.463698740386  (dl=-2.097e-03, dlam=-6.134e-03) [ResultsCombined]
+    (15, 41) l=1.490502396553 < PenultStarOfHubs(15,t=3,s=2) l=1.490680955193  (dl=-1.786e-04, dlam=-5.323e-04) [ResultsCombined]
 
 ================================================================================================================
 INVARIANT AUDIT: Merged Best-of-All-Sources (950 entries) | total violations = 0
