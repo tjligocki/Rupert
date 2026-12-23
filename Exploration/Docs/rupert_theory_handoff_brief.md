@@ -142,7 +142,7 @@ Write $n = 2q + r$ with $q = \lfloor n/2 \rfloor \ge 1$ and $r \in \{0, 1\}$.
 
 ## 4. Core Theoretical Phenomena Uncovered in $m \ge 4$
 
-Empirical and exact symbolic certification across all **925** pairs in $1 \le m \le 25,\; m < n \le 50$ (`925 / 925` 100-dps unreduced local certifications; `810 / 925` full-CRT exact minimal polynomials archived, including `100%` through $m \le 10$, `482 / 484` for $m \le 11$, and `550 / 559` for $m \le 13$, plus unconditional modular DDF/Legendre certification of `(12, 13)` as of December 21, 2026) reveals sharp structural laws that await general proof:
+Empirical and exact symbolic certification across all **925** pairs in $1 \le m \le 25,\; m < n \le 50$ (`925 / 925` 100-dps unreduced local certifications; `808 / 925` full-CRT exact minimal polynomials archived, including `443 / 445` (`99.6%`) through $m \le 10$, `481 / 484` (`99.4%`) for $m \le 11$, and `547 / 559` (`97.9%`) for $m \le 13$, plus unconditional modular DDF/Legendre certification of `(12, 13)` as of December 23, 2026) reveals sharp structural laws that await general proof:
 
 ### 4.1 Complement-Rank Frustration vs. Crystallization
 The smallest fractional core for residue $r \in \{1, \dots, m - 1\}$ borrows one full block and has $N_{\mathrm{core}} = m + r$ rows. Its Gram projection $U U^T$ has rank $m$, so its orthogonal complement has rank exactly $(m + r) - m = r$:
