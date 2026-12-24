@@ -1,26 +1,52 @@
 {
   "m": 4,
   "n": 84,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_GLOBAL_PROVEN",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
     "imposed_equalities": []
   },
   "precision_dps": 100,
-  "wall_seconds": 2.382,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 2.3101,
+  "backend": {
+    "name": "msolve",
+    "version": "univariate_exact_gcd",
+    "univariate_shortcut": true,
+    "wall_seconds": 0.0176
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-1",
+      "0",
+      "21"
+    ],
+    "expr_sympy": "21*M**2 - 1",
+    "expr_mathematica": "21*M^2 - 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 1,
+    "irreducible": true,
+    "coeffs_asc": [
+      "-21",
+      "1"
+    ],
+    "expr_sympy": "k - 21",
+    "expr_mathematica": "k - 21"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "2.14809e-121",
     "stiefel_max_residual": "2.14809e-121",
     "active_l1_max_residual": "0.0",
-    "minpoly_M_residual": null,
-    "minpoly_M_rel_residual": null,
-    "minpoly_lambda_residual": null,
-    "minpoly_lambda_rel_residual": null,
+    "minpoly_M_residual": "2.14809e-121",
+    "minpoly_M_rel_residual": "1.07404e-121",
+    "minpoly_lambda_residual": "4.51098e-120",
+    "minpoly_lambda_rel_residual": "1.07404e-121",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.21821789023599238126609748541561945185640269413181",
@@ -544,7 +570,7 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 85,
     "kkt_num_unknowns": 94,
-    "kkt_eq_max_residual": "2.19634e-151",
+    "kkt_eq_max_residual": "7.39833e-152",
     "trace_Gamma_residual": "2.14809e-121",
     "stationarity_max_residual": "0.0",
     "Gamma_eigs_float": [
@@ -662,6 +688,6 @@
     "proven_lower_bound_lambda": "21.0",
     "trivial_trace_upper_bound": "21.0",
     "non_global_witness": null,
-    "stage06_global_proof_ref": null
+    "stage06_global_proof_ref": "THEOREM_1_TRACE_BOUND_M_DIVIDES_N"
   }
 }
