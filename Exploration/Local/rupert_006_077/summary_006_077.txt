@@ -2,19 +2,24 @@
 Local Discovery & Certification Card: (m=6, n=77) [q=12, r=5]
 ========================================================================
 Run directory : Local/rupert_006_077
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: HubStar(6,r=5)) | Flags: SEEDED_ANALYTIC
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:67 2:10
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=10, rank=10
 KKT / Gamma   : satisfied=True, rank=6, PD=True
-Stage timing  : {'seed': 0.002, 'ideal': 0.928, 'cert': 5.854}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 12.334936490538903383090692073117659541321493432737
 delta  = lam - q  = 0.334936490538903
 M      = 1/f(m,n) = 0.28472889398201334935539365638493596976934587811762
-Residuals         : stiefel=3.00044e-120, poly_k=None
+Residuals         : stiefel=3.00044e-120, poly_k=2.48147e-117
 
-Notes:
-  - Constructed via seed_crystals.py (HubStar(6,r=5)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 2, irred=True]:
+  SymPy      : 16*k**2 - 464*k + 3289
+  Mathematica: 16*k^2 - 464*k + 3289
+
+P_M(M)      [deg 4, irred=True]:
+  SymPy      : 3289*M**4 - 464*M**2 + 16
+  Mathematica: 3289*M^4 - 464*M^2 + 16
