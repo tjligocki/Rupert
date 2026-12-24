@@ -1,22 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=8, n=59) [q=7, r=3]
 ========================================================================
-Run directory : Local/rupert_008_059
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 2/768
-Floor check   : peel(8,51)+1=7.0367093719
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_008_059
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:45 2:14
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=14, rank=14
 KKT / Gamma   : satisfied=True, rank=8, PD=True
-Stage timing  : {'find': 83.94, 'ideal': 0.95, 'cert': 3.81}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 7.0367093719328607062019065965971393467786671982396
 delta  = lam - q  = 0.036709371932861
 M      = 1/f(m,n) = 0.37697729414947766875923708319712688993243662666204
-Residuals         : stiefel=2.00208e-146, poly_k=None
+Residuals         : stiefel=1.82088e-158, poly_k=1.76764e-149
 
-Notes:
-  - Triggers: MISSING | target_floor=peel(8,51)+1=7.0367093719
-  - Adaptive stop at R=768/768 (hits=2/768, best_lam=7.036709371933, rem=['hits(2<3)', 'rugged(158cl,0.3%)'])
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 256*k**8 - 46080*k**7 + 3110656*k**6 - 102423296*k**5 + 1807576160*k**4 - 18093446848*k**3 + 103209510768*k**2 - 313106873040*k + 392482990593
+  Mathematica: 256*k^8 - 46080*k^7 + 3110656*k^6 - 102423296*k^5 + 1807576160*k^4 - 18093446848*k^3 + 103209510768*k^2 - 313106873040*k + 392482990593
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 392482990593*M**16 - 313106873040*M**14 + 103209510768*M**12 - 18093446848*M**10 + 1807576160*M**8 - 102423296*M**6 + 3110656*M**4 - 46080*M**2 + 256
+  Mathematica: 392482990593*M^16 - 313106873040*M^14 + 103209510768*M^12 - 18093446848*M^10 + 1807576160*M^8 - 102423296*M^6 + 3110656*M^4 - 46080*M^2 + 256

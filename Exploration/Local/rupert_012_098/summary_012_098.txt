@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=12, n=98) [q=8, r=2]
 ========================================================================
-Run directory : Local/rupert_012_098
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: DirectSum(Local(6,49))^2) | Flags: SEEDED_ANALYTIC
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_012_098
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:80 2:14 3:4
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=22, rank=22
 KKT / Gamma   : satisfied=True, rank=12, PD=True
-Stage timing  : {'seed': 0.042, 'ideal': 1.139, 'cert': 11.429}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 8.0049392832695160400943725294951307204079201011069
 delta  = lam - q  = 0.004939283269517
 M      = 1/f(m,n) = 0.3534442973354702349321707042916318544443152326878
-Residuals         : stiefel=8.00833e-146, poly_k=None
+Residuals         : stiefel=2.2761e-159, poly_k=4.59954e-155
 
-Notes:
-  - Constructed via seed_crystals.py (DirectSum(Local(6,49))^2); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 10000*k**8 - 1068000*k**7 + 48272216*k**6 - 1207523480*k**5 + 18314683169*k**4 - 172813565752*k**3 + 992883259736*k**2 - 3183005255264*k + 4368960601360
+  Mathematica: 10000*k^8 - 1068000*k^7 + 48272216*k^6 - 1207523480*k^5 + 18314683169*k^4 - 172813565752*k^3 + 992883259736*k^2 - 3183005255264*k + 4368960601360
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 4368960601360*M**16 - 3183005255264*M**14 + 992883259736*M**12 - 172813565752*M**10 + 18314683169*M**8 - 1207523480*M**6 + 48272216*M**4 - 1068000*M**2 + 10000
+  Mathematica: 4368960601360*M^16 - 3183005255264*M^14 + 992883259736*M^12 - 172813565752*M^10 + 18314683169*M^8 - 1207523480*M^6 + 48272216*M^4 - 1068000*M^2 + 10000

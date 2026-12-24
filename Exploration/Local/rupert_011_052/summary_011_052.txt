@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=11, n=52) [q=4, r=8]
 ========================================================================
-Run directory : Local/rupert_011_052
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: StarOfHubs(11,t=2,s=2)) | Flags: SEEDED_ANALYTIC
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_011_052
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:32 2:20
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=20, rank=20
 KKT / Gamma   : satisfied=True, rank=11, PD=True
-Stage timing  : {'seed': 0.003, 'ideal': 1.084, 'cert': 4.387}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 4.2205482561563437657309795305200209162354627013542
 delta  = lam - q  = 0.220548256156344
 M      = 1/f(m,n) = 0.48676076491896403437212453393687599048383290403611
-Residuals         : stiefel=8.96049e-121, poly_k=None
+Residuals         : stiefel=8.96049e-121, poly_k=3.44662e-111
 
-Notes:
-  - Constructed via seed_crystals.py (StarOfHubs(11,t=2,s=2)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 390625*k**8 - 17500000*k**7 + 306360000*k**6 - 2813657600*k**5 + 16395073024*k**4 - 74522206208*k**3 + 275852869632*k**2 - 657532518400*k + 676372480000
+  Mathematica: 390625*k^8 - 17500000*k^7 + 306360000*k^6 - 2813657600*k^5 + 16395073024*k^4 - 74522206208*k^3 + 275852869632*k^2 - 657532518400*k + 676372480000
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 676372480000*M**16 - 657532518400*M**14 + 275852869632*M**12 - 74522206208*M**10 + 16395073024*M**8 - 2813657600*M**6 + 306360000*M**4 - 17500000*M**2 + 390625
+  Mathematica: 676372480000*M^16 - 657532518400*M^14 + 275852869632*M^12 - 74522206208*M^10 + 16395073024*M^8 - 2813657600*M^6 + 306360000*M^4 - 17500000*M^2 + 390625

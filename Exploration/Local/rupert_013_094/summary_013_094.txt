@@ -1,7 +1,25 @@
-Rupert (13, 94) — Certified Upgrade (Tree H=(4, 4, 4))
-Seed      : BipartiteBridgeTree(13,r=3,H=(4, 4, 4),L=(3, 1, 1, 1, 1, 1, 1, 1, 1, 1))
-Status    : NUMERICAL_ONLY | REGIME_A_SHARP_VERTEX
-lambda*   : 7.0102399148276369645351680502094262373905560847638
-M*        : 0.37768832422935586841904341528049924361082785815752
-Stiefel   : 3.78644e-130
-dlam_old  : +1.415075e-03
+========================================================================
+Local Discovery & Certification Card: (m=13, n=94) [q=7, r=3]
+========================================================================
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_013_094
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : 1/384 | Flags: none
+Peeling floor : -
+Inactive |J|  : 0
+Row nnz       : 1:70 2:24
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+KKT / Gamma   : satisfied=True, rank=13, PD=True
+Stage timing  : None
+
+lambda = f(m,n)^2 = 7.0102399148276369645351680502094262373905560847638
+delta  = lam - q  = 0.010239914827637
+M      = 1/f(m,n) = 0.37768832422935586841904341528049924361082785815752
+Residuals         : stiefel=3.78644e-130, poly_k=1.07294e-125
+
+P_lambda(k) [deg 4, irred=True]:
+  SymPy      : 2401*k**4 - 128968*k**3 + 2338008*k**2 - 17079328*k + 43464208
+  Mathematica: 2401*k^4 - 128968*k^3 + 2338008*k^2 - 17079328*k + 43464208
+
+P_M(M)      [deg 8, irred=True]:
+  SymPy      : 43464208*M**8 - 17079328*M**6 + 2338008*M**4 - 128968*M**2 + 2401
+  Mathematica: 43464208*M^8 - 17079328*M^6 + 2338008*M^4 - 128968*M^2 + 2401

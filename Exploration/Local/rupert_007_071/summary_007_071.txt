@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=7, n=71) [q=10, r=1]
 ========================================================================
-Run directory : Local/rupert_007_071
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: BalancedStaircase(7,r=1,part=(2,1,1,1,1))) | Flags: SEEDED_ANALYTIC
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_007_071
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:60 2:9 3:2
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=13, rank=13
 KKT / Gamma   : satisfied=True, rank=7, PD=True
-Stage timing  : {'seed': 0.031, 'ideal': 0.932, 'cert': 5.95}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 10.003437207835930092073954996944770500776973557991
 delta  = lam - q  = 0.003437207835930
 M      = 1/f(m,n) = 0.31617343299521379574787951935344945947118386154907
-Residuals         : stiefel=6.00625e-146, poly_k=None
+Residuals         : stiefel=9.10442e-159, poly_k=5.06391e-157
 
-Notes:
-  - Constructed via seed_crystals.py (BalancedStaircase(7,r=1,part=(2,1,1,1,1))); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 6561*k**8 - 775008*k**7 + 39304372*k**6 - 1118068456*k**5 + 19521045350*k**4 - 214352398064*k**3 + 1446782353732*k**2 - 5493133455912*k + 8991497349921
+  Mathematica: 6561*k^8 - 775008*k^7 + 39304372*k^6 - 1118068456*k^5 + 19521045350*k^4 - 214352398064*k^3 + 1446782353732*k^2 - 5493133455912*k + 8991497349921
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 8991497349921*M**16 - 5493133455912*M**14 + 1446782353732*M**12 - 214352398064*M**10 + 19521045350*M**8 - 1118068456*M**6 + 39304372*M**4 - 775008*M**2 + 6561
+  Mathematica: 8991497349921*M^16 - 5493133455912*M^14 + 1446782353732*M^12 - 214352398064*M^10 + 19521045350*M^8 - 1118068456*M^6 + 39304372*M^4 - 775008*M^2 + 6561

@@ -1,26 +1,63 @@
 {
   "m": 13,
   "n": 75,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
-    "imposed_equalities": []
+    "imposed_equalities": [],
+    "derivation_note": "Solved via Z/2Z-quotient (quot_raw, 3v->3v) + msolve + FLINT; verified unreduced in certify.py."
   },
   "precision_dps": 100,
-  "wall_seconds": 9.6162,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 50.935,
+  "backend": {
+    "recovery_method": "quot_generic_D",
+    "tot_deg": 4,
+    "sat": "quot_raw",
+    "msolve_sec": 0.045,
+    "name": "msolve_z2_quot_range_flint"
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 8,
+    "irreducible": true,
+    "coeffs_asc": [
+      "2401",
+      "0",
+      "-61740",
+      "0",
+      "589590",
+      "0",
+      "-3028428",
+      "0",
+      "6765201"
+    ],
+    "expr_sympy": "6765201*M**8 - 3028428*M**6 + 589590*M**4 - 61740*M**2 + 2401",
+    "expr_mathematica": "6765201*M^8 - 3028428*M^6 + 589590*M^4 - 61740*M^2 + 2401"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 4,
+    "irreducible": true,
+    "coeffs_asc": [
+      "6765201",
+      "-3028428",
+      "589590",
+      "-61740",
+      "2401"
+    ],
+    "expr_sympy": "2401*k**4 - 61740*k**3 + 589590*k**2 - 3028428*k + 6765201",
+    "expr_mathematica": "2401*k^4 - 61740*k^3 + 589590*k^2 - 3028428*k + 6765201"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "3.04997e-130",
     "stiefel_max_residual": "3.04997e-130",
-    "active_l1_max_residual": "0.0",
-    "minpoly_M_residual": null,
-    "minpoly_M_rel_residual": null,
-    "minpoly_lambda_residual": null,
-    "minpoly_lambda_rel_residual": null,
+    "active_l1_max_residual": "5.96667e-154",
+    "minpoly_M_residual": "1.07962e-126",
+    "minpoly_M_rel_residual": "1.65991e-131",
+    "minpoly_lambda_residual": "8.27633e-124",
+    "minpoly_lambda_rel_residual": "1.65991e-131",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.43594227349571618877452732961115465499486155785411",
@@ -1165,7 +1202,7 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 100,
     "kkt_num_unknowns": 166,
-    "kkt_eq_max_residual": "4.0503e-151",
+    "kkt_eq_max_residual": "3.25709e-158",
     "trace_Gamma_residual": "2.84532e-130",
     "stationarity_max_residual": "0.0",
     "Gamma_eigs_float": [
@@ -1263,7 +1300,7 @@
       0.007240907805305382,
       0.007240907805305382
     ],
-    "max_zero_subgrad_abs_float": 5.273745443322151e-149,
+    "max_zero_subgrad_abs_float": 6.106368732754326e-156,
     "strict_complementarity_rows": true,
     "strict_subgradient_interior_zeros": true
   },

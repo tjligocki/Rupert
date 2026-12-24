@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=11, n=85) [q=7, r=8]
 ========================================================================
-Run directory : Local/rupert_011_085
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: StarOfHubs(11,t=2,s=2)) | Flags: SEEDED_ANALYTIC
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_011_085
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:65 2:20
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=20, rank=20
 KKT / Gamma   : satisfied=True, rank=11, PD=True
-Stage timing  : {'seed': 0.005, 'ideal': 1.082, 'cert': 10.716}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 7.2205482561563437657309795305200209162354627013542
 delta  = lam - q  = 0.220548256156344
 M      = 1/f(m,n) = 0.37214733440607973530833588692639880506435153042277
-Residuals         : stiefel=6.68965e-121, poly_k=None
+Residuals         : stiefel=6.68965e-121, poly_k=5.04041e-111
 
-Notes:
-  - Constructed via seed_crystals.py (StarOfHubs(11,t=2,s=2)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 390625*k**8 - 26875000*k**7 + 772297500*k**6 - 12226262600*k**5 + 118710880774*k**4 - 744854791496*k**3 + 3061077558300*k**2 - 7777758273400*k + 9419636971873
+  Mathematica: 390625*k^8 - 26875000*k^7 + 772297500*k^6 - 12226262600*k^5 + 118710880774*k^4 - 744854791496*k^3 + 3061077558300*k^2 - 7777758273400*k + 9419636971873
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 9419636971873*M**16 - 7777758273400*M**14 + 3061077558300*M**12 - 744854791496*M**10 + 118710880774*M**8 - 12226262600*M**6 + 772297500*M**4 - 26875000*M**2 + 390625
+  Mathematica: 9419636971873*M^16 - 7777758273400*M^14 + 3061077558300*M^12 - 744854791496*M^10 + 118710880774*M^8 - 12226262600*M^6 + 772297500*M^4 - 26875000*M^2 + 390625

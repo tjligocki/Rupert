@@ -1,22 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=8, n=91) [q=11, r=3]
 ========================================================================
-Run directory : Local/rupert_008_091
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 2/768
-Floor check   : peel(8,83)+1=11.0367093719
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_008_091
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:77 2:14
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=14, rank=14
 KKT / Gamma   : satisfied=True, rank=8, PD=True
-Stage timing  : {'find': 98.93, 'ideal': 0.89, 'cert': 8.78}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 11.03670937193286070620190659659713934677866719824
 delta  = lam - q  = 0.036709371932862
 M      = 1/f(m,n) = 0.30100949612548853565660284530594143288907581835601
-Residuals         : stiefel=2.00208e-146, poly_k=None
+Residuals         : stiefel=2.2761e-159, poly_k=1.8478e-150
 
-Notes:
-  - Triggers: MISSING | target_floor=peel(8,83)+1=11.0367093719
-  - Adaptive stop at R=768/768 (hits=2/768, best_lam=11.036709371933, rem=['hits(2<3)', 'rugged(155cl,0.3%)'])
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 256*k**8 - 54272*k**7 + 4515584*k**6 - 193479424*k**5 + 4710406240*k**4 - 67811589312*k**3 + 572374277232*k**2 - 2621576354384*k + 5035377204289
+  Mathematica: 256*k^8 - 54272*k^7 + 4515584*k^6 - 193479424*k^5 + 4710406240*k^4 - 67811589312*k^3 + 572374277232*k^2 - 2621576354384*k + 5035377204289
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 5035377204289*M**16 - 2621576354384*M**14 + 572374277232*M**12 - 67811589312*M**10 + 4710406240*M**8 - 193479424*M**6 + 4515584*M**4 - 54272*M**2 + 256
+  Mathematica: 5035377204289*M^16 - 2621576354384*M^14 + 572374277232*M^12 - 67811589312*M^10 + 4710406240*M^8 - 193479424*M^6 + 4515584*M^4 - 54272*M^2 + 256

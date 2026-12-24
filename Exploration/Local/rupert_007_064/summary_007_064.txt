@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=7, n=64) [q=9, r=1]
 ========================================================================
-Run directory : Local/rupert_007_064
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: BalancedStaircase(7,r=1,part=(2,2,1,1))) | Flags: SEEDED_ANALYTIC
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_007_064
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:54 2:6 3:4
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=14, rank=14
 KKT / Gamma   : satisfied=True, rank=7, PD=True
-Stage timing  : {'seed': 0.046, 'ideal': 0.938, 'cert': 4.886}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 9.0032858292315634496784016556369151456752951129851
 delta  = lam - q  = 0.003285829231563
 M      = 1/f(m,n) = 0.33327250130032594038719564224703175408435283418281
-Residuals         : stiefel=1.10115e-145, poly_k=None
+Residuals         : stiefel=1.02425e-158, poly_k=1.34146e-153
 
-Notes:
-  - Constructed via seed_crystals.py (BalancedStaircase(7,r=1,part=(2,2,1,1))); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 2401*k**8 - 289296*k**7 + 14373216*k**6 - 390568192*k**5 + 6408429824*k**4 - 65424965632*k**3 + 407690772480*k**2 - 1422568456192*k + 2133738913792
+  Mathematica: 2401*k^8 - 289296*k^7 + 14373216*k^6 - 390568192*k^5 + 6408429824*k^4 - 65424965632*k^3 + 407690772480*k^2 - 1422568456192*k + 2133738913792
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 2133738913792*M**16 - 1422568456192*M**14 + 407690772480*M**12 - 65424965632*M**10 + 6408429824*M**8 - 390568192*M**6 + 14373216*M**4 - 289296*M**2 + 2401
+  Mathematica: 2133738913792*M^16 - 1422568456192*M^14 + 407690772480*M^12 - 65424965632*M^10 + 6408429824*M^8 - 390568192*M^6 + 14373216*M^4 - 289296*M^2 + 2401

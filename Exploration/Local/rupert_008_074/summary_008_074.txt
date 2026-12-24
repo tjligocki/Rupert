@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=8, n=74) [q=9, r=2]
 ========================================================================
-Run directory : Local/rupert_008_074
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: DirectSum(InvHubStar(4,r=1))^2) | Flags: SEEDED_ANALYTIC
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_008_074
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:62 2:12
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=12, rank=12
 KKT / Gamma   : satisfied=True, rank=8, PD=True
-Stage timing  : {'seed': 0.011, 'ideal': 0.978, 'cert': 4.894}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 9.0147186257614297071898676547418115285819687477383
 delta  = lam - q  = 0.014718625761430
 M      = 1/f(m,n) = 0.33306110005244920319700913774177931362696544286823
-Residuals         : stiefel=2.8779e-120, poly_k=None
+Residuals         : stiefel=2.8779e-120, poly_k=1.4176e-117
 
-Notes:
-  - Constructed via seed_crystals.py (DirectSum(InvHubStar(4,r=1))^2); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 2, irred=True]:
+  SymPy      : 4*k**2 - 140*k + 937
+  Mathematica: 4*k^2 - 140*k + 937
+
+P_M(M)      [deg 4, irred=True]:
+  SymPy      : 937*M**4 - 140*M**2 + 4
+  Mathematica: 937*M^4 - 140*M^2 + 4

@@ -1,7 +1,25 @@
-Rupert (12, 77) — Bipartite Bridge-Tree Local Certificate
-Seed      : BipartiteBridgeTree(12,r=5,H=(3, 2, 2, 2, 2),L=(3, 3, 1, 1, 1, 1, 1))
-Status    : NUMERICAL_ONLY | REGIME_A_SHARP_VERTEX
-lambda*   : 6.0467914203082750210846734635568263688696528184257
-M*        : 0.40666566468918572099636206080003484904133772280053
-Stiefel   : 1.97579e-130
-dlam_old  : +4.163085e-04
+========================================================================
+Local Discovery & Certification Card: (m=12, n=77) [q=6, r=5]
+========================================================================
+Run directory : /data/home/ligocki/Rupert/Exploration/Local/rupert_012_077
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
+Inactive |J|  : 0
+Row nnz       : 1:55 2:22
+Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
+KKT / Gamma   : satisfied=True, rank=12, PD=True
+Stage timing  : None
+
+lambda = f(m,n)^2 = 6.0467914203082750210846734635568263688696528184257
+delta  = lam - q  = 0.046791420308275
+M      = 1/f(m,n) = 0.40666566468918572099636206080003484904133772280053
+Residuals         : stiefel=1.97579e-130, poly_k=1.99674e-120
+
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 256*k**8 - 82944*k**7 + 9111296*k**6 - 409007872*k**5 + 8190129248*k**4 - 86246510016*k**3 + 503971215472*k**2 - 1559549892880*k + 2007404977921
+  Mathematica: 256*k^8 - 82944*k^7 + 9111296*k^6 - 409007872*k^5 + 8190129248*k^4 - 86246510016*k^3 + 503971215472*k^2 - 1559549892880*k + 2007404977921
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 2007404977921*M**16 - 1559549892880*M**14 + 503971215472*M**12 - 86246510016*M**10 + 8190129248*M**8 - 409007872*M**6 + 9111296*M**4 - 82944*M**2 + 256
+  Mathematica: 2007404977921*M^16 - 1559549892880*M^14 + 503971215472*M^12 - 86246510016*M^10 + 8190129248*M^8 - 409007872*M^6 + 9111296*M^4 - 82944*M^2 + 256
