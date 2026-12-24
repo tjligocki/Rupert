@@ -1,26 +1,54 @@
 {
   "m": 24,
   "n": 64,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
-    "imposed_equalities": []
+    "imposed_equalities": [],
+    "derivation_note": "Wave-1 Peel(24,40); verified unreduced at 100 dps in certify.py."
   },
   "precision_dps": 100,
-  "wall_seconds": 8.4543,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 8.4799,
+  "backend": {
+    "name": "shift_invariant_lift",
+    "source": "(24,40)"
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 4,
+    "irreducible": true,
+    "coeffs_asc": [
+      "1",
+      "0",
+      "-24",
+      "0",
+      "48"
+    ],
+    "expr_sympy": "48*M**4 - 24*M**2 + 1",
+    "expr_mathematica": "48*M^4 - 24*M^2 + 1"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 2,
+    "irreducible": true,
+    "coeffs_asc": [
+      "48",
+      "-24",
+      "1"
+    ],
+    "expr_sympy": "k**2 - 24*k + 48",
+    "expr_mathematica": "k^2 - 24*k + 48"
+  },
   "primal_verification": {
     "passed": true,
     "newton_max_residual": "1.55062e-121",
     "stiefel_max_residual": "1.55062e-121",
     "active_l1_max_residual": "0.0",
-    "minpoly_M_residual": null,
-    "minpoly_M_rel_residual": null,
-    "minpoly_lambda_residual": null,
-    "minpoly_lambda_rel_residual": null,
+    "minpoly_M_residual": "1.22379e-120",
+    "minpoly_M_rel_residual": "5.61424e-122",
+    "minpoly_lambda_residual": "5.93414e-120",
+    "minpoly_lambda_rel_residual": "5.61424e-122",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.67388733867904916156919930316130855206806492688608",
@@ -1704,9 +1732,9 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 97,
     "kkt_num_unknowns": 364,
-    "kkt_eq_max_residual": "1.60133e-148",
+    "kkt_eq_max_residual": "1.00961e-150",
     "trace_Gamma_residual": "1.3752e-121",
-    "stationarity_max_residual": "1.56413e-148",
+    "stationarity_max_residual": "1.22197e-150",
     "Gamma_eigs_float": [
       0.0229379274,
       0.0229379274,
@@ -1802,7 +1830,7 @@
       0.008075574256337615,
       0.008075574256337615
     ],
-    "max_zero_subgrad_abs_float": 9.484025042629405e-292,
+    "max_zero_subgrad_abs_float": 1.5126712925801407e-296,
     "strict_complementarity_rows": true,
     "strict_subgradient_interior_zeros": true
   },

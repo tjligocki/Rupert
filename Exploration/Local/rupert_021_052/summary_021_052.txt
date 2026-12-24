@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=21, n=52) [q=2, r=10]
 ========================================================================
-Run directory : Local/rupert_021_052
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: PenultStarOfHubs(21,t=10,s=0)) | Flags: SEEDED_ANALYTIC
+Run directory : /Users/ligocki/Rupert/Exploration/Local/rupert_021_052
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:22 2:10 3:20
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=50, rank=50
 KKT / Gamma   : satisfied=True, rank=21, PD=True
-Stage timing  : {'seed': 0.009, 'ideal': 1.203, 'cert': 13.491}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 2.0709454462779723437160254978701591269395198449309
 delta  = lam - q  = 0.070945446277972
 M      = 1/f(m,n) = 0.69488937401331646885225397957076314223904892510561
-Residuals         : stiefel=3.25926e-121, poly_k=None
+Residuals         : stiefel=3.25926e-121, poly_k=8.49047e-111
 
-Notes:
-  - Constructed via seed_crystals.py (PenultStarOfHubs(21,t=10,s=0)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 707281*k**8 - 184461576*k**7 + 7906379192*k**6 - 36468451808*k**5 + 57479663120*k**4 - 37408068352*k**3 + 16428365312*k**2 - 79990784*k + 48664576
+  Mathematica: 707281*k^8 - 184461576*k^7 + 7906379192*k^6 - 36468451808*k^5 + 57479663120*k^4 - 37408068352*k^3 + 16428365312*k^2 - 79990784*k + 48664576
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 48664576*M**16 - 79990784*M**14 + 16428365312*M**12 - 37408068352*M**10 + 57479663120*M**8 - 36468451808*M**6 + 7906379192*M**4 - 184461576*M**2 + 707281
+  Mathematica: 48664576*M^16 - 79990784*M^14 + 16428365312*M^12 - 37408068352*M^10 + 57479663120*M^8 - 36468451808*M^6 + 7906379192*M^4 - 184461576*M^2 + 707281

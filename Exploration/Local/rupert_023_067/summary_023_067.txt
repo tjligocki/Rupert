@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=23, n=67) [q=2, r=21]
 ========================================================================
-Run directory : Local/rupert_023_067
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: PenultStarOfHubs(23,t=1,s=10)) | Flags: SEEDED_ANALYTIC
+Run directory : /Users/ligocki/Rupert/Exploration/Local/rupert_023_067
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:24 2:41 3:2
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=45, rank=45
 KKT / Gamma   : satisfied=True, rank=23, PD=True
-Stage timing  : {'seed': 0.024, 'ideal': 1.018, 'cert': 17.427}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 2.4500666640416237890841176091785336317087391997098
 delta  = lam - q  = 0.450066664041624
 M      = 1/f(m,n) = 0.63886787332141134973043076076719480920621505827325
-Residuals         : stiefel=1.78529e-121, poly_k=None
+Residuals         : stiefel=1.78529e-121, poly_k=4.00215e-110
 
-Notes:
-  - Constructed via seed_crystals.py (PenultStarOfHubs(23,t=1,s=10)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 16, irred=True]:
+  SymPy      : 5764801*k**16 - 15529668*k**15 + 266342930*k**14 - 14921236568*k**13 + 55807924167*k**12 + 1713755215172*k**11 - 19390652391998*k**10 + 46295750595344*k**9 + 544606364643431*k**8 - 5770689414945056*k**7 + 28356771883958542*k**6 - 88351154277108340*k**5 + 187858186245325426*k**4 - 276026022367303740*k**3 + 272420896907003796*k**2 - 164977907476129600*k + 46917823497300625
+  Mathematica: 5764801*k^16 - 15529668*k^15 + 266342930*k^14 - 14921236568*k^13 + 55807924167*k^12 + 1713755215172*k^11 - 19390652391998*k^10 + 46295750595344*k^9 + 544606364643431*k^8 - 5770689414945056*k^7 + 28356771883958542*k^6 - 88351154277108340*k^5 + 187858186245325426*k^4 - 276026022367303740*k^3 + 272420896907003796*k^2 - 164977907476129600*k + 46917823497300625
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 216605225*M**16 - 5848080*M**15 - 380747296*M**14 + 19454188*M**13 + 293679098*M**12 - 3796428*M**11 - 119960422*M**10 - 8515968*M**9 + 23576191*M**8 + 4559336*M**7 - 712198*M**6 - 594060*M**5 - 403337*M**4 - 56280*M**3 + 28518*M**2 + 12348*M + 2401
+  Mathematica: 216605225*M^16 - 5848080*M^15 - 380747296*M^14 + 19454188*M^13 + 293679098*M^12 - 3796428*M^11 - 119960422*M^10 - 8515968*M^9 + 23576191*M^8 + 4559336*M^7 - 712198*M^6 - 594060*M^5 - 403337*M^4 - 56280*M^3 + 28518*M^2 + 12348*M + 2401

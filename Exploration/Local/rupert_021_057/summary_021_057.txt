@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=21, n=57) [q=2, r=15]
 ========================================================================
-Run directory : Local/rupert_021_057
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: DirectSum(PenultStarOfHubs(7,t=1,s=2))^3) | Flags: SEEDED_ANALYTIC
+Run directory : /Users/ligocki/Rupert/Exploration/Local/rupert_021_057
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:24 2:27 3:6
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=39, rank=39
 KKT / Gamma   : satisfied=True, rank=21, PD=False
-Stage timing  : {'seed': 0.025, 'ideal': 0.979, 'cert': 8.845}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 2.2142053815979280088740098480386098458905752333455
 delta  = lam - q  = 0.214205381597928
 M      = 1/f(m,n) = 0.67203369559156741395477220342634254565788375925201
-Residuals         : stiefel=1.59951e-121, poly_k=None
+Residuals         : stiefel=1.59951e-121, poly_k=2.88058e-114
 
-Notes:
-  - Constructed via seed_crystals.py (DirectSum(PenultStarOfHubs(7,t=1,s=2))^3); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 16, irred=True]:
+  SymPy      : k**16 - 52*k**15 + 1154*k**14 - 15176*k**13 + 137831*k**12 - 912972*k**11 + 4364738*k**10 - 14201440*k**9 + 24532087*k**8 + 20845664*k**7 - 217581122*k**6 + 357158748*k**5 + 317577858*k**4 - 1817511516*k**3 + 2639370132*k**2 - 2230552080*k + 1126340721
+  Mathematica: k^16 - 52*k^15 + 1154*k^14 - 15176*k^13 + 137831*k^12 - 912972*k^11 + 4364738*k^10 - 14201440*k^9 + 24532087*k^8 + 20845664*k^7 - 217581122*k^6 + 357158748*k^5 + 317577858*k^4 - 1817511516*k^3 + 2639370132*k^2 - 2230552080*k + 1126340721
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 33561*M**16 - 5904*M**15 - 32712*M**14 + 19428*M**13 + 19962*M**12 - 4044*M**11 - 1286*M**10 - 1312*M**9 - 4569*M**8 - 1440*M**7 + 1370*M**6 + 820*M**5 - 33*M**4 - 112*M**3 - 18*M**2 + 4*M + 1
+  Mathematica: 33561*M^16 - 5904*M^15 - 32712*M^14 + 19428*M^13 + 19962*M^12 - 4044*M^11 - 1286*M^10 - 1312*M^9 - 4569*M^8 - 1440*M^7 + 1370*M^6 + 820*M^5 - 33*M^4 - 112*M^3 - 18*M^2 + 4*M + 1
