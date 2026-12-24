@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=15, n=86) [q=5, r=11]
 ========================================================================
-Run directory : Local/rupert_015_086
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: StarOfHubs(15,t=3,s=2)) | Flags: SEEDED_ANALYTIC
+Run directory : /home/ligocki/Rupert/Exploration/Local/rupert_015_086
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:58 2:28
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=28, rank=28
 KKT / Gamma   : satisfied=True, rank=15, PD=True
-Stage timing  : {'seed': 0.007, 'ideal': 0.882, 'cert': 13.453}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 5.2236628826570662904692481249041710471710648122333
 delta  = lam - q  = 0.223662882657067
 M      = 1/f(m,n) = 0.43753462706569339670796442094587420861017136548188
-Residuals         : stiefel=4.25746e-121, poly_k=None
+Residuals         : stiefel=4.25746e-121, poly_k=2.88947e-110
 
-Notes:
-  - Constructed via seed_crystals.py (StarOfHubs(15,t=3,s=2)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 5764801*k**8 - 288004752*k**7 + 5755600368*k**6 - 61054580160*k**5 + 394697902176*k**4 - 1757216063232*k**3 + 5903211716352*k**2 - 13832312177664*k + 15663601172736
+  Mathematica: 5764801*k^8 - 288004752*k^7 + 5755600368*k^6 - 61054580160*k^5 + 394697902176*k^4 - 1757216063232*k^3 + 5903211716352*k^2 - 13832312177664*k + 15663601172736
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 15663601172736*M**16 - 13832312177664*M**14 + 5903211716352*M**12 - 1757216063232*M**10 + 394697902176*M**8 - 61054580160*M**6 + 5755600368*M**4 - 288004752*M**2 + 5764801
+  Mathematica: 15663601172736*M^16 - 13832312177664*M^14 + 5903211716352*M^12 - 1757216063232*M^10 + 394697902176*M^8 - 61054580160*M^6 + 5755600368*M^4 - 288004752*M^2 + 5764801

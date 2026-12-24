@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=17, n=65) [q=3, r=14]
 ========================================================================
-Run directory : Local/rupert_017_065
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: StarOfHubs(17,t=2,s=4)) | Flags: SEEDED_ANALYTIC
+Run directory : /home/ligocki/Rupert/Exploration/Local/rupert_017_065
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:33 2:32
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=32, rank=32
 KKT / Gamma   : satisfied=True, rank=17, PD=True
-Stage timing  : {'seed': 0.007, 'ideal': 0.91, 'cert': 9.628}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 3.3116591285740987830087383538057691559293889587156
 delta  = lam - q  = 0.311659128574099
 M      = 1/f(m,n) = 0.54951200647731846207890613946749755435199419838948
-Residuals         : stiefel=1.42156e-120, poly_k=None
+Residuals         : stiefel=1.42156e-120, poly_k=6.44116e-110
 
-Notes:
-  - Constructed via seed_crystals.py (StarOfHubs(17,t=2,s=4)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 8, irred=True]:
+  SymPy      : 214358881*k**8 - 6987036584*k**7 + 97900208956*k**6 - 791384592856*k**5 + 4182428753446*k**4 - 15200066586648*k**3 + 37064235095932*k**2 - 54034662498024*k + 34966223420481
+  Mathematica: 214358881*k^8 - 6987036584*k^7 + 97900208956*k^6 - 791384592856*k^5 + 4182428753446*k^4 - 15200066586648*k^3 + 37064235095932*k^2 - 54034662498024*k + 34966223420481
+
+P_M(M)      [deg 16, irred=True]:
+  SymPy      : 34966223420481*M**16 - 54034662498024*M**14 + 37064235095932*M**12 - 15200066586648*M**10 + 4182428753446*M**8 - 791384592856*M**6 + 97900208956*M**4 - 6987036584*M**2 + 214358881
+  Mathematica: 34966223420481*M^16 - 54034662498024*M^14 + 37064235095932*M^12 - 15200066586648*M^10 + 4182428753446*M^8 - 791384592856*M^6 + 97900208956*M^4 - 6987036584*M^2 + 214358881

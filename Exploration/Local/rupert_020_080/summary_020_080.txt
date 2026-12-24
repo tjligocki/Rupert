@@ -1,20 +1,25 @@
 ========================================================================
 Local Discovery & Certification Card: (m=20, n=80) [q=4, r=0]
 ========================================================================
-Run directory : Local/rupert_020_080
-Status        : NUMERICAL_ONLY (local_certified=True)
-Basin hits    : 0/0 (seeded: Pure(20|80)) | Flags: SEEDED_ANALYTIC
+Run directory : /home/ligocki/Rupert/Exploration/Local/rupert_020_080
+Status        : EXACT_GLOBAL_PROVEN (local_certified=True)
+Basin hits    : - | Flags: none
+Peeling floor : -
 Inactive |J|  : 0
 Row nnz       : 1:80
 Ideal / Cert  : PRIMAL_VERTEX / REGIME_A_SHARP_VERTEX
-Reduced cone  : vars=0, rank=0
 KKT / Gamma   : satisfied=True, rank=20, PD=True
-Stage timing  : {'seed': 0.01, 'ideal': 0.678, 'cert': 5.159}
+Stage timing  : None
 
 lambda = f(m,n)^2 = 4.0
 delta  = lam - q  = 0.000000000000000
 M      = 1/f(m,n) = 0.5
-Residuals         : stiefel=0.0, poly_k=None
+Residuals         : stiefel=0.0, poly_k=0.0
 
-Notes:
-  - Constructed via seed_crystals.py (Pure(20|80)); certified with FULL UNREDUCED build_ideal.py + certify.py (symmetry_reduced=False).
+P_lambda(k) [deg 1, irred=True]:
+  SymPy      : k - 4
+  Mathematica: k - 4
+
+P_M(M)      [deg 1, irred=True]:
+  SymPy      : 2*M - 1
+  Mathematica: 2*M - 1
