@@ -1,7 +1,14 @@
 Rupert (11, 58) — Reverse-Peeled Local Certificate
 Donor     : (11, 80) peeled t=2 pure block(s)
-Status    : NUMERICAL_ONLY | REGIME_A_SHARP_VERTEX
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 lambda*   : 5.0150928836030356888267158372428054646066453788473
 M*        : 0.44654014548815260366228559272187073374593219737237
 Stiefel   : 3.00312e-146
 dlam_old  : +1.299782e-04
+
+P_lambda(k) [deg 288, irred=True]:
+  External   : polys/poly_lambda_011_058.json.gz (47,331 bytes, gz_sha256=d33f03d4438a5588...)
+  Preview    : 191917139416044976...(157d)...009054273536*k^288 + ... + 734359177747536280...(383d)...679823998976  [max_coeff_digits=403]
+
+P_M(M)      [deg 576, irred=True]:
+  Derived    : derivable_via_M^(2d)*P_lambda(1/M^2)
