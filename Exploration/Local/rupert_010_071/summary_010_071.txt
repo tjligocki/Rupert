@@ -1,7 +1,14 @@
 Rupert (10, 71) — Certified BinaryDeficitTree Upgrade
 Seed      : BinaryDeficitTree(10,q=7,r=1)
-Status    : NUMERICAL_ONLY | REGIME_A_SHARP_VERTEX
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 lambda*   : 7.0007432899941998700552242975417015608225764952672
 M*        : 0.37794440766354203314579688754652937709552764045559
 Stiefel   : 7.67637e-131
 dlam_old  : +3.816922e-06
+
+P_lambda(k) [deg 1056, irred=True]:
+  External   : polys/poly_lambda_010_071.json.gz (437,383 bytes, gz_sha256=a5cc35a056fea16b...)
+  Preview    : 666801443287985427...(241d)...291163877376*k^1056 + ... + 182805673983704036...(1051d)...072612890625  [max_coeff_digits=1127]
+
+P_M(M)      [deg 1056, irred=True]:
+  Inline     : 135205648544616669...(526d)...046351770625*M^1056 + ... + 258224987808690858...(121d)...972747493376  [max_coeff_digits=563] (split field: deg_M == deg_k)
