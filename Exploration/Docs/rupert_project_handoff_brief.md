@@ -164,3 +164,15 @@ The repository on `origin/main` holds the consolidated `815 / 925` full-CRT data
   1. Finalize the exact thematic boundary and division of theorems/tables between **Paper 1** and **Paper 2**.
   2. Choose the exact dataset presentation scope (e.g., complete $m \le 10$ exact algebraic catalog (`445 / 445`) + `(11, 12)` full-CRT peak + all-$m$ `Codim1Staircase` resultant theorem & unconditional `(12, 13)` degree-$1{,}048{,}064$ modular DDF/Galois proof + $m \le 13$ / $m \le 25$ degree maps + `298` unique $P_\Delta$ + universal analytic families, supplemented by the complete `925`-pair $m \le 25,\; n \le 50$ invariant audit, Rational Scale-Invariance evidence, and `BinaryDeficitTree` ladder).
   3. Align notation ($f(m,n)$ vs. $l(m,n)$ vs. $\lambda(m,n)$, $M^*(m,n)$, active-set/bridge-tree/deficit-tree terminology) with Greg's existing drafts.
+
+---
+
+## Appendix: Compute Fleet, Connectivity & Operations
+
+The `Rupert` campaign spans four independent, non-shared-disk compute environments synchronized via GitHub (`Rupert` repo) and SHA-256-verified `~/RupertData/polys/` mirrors (`64` blobs across MacBook Pro, `spencer`, and `ravioli`):
+* **MacBook Pro (Apple M1 Max, 8 P + 2 E cores, 32 GiB RAM, full admin):** Git/orchestration hub, `msolve 0.12.0`, capped at `<= 8` P-cores (`nice -n 16`). Connects to `spencer` via `keep.lbl.gov` and to `tjl-4B-4GB-001.local` over 5 GHz Wi-Fi; reaches `ravioli` via `ssh -J keep.lbl.gov ravioli`.
+* **`spencer` (`keep.lbl.gov`, 48 physical EPYC 7451 cores / 96 threads, ~252 GiB RAM, user-space only):** Shared interactive + batch host; always inspect live load/swap first and preserve `>= 25%` interactive headroom plus headroom for active jobs (`nice -n 16`). Bidirectional LAN SSH with `ravioli`.
+* **`ravioli` (48 physical Opteron 6172 cores, 251 GiB RAM, 12 TB free `/data`, user-space only):** Dedicated/unshared wide-parallel anchor and Wave 2 single writer (`data_manifest.json` / blobs). Requires `~/venv_rupert_ravioli` (`numpy < 2.4`) for x86-64-v1 `SIGILL` safety and `unset OMP_NUM_THREADS` to unlock all 48 cores. Connects only to/from `spencer`.
+* **`tjl-pi-pharm` (`tjl-4B-4GB-001..024`, 96 `aarch64` cores, 85.3 GB Slurm RAM [`2500 MB` on `001`, `3600 MB` on `002–024`], 1.8 TB `/shared` NFSv4, full root/Ansible):** Dedicated Slurm + Open MPI cluster outfitted with C-FLINT `3.1.0` and `/shared/ligocki/venv_rupert` (`python-flint 0.9.0`, `scipy`, `sympy`, `mpmath`, `gmpy2`, `mpi4py`). Measured `2,115.1 Mops/s` aggregate 60-bit modular burn (max `42.8C`, `throttled=0x0`); keep worker scratch strictly in node-local `/dev/shm` (`~2,200x` faster small-file I/O than `/shared` NFSv4 `sync`).
+
+See **`Docs/rupert_compute_fleet.md`** for full specifications, SSH tunnel commands, and workflow safeguards, and **`Docs/session_log_2026_12.md`** for the chronological milestone log.

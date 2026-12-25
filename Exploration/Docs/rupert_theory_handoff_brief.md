@@ -235,3 +235,9 @@ The following six problems connect the completed $m \le 3$ theory directly to th
    * Now that exact resultant degree $d_m$, $\mathrm{lc}(R_m)/R_m(0) = 2^{e_m}$, and $\mathbb{Q}(M^*) = \mathbb{Q}(\lambda^*, \sqrt{2})$ (modulo irreducibility) are proven for all $m \ge 3$, the remaining open targets are: (i) prove $c_0(P_\Delta) = 1$ via $2$-adic Newton polygons on $G_k(x, y; s)$ and $\mathbb{Q}$-irreducibility of $R_m(D)$ for all $m \ge 3$ (proven through $m = 12$), (ii) certify full primitivity and $\mathrm{Gal}(P_\Delta/\mathbb{Q}) \cong S_{d_m}$ / $\mathrm{Gal}(P_M/\mathbb{Q}) \cong S_{d_m} \times C_2$ for $m = 3 \dots 12$ via subset-sum block exclusion + Jordan $q$-cycles, (iii) add rigorous `flint.arb` IVT root bracketing for `(12, 13)` and interval-verified Regime A local optimality for $4 \le m \le 12$, (iv) explain why $\mathbb{Q}(\sqrt{2}) \not\subset \mathbb{Q}(\lambda^*)$ on `Codim1Staircase` while $\mathbb{Q}(M) = \mathbb{Q}(\lambda)$ collapses on odd `BalancedStaircase`, and (v) prove $9^m \Delta(m, m+1) \to C \approx 11.042549\dots$ via Königs linearization of $c_{k+1} = \frac{c_k(3-c_k^2)}{1+c_k^2}$ alongside an all-$m$ $\Gamma^* \succ 0$ sharpness proof.
 6. **General Peeling & Bridge-Tree Crystallization Theorem:**
    * Extend Milestone 1 (peeling finiteness for $q \ge q_0(m)$) from $m = 3$ to arbitrary $m$, and prove whether every crystallized optimum ($q \ge q_{\mathrm{cryst}}(m, r)$) is necessarily supported on pure rows plus weight-2 bridge rows forming a tree (or forest) on the $m$ columns.
+
+---
+
+## Appendix: Compute Fleet & Living Documentation Reference
+
+Computational infrastructure specifications, host-specific guardrails (MacBook Pro, `spencer`, `ravioli`, and `tjl-pi-pharm`), SSH connectivity topology, and the two-tier Living State + Rolling Session Log continuity workflow are maintained in **`Docs/rupert_compute_fleet.md`** and **`Docs/session_log_2026_12.md`**.

@@ -107,3 +107,9 @@ To preserve the strict epistemic firewall between **unconditional global proofs*
   4. Archival catalog, figures, and tables: exact algebraic $m \le 7$ atlas (`rupert_m1_to_m7_atlas.tex`), degree-map & $\lambda$-family plots (`Docs/rupert_poly_degree_map*.pdf`, `Docs/rupert_lambda_by_mr_*.pdf`), the complete 925-pair 100-dps archival tables (`Docs/rupert_m1_to_m25_n50_tables.tex`, `Docs/tables/*.tex`, `Local/rupert_m1_to_m25_n50_archival.csv`), and the SHA-256-verified off-repo polynomial archive (`data_manifest.json`, `poly_io.py`).
   5. Open conjectures and future directions (Theorem B for $m \ge 4$, $\lambda^*(4, 6) = \frac{9}{8}$, staircase Galois/degree proofs, bridge-tree and deficit-tree optimality).
 * **Readiness:** Complete data, archival tables, figures, and both handoff briefs (`Docs/rupert_project_handoff_brief.md`, `Docs/rupert_theory_handoff_brief.md`) are finalized and ready for collaborative drafting with Greg Huber.
+
+---
+
+## Appendix: Compute Fleet, Connectivity & Continuity Workflow
+
+Full hardware profiles, user-space vs. root governance, SSH/Wi-Fi connectivity topology (MacBook Pro, `spencer`/`keep.lbl.gov`, `ravioli`, and the 24-node / 96-core `tjl-pi-pharm` Slurm cluster), measured benchmarks, and the two-tier Living State + Rolling Session Log workflow are maintained in **`Docs/rupert_compute_fleet.md`** and **`Docs/session_log_2026_12.md`**.
