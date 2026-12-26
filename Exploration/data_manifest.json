@@ -1,6 +1,30 @@
 {
   "schema_version": 1,
   "blobs": {
+    "polys/poly_M_011_089.json.gz": {
+      "m": 11,
+      "n": 89,
+      "kind": "M",
+      "var": "M",
+      "degree": 4224,
+      "gz_bytes": 2645149,
+      "gz_sha256": "ce66251ff15d74fccd1a602ebcb7cc873584720fe53b7f68ede19ea6de74e6cd",
+      "raw_sha256": "35aaedacee06cd8e183264e7e6a6dda060abed4f0ee352eda3c2ede7b1eb0cc1",
+      "source_cert": "Local/rupert_011_089/cert_011_089.json",
+      "archive_url": null
+    },
+    "polys/poly_M_013_079.json.gz": {
+      "m": 13,
+      "n": 79,
+      "kind": "M",
+      "var": "M",
+      "degree": 8128,
+      "gz_bytes": 9566191,
+      "gz_sha256": "7818dd5d065ff4e48a4a2b4b02d0c09c0cb09afc17c17d333fb0b76e0af77403",
+      "raw_sha256": "60d604e7957a688b4d894a4caa77ea9a7fb287d721cc5403d36404e88793876e",
+      "source_cert": "Local/rupert_013_079/cert_013_079.json",
+      "archive_url": null
+    },
     "polys/poly_delta_010_011.json.gz": {
       "m": 10,
       "n": 11,
@@ -519,6 +543,18 @@
       "source_cert": "Local/rupert_011_078/cert_011_078.json",
       "archive_url": null
     },
+    "polys/poly_lambda_011_089.json.gz": {
+      "m": 11,
+      "n": 89,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 4224,
+      "gz_bytes": 5284686,
+      "gz_sha256": "f3a526860bbf5a32a2ae2a224a7d02b9ffc192dd2d9fac69d510a1c80f17bd03",
+      "raw_sha256": "ed2bb988833799ee7f8e4791c92d1d5c77ba32ceb6556d1e581c5591d93d0ecd",
+      "source_cert": "Local/rupert_011_089/cert_011_089.json",
+      "archive_url": null
+    },
     "polys/poly_lambda_012_025.json.gz": {
       "m": 12,
       "n": 25,
@@ -659,6 +695,18 @@
       "gz_sha256": "78ccd47138abf003dbe2bb2d3591825d2629931dc23d26f4fb0e822dd40463e0",
       "raw_sha256": "cb5c0955177b89b4940d9216b383c1bc204f52a324e199cf6edf0ccf0c2b20c5",
       "source_cert": "Local/rupert_013_040/cert_013_040.json",
+      "archive_url": null
+    },
+    "polys/poly_lambda_013_079.json.gz": {
+      "m": 13,
+      "n": 79,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 8128,
+      "gz_bytes": 19130766,
+      "gz_sha256": "2c3414981a4541e9bd1e30b5c24a84342feaef1d34b3c23206b827dd3b251bcc",
+      "raw_sha256": "a9d25d6ede0366b975550e1441e12200d0a12d98406b43bca3e39e4320d57b69",
+      "source_cert": "Local/rupert_013_079/cert_013_079.json",
       "archive_url": null
     },
     "polys/poly_lambda_013_085.json.gz": {
