@@ -37,6 +37,18 @@
       "source_cert": "Local/rupert_013_079/cert_013_079.json",
       "archive_url": null
     },
+    "polys/poly_M_014_099.json.gz": {
+      "m": 14,
+      "n": 99,
+      "kind": "M",
+      "var": "M",
+      "degree": 976,
+      "gz_bytes": 266794,
+      "gz_sha256": "209d8c3d3cc02a59f0e842ec0a177ab6eee7a0d92ab9690c09d67a64d2052c27",
+      "raw_sha256": "ba574abae86e9b5d26ce9a78bf59f9eb7737b5d5011e9f99ae6943e99db372f8",
+      "source_cert": "Local/rupert_014_099/cert_014_099.json",
+      "archive_url": null
+    },
     "polys/poly_delta_010_011.json.gz": {
       "m": 10,
       "n": 11,
@@ -829,6 +841,18 @@
       "source_cert": "Local/rupert_014_045/cert_014_045.json",
       "archive_url": null
     },
+    "polys/poly_lambda_014_047.json.gz": {
+      "m": 14,
+      "n": 47,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 3320,
+      "gz_bytes": 4397989,
+      "gz_sha256": "45e379ceaec96e8db859b0474d700e0953aed5df163173511a5a25f7c353a567",
+      "raw_sha256": "10f1a41a10c05bc128d1e521369cc07a36cee5a08cbdca27833b391387c976bc",
+      "source_cert": "Local/rupert_014_047/cert_014_047.json",
+      "archive_url": null
+    },
     "polys/poly_lambda_014_072.json.gz": {
       "m": 14,
       "n": 72,
@@ -851,6 +875,18 @@
       "gz_sha256": "2d386bfbb1993fbe7520881f6328e18bc5250af04e45cc57363df22e5879fd76",
       "raw_sha256": "a13a3392b78f0d3a351e0cd22fa39b448b65652c47c120942a2c4404dbebfe22",
       "source_cert": "Local/rupert_014_086/cert_014_086.json",
+      "archive_url": null
+    },
+    "polys/poly_lambda_014_099.json.gz": {
+      "m": 14,
+      "n": 99,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 976,
+      "gz_bytes": 531198,
+      "gz_sha256": "9465daa1e1a33e7af72ecd5c3d3ec8fc8924b7e158ec81e5e9b9a6dd26c7d43b",
+      "raw_sha256": "aa60392ede8e674a84216a8f883a2a2ec2b5b712b3a3e03384cab2ea34d85264",
+      "source_cert": "Local/rupert_014_099/cert_014_099.json",
       "archive_url": null
     },
     "polys/poly_lambda_015_023.json.gz": {
