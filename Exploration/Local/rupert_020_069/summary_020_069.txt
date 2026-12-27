@@ -1,7 +1,14 @@
 Rupert (20, 69) — Certified Upgrade (rev_peel(20,89)-1)
 Seed      : ReversePeel(Local(20,89)-1)
-Status    : NUMERICAL_ONLY | REGIME_A_SHARP_VERTEX
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 lambda*   : 3.0558248116960779791594071858922500225419154908633
 M*        : 0.57205234942131784746735548478316318025095017316807
 Stiefel   : 5.00521e-146
 dlam_old  : +4.077344e-05
+
+P_lambda(k) [deg 474, irred=True]:
+  External   : polys/poly_lambda_020_069.json.gz (104,706 bytes, gz_sha256=810d82f8a6967521...)
+  Preview    : 488334230470985059...(200d)...000000000000*k^474 + ... + 961323222559108794...(483d)...789805334528  [max_coeff_digits=541]
+
+P_M(M)      [deg 948, irred=True]:
+  Derived    : derivable_via_M^(2d)*P_lambda(1/M^2)

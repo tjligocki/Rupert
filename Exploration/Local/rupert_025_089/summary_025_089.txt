@@ -1,7 +1,14 @@
 Rupert (25, 89) — Certified Upgrade (Tree L=(3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2))
 Seed      : BipartiteBridgeTree(25,r=14,H=(2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1),L=(3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2))
-Status    : NUMERICAL_ONLY | REGIME_A_SHARP_VERTEX
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 lambda*   : 3.1256942024632621914031808851664967499870994658485
 M*        : 0.56562260338118822620472045283467775875293453205485
 Stiefel   : 1.22089e-130
 dlam_old  : +1.032212e-04
+
+P_lambda(k) [deg 2048, irred=True]:
+  External   : polys/poly_lambda_025_089.json.gz (2,336,852 bytes, gz_sha256=f7a3bd6a8861cd8a...)
+  Preview    : 139421472706236791...(978d)...676098703361*k^2048 + ... + 154762253590576191...(3305d)...194313310209  [max_coeff_digits=3328]
+
+P_M(M)      [deg 4096, irred=True]:
+  Derived    : derivable_via_M^(2d)*P_lambda(1/M^2)
