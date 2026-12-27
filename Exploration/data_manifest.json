@@ -1,6 +1,18 @@
 {
   "schema_version": 1,
   "blobs": {
+    "polys/poly_M_009_073.json.gz": {
+      "m": 9,
+      "n": 73,
+      "kind": "M",
+      "var": "M",
+      "degree": 32768,
+      "gz_bytes": 156157443,
+      "gz_sha256": "6fbbd3ea398c63144f4608f1454cde17048dcf7ec112d8a09dc6ef6644bd6575",
+      "raw_sha256": "ba80d9a7c396ce3b400aea3a4d816688f1e290632caef93cf7ac524432a54df3",
+      "source_cert": "Local/rupert_009_073/cert_009_073.json",
+      "archive_url": null
+    },
     "polys/poly_M_011_089.json.gz": {
       "m": 11,
       "n": 89,
@@ -11,6 +23,18 @@
       "gz_sha256": "ce66251ff15d74fccd1a602ebcb7cc873584720fe53b7f68ede19ea6de74e6cd",
       "raw_sha256": "35aaedacee06cd8e183264e7e6a6dda060abed4f0ee352eda3c2ede7b1eb0cc1",
       "source_cert": "Local/rupert_011_089/cert_011_089.json",
+      "archive_url": null
+    },
+    "polys/poly_M_013_027.json.gz": {
+      "m": 13,
+      "n": 27,
+      "kind": "M",
+      "var": "M",
+      "degree": 26096,
+      "gz_bytes": 86439077,
+      "gz_sha256": "0b1725ae458b41d9a0a653a6d77e3ec6c5822c2e9329a10cb91902487b8544e5",
+      "raw_sha256": "4a4edc79b819644b9f2163a80f088c7c27e7b98cf5f869dadf189ca347dd6da9",
+      "source_cert": "Local/rupert_013_027/cert_013_027.json",
       "archive_url": null
     },
     "polys/poly_M_013_066.json.gz": {
@@ -35,6 +59,18 @@
       "gz_sha256": "7818dd5d065ff4e48a4a2b4b02d0c09c0cb09afc17c17d333fb0b76e0af77403",
       "raw_sha256": "60d604e7957a688b4d894a4caa77ea9a7fb287d721cc5403d36404e88793876e",
       "source_cert": "Local/rupert_013_079/cert_013_079.json",
+      "archive_url": null
+    },
+    "polys/poly_M_014_057.json.gz": {
+      "m": 14,
+      "n": 57,
+      "kind": "M",
+      "var": "M",
+      "degree": 11648,
+      "gz_bytes": 20517938,
+      "gz_sha256": "4dc8d4c63930984eccfcb801f8bc0a12afd4215c1b48b3e451f1175ac3245fbb",
+      "raw_sha256": "d4499fa85d6e17f2aa14661729317654b063cb9af315e06ff1c4a930f4225f9c",
+      "source_cert": "Local/rupert_014_057/cert_014_057.json",
       "archive_url": null
     },
     "polys/poly_M_014_099.json.gz": {
@@ -281,6 +317,18 @@
       "gz_sha256": "9e77a3cb77bc5bda5691b49f09b41c2a3d249e1862e4af0be6449a46229a4f7f",
       "raw_sha256": "25666e82a7774211a086569d7f4ed00154d3bcc9da17ee8d5ca4e337597db030",
       "source_cert": "Local/rupert_009_064/cert_009_064.json",
+      "archive_url": null
+    },
+    "polys/poly_lambda_009_073.json.gz": {
+      "m": 9,
+      "n": 73,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 32768,
+      "gz_bytes": 312276903,
+      "gz_sha256": "f8f392155fd30a422bad224c5cc1700aca7b83c027decd1c12aae80a76d81b98",
+      "raw_sha256": "a556cda5f846060e5cd6cc8b9becb715477fe5421e3742f2260402059385c16a",
+      "source_cert": "Local/rupert_009_073/cert_009_073.json",
       "archive_url": null
     },
     "polys/poly_lambda_010_011.json.gz": {
@@ -709,6 +757,18 @@
       "source_cert": "Local/rupert_013_020/cert_013_020.json",
       "archive_url": null
     },
+    "polys/poly_lambda_013_027.json.gz": {
+      "m": 13,
+      "n": 27,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 26096,
+      "gz_bytes": 172835287,
+      "gz_sha256": "47ee8357c72a4f076b4a5605a57524bc4d41c7f7cadb7d46b28bb52bde6506c7",
+      "raw_sha256": "2a5fc72bc4fcd605136d4c92291d2aeb48c73d123b32cd087621f14b2e2b61ea",
+      "source_cert": "Local/rupert_013_027/cert_013_027.json",
+      "archive_url": null
+    },
     "polys/poly_lambda_013_033.json.gz": {
       "m": 13,
       "n": 33,
@@ -887,6 +947,18 @@
       "gz_sha256": "45e379ceaec96e8db859b0474d700e0953aed5df163173511a5a25f7c353a567",
       "raw_sha256": "10f1a41a10c05bc128d1e521369cc07a36cee5a08cbdca27833b391387c976bc",
       "source_cert": "Local/rupert_014_047/cert_014_047.json",
+      "archive_url": null
+    },
+    "polys/poly_lambda_014_057.json.gz": {
+      "m": 14,
+      "n": 57,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 11648,
+      "gz_bytes": 41013937,
+      "gz_sha256": "94b9985b0014009383f7ee3ae6cdda31c4624548d203b1bcb795ee30335237c0",
+      "raw_sha256": "d542914fe9d5f3102962d5f4aa8a08200450ec77262fb855ee0164117b80818d",
+      "source_cert": "Local/rupert_014_057/cert_014_057.json",
       "archive_url": null
     },
     "polys/poly_lambda_014_072.json.gz": {
