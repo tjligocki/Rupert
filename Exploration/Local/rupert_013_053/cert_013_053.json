@@ -1,26 +1,47 @@
 {
   "m": 13,
   "n": 53,
-  "status": "NUMERICAL_ONLY",
+  "status": "EXACT_LOCAL_CERTIFIED",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
-    "imposed_equalities": []
+    "imposed_equalities": [],
+    "derivation_note": "flint_r1_tree_crt for P_Delta (1120 primes, flint_ddf_5primes [127, 131, 139, 157, 163]); NON-SPLIT PROVEN (q=83, simple root r=53, (r/q)=-1; 20 primes) -> deg_M = 45056; verified unreduced in certify.py."
   },
   "precision_dps": 100,
-  "wall_seconds": 88.6595,
-  "backend": null,
-  "poly_M": null,
-  "poly_lambda": null,
+  "wall_seconds": 293.5765,
+  "backend": {
+    "name": "flint_r1_tree_crt",
+    "primes_used": 1120,
+    "crt_sec": 7912.4,
+    "irred_proof": "flint_ddf_5primes [127, 131, 139, 157, 163]",
+    "field_split_proof": "NON-SPLIT PROVEN (q=83, simple root r=53, (r/q)=-1; 20 primes)"
+  },
+  "poly_M": {
+    "variable": "M",
+    "degree": 45056,
+    "irreducible": true,
+    "coeffs_asc_omitted": "derivable_via_M^(2d)*P_lambda(1/M^2)"
+  },
+  "poly_lambda": {
+    "variable": "k",
+    "degree": 22528,
+    "irreducible": true,
+    "var": "k",
+    "coeffs_asc_file": "polys/poly_lambda_013_053.json.gz",
+    "gz_bytes": 164899933,
+    "gz_sha256": "d4d84aa58092948d222d495c4a1199127a794c64502d77d33c8d2829631ad71f",
+    "raw_sha256": "202245b017efcdf73a1dfaf8085d04dbf736cbaae022e84cf6d76e8114264857"
+  },
   "primal_verification": {
     "passed": true,
-    "newton_max_residual": "1.20125e-145",
-    "stiefel_max_residual": "8.00833e-146",
+    "newton_max_residual": "4.18659e-164",
+    "stiefel_max_residual": "4.18659e-164",
     "active_l1_max_residual": "0.0",
-    "minpoly_M_residual": null,
-    "minpoly_M_rel_residual": null,
-    "minpoly_lambda_residual": null,
-    "minpoly_lambda_rel_residual": null,
+    "minpoly_M_residual": "2.91097e-8999",
+    "minpoly_M_rel_residual": "8.28836e-19705",
+    "minpoly_lambda_residual": "6.56563e+4564",
+    "minpoly_lambda_rel_residual": "8.28836e-19705",
     "sign_consistency": true,
     "min_inactive_slack": null,
     "M_exact_str": "0.49999627562582643451318424585998232107938553624448",
@@ -835,9 +856,9 @@
     "unique_multiplier": false,
     "kkt_linear_system_rank": 108,
     "kkt_num_unknowns": 144,
-    "kkt_eq_max_residual": "2.36295e-148",
-    "trace_Gamma_residual": "0.0",
-    "stationarity_max_residual": "1.56413e-148",
+    "kkt_eq_max_residual": "2.55725e-248",
+    "trace_Gamma_residual": "2.03437e-166",
+    "stationarity_max_residual": "1.78778e-248",
     "Gamma_eigs_float": [
       -0.2657221567,
       -0.0245083584,
