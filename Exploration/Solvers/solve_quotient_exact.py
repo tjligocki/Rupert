@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Reusable Z/2Z-quotient (y=x/M, D=Delta) + D*(D+q) isotropic-cone saturation solver for open pairs."""
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent, _Path(__file__).resolve().parent):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import argparse
 import json
 import math

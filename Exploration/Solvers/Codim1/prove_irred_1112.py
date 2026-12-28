@@ -7,6 +7,14 @@ FLINT square-free + distinct-degree factorization (skipping equal-degree splitti
 and proves both Z-irreducibility and Q(sqrt(2)) not subset Q(lambda).
 """
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent.parent, _Path(__file__).resolve().parent.parent,):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import os
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")

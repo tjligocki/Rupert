@@ -1286,7 +1286,7 @@ def main():
         help="Global workspace directory (default: Global).",
     )
     parser.add_argument(
-        "--results", default="ResultsCombinedOrig.txt",
+        "--results", default="Archive/ResultsCombinedOrig.txt",
         help="Historical table for floor checks and post-run audit (default: ResultsCombinedOrig.txt).",
     )
     parser.add_argument(
@@ -1332,6 +1332,8 @@ def main():
     args = parser.parse_args()
 
     script_dir = Path(__file__).resolve().parent
+    if not (script_dir / "certify.py").is_file() and (script_dir.parent / "certify.py").is_file():
+        script_dir = script_dir.parent
     for req in ("find_opt.py", "build_ideal.py", "certify.py"):
         if not (script_dir / req).is_file():
             print(f"[ERROR] Required script '{req}' not found in {script_dir}", file=sys.stderr)

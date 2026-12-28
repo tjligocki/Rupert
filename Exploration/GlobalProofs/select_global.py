@@ -175,8 +175,8 @@ def run_eliminate_and_certify(sol_record, args, script_dir, cache_dir=None):
         except Exception:
             pass
 
-    elim_script = script_dir / "eliminate.py"
-    cert_script = script_dir / "certify.py"
+    elim_script = (script_dir / "eliminate.py") if (script_dir / "eliminate.py").is_file() else (script_dir.parent / "eliminate.py")
+    cert_script = (script_dir / "certify.py") if (script_dir / "certify.py").is_file() else (script_dir.parent / "certify.py")
     if not elim_script.is_file():
         raise FileNotFoundError(f"Could not find eliminate.py at '{elim_script}'.")
     if not cert_script.is_file():

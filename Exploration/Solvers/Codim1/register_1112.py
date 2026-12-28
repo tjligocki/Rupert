@@ -6,6 +6,14 @@ Matches the exact schema of (10, 11) and (20, 22). Refuses to run until
 Local/rupert_011_012/irred_proof_011_012.json confirms z_irreducible_proven=True.
 """
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent.parent, _Path(__file__).resolve().parent.parent,):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import argparse
 import hashlib
 import json

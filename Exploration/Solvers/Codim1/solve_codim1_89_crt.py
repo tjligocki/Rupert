@@ -3,6 +3,14 @@
 over primes p == 7 mod 8, safely lift matching composite multiples (16,18)/(24,27),
 refresh the m<=13 degree map, and auto-size 1 prime of (12, 37)."""
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent.parent, _Path(__file__).resolve().parent.parent,):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import json
 import math
 import subprocess

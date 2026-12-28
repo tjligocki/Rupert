@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Checkpointed 36-core 30-bit msolve + FLINT CRT lifter for Local/universal_F_K4.json over Z."""
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent, _Path(__file__).resolve().parent):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import argparse
 import ast
 import json

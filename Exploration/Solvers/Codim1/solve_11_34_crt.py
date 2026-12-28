@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Checkpointed 36-core 60-bit FLINT CRT solver for (11, 34) [q=3, r=1, deg_res=14,848]."""
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent.parent, _Path(__file__).resolve().parent.parent,):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import argparse
 import json
 import math

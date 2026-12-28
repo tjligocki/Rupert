@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Tier-1 (analytic/direct-sum) + Tier-2 (msolve + FLINT) exact minimal polynomial sweep for m=9..13."""
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent, _Path(__file__).resolve().parent):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import json
 import math
 import os
@@ -756,7 +764,7 @@ def certify_and_persist(m, n, c_lam, cM_asc, M_ex, lam_ex, backend_info, deriv_n
             elim_data[k_copy] = ideal_data[k_copy]
 
     elim_bytes = (json.dumps(elim_data, indent=2) + "\n").encode("utf-8")
-    proc = subprocess.run([sys.executable, "certify.py", "--dps", "100"], input=elim_bytes, capture_output=True)
+    proc = subprocess.run([sys.executable, str(_Path(__file__).resolve().parent.parent / "certify.py"), "--dps", "100"], input=elim_bytes, capture_output=True)
     if proc.returncode != 0:
         raise RuntimeError(f"certify.py failed on ({m},{n}):\n{proc.stderr.decode('utf-8', errors='replace')}")
 

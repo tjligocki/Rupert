@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Generate Docs/rupert_poly_degree_map.{pdf,png} with full-spectrum log degree color scaling."""
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent,):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import argparse
 import gzip
 import json

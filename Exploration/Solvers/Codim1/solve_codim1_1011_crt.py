@@ -9,6 +9,14 @@ root verification, FLINT Taylor shift P_Delta -> P_lambda, and fast
 Frobenius-GCD Legendre field-split proof for deg P_M = 130,816.
 """
 
+# [reorg] ensure Exploration/ imports resolve
+import sys as _sys
+from pathlib import Path as _Path
+for _d in (_Path(__file__).resolve().parent.parent.parent, _Path(__file__).resolve().parent.parent,):
+    if str(_d) not in _sys.path:
+        _sys.path.insert(0, str(_d))
+
+
 import os
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
