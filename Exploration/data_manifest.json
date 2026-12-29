@@ -1333,6 +1333,18 @@
       "source_cert": "Local/rupert_018_093/cert_018_093.json",
       "archive_url": null
     },
+    "polys/poly_lambda_019_046.json.gz": {
+      "m": 19,
+      "n": 46,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 4096,
+      "gz_bytes": 5530434,
+      "gz_sha256": "cd88bcdf50851b87eeca95135f02ac6461b59c9b76f290743a6f7727a495fad1",
+      "raw_sha256": "fa2b84da82076cf366ac3c5ea8262b9eb2d006b0fb186c306cf320a3c93bfbbf",
+      "source_cert": "Local/rupert_019_046/cert_019_046.json",
+      "archive_url": null
+    },
     "polys/poly_lambda_020_031.json.gz": {
       "m": 20,
       "n": 31,

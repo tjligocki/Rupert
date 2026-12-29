@@ -2,7 +2,7 @@
 Local Discovery & Certification Card: (m=19, n=46) [q=2, r=8]
 ========================================================================
 Run directory : Local/rupert_019_046
-Status        : NUMERICAL_ONLY (local_certified=True)
+Status        : EXACT_LOCAL_CERTIFIED (local_certified=True)
 Basin hits    : 2/160
 Floor check   : peel(19,27)+1=2.0258947145
 Inactive |J|  : 0
@@ -15,7 +15,14 @@ Stage timing  : {'find': 128.45, 'ideal': 2.1, 'cert': 47.15}
 lambda = f(m,n)^2 = 2.0433677406723440296818301975747801189436856543468
 delta  = lam - q  = 0.043367740672344
 M      = 1/f(m,n) = 0.69956284233058583138340204160807761309897916607939
-Residuals         : stiefel=4.00417e-146, poly_k=None
+Residuals         : stiefel=5.52609e-225, poly_k_rel=1.44955e-1321
+
+P_lambda(k) [deg 4096, irred=True]:
+  External   : polys/poly_lambda_019_046.json.gz (5,530,434 bytes, gz_sha256=cd88bcdf50851b87...)
+  Preview    : 374205365089213343...(950d)...000000000000*k^4096 + ... + 307801998035449840...(2753d)...000000000000  [max_coeff_digits=3457]
+
+P_M(M)      [deg 8192, irred=True]:
+  Derived    : M^8192 * P_lambda(1/M^2) (non-split field: deg_M = 2 * deg_k)
 
 Notes:
   - Triggers: MISSING | target_floor=peel(19,27)+1=2.0258947145
