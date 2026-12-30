@@ -1009,6 +1009,18 @@
       "source_cert": "Local/rupert_014_057/cert_014_057.json",
       "archive_url": null
     },
+    "polys/poly_lambda_014_061.json.gz": {
+      "m": 14,
+      "n": 61,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 9216,
+      "gz_bytes": 34243225,
+      "gz_sha256": "f7b4c3b7da85e8c5cabbb59b17f67ae1dc217ca55e737819661102a6eb405828",
+      "raw_sha256": "5c67db3f6b529ce14fd0fd0c749dcb999aa2ed1b497166b29412952e6298659c",
+      "source_cert": "Local/rupert_014_061/cert_014_061.json",
+      "archive_url": null
+    },
     "polys/poly_lambda_014_072.json.gz": {
       "m": 14,
       "n": 72,
@@ -1021,6 +1033,18 @@
       "source_cert": "Local/rupert_014_072/cert_014_072.json",
       "archive_url": null
     },
+    "polys/poly_lambda_014_075.json.gz": {
+      "m": 14,
+      "n": 75,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 9216,
+      "gz_bytes": 35708088,
+      "gz_sha256": "16fde04f6907f8fc312941d13d7ecb1c43f4a8b1c449ed58395f73ffd0ea67dc",
+      "raw_sha256": "ec9f6c19bbbb03fbfd11ecaca0a21dd5161b74d8134fb2206d150f6008dad345",
+      "source_cert": "Local/rupert_014_075/cert_014_075.json",
+      "archive_url": null
+    },
     "polys/poly_lambda_014_086.json.gz": {
       "m": 14,
       "n": 86,
@@ -1031,6 +1055,18 @@
       "gz_sha256": "2d386bfbb1993fbe7520881f6328e18bc5250af04e45cc57363df22e5879fd76",
       "raw_sha256": "a13a3392b78f0d3a351e0cd22fa39b448b65652c47c120942a2c4404dbebfe22",
       "source_cert": "Local/rupert_014_086/cert_014_086.json",
+      "archive_url": null
+    },
+    "polys/poly_lambda_014_089.json.gz": {
+      "m": 14,
+      "n": 89,
+      "kind": "lambda",
+      "var": "k",
+      "degree": 9216,
+      "gz_bytes": 36920198,
+      "gz_sha256": "1efc01b0257dcb246da11437ad9075534b5512a8f9d1f7ed445517430d2d0538",
+      "raw_sha256": "0746546f58356e5df5e1ae764aca4fde306b7218016eb2fba179020b85422248",
+      "source_cert": "Local/rupert_014_089/cert_014_089.json",
       "archive_url": null
     },
     "polys/poly_lambda_014_099.json.gz": {
