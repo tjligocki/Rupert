@@ -36,3 +36,10 @@
   * Found exact Fake-$(3,5)$ crossover $L_{\mathrm{cross}} = 11 - 6\sqrt{2} - 4\sqrt{10 - 7\sqrt{2}} \approx 1.24661728$ and enumerated `(4, 7)` canonical strata (`21,124` modulo $B_7 \times B_4$; real-Stiefel runner-up Path $P_4$ at `1.220703`, gap `+0.0367`).
   * Completed zero-assumption ($N$-free, inactive-allowed) $r = 2$ Master Spoke reduction: $k_a = 0$ and $k_a + k_b \ge 5$ closed algebraically; $(1,1), (1,2), (1,3), (2,2)$ reduced via unified 5-term Type-S LP to 10D--14D bounds verified nonnegative on $[L_{\mathrm{cross}}, 2]^2$; confirmed row-count-free decoupling breaks at $r \ge 3$ while symmetric Unbalanced Hub-Star holds across $m = 4, 5, 6$.
 * **Docs Synced:** Updated Google Doc *Generalized Prince Rupert Problem — Theoretical Status & Epistemic Boundaries* and all five living Markdown docs.
+
+---
+
+<!-- JAN_2_2027_1443_UPDATE -->
+## 2027-01-02 (Archive Promotion) — `(14, 43)` Certified (`deg = 24,576`, Non-Split) & Living Docs Synced
+* **Relay & Certification (`2b3e9b25`):** Relayed `poly_Delta_014_043.json.gz` (`125 MB`, SHA-256 verified) from `tjl-pi-pharm` to `spencer` and completed unreduced 100-dps certification in `649.8 s`: $\deg P_\lambda = 24{,}576$, $\deg P_M = 49{,}152$, $h_\lambda = 20{,}913\text{d}$, non-split proven ($q = 53, r = 20$), Stiefel residual `5.1899e-176`, polynomial relative residuals `4.5057e-17931`, external blob `poly_lambda_014_043.json.gz` (`201 MB`, blob `#158`) SHA-256 readback verified.
+* **Updated Verified Counts (`0` Audit Violations):** `Local/` ($m \le n \le 100$): **`1,923 / 2,200` (`87.41%`)** exact (`535` `EXACT_GLOBAL_PROVEN`, `1,388` `EXACT_LOCAL_CERTIFIED`, `277` `NUMERICAL_ONLY`); core $m < n \le 50$: **`821 / 925` (`88.76%`)** (`232` / `589` / `104`); `Global/`: `393` audited certificates; `data_manifest.json`: `158` blobs.
