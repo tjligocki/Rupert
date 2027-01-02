@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\outdeg}{\operatorname{outdeg}}
+\newcommand{\indeg}{\operatorname{indeg}}
+\newcommand{\lamHS}{\lambda_{\mathrm{HS}}}
+\newcommand{\DeltaHS}{\Delta_{\mathrm{HS}}}
+
+\title{All-$m$, All-$q$ Global Optimality and Uniqueness of the Hub-Star $K_{1,m-1}$\\
+Over All Weight-$\le 2$ Matrices in the Generalized Prince Rupert Problem}
+\author{Terry J. Ligocki \and Generalized Rupert Project}
+\date{January 2, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $m \ge 2$ and $q \ge 1$, set $n = mq + m - 1 = m(q + 1) - 1$. We prove unconditionally and completely computer-free that among all nonnegative matrices $A \in \R_{\ge 0}^{n \times m}$ whose rows have support size at most $2$ ($|\supp(A_i)| \le 2$), row $\ell_1$-sums at most $1$, equal column squared Euclidean norms $\lambda$, and pairwise orthogonality-triangle inequalities $2 A_{i,a} A_{i,b} \le \sum_{j=1}^n A_{j,a} A_{j,b}$ ($1 \le a < b \le m$)---in particular, among all weight-$\le 2$ orthonormal Stiefel frames $U \in V_m(\R^n)$ with zero symmetry, all-activity, or sign-stratum assumptions---the global maximum of $\lambda$ is
+\[
+\lamHS(m, q) \;=\; q + \frac{m - 1}{(\sqrt{m} + \sqrt{2})^2},
+\]
+attained uniquely (up to $S_n \times S_m$ for $A$, and $B_n \times B_m$ for signed Stiefel frames $U$) by the Hub-Star crystal $K_{1,m-1}$. The proof proceeds by a single direct induction on $m$ from the trivial base case $m = 1$ ($n = q$) via four elementary lemmas: Edge Compression, Monotone Cycle Breaking, Disconnected Forest Elimination \& Tree Balancing, and Canonical Tree Orientation.
+\end{abstract}
+
+\section{Setup and Main Theorem}
+
+In the Generalized Prince Rupert Problem for dimensions $1 \le m \le n$, one minimizes $M(U) = \max_{1 \le i \le n} \|u_i\|_1$ over the Stiefel manifold $V_m(\R^n) = \{U \in \R^{n \times m} : U^\top U = I_m\}$. Rescaling $V := U / M(U)$ and passing to entrywise magnitudes $A_{i,c} := |V_{i,c}|$ yields a nonnegative matrix $A \in \R_{\ge 0}^{n \times m}$ with $\lambda := M(U)^{-2}$ satisfying:
+\begin{align}
+\sum_{c=1}^m A_{i,c} &\le 1 && (1 \le i \le n), \label{eq:rowl1}\\
+\sum_{i=1}^n A_{i,c}^2 &= \lambda && (1 \le c \le m), \label{eq:colnorm}\\
+2 A_{i,a} A_{i,b} &\le \sum_{j=1}^n A_{j,a} A_{j,b} && (1 \le i \le n,\; 1 \le a < b \le m). \label{eq:pairtri}
+\end{align}
+Condition~\eqref{eq:pairtri} follows immediately from column orthogonality $\sum_{j=1}^n V_{j,a} V_{j,b} = 0$ via the triangle inequality $|V_{i,a} V_{i,b}| = \bigl|\sum_{j \ne i} V_{j,a} V_{j,b}\bigr| \le \sum_{j \ne i} A_{j,a} A_{j,b}$.
+
+For $r = m - 1$, i.e.\ $n = mq + m - 1$ ($m \ge 2$, $q \ge 1$), the \emph{Hub-Star} construction $K_{1,m-1}$ places $q$ pure rows $e_1^\top$ on the hub column $c = 1$, $q - 1$ pure rows $e_c^\top$ on each spoke column $c \in \{2,\dots,m\}$, and two identical bridge rows $y_0 e_1^\top + x_0 e_c^\top$ per spoke $c \in \{2,\dots,m\}$, where
+\begin{equation}\label{eq:hubstar-params}
+\DeltaHS(m) \;:=\; \frac{m - 1}{(\sqrt{m} + \sqrt{2})^2}, \qquad
+x_0 \;:=\; \sqrt{\frac{1 + \DeltaHS(m)}{2}} \;=\; \frac{\sqrt{m} + 1/\sqrt{2}}{\sqrt{m} + \sqrt{2}}, \qquad
+y_0 \;:=\; 1 - x_0 \;=\; \frac{1}{\sqrt{2m} + 2}.
+\end{equation}
+One checks directly that $(q - 1) + 2 x_0^2 = q + \DeltaHS(m)$ on every spoke, $q + 2(m - 1) y_0^2 = q + \DeltaHS(m)$ on the hub, and assigning opposite signs $(+y_0, +x_0)$ and $(+y_0, -x_0)$ to each spoke pair gives an exact signed Stiefel matrix $U \in V_m(\R^n)$ achieving $\lamHS(m, q) := q + \DeltaHS(m)$. Moreover, $\DeltaHS(m)$ is strictly increasing in $m \ge 1$ (with $\DeltaHS(1) = 0$ and $\lamHS(1, q) = q$).
+
+\begin{theorem}[All-$m$, All-$q$ Weight-$\le 2$ Hub-Star Optimality and Uniqueness]\label{thm:main}
+Let $m \ge 2$ and $q \ge 1$ be integers, and set $n = mq + m - 1$. Let $A \in \R_{\ge 0}^{n \times m}$ satisfy \eqref{eq:rowl1}--\eqref{eq:pairtri} and $|\supp(A_i)| \le 2$ for every row $i \in \{1,\dots,n\}$. Then
+\[
+\lambda \;\le\; \lamHS(m, q) \;=\; q + \frac{m - 1}{(\sqrt{m} + \sqrt{2})^2},
+\]
+with equality if and only if $A$ is $S_n \times S_m$-equivalent to the Hub-Star magnitude matrix $K_{1,m-1}$. Consequently, among all weight-$\le 2$ Stiefel frames $U \in V_m(\R^n)$, $M(U) \ge \lamHS(m, q)^{-1/2}$ with unique equality up to $B_n \times B_m$ symmetry at the signed Hub-Star frame.
+\end{theorem}
+
+\section{Four Elementary Lemmas}
+
+We first record the single-column consequence of \eqref{eq:pairtri} proved in \texttt{half\_integer\_scale\_invariance\_proof.tex} (Theorem~3.1). For any real $T \ge 1$, write $T = r + \alpha$ with $r = \lfloor T \rfloor \in \Z_{\ge 1}$ and $\alpha \in [0, 1)$, and define
+\[
+\Phi^{-1}(T) \;:=\; \begin{cases}
+r + \frac{1}{2}\alpha^2, & 0 \le \alpha \le \frac{1}{2},\\[3pt]
+(r - 1) + \frac{1}{2}(1 + \alpha)^2, & \frac{1}{2} \le \alpha < 1.
+\end{cases}
+\]
+Note that $\Phi^{-1}$ is continuous and strictly increasing on $[1, \infty)$ with inverse
+\[
+\Phi(r + d) \;=\; \min\Bigl(r + \sqrt{2d},\;\; r - 1 + \sqrt{2(1 + d)}\Bigr)
+\qquad (r \in \Z_{\ge 1},\; d \in [0, 1)),
+\]
+where the first branch (Branch~A) attains the minimum for $d \in [0, \frac{1}{8}]$ and the second (Branch~B) for $d \in [\frac{1}{8}, 1)$. For any $(u_i, t_i) \in [0,1]^2$ with $2 u_i t_i (1 - t_i) \le \sum_j u_j t_j (1 - t_j)$ and $M = \sum_i u_i t_i^2 > 1$, we have $T := \sum_i t_i \ge M > 1$ and $M \le \Phi^{-1}(T)$, hence $T \ge \Phi(M)$, with equality forcing $u_i = 1$ on all nonzero terms and entry multiset $\{1^{(r)}, \sqrt{d/2}, \sqrt{d/2}\}$ (Branch~A) or $\{1^{(r-1)}, \sqrt{(1+d)/2}, \sqrt{(1+d)/2}\}$ (Branch~B).
+
+\begin{lemma}[Edge Compression]\label{lem:compress}
+Let $k \ge 2$ and let $(a_1, b_1), \dots, (a_k, b_k) \in \R_{\ge 0}^2$ satisfy $a_i + b_i \le 1$ and $2 a_i b_i \le \sum_{j=1}^k a_j b_j$ for all $i$. Set $M_a := \sum_{i=1}^k a_i^2$ and $M_b := \sum_{i=1}^k b_i^2$. Then there exist integers $p_a, p_b \ge 0$ such that either:
+\begin{enumerate}
+\item[(i)] $p_a + p_b = k$ and $M_a \le p_a,\; M_b \le p_b$ (with strict inequality in at least one bound whenever some row has $a_i b_i > 0$); or
+\item[(ii)] $p_a + p_b = k - 2$ and there exists $x \in (0, 1)$ with $M_a \le p_a + 2 x^2$ and $M_b \le p_b + 2(1 - x)^2$.
+\end{enumerate}
+Moreover, if $M_a = q_a + d_a$ and $M_b = q_b + d_b$ with $q_a + q_b = k - 1$, $d_a \in (\frac{1}{8}, 1)$, and $d_b \in (0, \frac{1}{8})$ (or vice versa), then equality in both inequalities of (ii) forces the $k$ rows to consist of exactly $p_a$ pure rows $(1, 0)$, $p_b$ pure rows $(0, 1)$, and two identical bridge rows $(x, 1 - x)$.
+\end{lemma}
+
+\begin{proof}
+Observe that $M_a + M_b = \sum_{i=1}^k (a_i^2 + b_i^2) \le \sum_{i=1}^k (a_i + b_i)^2 \le k$, with strict inequality whenever any $a_i b_i > 0$. If $\lceil M_a \rceil + \lceil M_b \rceil \le k$, setting $p_a := \lceil M_a \rceil$ and $p_b := k - p_a \ge \lceil M_b \rceil$ gives (i), with $M_a + M_b < k = p_a + p_b$ if any $a_i b_i > 0$.
+
+Assume henceforth that $\lceil M_a \rceil + \lceil M_b \rceil \ge k + 1$. Write $M_a = q_a + d_a$ and $M_b = q_b + d_b$ with $q_a, q_b \in \Z_{\ge 0}$ and $d_a, d_b \in [0, 1)$. Neither $d_a$ nor $d_b$ can vanish (otherwise $\lceil M_a \rceil + \lceil M_b \rceil \le M_a + M_b + 1$ with one integer would contradict $M_a + M_b \le k$ unless $M_a + M_b = k$ and the other is also an integer, giving $\lceil M_a \rceil + \lceil M_b \rceil = k$). Thus $d_a, d_b \in (0, 1)$, whence $q_a + q_b < M_a + M_b \le k$ and $(q_a + 1) + (q_b + 1) \ge k + 1$, forcing $q_a + q_b = k - 1$.
+
+\medskip\noindent\textbf{Subcase 1a ($q_a \ge 1$ and $q_b \ge 1$).}
+For each row $i$ with $s_i := a_i + b_i > 0$, set $u_i := s_i^2 \in (0, 1]$ and $t_i := a_i / s_i \in [0, 1]$ (with $u_i = t_i = 0$ if $s_i = 0$). Then $T_a := \sum t_i$ and $T_b := \sum (1 - t_i)$ satisfy $T_a + T_b \le k = q_a + q_b + 1$. Since $M_a > 1$ and $M_b > 1$, Theorem~3.1 of \texttt{half\_integer\_scale\_invariance\_proof.tex} gives $T_a \ge \Phi(q_a + d_a)$ and $T_b \ge \Phi(q_b + d_b)$, so $\Phi(q_a + d_a) + \Phi(q_b + d_b) \le q_a + q_b + 1$.
+\begin{itemize}
+\item If $d_a > \frac{1}{8}$ and $d_b > \frac{1}{8}$, both columns use Branch~B, yielding $\sqrt{2(1+d_a)} + \sqrt{2(1+d_b)} \le 3$, impossible because each radical exceeds $\frac{3}{2}$.
+\item If $d_a \le \frac{1}{8}$ and $d_b \le \frac{1}{8}$, then $\sqrt{d_a/2} + \sqrt{(1+d_b)/2} \le \frac{1}{4} + \frac{3}{4} = 1$, giving (ii) with $p_a = q_a$, $p_b = q_b - 1$, and $x = \sqrt{d_a/2} \in (0, 1)$.
+\item If $d_a \le \frac{1}{8}$ and $d_b > \frac{1}{8}$, Branch~A on $a$ and Branch~B on $b$ give $(q_a + \sqrt{2 d_a}) + (q_b - 1 + \sqrt{2(1 + d_b)}) \le q_a + q_b + 1$, i.e.\ $\sqrt{d_a/2} + \sqrt{(1+d_b)/2} \le 1$, giving (ii) with $p_a = q_a$, $p_b = q_b - 1$, and $x = \sqrt{d_a/2}$. Equality forces $T_a = q_a + \sqrt{2 d_a}$, $T_b = q_b - 1 + \sqrt{2(1+d_b)}$, and $T_a + T_b = k$ (so every row is active, $a_i + b_i = 1$), with the exact Single-Column equality multisets $\{1^{(q_a)}, x, x, 0^{(q_b - 1)}\}$ in column $a$ and $\{1^{(q_b - 1)}, 1-x, 1-x, 0^{(q_a)}\}$ in column $b$. The symmetric case $d_a > \frac{1}{8},\; d_b \le \frac{1}{8}$ gives $p_a = q_a - 1$, $p_b = q_b$, and $x = \sqrt{(1+d_a)/2}$.
+\end{itemize}
+
+\medskip\noindent\textbf{Subcase 1b ($q_a = 0$ and $q_b = k - 1$, or symmetrically $q_b = 0$ and $q_a = k - 1$).}
+Assume $q_a = 0$ and $q_b = k - 1 \ge 1$, so $M_a = d_a \in (0, 1)$ and $M_b = (k - 1) + d_b > k - 1$. First, for every row $j \in \{1,\dots,k\}$, since $a_j \le 1 - b_j$,
+\begin{equation}\label{eq:row-slack-id}
+1 - b_j^2 - 2 a_j b_j \;\ge\; 1 - b_j^2 - 2(1 - b_j)b_j \;=\; (1 - b_j)^2 \;\ge\; a_j^2.
+\end{equation}
+\emph{No-Big-Entry Claim:} Every row satisfies $a_i < \frac{1}{2}$. Indeed, if some row $i$ had $a_i \ge \frac{1}{2}$, summing $1 - b_j^2 \ge 2 a_j b_j$ from~\eqref{eq:row-slack-id} over $j \ne i$ and applying pairwise triangle ($\sum_{j \ne i} a_j b_j \ge a_i b_i$) would yield
+\[
+k - M_b \;=\; (1 - b_i^2) + \sum_{j \ne i} (1 - b_j^2) \;\ge\; 1 - b_i^2 + 2 a_i b_i \;=\; 1 + b_i(2 a_i - b_i) \;\ge\; 1
+\]
+(since $2 a_i \ge 1 \ge b_i$), contradicting $M_b > k - 1$.
+
+Let $A := \max_{1 \le i \le k} a_i \in (0, \frac{1}{2})$, attained at row $i = 1$.
+\begin{itemize}
+\item \emph{If $M_a \ge 2 A^2$:} Then $\sum_{i=1}^k a_i \ge M_a / A \ge \sqrt{2 M_a}$. Since $b_i \le 1 - a_i$ gives $1 - b_i^2 \ge 2 a_i - a_i^2$, summing over $i = 1,\dots,k$ yields
+\[
+1 - d_b \;=\; k - M_b \;\ge\; 2\sum_{i=1}^k a_i - M_a \;\ge\; 2\sqrt{2 M_a} - M_a,
+\]
+which rearranges identically to $1 + d_b \le (\sqrt{2} - \sqrt{M_a})^2$, i.e.\ $\sqrt{M_a/2} + \sqrt{(1 + d_b)/2} \le 1$ (since $2\sqrt{2M_a} - M_a < 1$ forces $M_a < (\sqrt{2}-1)^2 < 2$). Setting $p_a = 0$, $p_b = k - 2$, and $x = \sqrt{M_a/2} \in (0, 1)$ gives (ii). Equality forces $M_a = 2 A^2$, every nonzero $a_i$ equal to $A$ (hence exactly two rows with $a_i = A$ and $k - 2$ rows with $a_i = 0$), and $b_i = 1 - a_i$ for all $i$.
+\item \emph{If $M_a < 2 A^2$:} Summing $1 - b_j^2 \ge 2 a_j b_j + a_j^2$ from~\eqref{eq:row-slack-id} over $j \ge 2$ and applying pairwise triangle ($\sum_{j \ge 2} a_j b_j \ge A b_1$) gives
+\[
+1 - d_b \;=\; (1 - b_1^2) + \sum_{j=2}^k (1 - b_j^2) \;\ge\; (1 - b_1^2) + 2 A b_1 + (M_a - A^2) \;=:\; g(b_1).
+\]
+Because $g$ is concave on $[0, 1 - A]$, we have $g(b_1) \ge \min(g(0), g(1 - A))$. Here $g(0) = 1 + (M_a - A^2) \ge 1 > 1 - d_b$, while
+\[
+g(1 - A) \;=\; 4 A(1 - A) + M_a \;>\; 2\sqrt{2 M_a} - M_a
+\]
+because $\sqrt{M_a/2} < A < \frac{1}{2}$ and $t \mapsto 4t(1 - t)$ is strictly increasing on $[0, \frac{1}{2}]$. Since $1 - d_b < 1$, this forces $1 - d_b > 2\sqrt{2 M_a} - M_a$ strictly, yielding strict inequality in (ii) with $p_a = 0$, $p_b = k - 2$, and $x = \sqrt{M_a/2}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Monotone Cycle Breaking]\label{lem:cycle}
+Consider a simple undirected graph $G = ([m], E)$ with integer pure-row counts $p_c \ge 0$ and one real parameter $x_e \in (0, 1)$ per edge $e = \{u, v\} \in E$, defining vertex norms
+\[
+L_c \;:=\; p_c + \sum_{e=\{c, v\} \in E} 2 x_{e \to c}^2,
+\]
+where $x_{e \to u} + x_{e \to v} = 1$. If $G$ contains a simple cycle $C = (v_0, v_1, \dots, v_{\ell-1}, v_0)$ ($\ell \ge 3$), then at least one edge of $C$ can be deleted and replaced by $2$ pure rows at one of its endpoints so that $L_{v_0}$ strictly increases and $L_c$ is unchanged for every $c \ne v_0$.
+\end{lemma}
+
+\begin{proof}
+Write $x_j := x_{e_j \to v_j} \in (0, 1)$ for each cycle edge $e_j = \{v_j, v_{j+1}\}$ (indices mod $\ell$), so the cycle contribution to $L_{v_j}$ is $c_j(x) := 2(1 - x_{j-1})^2 + 2 x_j^2$. Reversing the cyclic orientation replaces the product $P(x) := \prod_{j=0}^{\ell-1} \frac{1 - x_j}{x_j}$ by $1 / P(x)$; hence, without loss of generality, $P(x^{(0)}) \le 1$ at the initial vector $x^{(0)} \in (0, 1)^\ell$.
+
+Increase $x_0(t) := t$ continuously from $x_0^{(0)}$, and for $j = 1, \dots, \ell - 1$ define $x_j(t)$ inductively by preserving $c_j(x(t)) = c_j(x^{(0)})$:
+\[
+x_j(t) \;=\; \sqrt{\tfrac{1}{2} c_j(x^{(0)}) - \bigl(1 - x_{j-1}(t)\bigr)^2}.
+\]
+Because $x_{j-1}(t)$ increases, $(1 - x_{j-1}(t))^2$ decreases, so the radicand increases smoothly from $(x_j^{(0)})^2 > 0$. Thus $x_0(t), \dots, x_{\ell-1}(t)$ remain smooth and strictly increasing until the first time $t^* \in (x_0^{(0)}, 1]$ at which $\max_{0 \le j \le \ell - 1} x_j(t^*) = 1$. Differentiating $2(1 - x_{j-1})^2 + 2 x_j^2 = \mathrm{const}$ gives $x_j'(t) = \frac{1 - x_{j-1}(t)}{x_j(t)} x_{j-1}'(t)$, so by the chain rule
+\[
+\frac{d}{dt}\, c_0(x(t)) \;=\; 4 x_0(t) - 4(1 - x_{\ell-1}(t))\, x_{\ell-1}'(t) \;=\; 4 x_0(t)\bigl(1 - P(x(t))\bigr).
+\]
+For every $t \in (x_0^{(0)}, t^*]$, every coordinate satisfies $x_j(t) > x_j^{(0)} > 0$; since $s \mapsto \frac{1 - s}{s}$ is strictly decreasing on $(0, 1]$, we have $P(x(t)) < P(x^{(0)}) \le 1$, hence $\frac{d}{dt} c_0(x(t)) > 0$ throughout $(x_0^{(0)}, t^*]$. Therefore $c_0(x(t^*)) > c_0(x^{(0)})$ strictly while every $c_j$ ($j \ne 0$) is preserved. Deleting each edge $e_j$ reaching $x_j(t^*) = 1$ and increasing $p_{v_j}$ by $2$ preserves $\sum_c p_c + 2|E|$ and all $L_c$ ($c \ne v_0$), strictly increases $L_{v_0}$, and breaks $C$.
+\end{proof}
+
+\begin{lemma}[Disconnected Forest Elimination and Tree Balancing]\label{lem:tree-balance}
+Fix $q \ge 1$ and $m \ge 2$, and suppose Theorem~\ref{thm:main} holds for all $1 \le m' < m$ (note $\lamHS(1, q) = q$ is trivial). Let $F = ([m], E)$ be a forest with integer pure counts $p_c \ge 0$, edge parameters $x_e \in (0, 1)$, total rows $\sum_{c=1}^m p_c + 2|E| = mq + m - 1$, and vertex norms $L_c \ge \lambda \ge \lamHS(m, q)$ for all $c \in [m]$. Then:
+\begin{enumerate}
+\item[(a)] $F = T$ must be a spanning tree ($|E| = m - 1$ and $\sum_{c=1}^m p_c = m(q - 1) + 1$).
+\item[(b)] Letting $x^* \in [0, 1]^{m-1}$ maximize $M(x) := \min_{1 \le c \le m} L_c(x)$ over $[0, 1]^{m-1}$ and setting $\lambda_{\max} := M(x^*) \ge \lambda$, we have $x_e^* \in (0, 1)$ for every $e \in E(T)$ and $L_c(x^*) = \lambda_{\max}$ for every $c \in V(T)$. Moreover, if $L_{c^*} > \lambda$ at some vertex $c^*$ in the initial forest, then $\lambda_{\max} > \lambda$ strictly.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose $F$ is disconnected into components $(V_1, E_1), \dots, (V_K, E_K)$ with $K \ge 2$, $m_j = |V_j| \in \{1, \dots, m - 1\}$, and row counts $n_j := \sum_{c \in V_j} p_c + 2|E_j|$. Since $\sum_{j=1}^K \bigl(m_j(q + 1) - n_j\bigr) = m(q + 1) - (m(q + 1) - 1) = 1$, at least one component $j^*$ satisfies $n_{j^*} \le m_{j^*}(q + 1) - 1 = m_{j^*} q + m_{j^*} - 1$. Scaling every column $c \in V_{j^*}$ of the corresponding block matrix by $\sqrt{\lambda / L_c} \le 1$ (and padding zero rows if $n_{j^*} < m_{j^*} q + m_{j^*} - 1$) yields a weight-$\le 2$ matrix in $(m_{j^*}, m_{j^*} q + m_{j^*} - 1)$ satisfying \eqref{eq:rowl1}--\eqref{eq:pairtri} with column norm $\lambda$. By the inductive hypothesis, $\lambda \le \lamHS(m_{j^*}, q) < \lamHS(m, q)$, a contradiction. Hence $F = T$ is connected, so $|E| = m - 1$ and $\sum_{c=1}^m p_c = mq + m - 1 - 2(m - 1) = m(q - 1) + 1$.
+
+(b) Because $[0, 1]^{m-1}$ is compact and $M$ is continuous, a maximizer $x^*$ exists with $\lambda_{\max} = M(x^*) \ge \lambda \ge \lamHS(m, q)$. If any $x_e^* \in \{0, 1\}$, replacing edge $e$ by $2$ pure rows at the endpoint receiving mass $2$ disconnects $T$ into a forest with $L_c \ge \lambda_{\max} \ge \lamHS(m, q)$, impossible by (a). Thus $x^* \in (0, 1)^{m-1}$.
+
+Finally, for any $x \in (0, 1)^{m-1}$ with $L_c(x) \ge \mu$ for all $c$ and $L_{c^*}(x) > \mu$ at some vertex $c^*$, root $T$ at $c^*$ and perturb each edge $e = (u, v)$ (with $u$ closer to $c^*$ than $v$) slightly away from $u$ toward $v$ by $\varepsilon_e > 0$ (since $x_e \in (0, 1)$, $\frac{d}{dx}(2x^2) = 4x > 0$ and $\frac{d}{dx}(2(1-x)^2) = -4(1-x) < 0$). Choosing $\varepsilon_e$ inductively top-down by depth from $c^*$ so that $\varepsilon_e$ at depth $d$ is sufficiently small relative to depth $d - 1$ raises every vertex strictly above $\mu$. Applying this observation to the initial tree proves $\lambda_{\max} > \lambda$ whenever any initial $L_{c^*} > \lambda$, and applying it at $x^*$ proves $L_c(x^*) = \lambda_{\max}$ for every $c \in V(T)$.
+\end{proof}
+
+\begin{lemma}[Canonical Tree Orientation and Exact Vertex Identity]\label{lem:orient}
+Under the hypotheses and notation of Lemma~\ref{lem:tree-balance}, write $\lambda_{\max} = q + \Delta_{\max}$ with $\Delta_{\max} \ge \DeltaHS(m) > 0$, and set $x_0 := \sqrt{(1 + \Delta_{\max})/2} \in (\frac{1}{\sqrt{2}}, 1)$. Then:
+\begin{enumerate}
+\item[(a)] Every edge $e = \{u, v\} \in E(T)$ splits $T \setminus \{e\}$ into subtrees $T_u, T_v$ whose pure-row sums $P(S) := \sum_{c \in S} p_c$ satisfy $\{P(T_u) - |T_u|(q - 1),\; P(T_v) - |T_v|(q - 1)\} = \{0, 1\}$.
+\item[(b)] Orienting each edge $e = (u \to v)$ from the $0$-excess subtree $T_u$ to the $1$-excess subtree $T_v$ and writing $x_e := x_{e \to u}$, we have
+\begin{equation}\label{eq:vertex-id}
+p_w + \outdeg(w) \;=\; q \qquad \text{and} \qquad
+\Delta_{\max} \;=\; \sum_{e \text{ out of } w} \bigl(2 x_e^2 - 1\bigr) + \sum_{e \text{ into } w} 2(1 - x_e)^2
+\end{equation}
+for every $w \in V(T)$, with $2 x_e^2 > 1$ (hence $\frac{1}{\sqrt{2}} < x_e \le x_0$) for every $e \in E(T)$.
+\item[(c)] $\Delta_{\max} \le \DeltaHS(m)$, with equality if and only if $T$ is the star $K_{1, m-1}$ with $p_r = q$ at the hub $r$, $p_w = q - 1$ at every leaf $w \ne r$, and $x_e = x_0 = x_{\mathrm{HS}}(m)$ on every edge.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For any edge $e = \{u, v\}$, $T \setminus \{e\}$ has components $T_u, T_v$ with $m_u + m_v = m$ ($1 \le m_u, m_v \le m - 1$) and $P(T_u) + P(T_v) = m(q - 1) + 1 = m_u(q - 1) + m_v(q - 1) + 1$. Suppose some side, say $T_u$, had $P(T_u) \le m_u(q - 1) - 1$. Then $T_u$ has $P(T_u) + 2(m_u - 1) \le m_u(q + 1) - 3$ internal rows and receives mass $2 x_{e \to u}^2$ at vertex $u$ from edge $e$. Replacing edge $e$'s contribution to $u$ by two pure rows $x_{e \to u} e_u^\top$ (valid since $x_{e \to u} \le 1$, sum of squares $2 x_{e \to u}^2$) yields a weight-$\le 2$ matrix in $(m_u, m_u q + m_u - 1)$ satisfying \eqref{eq:rowl1}--\eqref{eq:pairtri} with every column norm equal to $\lambda_{\max}$. The inductive hypothesis gives $\lambda_{\max} \le \lamHS(m_u, q) < \lamHS(m, q)$, a contradiction. Hence $P(T_u) \ge m_u(q - 1)$ and $P(T_v) \ge m_v(q - 1)$, forcing one excess to be $0$ and the other to be $1$.
+
+(b) Orient $e = (u \to v)$ so that $P(T_u) = m_u(q - 1)$ and $P(T_v) = m_v(q - 1) + 1$, and set $x_e := x_{e \to u}$. If $2 x_e^2 \le 1$, replacing edge $e$'s contribution to $u$ by a single pure row $(\sqrt{2}\, x_e) e_u^\top$ (row sum $\sqrt{2}\, x_e \le 1$) produces a valid weight-$\le 2$ matrix on $m_u$ columns with $m_u(q - 1) + 2(m_u - 1) + 1 = m_u q + m_u - 1$ rows achieving $\lambda_{\max}$, again contradicting $\lambda_{\max} \le \lamHS(m_u, q) < \lamHS(m, q)$. Therefore $2 x_e^2 > 1$ for every $e \in E(T)$.
+
+Now fix any vertex $w \in V(T)$ and let $C_1, \dots, C_d$ be the connected components of $T \setminus \{w\}$. Each edge $w \to c_j$ outgoing from $w$ has $P(C_j) = |C_j|(q - 1) + 1$, while each incoming edge $c_j \to w$ has $P(C_j) = |C_j|(q - 1)$. Summing $P$ over $\{w\}$ and $C_1,\dots,C_d$ gives
+\[
+m(q - 1) + 1 \;=\; p_w + \sum_{j=1}^d |C_j|(q - 1) + \outdeg(w) \;=\; p_w + (m - 1)(q - 1) + \outdeg(w),
+\]
+so $p_w + \outdeg(w) = q$. Substituting $p_w = q - \outdeg(w)$ into $q + \Delta_{\max} = L_w(x^*)$ cancels $q$ identically and yields the second equation in~\eqref{eq:vertex-id}. Because every term $2 x_e^2 - 1$ is strictly positive and every $2(1 - x_e)^2 \ge 0$, every edge $e = (u \to v)$ satisfies $0 < 2 x_e^2 - 1 \le \Delta_{\max}$, i.e.\ $\frac{1}{\sqrt{2}} < x_e \le \sqrt{(1 + \Delta_{\max})/2} = x_0$.
+
+(c) Summing $L_c(x^*) = q + \Delta_{\max}$ over all $c \in V(T)$ gives the exact defect identity
+\[
+(m - 1) - m \Delta_{\max} \;=\; \bigl(mq + m - 1\bigr) - \sum_{c=1}^m L_c(x^*) \;=\; \sum_{e \in E(T)} \bigl(2 - 2 x_e^2 - 2(1 - x_e)^2\bigr) \;=\; \sum_{e \in E(T)} 4 x_e(1 - x_e).
+\]
+Because $s \mapsto 4 s(1 - s)$ is strictly decreasing on $[\frac{1}{2}, 1]$ and $\frac{1}{2} < \frac{1}{\sqrt{2}} < x_e \le x_0$ for every $e \in E(T)$, we obtain
+\begin{equation}\label{eq:defect-floor}
+(m - 1) - m(2 x_0^2 - 1) \;\ge\; 4(m - 1)\, x_0(1 - x_0),
+\end{equation}
+which rearranges to $2(m - 2) x_0^2 - 4(m - 1) x_0 + (2m - 1) \ge 0$.
+\begin{itemize}
+\item For $m = 2$: $-4 x_0 + 3 \ge 0 \implies x_0 \le \frac{3}{4} \implies \Delta_{\max} = 2 x_0^2 - 1 \le \frac{1}{8} = \DeltaHS(2)$.
+\item For $m \ge 3$: the quadratic has roots $x_{\pm} = \frac{2(m - 1) \pm \sqrt{2m}}{2(m - 2)}$ with $x_- = \frac{\sqrt{m} + 1/\sqrt{2}}{\sqrt{m} + \sqrt{2}} = x_{\mathrm{HS}}(m) \in (\frac{3}{4}, 1)$ and $x_+ > 1$. Since $x_0 < 1 < x_+$, \eqref{eq:defect-floor} forces $x_0 \le x_{\mathrm{HS}}(m)$, hence $\Delta_{\max} = 2 x_0^2 - 1 \le \DeltaHS(m)$.
+\end{itemize}
+Equality in~\eqref{eq:defect-floor} holds if and only if $x_e = x_0 = x_{\mathrm{HS}}(m)$ for every $e \in E(T)$. Then every vertex $w$ with $\outdeg(w) \ge 1$ has $2 x_e^2 - 1 = \DeltaHS(m)$ on its outgoing edge, so~\eqref{eq:vertex-id} forces $\outdeg(w) = 1$, $\indeg(w) = 0$, and $p_w = q - 1$ (every non-sink is a leaf). Since a tree on $m$ vertices has $m - 1$ directed edges, there are $m - 1$ leaves pointing into a unique sink hub $r$ with $\outdeg(r) = 0$, $\indeg(r) = m - 1$, and $p_r = q$: $T = K_{1, m-1}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Fix $q \ge 1$ and induct on $m \ge 1$. For $m = 1$ ($n = q$), every $q \times 1$ matrix with entries in $[0, 1]$ satisfies $\lambda \le q = \lamHS(1, q)$. Now let $m \ge 2$, assume Theorem~\ref{thm:main} holds for all $1 \le m' < m$, and let $A \in \R_{\ge 0}^{n \times m}$ ($n = mq + m - 1$) satisfy \eqref{eq:rowl1}--\eqref{eq:pairtri}, $|\supp(A_i)| \le 2$, and $\lambda \ge \lamHS(m, q)$.
+
+\begin{enumerate}
+\item \textbf{Compression:} Group the nonzero rows of $A$ into pure rows (support size $1$) and active column-pair blocks $E_0 := \{\{a, b\} : \sum_i A_{i,a} A_{i,b} > 0\}$. By~\eqref{eq:pairtri}, each pair $e \in E_0$ has $k_e \ge 2$ rows. Apply Lemma~\ref{lem:compress} to every $e \in E_0$, replace every pure row entry $a_i < 1$ by $1$, and replace any zero row by an arbitrary pure row $e_1^\top$. This produces a graph $G = ([m], E)$ with integer pure counts $p_c \ge 0$, parameters $x_e \in (0, 1)$ per edge $e \in E$, total rows $\sum_{c=1}^m p_c + 2|E| = mq + m - 1$, and vertex norms $L_c \ge \lambda$ for all $c \in [m]$ (with strict inequality at some vertex if any compression, pure-row rounding, or zero-row padding was strict).
+\item \textbf{Cycle Breaking:} Iteratively apply Lemma~\ref{lem:cycle} to eliminate all simple cycles in $G$, producing a forest $F$ with $\sum_c p_c + 2|E(F)| = mq + m - 1$ and $L_c \ge \lambda$ for all $c$ (strict at some vertex if any cycle was broken).
+\item \textbf{Balancing and Orientation:} By Lemma~\ref{lem:tree-balance}, $F = T$ is a spanning tree and its balanced maximizer $x^* \in (0, 1)^{m-1}$ attains $L_c(x^*) = \lambda_{\max} \ge \lambda$ for all $c$. By Lemma~\ref{lem:orient}, $\lambda \le \lambda_{\max} \le \lamHS(m, q)$.
+\item \textbf{Uniqueness:} If $\lambda = \lamHS(m, q)$, then $\lambda_{\max} = \lambda$, so by Lemma~\ref{lem:tree-balance}(b) no initial vertex could have $L_{c^*} > \lambda$: hence $A$ had no zero rows, every pure row of $A$ had entry $1$, no cycle existed in $G$, and every application of Lemma~\ref{lem:compress} attained equality in both bounds. By Lemma~\ref{lem:orient}(c), $T = K_{1, m-1}$ with $x_e = x_{\mathrm{HS}}(m)$ on every spoke edge $e = \{1, c\}$ ($c = 2, \dots, m$).
+  \begin{itemize}
+  \item For $m \ge 3$, every spoke edge $e = \{1, c\}$ has $d_c = \DeltaHS(m) \in (\frac{1}{8}, 1)$ and $d_1 = 2 y_0^2 = \DeltaHS(m)/(m - 1) \in (0, \frac{1}{8})$ (since $\DeltaHS(m) < 1$ and $2 y_0^2 = \frac{1}{(\sqrt{m} + \sqrt{2})^2} < \frac{1}{8}$ for $m \ge 3$). By the equality clause of Lemma~\ref{lem:compress}, the $k_e$ rows on $\{1, c\}$ must consist of pure rows plus exactly two identical bridge rows $(y_0, x_0)$. Thus $A$ is $S_n \times S_m$-equivalent to $K_{1, m-1}$.
+  \item For $m = 2$, uniqueness up to $S_{2q+1} \times S_2$ (and $B_{2q+1} \times B_2$ for signed Stiefel frames) is already established by Theorem~3.2 of \texttt{half\_integer\_scale\_invariance\_proof.tex}.
+  \end{itemize}
+  Finally, for any signed Stiefel frame $U \in V_m(\R^n)$ with $|U|/M(U) = K_{1,m-1}$, orthogonality between hub column $1$ and each spoke column $c \ge 2$ forces the two bridge rows on $\{1, c\}$ to carry opposite product signs, which is unique up to $B_n \times B_m$ symmetry. \qed
+\end{enumerate}
+
+\begin{remark}[Arbitrary-Weight Landscape for $m \ge 4$]
+The pairwise orthogonality-triangle relaxation \eqref{eq:rowl1}--\eqref{eq:pairtri} without the weight-$\le 2$ restriction remains empirically tight at $\lamHS(m, q)$ across all tested $m \in \{4,5,6,7,8,10,12,16\}$ and $q \in \{1,2,3\}$ (whereas $m = 3$ admits the un-signable weight-3 matrix $I_3 \oplus 2(\frac{1}{3},\frac{1}{3},\frac{1}{3})$ at $\frac{11}{9} > \lamHS(3,1)$, with exact crossover $L_{\mathrm{cross}} = 11 - 6\sqrt{2} - 4\sqrt{10 - 7\sqrt{2}} \approx 1.246617 < \lamHS(4,1)$). Removing the weight-$\le 2$ hypothesis for $m \ge 4$ remains open.
+\end{remark}
+
+\end{document}

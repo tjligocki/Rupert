@@ -129,3 +129,11 @@ Full hardware profiles, user-space vs. root governance, SSH/Wi-Fi connectivity t
 
 * **Closed:** Unconditional, computer-free proof of $\lambda^*(2d, (2q+1)d) = q + 1/8$ and uniqueness of $U^*(2, 2q+1)^{\oplus d}$ for all $d, q \ge 1$ (`Docs/half_integer_scale_invariance_proof.{tex,pdf}`), closing `(4, 6)`, all even $n = 2\nu$ for $m = 4$, and `95` $m \ge 4$ pairs in `Global/` (now **`393`** audited certificates including all `m = 1, 2, 3` through `n = 100`; **`535`** `EXACT_GLOBAL_PROVEN` in `Local/`).
 * **Next Phase D Targets:** Attack all-$m$ Hub-Star ($r = m - 1$, $m \ge 4$) via the coupled multi-column orthogonality-triangle relaxation (tight on `(4, 7)`, `(4, 11)`, `(5, 9)`, `(6, 11)`), and investigate odd $p = 3$ scale-invariance (`(6, 8)`, `(6, 10)`).
+
+---
+
+<!-- JAN_2_2027_HUBSTAR_W2_UPDATE -->
+## January 2, 2027 Addendum — Weight-$\le 2$ Hub-Star Closed for All $m \ge 2,\; q \ge 1$
+
+* **Closed:** Computer-free proof of Hub-Star $K_{1,m-1}$ global optimality and uniqueness over all weight-$\le 2$ matrices for every $m \ge 2,\; q \ge 1$ (`Docs/hubstar_weight2_all_m_q_proof.{tex,pdf}`), providing a reusable Edge-Compression + Monotone Cycle-Breaking toolkit for bridge-crystal regimes.
+* **Remaining Arbitrary-Weight Hub-Star Frontier:** Complete `flint.arb` certification of the 5 finite-dimensional zero-assumption $r = 2$ Master Spoke reductions (10D--14D) and attack the symmetric Unbalanced Hub-Star Inequality ($n = 2m - 1$, $L_{\min} - 1 \le \sum_{c \ne \arg\min} f(L_c)$) for arbitrary weights at $m \ge 4$.

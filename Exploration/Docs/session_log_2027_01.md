@@ -25,3 +25,14 @@
   * Updated `Tools/plot_rupert_status_map.py` (all `m = 1, 2, 3`, `m | n`, and `(2d, (2q+1)d)` dark green -> `807 / 4,775` [`16.90%`] on `50 x 120`) and regenerated `Docs/plot_rupert_experimental_summary.pdf`.
   * Updated Google Doc *Generalized Prince Rupert Problem — Theoretical Status & Epistemic Boundaries*.
 * **Next theory lead:** Adversarial `spencer` probe (`1,144` runs) confirmed the coupled multi-column orthogonality-triangle relaxation $\lambda_{\mathrm{tri}}$ is tight to `1e-8` on `(4, 7)`, `(4, 11)`, `(5, 9)`, and `(6, 11)` (Hub-Star $K_{1,m-1}$ for $m \ge 4$).
+
+---
+
+<!-- JAN_2_2027_HUBSTAR_W2_UPDATE -->
+## 2027-01-02 (Early AM) — All-$m$, All-$q$ Weight-$\le 2$ Hub-Star Proof & Arbitrary-Weight $m \ge 4$ Analysis
+* **Major Theorem Proved (`Docs/hubstar_weight2_all_m_q_proof.{tex,pdf}`):** Proved unconditionally and completely computer-free that for every $m \ge 2$ and every $q \ge 1$ ($n = mq + m - 1$), Hub-Star $K_{1,m-1}$ is the unique global optimum over all weight-$\le 2$ matrices satisfying pairwise orthogonality-triangle (zero symmetry, all-activity, or sign-stratum assumptions), via a single induction on $m$ from $m = 1$ using Edge Compression, Monotone Cycle Breaking, Disconnected Forest Elimination & Tree Balancing, and Canonical Tree Orientation ($p_w + \operatorname{outdeg}(w) = q$).
+* **Arbitrary-Weight $m \ge 4$ Diagnostics (`~/RupertData/rupert_hubstar_global/`):**
+  * Verified $\lambda_{\mathrm{tri}}(m, mq+m-1) = \lambda_{\mathrm{HS}}(m, q)$ to `1e-8` across $m = 4..16,\; q = 1..3$ (`715+` runs, `0` counterexamples); mapped failure of single-column, all-cuts, smooth quartic `l2_pair_norm`, and degree-2 sign-free lifted DNN (`29x29` root gap `+0.162` on `(4, 7)` bin `(2,2,2,1)`).
+  * Found exact Fake-$(3,5)$ crossover $L_{\mathrm{cross}} = 11 - 6\sqrt{2} - 4\sqrt{10 - 7\sqrt{2}} \approx 1.24661728$ and enumerated `(4, 7)` canonical strata (`21,124` modulo $B_7 \times B_4$; real-Stiefel runner-up Path $P_4$ at `1.220703`, gap `+0.0367`).
+  * Completed zero-assumption ($N$-free, inactive-allowed) $r = 2$ Master Spoke reduction: $k_a = 0$ and $k_a + k_b \ge 5$ closed algebraically; $(1,1), (1,2), (1,3), (2,2)$ reduced via unified 5-term Type-S LP to 10D--14D bounds verified nonnegative on $[L_{\mathrm{cross}}, 2]^2$; confirmed row-count-free decoupling breaks at $r \ge 3$ while symmetric Unbalanced Hub-Star holds across $m = 4, 5, 6$.
+* **Docs Synced:** Updated Google Doc *Generalized Prince Rupert Problem — Theoretical Status & Epistemic Boundaries* and all five living Markdown docs.

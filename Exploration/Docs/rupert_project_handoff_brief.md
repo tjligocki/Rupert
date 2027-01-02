@@ -192,3 +192,11 @@ See **`Docs/rupert_compute_fleet.md`** for full specifications, SSH tunnel comma
 
 * **`Global/` Archive:** Expanded from `212` to **`393`** independently audited certificates (`verify_certs.py`: PASS; `audit_table.py`: `0` violations across `393` `Global/` and `2,200` `Local/` entries), adding all `95` non-divisible $m \ge 4$ half-integer pairs $(2d, (2q+1)d)$ through $n \le 100$ (`Docs/half_integer_scale_invariance_proof.{tex,pdf}`) and syncing all `86` remaining $m = 3$ certificates (`n = 15..100`).
 * **`Local/` Status Counts ($m \le 25,\; m \le n \le 100$):** **`535`** `EXACT_GLOBAL_PROVEN`, **`1,387`** `EXACT_LOCAL_CERTIFIED`, **`278`** `NUMERICAL_ONLY` (`1,922 / 2,200` [`87.36%`] exact minimal polynomials).
+
+---
+
+<!-- JAN_2_2027_HUBSTAR_W2_UPDATE -->
+## Addendum (January 2, 2027) — All-$m$, All-$q$ Weight-$\le 2$ Hub-Star Proof Archived
+
+* **New Formal Proof:** Added `Docs/hubstar_weight2_all_m_q_proof.{tex,pdf}` proving Hub-Star $K_{1,m-1}$ global optimality and uniqueness over all weight-$\le 2$ matrices (zero symmetry or all-activity assumptions) for every $m \ge 2$ and every $q \ge 1$ ($n = mq + m - 1$), completely computer-free.
+* **Updated Epistemic Boundaries:** Updated Google Doc *Generalized Prince Rupert Problem — Theoretical Status & Epistemic Boundaries* with the weight-$\le 2$ all-$m$, all-$q$ closure and arbitrary-weight $m \ge 4$ progress (`Global/` remains at `393` audited certificates; arbitrary-weight $m \ge 4$ Hub-Star remains open).
