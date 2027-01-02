@@ -1,0 +1,15 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=10, n=85) [010_085]
+========================================================================
+Engine        : analytic_half_integer_triangle (zero-assumption analytic)
+Status        : EXACT_GLOBAL_PROVEN
+Proof Ref     : Docs/half_integer_scale_invariance_proof.pdf (Theorem 3.2)
+Family        : DirectSum(2, 17)^5 (unique up to B_85 x B_10)
+
+--- Global Optimum ---
+lambda = f(10,85)^2 = 65/8 = 8.125
+M      = 1/f(10,85) = sqrt(8/65) = 0.35082320772281168588801508478977060894646317258966...
+f(10,85)            = sqrt(65/8) = 2.850438562747844947840122563916886197690013277291
+
+P_lambda(k) [deg 1, irred=True]: 8*k - 65
+P_M(M)      [deg 2, irred=True]: 65*M**2 - 8

@@ -1,0 +1,12 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=3, n=81) [003_081]
+========================================================================
+Engine        : m3_peeling_126_cores (zero-assumption all-n m=3 theorem)
+Status        : EXACT_GLOBAL_PROVEN
+Family        : Pure(3|n) (q=27, r=0)
+
+--- Global Optimum ---
+lambda = f(3,81)^2 = 27.0
+M      = 1/f(3,81) = 0.19245008972987525483638292683398581854920058375671
+P_lambda(k) [deg 1, irred=True]: k - 27
+P_M(M)      [deg 2, irred=True]: 27*M**2 - 1

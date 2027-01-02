@@ -1,0 +1,15 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=22, n=55) [022_055]
+========================================================================
+Engine        : analytic_half_integer_triangle (zero-assumption analytic)
+Status        : EXACT_GLOBAL_PROVEN
+Proof Ref     : Docs/half_integer_scale_invariance_proof.pdf (Theorem 3.2)
+Family        : DirectSum(2, 5)^11 (unique up to B_55 x B_22)
+
+--- Global Optimum ---
+lambda = f(22,55)^2 = 17/8 = 2.125
+M      = 1/f(22,55) = sqrt(8/17) = 0.68599434057003534951460622088771565606134098057482...
+f(22,55)            = sqrt(17/8) = 1.4577379737113251177185382193863957691303495837215
+
+P_lambda(k) [deg 1, irred=True]: 8*k - 17
+P_M(M)      [deg 2, irred=True]: 17*M**2 - 8

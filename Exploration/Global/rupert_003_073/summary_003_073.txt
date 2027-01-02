@@ -1,0 +1,12 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=3, n=73) [003_073]
+========================================================================
+Engine        : m3_peeling_126_cores (zero-assumption all-n m=3 theorem)
+Status        : EXACT_GLOBAL_PROVEN
+Family        : InvHubStar(3,r=1) (q=24, r=1)
+
+--- Global Optimum ---
+lambda = f(3,73)^2 = 24.033370452904234457665005070733802792975920768885
+M      = 1/f(3,73) = 0.20398238231614679093208932764897806693324650628105
+P_lambda(k) [deg 2, irred=True]: k**2 - 78*k + 1297
+P_M(M)      [deg 4, irred=True]: 1297*M**4 - 78*M**2 + 1

@@ -184,3 +184,11 @@ See **`Docs/rupert_compute_fleet.md`** for full specifications, SSH tunnel comma
 
 * **`Local/` Archive ($1 \le m \le 25,\; m \le n \le 100$):** `2,200 / 2,200` 100-dps certified (`0` audit violations), **`1,922 / 2,200` (`87.36%`)** exact minimal polynomials, `157` verified external blobs in `data_manifest.json` (plus `(14, 43)` deg `24,576` non-split staged on `tjl-pi-pharm`, and `(10, 91)` deg `130,816` in multi-wave cluster CRT).
 * **`Global/` Archive:** **`212`** unconditional zero-assumption global proofs (`m = 1`: `100`, `m = 2`: `99`, `m = 3`: `12` + `126/126` cores, **`m = 4`: `(4, 5)`** via `Global/rupert_004_005/` and `Docs/rupert_45_global_proof.{tex,pdf}`).
+
+---
+
+<!-- JAN_1_2027_HALF_INTEGER_UPDATE -->
+## Addendum (January 1, 2027) — Half-Integer Global Closure & `393` Audited `Global/` Certificates
+
+* **`Global/` Archive:** Expanded from `212` to **`393`** independently audited certificates (`verify_certs.py`: PASS; `audit_table.py`: `0` violations across `393` `Global/` and `2,200` `Local/` entries), adding all `95` non-divisible $m \ge 4$ half-integer pairs $(2d, (2q+1)d)$ through $n \le 100$ (`Docs/half_integer_scale_invariance_proof.{tex,pdf}`) and syncing all `86` remaining $m = 3$ certificates (`n = 15..100`).
+* **`Local/` Status Counts ($m \le 25,\; m \le n \le 100$):** **`535`** `EXACT_GLOBAL_PROVEN`, **`1,387`** `EXACT_LOCAL_CERTIFIED`, **`278`** `NUMERICAL_ONLY` (`1,922 / 2,200` [`87.36%`] exact minimal polynomials).

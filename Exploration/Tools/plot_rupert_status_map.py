@@ -138,16 +138,18 @@ def main():
 
             grid[m - 1, n - 1] = code
 
-    # 2. Mark all (1, n) and (2, n) as globally proven (exact)
-    promoted_m12 = 0
-    for m_known in (1, 2):
+    # 2. Mark all (1, n), (2, n), and (3, n) as globally proven (exact)
+    promoted_m123 = 0
+    for m_known in (1, 2, 3):
         if m_known <= m_max:
             for n in range(m_known, n_max + 1):
                 if grid[m_known - 1, n - 1] != CODE_GLOBAL:
                     grid[m_known - 1, n - 1] = CODE_GLOBAL
-                    promoted_m12 += 1
+                    promoted_m123 += 1
 
-    # 3. Extend every globally proven (1, k) solution to all multiples (m, m * k) as proven
+    # 3. Extend proven infinite families:
+    #    (a) (1, k) -> all divisible multiples (m, m * k)
+    #    (b) (2, 2q + 1) -> all half-integer multiples (2d, (2q + 1)d) [Theorem 3.2]
     extended_1n = 0
     for k in range(1, n_max + 1):
         if grid[0, k - 1] == CODE_GLOBAL:
@@ -158,6 +160,14 @@ def main():
                 if grid[m - 1, n_mult - 1] != CODE_GLOBAL:
                     grid[m - 1, n_mult - 1] = CODE_GLOBAL
                     extended_1n += 1
+
+    extended_half_int = 0
+    for m in range(4, m_max + 1, 2):
+        d = m // 2
+        for n in range(m + d, n_max + 1, m):
+            if grid[m - 1, n - 1] != CODE_GLOBAL:
+                grid[m - 1, n - 1] = CODE_GLOBAL
+                extended_half_int += 1
 
     # 4. Extend known (m, n) with m > 1 to unknown (d*m, d*n) as lightened "unproven" categories
     #    (if multiple known divisors map to the same unknown cell, keep the strongest status)
@@ -236,8 +246,9 @@ def main():
     print(f"=== Status Summary for 1 <= m <= {m_max}, m <= n <= {n_max} (total={total_valid}) ===")
     print(f"  Repo directory                     : {repo}")
     print(f"  Global/ directory entries detected : {len(global_pairs)}")
-    print(f"  Promoted (1, n) & (2, n) rows      : {promoted_m12}")
+    print(f"  Promoted (1, n), (2, n), (3, n)    : {promoted_m123}")
     print(f"  Proven multiples from (1, k)       : {extended_1n}")
+    print(f"  Proven half-int (2d, (2q+1)d)      : {extended_half_int}")
     print(f"  Unproven multiples from m > 1      : {unproven_total}")
     print(f"  Raw cert_*.json status breakdown   : {dict(raw_status_counts)}")
     for k in all_cats:

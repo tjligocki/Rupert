@@ -1,0 +1,15 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=4, n=82) [004_082]
+========================================================================
+Engine        : analytic_half_integer_triangle (zero-assumption analytic)
+Status        : EXACT_GLOBAL_PROVEN
+Proof Ref     : Docs/half_integer_scale_invariance_proof.pdf (Theorem 3.2)
+Family        : DirectSum(2, 41)^2 (unique up to B_82 x B_4)
+
+--- Global Optimum ---
+lambda = f(4,82)^2 = 161/8 = 20.125
+M      = 1/f(4,82) = sqrt(8/161) = 0.22291128503014112738811745209602382026293220028436...
+f(4,82)            = sqrt(161/8) = 4.4860896112315901886858637234324793827915105307228
+
+P_lambda(k) [deg 1, irred=True]: 8*k - 161
+P_M(M)      [deg 2, irred=True]: 161*M**2 - 8

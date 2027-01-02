@@ -50,3 +50,12 @@ All analysis and plotting scripts resolve blobs transparently via `poly_io.py`.
 * **Global Archive Count:** **`212`** base certificates (`m = 1`: `100`, `m = 2`: `99`, `m = 3`: `12`, `m = 4`: `1` at `(4, 5)`) + `126 / 126` $m = 3$ residual cores (`0` violations).
 * **Local Exact Archive ($m \le n \le 100$):** **`1,922 / 2,200` (`87.36%`)** exact minimal polynomials, `157` verified external blobs in `data_manifest.json`.
 * **Formal Proof & Raw Bundle:** `Docs/rupert_45_global_proof.{tex,pdf}`; raw machine-checkable bundle archived in `RupertData/archives/rupert_004_005_global_proof_bundle.tar.gz`.
+
+<!-- JAN_1_2027_HALF_INTEGER_UPDATE -->
+## January 1, 2027 Addendum — Half-Integer Rational Scale-Invariance (`(2d, (2q+1)d)`) & Full `m = 3` Sync
+
+* **Elementary Computer-Free Proof (`Docs/half_integer_scale_invariance_proof.{tex,pdf}`):** Proportional row-slack allocation + the Single-Column Triangle Lemma establish:
+  1. *Universal All-$(m, n)$ Upper Bound:* $\lambda^*(m, mq+r) \le q + \alpha - \beta(1 - \beta/2)$ ($\alpha = r/m$, $\beta = \min(\alpha, 1-\alpha)$), strictly improving the trace ceiling $n/m$ for every non-divisible pair.
+  2. *Half-Integer Rational Scale-Invariance & Uniqueness:* $\lambda^*(2d, (2q+1)d) = q + 1/8 = \lambda^*(2, 2q+1)$ for all $d, q \ge 1$, with unique global minimizer $U^*(2, 2q+1)^{\oplus d}$—resolving `(4, 6)`, all even $n = 2\nu$ for $m = 4$, and `95` non-divisible $m \ge 4$ pairs in $m \le 25,\; n \le 100$.
+* **Updated Global & Local Counts:** **`393`** independently verified `Global/` certificates (`m = 1`: `100`, `m = 2`: `99`, `m = 3`: `98` + `126/126` cores, `m = 4`: `(4, 5)` + `24` half-integer, `m = 6..24`: `71` half-integer) and **`535`** `EXACT_GLOBAL_PROVEN` entries in `Local/` (`1,922 / 2,200` exact minimal polynomials, `0` audit violations).
+* **Status Map (`Tools/plot_rupert_status_map.py`):** Updated to render all `(1, n)`, `(2, n)`, `(3, n)`, `m | n`, and `(2d, (2q+1)d)` rays as dark green (`807 / 4,775` [`16.90%`] globally proven on the `50 x 120` grid).

@@ -1,0 +1,15 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=6, n=57) [006_057]
+========================================================================
+Engine        : analytic_half_integer_triangle (zero-assumption analytic)
+Status        : EXACT_GLOBAL_PROVEN
+Proof Ref     : Docs/half_integer_scale_invariance_proof.pdf (Theorem 3.2)
+Family        : DirectSum(2, 19)^3 (unique up to B_57 x B_6)
+
+--- Global Optimum ---
+lambda = f(6,57)^2 = 73/8 = 9.125
+M      = 1/f(6,57) = sqrt(8/73) = 0.33104235544094717995295450046048919721386535872932...
+f(6,57)            = sqrt(73/8) = 3.0207614933986430170707098167019639245765213984051
+
+P_lambda(k) [deg 1, irred=True]: 8*k - 73
+P_M(M)      [deg 2, irred=True]: 73*M**2 - 8

@@ -253,3 +253,12 @@ Computational infrastructure specifications, host-specific guardrails (MacBook P
   1. *Lifted Doubly Nonnegative (`B&B-DNN`) + 96-bit `flint.arb` Cholesky Dual Verification* (zero float64 solver trust; rational quadratic Codimension-1 cuts).
   2. *Exact Taylor-Free Coupled Sharp-Minimum Forbidden Ball* (coupling $\|D\|_F$ and $\|D\|_{\Gamma^*}$ via $L_{qF} \le 7.20191$ and $L_{qGF} \le 5.93340$ without $\Gamma^{*-1/2}$ blowup, proving $0 < \|U - U^*\|_F \le 0.0440$ universally).
   3. *Split-Linearity Global Uniqueness ($c_T \le 11.31308$) + Fold-Free Krawczyk Interval-Newton Annulus Closure* (at $R_F = 0.08$ on the final 10 low-DOF strata and fold-free $R_F = 0.065$ on Stratum #2 $S_2$, with exact rational Gram-matrix `L_local` pruning and witnessed $S_5 \times B_4$ / $S_3$ / $C_2$ orbit reductions).
+
+---
+
+<!-- JAN_1_2027_HALF_INTEGER_UPDATE -->
+## Addendum (January 1, 2027) — Half-Integer Rational Scale-Invariance & Universal Single-Column Triangle Bound
+
+* **Universal Single-Column Triangle Upper Bound (`Docs/half_integer_scale_invariance_proof.{tex,pdf}`, Theorem 3.1):** For every $2 \le m < n$ ($n = mq + r$, $\alpha = r/m$, $\beta = \min(\alpha, 1-\alpha)$), proportional slack allocation ($u_i = s_i^2$, $t_{i,c} = A_{i,c}/s_i$) and column-wise projection of the orthogonality-triangle inequality ($2p_{i,c} \le \sum_j p_{j,c}$) prove $\lambda^*(m, mq+r) \le q + \alpha - \beta(1 - \beta/2)$ with zero assumptions and zero computer assistance.
+* **Half-Integer Rational Scale-Invariance & Uniqueness (Theorem 3.2):** At $\alpha = 1/2$, $\lambda^*(2d, (2q+1)d) = q + 1/8 = \lambda^*(2, 2q+1)$ for all $d, q \ge 1$; equality forces all-activity ($|\mathcal{J}| = 0$) and Type-A/Type-B column multisets $\{1^{(q)}, 1/4, 1/4\}$ or $\{1^{(q-1)}, 3/4, 3/4\}$, while pigeonhole sign-orthogonality eliminates $\{1/4, 1/4, 1/4, 1/4\}$ rows and proves uniqueness of $U^*(2, 2q+1)^{\oplus d}$ up to $B_n \times B_m$. This completely resolves all $(4, 2\nu)$ (including `(4, 6)`) and upgrades `95` non-divisible $m \ge 4$ pairs in $m \le 25,\; n \le 100$.
+* **Next Multi-Column Lead:** Adversarial testing on `spencer` showed the coupled multi-column sign-free triangle relaxation $\lambda_{\mathrm{tri}}$ is empirically tight to 8 decimal places on `(4, 7)`, `(4, 11)`, `(5, 9)`, and `(6, 11)` (all-$m$ Hub-Star $K_{1,m-1}$ for $m \ge 4$), whereas odd $p = 3$ multiples like `(3, 5)` and `(6, 10)` require an extra 3-sign parity obstruction.

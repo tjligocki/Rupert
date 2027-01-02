@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Half-Integer Rational Scale-Invariance and Universal Single-Column Triangle Bounds for the Generalized Prince Rupert Problem},
+  pdfauthor={T. J. Ligocki and G. Huber}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\title{\textbf{Half-Integer Rational Scale-Invariance and Universal Single-Column Triangle Bounds for the Generalized Prince Rupert Problem}\\
+\large Unconditional Global Optimality and Uniqueness for All $(2d,\,(2q+1)d)$ ($d, q \ge 1$)}
+\author{Terry J. Ligocki \quad and \quad Greg Huber}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $1 \le m \le n$, the Generalized Prince Rupert Problem seeks
+\[
+  M^*(m, n) := \min_{U \in V_m(\R^n)} \max_{1 \le i \le n} \norm{u_i}_1, \qquad
+  \lambda^*(m, n) := f(m, n)^2 = \frac{1}{M^*(m, n)^2},
+\]
+where $V_m(\R^n) = \{U \in \R^{n \times m} : U^T U = I_m\}$. While the lower bound $\lambda^*(d m_0, d n_0) \ge \lambda^*(m_0, n_0)$ follows immediately from block-diagonal direct sums $U_0^{\oplus d}$, proving equality (the \emph{Rational Scale-Invariance Conjecture}) for any non-divisible pair $m_0 \nmid n_0$ has remained open, with $(4, 6)$ ($\lambda^*(4, 6) = \frac{9}{8}$) as its flagship test case.
+
+Using proportional row-slack allocation and a single-column consequence of the orthogonality-triangle inequality, we give a completely elementary, zero-assumption, computer-free proof of two general theorems:
+\begin{enumerate}
+  \item \textbf{Universal Single-Column Triangle Upper Bound (All $1 \le m \le n$):} Writing $n = mq + r$ with $1 \le r \le m - 1$, $\alpha = r/m \in (0, 1)$, and $\beta = \min(\alpha, 1 - \alpha) \in (0, \frac{1}{2}]$,
+  \[
+    \lambda^*(m, mq + r) \;\le\; q + \alpha - \beta\!\left(1 - \frac{\beta}{2}\right) \;=\;
+    \begin{cases}
+      q + \dfrac{\alpha^2}{2}, & 0 < \alpha \le \dfrac{1}{2}, \\[8pt]
+      q + \dfrac{\alpha^2 + 2\alpha - 1}{2}, & \dfrac{1}{2} \le \alpha < 1,
+    \end{cases}
+  \]
+  strictly improving the classical trace bound $\lambda^*(m, n) \le q + \alpha = n/m$ for every non-divisible pair $(m, n)$ by a scale-invariant margin depending only on $\alpha = r/m$.
+  \item \textbf{Half-Integer Rational Scale-Invariance \& Uniqueness (All $d, q \ge 1$):} At $\alpha = \frac{1}{2}$, i.e., $(m, n) = (2d, (2q+1)d)$, the upper bound is sharp:
+  \[
+    \lambda^*(2d,\, (2q+1)d) \;=\; q + \frac{1}{8} \;=\; \lambda^*(2,\, 2q+1),
+  \]
+  with exact $\Q$-irreducible minimal polynomials $P_\lambda(k) = 8k - (8q+1)$ and $P_M(M) = (8q+1)M^2 - 8$. Moreover, every global minimizer is all-active and unique up to signed row/column permutations $B_{(2q+1)d} \times B_{2d}$, equaling the block-diagonal direct sum $U^*(2, 2q+1)^{\oplus d}$.
+\end{enumerate}
+In particular, this unconditionally resolves all even $n = 2\nu \ge 4$ for $m = 4$ (including $(4, 6)$) and upgrades $95$ non-divisible $m \ge 4$ pairs in $1 \le m \le 25$, $m \le n \le 100$ directly to \texttt{EXACT\_GLOBAL\_PROVEN}.
+\end{abstract}
+
+\section{Proportional Slack Allocation and the Column Triangle Inequality}
+\label{sec:setup}
+
+Let $1 \le m \le n$ with $n = mq + r$, $q = \lfloor n/m \rfloor \ge 1$, and $1 \le r \le m - 1$, and set $\alpha := r/m \in (0, 1)$. Let $U \in V_m(\R^n)$ attain $M = \max_{1 \le i \le n} \norm{u_i}_1 > 0$, and set $\lambda := 1/M^2$. Define the nonnegative entrywise magnitude matrix and row $\ell_1$-norms
+\[
+  A_{i,c} := \sqrt{\lambda}\,|U_{i,c}| \ge 0, \qquad
+  s_i := \sum_{c=1}^m A_{i,c} \in [0, 1] \qquad (1 \le i \le n,\; 1 \le c \le m).
+\]
+Then $\sum_{i=1}^n A_{i,c}^2 = \lambda$ for every column $c \in \{1, \dots, m\}$. For each row $i$, define its squared slack weight and normalized proportional entries
+\begin{equation}\label{eq:tu_def}
+  u_i := s_i^2 \in [0, 1], \qquad
+  t_{i,c} :=
+  \begin{cases}
+    A_{i,c} / s_i \in [0, 1], & \text{if } s_i > 0, \\
+    0, & \text{if } s_i = 0.
+  \end{cases}
+\end{equation}
+
+\begin{lemma}[Column-Wise Projection of the Orthogonality-Triangle Inequality]\label{lem:col_tri}
+For every $U \in V_m(\R^n)$ with $(u_i, t_{i,c})$ defined by \eqref{eq:tu_def}:
+\begin{enumerate}
+  \item For every column $c \in \{1, \dots, m\}$, $\sum_{i=1}^n u_i t_{i,c}^2 = \lambda$.
+  \item Writing $T_c := \sum_{i=1}^n t_{i,c}$, we have $\sum_{c=1}^m T_c = |\{i : s_i > 0\}| \le n = m(q + \alpha)$. In particular, at least one column $c^*$ satisfies $T_{c^*} \le q + \alpha$.
+  \item For every column $c \in \{1, \dots, m\}$ and every row $i \in \{1, \dots, n\}$, defining $p_{i,c} := u_i t_{i,c}(1 - t_{i,c}) \ge 0$,
+  \begin{equation}\label{eq:col_tri}
+    2\,p_{i,c} \;\le\; \sum_{j=1}^n p_{j,c}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Items (1) and (2) are immediate from $u_i t_{i,c}^2 = A_{i,c}^2$ and $\sum_{c=1}^m t_{i,c} = \mathbf{1}_{s_i > 0}$. For (3), fix any distinct columns $c \ne b$. Column orthogonality $\sum_{j=1}^n U_{j,c} U_{j,b} = 0$ implies that for every row $i$,
+\[
+  A_{i,c} A_{i,b} = \lambda\,|U_{i,c} U_{i,b}| = \lambda\,\Bigl|\sum_{j \ne i} U_{j,c} U_{j,b}\Bigr| \le \sum_{j \ne i} A_{j,c} A_{j,b},
+\]
+and adding $A_{i,c} A_{i,b}$ to both sides gives $2 A_{i,c} A_{i,b} \le \sum_{j=1}^n A_{j,c} A_{j,b}$. Summing this inequality over all $b \ne c$ and using $\sum_{b \ne c} A_{j,b} = s_j - A_{j,c}$ gives
+\[
+  2\,A_{i,c}(s_i - A_{i,c}) \;\le\; \sum_{j=1}^n A_{j,c}(s_j - A_{j,c}).
+\]
+Since $A_{j,c}(s_j - A_{j,c}) = s_j^2 t_{j,c}(1 - t_{j,c}) = u_j t_{j,c}(1 - t_{j,c}) = p_{j,c}$ (including when $s_j = 0$), \eqref{eq:col_tri} follows.
+\end{proof}
+
+\section{The General Single-Column Triangle Lemma}
+\label{sec:lemma}
+
+\begin{lemma}[General Single-Column Triangle Lemma]\label{lem:1col}
+Let $q \ge 1$ be an integer, let $\alpha \in (0, 1)$, and set $\beta := \min(\alpha, 1 - \alpha) \in (0, \tfrac{1}{2}]$. Suppose $t_1, \dots, t_N \in [0, 1]$ and $u_1, \dots, u_N \in [0, 1]$ satisfy
+\[
+  \sum_{i=1}^N t_i = q + \alpha, \qquad
+  2\,p_i \le P := \sum_{j=1}^N p_j \quad (\forall\, 1 \le i \le N),
+\]
+where $p_i := u_i t_i (1 - t_i)$. Set $r_i := (1 - u_i) t_i \ge 0$ and $R := \sum_{i=1}^N r_i$. Then
+\begin{equation}\label{eq:PR_floor}
+  P + R \;\ge\; \beta\!\left(1 - \frac{\beta}{2}\right),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:ut2_ub}
+  \sum_{i=1}^N u_i t_i^2 \;=\; (q + \alpha) - (P + R) \;\le\; q + \alpha - \beta\!\left(1 - \frac{\beta}{2}\right).
+\end{equation}
+Moreover, at $\alpha = \frac{1}{2}$ (where $\beta(1 - \frac{\beta}{2}) = \frac{3}{8}$), equality in \eqref{eq:PR_floor}--\eqref{eq:ut2_ub} holds if and only if $u_i = 1$ for every $i$ with $t_i > 0$ and the multiset $\{t_i : t_i > 0\}$ is either
+\[
+  \text{\textbf{Type A:}}\;\; \bigl\{1^{(q)},\, \tfrac{1}{4},\, \tfrac{1}{4}\bigr\}
+  \qquad\text{or}\qquad
+  \text{\textbf{Type B:}}\;\; \bigl\{1^{(q-1)},\, \tfrac{3}{4},\, \tfrac{3}{4}\bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The identity $\sum_{i=1}^N u_i t_i^2 = \sum_{i=1}^N [t_i - (1 - u_i)t_i - u_i t_i(1 - t_i)] = (q + \alpha) - (P + R)$ is exact. Note also that for every $i$,
+\begin{equation}\label{eq:pr_elem}
+  p_i + r_i = t_i(1 - u_i t_i) \ge t_i(1 - t_i), \qquad
+  2p_i + r_i = t_i\bigl(1 + u_i(1 - 2t_i)\bigr).
+\end{equation}
+Partition $\{i : t_i > 0\}$ into three disjoint sets:
+\[
+  B := \bigl\{i : 1 - \tfrac{\beta}{2} \le t_i \le 1\bigr\}, \qquad
+  M := \bigl\{i : \tfrac{1}{2} \le t_i < 1 - \tfrac{\beta}{2}\bigr\}, \qquad
+  S := \bigl\{i : 0 < t_i < \tfrac{1}{2}\bigr\}.
+\]
+
+\paragraph{Step 1: Middle interval ($M \ne \emptyset$).}
+If some $i \in M$, then $1 - 2t_i \le 0$ and $u_i \le 1$, so \eqref{eq:pr_elem} and $P \ge 2p_i$, $R \ge r_i$ yield
+\[
+  P + R \;\ge\; 2p_i + r_i \;\ge\; t_i\bigl(1 + (1 - 2t_i)\bigr) \;=\; 2\,t_i(1 - t_i) \;>\; 2\Bigl(1 - \frac{\beta}{2}\Bigr)\frac{\beta}{2} \;=\; \beta\!\left(1 - \frac{\beta}{2}\right),
+\]
+since $t \mapsto 2t(1 - t)$ is strictly decreasing on $[\frac{1}{2}, 1]$. Thus \eqref{eq:PR_floor} holds strictly whenever $M \ne \emptyset$.
+
+\paragraph{Step 2: Assume $M = \emptyset$.}
+Write $a_i := 1 - t_i \in [0, \frac{\beta}{2}]$ for $i \in B$, $b_i := t_i \in (0, \frac{1}{2})$ for $i \in S$, and $k := |B|$. The sum condition $\sum t_i = q + \alpha$ becomes
+\begin{equation}\label{eq:balance_BS}
+  \sum_{i \in S} b_i - \sum_{i \in B} a_i \;=\; (q - k) + \alpha.
+\end{equation}
+
+\textbf{Case 1 ($k \ge q + 1$).}
+From \eqref{eq:balance_BS}, $\sum_{i \in B} a_i = (k - q - 1) + (1 - \alpha) + \sum_{i \in S} b_i \ge 1 - \alpha \ge \beta$. For each $i \in B$, \eqref{eq:pr_elem} and $1 - a_i \ge 1 - \frac{\beta}{2}$ give $p_i + r_i \ge (1 - a_i) a_i \ge (1 - \frac{\beta}{2}) a_i$. Summing over $B$:
+\[
+  P + R \;\ge\; \sum_{i \in B} (p_i + r_i) \;\ge\; \left(1 - \frac{\beta}{2}\right) \sum_{i \in B} a_i \;\ge\; \beta\!\left(1 - \frac{\beta}{2}\right).
+\]
+At $\alpha = \frac{1}{2}$ ($\beta = \frac{1}{2}$), equality holds iff $S = \emptyset$, $k = q + 1$, $\sum_{i \in B} a_i = \frac{1}{2}$, every $a_i \in \{0, \frac{1}{4}\}$, and $u_i = 1$ for all $i \in B$ (since $r_i = 0$ even when $a_i = 0$, $t_i = 1$)—which forces exactly two entries $t_i = \frac{3}{4}$ and $q - 1$ entries $t_i = 1$ (Type~B).
+
+\textbf{Case 2 ($k \le q$).}
+From \eqref{eq:balance_BS}, $B_S := \sum_{i \in S} b_i = (q - k) + \alpha + \sum_{i \in B} a_i \ge \alpha$. Set $\gamma := \min(\alpha, \frac{1}{2}) \in (0, \frac{1}{2}]$, so $B_S \ge \gamma$ and $\gamma(1 - \frac{\gamma}{2}) \ge \beta(1 - \frac{\beta}{2})$ (with equality iff $\alpha \le \frac{1}{2}$; for $\alpha > \frac{1}{2}$ we have $\gamma = \frac{1}{2} > \beta$, so $\gamma(1 - \frac{\gamma}{2}) = \frac{3}{8} > \beta(1 - \frac{\beta}{2})$ strictly).
+
+\begin{itemize}
+  \item \emph{Subcase 2a ($\max_{i \in S} b_i \le \frac{\gamma}{2}$):} For every $i \in S$, $p_i + r_i \ge b_i(1 - b_i) \ge (1 - \frac{\gamma}{2}) b_i$, so
+  \[
+    P + R \;\ge\; \sum_{i \in S} (p_i + r_i) \;\ge\; \left(1 - \frac{\gamma}{2}\right) B_S \;\ge\; \gamma\!\left(1 - \frac{\gamma}{2}\right) \;\ge\; \beta\!\left(1 - \frac{\beta}{2}\right).
+  \]
+  At $\alpha = \frac{1}{2}$ ($\gamma = \beta = \frac{1}{2}$), equality holds iff $k = q$, $a_i = 0$ on $B$, $B_S = \frac{1}{2}$, every $b_i = \frac{1}{4}$, and $u_i = 1$ on $B \cup S$—forcing exactly $q$ entries $t_i = 1$ and two entries $t_i = \frac{1}{4}$ (Type~A).
+
+  \item \emph{Subcase 2b (some $i^* \in S$ has $b := b_{i^*} \in (\frac{\gamma}{2}, \frac{1}{2})$):} Set $u := u_{i^*} \in [0, 1]$.
+  If $b \ge \gamma$, then $1 - 2b > 0$ and \eqref{eq:pr_elem} immediately give
+  \[
+    P + R \;\ge\; 2p_{i^*} + r_{i^*} \;=\; b + u b(1 - 2b) \;\ge\; b \;\ge\; \gamma \;>\; \gamma\!\left(1 - \frac{\gamma}{2}\right) \;\ge\; \beta\!\left(1 - \frac{\beta}{2}\right).
+  \]
+  Otherwise $\frac{\gamma}{2} < b < \gamma \le \frac{1}{2}$, so $S_{\mathrm{rem}} := \gamma - b \in (0, \frac{\gamma}{2}) \subset (0, \frac{1}{4})$. Since $\sum_{j \in S \setminus \{i^*\}} b_j = B_S - b \ge S_{\mathrm{rem}}$ and every $b_j \in (0, \frac{1}{2})$: either some $j_0 \in S \setminus \{i^*\}$ has $b_{j_0} \ge S_{\mathrm{rem}}$ (giving $b_{j_0}(1 - b_{j_0}) \ge S_{\mathrm{rem}}(1 - S_{\mathrm{rem}})$ by monotonicity on $[0, \frac{1}{2}]$), or every $b_j < S_{\mathrm{rem}}$ (giving $\sum_{j \in S \setminus \{i^*\}} b_j(1 - b_j) > (1 - S_{\mathrm{rem}}) \sum b_j \ge S_{\mathrm{rem}}(1 - S_{\mathrm{rem}})$). Setting $P_{\mathrm{rest}} := \sum_{j \ne i^*} p_j \ge p_{i^*}$ and $R_{\mathrm{rest}} := \sum_{j \ne i^*} r_j \ge 0$, we therefore obtain both $P_{\mathrm{rest}} + R_{\mathrm{rest}} \ge p_{i^*}$ and $P_{\mathrm{rest}} + R_{\mathrm{rest}} \ge S_{\mathrm{rem}}(1 - S_{\mathrm{rem}})$. Consequently,
+  \[
+    P + R \;=\; (p_{i^*} + r_{i^*}) + (P_{\mathrm{rest}} + R_{\mathrm{rest}})
+          \;\ge\; \max\!\bigl(f_1(u),\; f_2(u)\bigr),
+  \]
+  where $f_1(u) := b + u b(1 - 2b)$ is strictly increasing in $u$ and $f_2(u) := b(1 - ub) + S_{\mathrm{rem}}(1 - S_{\mathrm{rem}})$ is strictly decreasing in $u$. They cross at $u_0 = \frac{S_{\mathrm{rem}}(1 - S_{\mathrm{rem}})}{b(1 - b)} \in (0, 1)$ (since $0 < S_{\mathrm{rem}} < b < \frac{1}{2}$), yielding
+  \[
+    P + R \;\ge\; f_1(u_0)
+          \;=\; \gamma\!\left(1 - \frac{\gamma}{2}\right) + \frac{(2b - \gamma)(2b^2 - 3\gamma b + \gamma)}{2(1 - b)}
+          \;>\; \gamma\!\left(1 - \frac{\gamma}{2}\right) \;\ge\; \beta\!\left(1 - \frac{\beta}{2}\right),
+  \]
+  because $2b - \gamma > 0$, $1 - b > 0$, and the quadratic $2b^2 - 3\gamma b + \gamma$ has discriminant $\Delta_b = 9\gamma^2 - 8\gamma = \gamma(9\gamma - 8) < 0$ for all $\gamma \in (0, \frac{1}{2}]$ (at $\gamma = \frac{1}{2}$, this reduces to $\frac{3}{8} + \frac{(4b-1)(4b^2-3b+1)}{8(1-b)} > \frac{3}{8}$).
+\end{itemize}
+This exhausts all cases and proves the lemma.
+\end{proof}
+
+\section{Main Theorems}
+\label{sec:theorems}
+
+\begin{theorem}[Universal Single-Column Triangle Upper Bound, All $1 \le m \le n$]\label{thm:universal_ub}
+For all integers $2 \le m < n$ with $n = mq + r$, $q = \lfloor n/m \rfloor \ge 1$, $1 \le r \le m - 1$, $\alpha = r/m$, and $\beta = \min(\alpha, 1 - \alpha)$,
+\begin{equation}\label{eq:universal_ub}
+  \lambda^*(m, mq + r) \;\le\; q + \alpha - \beta\!\left(1 - \frac{\beta}{2}\right) \;=\;
+  \begin{cases}
+    q + \dfrac{\alpha^2}{2}, & 0 < \alpha \le \dfrac{1}{2}, \\[8pt]
+    q + \dfrac{\alpha^2 + 2\alpha - 1}{2}, & \dfrac{1}{2} \le \alpha < 1.
+  \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $U \in V_m(\R^n)$ achieve $\lambda = \lambda^*(m, n)$, and select a column $c^*$ with $T_{c^*} \le q + \alpha$ by Lemma~\ref{lem:col_tri}(2). If $T_{c^*} < q + \alpha$, append $L = \lceil (q + \alpha) - T_{c^*} \rceil$ dummy entries $t_{n+1}, \dots, t_{n+L} \in (0, 1]$ summing to $(q + \alpha) - T_{c^*} > 0$ with $u_{n+1} = \dots = u_{n+L} = 0$. Appending $u = 0$ entries leaves $\sum u_i t_i^2 = \lambda$, every $p_i = u_i t_i(1 - t_i)$, and the triangle condition \eqref{eq:col_tri} unchanged. Applying Lemma~\ref{lem:1col} yields \eqref{eq:universal_ub}.
+\end{proof}
+
+\begin{theorem}[Half-Integer Rational Scale-Invariance \& Uniqueness]\label{thm:half_int}
+For all integers $d \ge 1$ and $q \ge 1$, let $m = 2d$ and $n = (2q + 1)d = mq + d$. Then unconditionally:
+\begin{equation}\label{eq:half_int}
+  \lambda^*(2d,\, (2q+1)d) \;=\; q + \frac{1}{8} \;=\; \lambda^*(2,\, 2q+1), \qquad
+  M^*(2d,\, (2q+1)d) \;=\; \sqrt{\frac{8}{8q + 1}},
+\end{equation}
+with $\Q$-irreducible minimal polynomials $P_\lambda(k) = 8k - (8q + 1)$ and $P_M(M) = (8q + 1)M^2 - 8$. Furthermore, every global minimizer $U^* \in V_{2d}(\R^{(2q+1)d})$ is all-active and unique up to $B_{(2q+1)d} \times B_{2d}$ symmetry, equaling the block-diagonal direct sum $U^*(2, 2q + 1)^{\oplus d}$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Lower bound.} Let $U_0 \in V_2(\R^{2q+1})$ be the classical $(2, 2q+1)$ optimizer with $M = \sqrt{8/(8q+1)}$: $q$ pure rows $(M, 0)$, $q - 1$ pure rows $(0, M)$, and two mixed rows $(\frac{1}{4}M, \pm\frac{3}{4}M)$. Then $U_0^{\oplus d} \in V_{2d}(\R^{(2q+1)d})$ satisfies $\max_i \norm{u_i}_1 = M$, proving $\lambda^*(2d, (2q+1)d) \ge q + \frac{1}{8}$.
+
+\textbf{Upper bound.} Here $\alpha = \frac{d}{2d} = \frac{1}{2}$, so Theorem~\ref{thm:universal_ub} gives $\lambda^*(2d, (2q+1)d) \le q + \frac{1}{8}$. Primitivity and $\Q$-irreducibility of $P_\lambda(k) = 8k - (8q+1)$ and $P_M(M) = (8q+1)M^2 - 8$ follow immediately because $8q + 1$ is odd ($\gcd(8q+1, 8) = 1$ and $2(8q+1)$ is never a perfect square).
+
+\textbf{Exact uniqueness.} Suppose $U \in V_{2d}(\R^{(2q+1)d})$ attains $\lambda = q + \frac{1}{8}$. If any column $c^*$ had $T_{c^*} < q + \frac{1}{2}$, then the padding construction in the proof of Theorem~\ref{thm:universal_ub} would introduce a nonzero entry $t_{n+1} > 0$ with $u_{n+1} = 0$, violating the equality condition of Lemma~\ref{lem:1col} and forcing $\lambda < q + \frac{1}{8}$. Hence $T_c = q + \frac{1}{2}$ for \emph{every} column $c \in \{1, \dots, 2d\}$ (so $\sum_c T_c = n$ and no row is zero), and every column attains equality in Lemma~\ref{lem:1col}:
+\begin{itemize}
+  \item Every row $i$ with $t_{i,c} > 0$ has $u_i = s_i^2 = 1$, so every row is active ($\norm{u_i}_1 = M$, i.e., $|\mathcal{J}| = 0$) and $A_{i,c} = t_{i,c}$.
+  \item Every column $c \in \{1, \dots, 2d\}$ is either \textbf{Type A} (nonzero magnitudes $\{1^{(q)}, \frac{1}{4}, \frac{1}{4}\}$) or \textbf{Type B} (nonzero magnitudes $\{1^{(q-1)}, \frac{3}{4}, \frac{3}{4}\}$).
+\end{itemize}
+Every row containing an entry $A_{i,c} = 1$ must have all other entries equal to $0$ (a pure row). Every remaining (mixed) row has entries drawn exclusively from $\{\frac{1}{4}, \frac{3}{4}\}$ summing to $1$, leaving only two possible magnitude multisets: $\{\frac{3}{4}, \frac{1}{4}\}$ (weight $2$) or $\{\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, \frac{1}{4}\}$ (weight $4$).
+
+\emph{Elimination of weight-$4$ rows.} Suppose some row $r_1$ has four $\frac{1}{4}$ entries in Type-A columns $\{c_1, c_2, c_3, c_4\}$. Each column $c_a$ contains only one other non-pure entry (also $\frac{1}{4}$). For column $c_1$ to be orthogonal to $c_2, c_3, c_4$, the unique second mixed row $r_2$ in column $c_1$ must simultaneously carry the remaining $\frac{1}{4}$ entries of $c_2, c_3$, and $c_4$. Flipping column signs so $A_{r_1, c_a}$ has sign $+1$ for all $a \in \{1,2,3,4\}$ and writing the signs of row $r_2$ on those four columns as $(\sigma_1, \sigma_2, \sigma_3, \sigma_4) \in \{\pm 1\}^4$, column orthogonality on all $\binom{4}{2} = 6$ pairs requires $\frac{1}{16}(1 + \sigma_a \sigma_b) = 0$, i.e., $\sigma_a \sigma_b = -1$ for all $1 \le a < b \le 4$. By the pigeonhole principle, at least two of the four signs are equal, giving $\sigma_a \sigma_b = +1$, contradiction.
+
+\emph{Block decoupling.} Hence every mixed row has magnitude multiset $\{\frac{3}{4}, \frac{1}{4}\}$, pairing one Type-B column with one Type-A column. For any Type-B column $c_B$, let $r_1, r_2$ be its two $\frac{3}{4}$-rows, and let $c_A$ be the Type-A column carrying the $\frac{1}{4}$ entry of $r_1$. Since $c_B$ has no other mixed rows, orthogonality of $c_B$ and $c_A$ forces $r_2$ to carry its $\frac{1}{4}$ entry in the \emph{same} column $c_A$, with opposite product sign. Because $c_A$ has only two $\frac{1}{4}$ entries in total, the pair of columns $\{c_B, c_A\}$ decouples completely from the remaining $2d - 2$ columns and forms a signed permutation copy of $U^*(2, 2q + 1)$. Repeating across all Type-B columns partitions $U$ into $d$ disjoint copies of $U^*(2, 2q + 1)$.
+\end{proof}
+
+\begin{corollary}[Complete Even-$n$ Classification for $m = 4$]\label{cor:m4_even}
+For every integer $\nu \ge 2$, the Generalized Prince Rupert constant at $(4, 2\nu)$ is unconditionally determined:
+\[
+  \lambda^*(4, 2\nu) \;=\;
+  \begin{cases}
+    q, & \text{if } \nu = 2q \;\; (4 \mid 2\nu), \\[4pt]
+    q + \dfrac{1}{8}, & \text{if } \nu = 2q + 1 \;\; (2\nu = 4q + 2),
+  \end{cases}
+\]
+with unique global minimizer $I_4^{\oplus q}$ (for $\nu = 2q$) and $U^*(2, 2q + 1)^{\oplus 2}$ (for $\nu = 2q + 1$) up to $B_{2\nu} \times B_4$ symmetry.
+\end{corollary}
+
+\section{Repository Certification Inventory ($m \le 25$, $n \le 100$)}
+\label{sec:inventory}
+
+Within the benchmark catalog $1 \le m \le 25$, $m \le n \le 100$, Theorem~\ref{thm:half_int} unconditionally resolves all $95$ non-divisible half-integer pairs with $m \ge 4$ (in addition to the $49$ pairs already certified at $m = 2$), bringing \texttt{Exploration/Global/} (together with all $m = 3$ pairs through $n = 100$) to $393$ machine-audited global certificates (Table~\ref{tab:counts}), all verified with $0$ errors by \texttt{verify\_certs.py} and $0$ invariant violations by \texttt{audit\_table.py}.
+
+\begin{table}[ht]
+\centering
+\caption{Distribution of the $95$ newly certified $m \ge 4$ half-integer global proofs $(2d, (2q+1)d)$ in $m \le 25$, $n \le 100$.}
+\label{tab:counts}
+\small
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+$m = 2d$ & $4$ & $6$ & $8$ & $10$ & $12$ & $14$ & $16$ & $18$ & $20$ & $22$ & $24$ & \textbf{Total} \\
+\midrule
+Pairs ($n \le 100$) & $24$ & $16$ & $12$ & $9$ & $7$ & $6$ & $5$ & $5$ & $4$ & $4$ & $3$ & $\mathbf{95}$ \\
+Pairs ($n \le 50$)  & $12$ &  $8$ &  $6$ & $4$ & $3$ & $3$ & $2$ & $2$ & $1$ & $1$ & $0$ & $\mathbf{42}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,0 +1,12 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=3, n=15) [003_015]
+========================================================================
+Engine        : m3_peeling_126_cores (zero-assumption all-n m=3 theorem)
+Status        : EXACT_GLOBAL_PROVEN
+Family        : Pure(3|n) (q=5, r=0)
+
+--- Global Optimum ---
+lambda = f(3,15)^2 = 5.0
+M      = 1/f(3,15) = 0.44721359549995793928183473374625524708812367192231
+P_lambda(k) [deg 1, irred=True]: k - 5
+P_M(M)      [deg 2, irred=True]: 5*M**2 - 1

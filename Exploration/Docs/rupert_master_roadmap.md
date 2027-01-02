@@ -121,3 +121,11 @@ Full hardware profiles, user-space vs. root governance, SSH/Wi-Fi connectivity t
 
 * **Closed:** All-$m$ Codimension-1 All-Activity ($|\mathcal{J}| = 0$ for every $(m, m+1)$, $m \ge 2$) and full zero-assumption global optimality of **`(4, 5)`** (`Codim1Staircase(4)`, $\deg P_\lambda = 14$, `5,795 / 5,795` competing strata eliminated in 96-bit `flint.arb`, archived in `Global/rupert_004_005/` and `Docs/rupert_45_global_proof.{tex,pdf}`).
 * **Next Global Theory Targets (Phase D):** Extend the `B&B-DNN + flint.arb` framework to **`(4, 6)`** (Rational Scale-Invariance $\lambda^*(4, 6) = 9/8$) and **`(4, 7)`** (Hub-Star $K_{1,3}$), and generalize Theorem B to arbitrary codimension $r \ge 2$ for $m \ge 4$.
+
+---
+
+<!-- JAN_1_2027_HALF_INTEGER_UPDATE -->
+## January 1, 2027 Addendum — Half-Integer Rational Scale-Invariance Proved for All $(2d, (2q+1)d)$
+
+* **Closed:** Unconditional, computer-free proof of $\lambda^*(2d, (2q+1)d) = q + 1/8$ and uniqueness of $U^*(2, 2q+1)^{\oplus d}$ for all $d, q \ge 1$ (`Docs/half_integer_scale_invariance_proof.{tex,pdf}`), closing `(4, 6)`, all even $n = 2\nu$ for $m = 4$, and `95` $m \ge 4$ pairs in `Global/` (now **`393`** audited certificates including all `m = 1, 2, 3` through `n = 100`; **`535`** `EXACT_GLOBAL_PROVEN` in `Local/`).
+* **Next Phase D Targets:** Attack all-$m$ Hub-Star ($r = m - 1$, $m \ge 4$) via the coupled multi-column orthogonality-triangle relaxation (tight on `(4, 7)`, `(4, 11)`, `(5, 9)`, `(6, 11)`), and investigate odd $p = 3$ scale-invariance (`(6, 8)`, `(6, 10)`).

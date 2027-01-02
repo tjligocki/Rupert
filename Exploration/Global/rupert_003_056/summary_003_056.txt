@@ -1,0 +1,12 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=3, n=56) [003_056]
+========================================================================
+Engine        : m3_peeling_126_cores (zero-assumption all-n m=3 theorem)
+Status        : EXACT_GLOBAL_PROVEN
+Family        : HubStar(3,r=2) (q=18, r=2)
+
+--- Global Optimum ---
+lambda = f(3,56)^2 = 18.202041028867287607210863701176434432136210077373
+M      = 1/f(3,56) = 0.23439047304314774631751900331639545455789077854947
+P_lambda(k) [deg 2, irred=True]: k**2 - 56*k + 688
+P_M(M)      [deg 4, irred=True]: 688*M**4 - 56*M**2 + 1

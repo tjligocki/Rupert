@@ -1,0 +1,12 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=3, n=63) [003_063]
+========================================================================
+Engine        : m3_peeling_126_cores (zero-assumption all-n m=3 theorem)
+Status        : EXACT_GLOBAL_PROVEN
+Family        : Pure(3|n) (q=21, r=0)
+
+--- Global Optimum ---
+lambda = f(3,63)^2 = 21.0
+M      = 1/f(3,63) = 0.21821789023599238126609748541561945185640269413181
+P_lambda(k) [deg 1, irred=True]: k - 21
+P_M(M)      [deg 2, irred=True]: 21*M**2 - 1

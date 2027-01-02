@@ -1,7 +1,7 @@
 {
   "m": 3,
   "n": 5,
-  "status": "EXACT_LOCAL_CERTIFIED",
+  "status": "EXACT_GLOBAL_PROVEN",
   "local_optimality_certified": true,
   "assumptions": {
     "symmetry_reduced": false,
@@ -136,6 +136,6 @@
     "proven_lower_bound_lambda": "1.2020410288672876072108637011764344321362100773733",
     "trivial_trace_upper_bound": "1.6666666666666666666666666666666666666666666666667",
     "non_global_witness": null,
-    "stage06_global_proof_ref": null
+    "stage06_global_proof_ref": "Global/rupert_003_005/global_003_005.json"
   }
 }
