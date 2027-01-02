@@ -113,3 +113,11 @@ To preserve the strict epistemic firewall between **unconditional global proofs*
 ## Appendix: Compute Fleet, Connectivity & Continuity Workflow
 
 Full hardware profiles, user-space vs. root governance, SSH/Wi-Fi connectivity topology (MacBook Pro, `spencer`/`keep.lbl.gov`, `ravioli`, and the 24-node / 96-core `tjl-pi-pharm` Slurm cluster), measured benchmarks, and the two-tier Living State + Rolling Session Log workflow are maintained in **`Docs/rupert_compute_fleet.md`** and **`Docs/session_log_2026_12.md`**.
+
+---
+
+<!-- JAN_1_2027_R45_GLOBAL_UPDATE -->
+## January 1, 2027 Milestone — Phase D Breakthrough: `(4, 5)` Unconditionally Proved Globally
+
+* **Closed:** All-$m$ Codimension-1 All-Activity ($|\mathcal{J}| = 0$ for every $(m, m+1)$, $m \ge 2$) and full zero-assumption global optimality of **`(4, 5)`** (`Codim1Staircase(4)`, $\deg P_\lambda = 14$, `5,795 / 5,795` competing strata eliminated in 96-bit `flint.arb`, archived in `Global/rupert_004_005/` and `Docs/rupert_45_global_proof.{tex,pdf}`).
+* **Next Global Theory Targets (Phase D):** Extend the `B&B-DNN + flint.arb` framework to **`(4, 6)`** (Rational Scale-Invariance $\lambda^*(4, 6) = 9/8$) and **`(4, 7)`** (Hub-Star $K_{1,3}$), and generalize Theorem B to arbitrary codimension $r \ge 2$ for $m \ge 4$.

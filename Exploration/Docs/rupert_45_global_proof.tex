@@ -1,0 +1,361 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Unconditional Global Optimality of Codim1Staircase(4) for the Generalized Prince Rupert Problem (4,5)},
+  pdfauthor={T. J. Ligocki and G. Huber}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\svec}{\operatorname{svec}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+
+\title{\textbf{Unconditional Global Optimality for the Generalized Prince Rupert Problem at $(m, n) = (4, 5)$}\\
+\large Zero-Assumption Variational Reduction, Lifted Doubly Nonnegative Certification, and Taylor-Free Sharp-Minimum Closure}
+\author{Terry J. Ligocki \quad and \quad Greg Huber}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the first unconditional, zero-assumption global optimality proof for a non-divisible Generalized Prince Rupert pair with $m \ge 4$: for $(m, n) = (4, 5)$, the unique global minimizer (up to signed row/column permutations $B_5 \times B_4$) of $F(U) = \max_{1 \le i \le 5} \norm{u_i}_1$ over the Stiefel manifold $V_4(\R^5) = \{U \in \R^{5 \times 4} : U^T U = I_4\}$ is the codimension-$1$ staircase matrix $U^* = \mathrm{Codim1Staircase}(4)$ of row-support weights $(1, 2, 3, 4, 4)$. Its optimal value satisfies
+\[
+  M^*(4, 5) = 0.99916125722064214566\ldots, \qquad
+  \lambda^*(4, 5) = f(4, 5)^2 = \frac{1}{M^*(4, 5)^2} = 1.00167959838972924943\ldots,
+\]
+where $\lambda^*(4, 5)$ is an algebraic number whose exact $\Q$-irreducible minimal polynomial $P_\lambda(k)$ has degree $14$ (and $P_M(M) = M^{28} P_\lambda(1/M^2)$ is $\Q$-irreducible of degree $28$).
+
+Starting from the unconditional all-$m$ Codimension-$1$ All-Activity Theorem ($|\cJ| = 0$ for every $(m, m+1)$, $m \ge 2$) and dominant-column zero-graph theorems (companion document \texttt{all\_active\_higher\_m\_proof.tex}), we reduce $(4, 5)$ to $5{,}796$ canonical all-active sign strata ($1$ winning vertex plus $5{,}795$ competing strata). A zero-assumption combinatorial and analytic cascade eliminates $5{,}703$ competing strata outright, leaving $92$ open strata ($40$ disjoint from $U^*$, $51$ super-strata containing $U^*$ in their closure, and the full-support stratum $S_2$ of combinatorial degree of freedom $6$). To close these $92$ strata without trusting floating-point solvers or Taylor remainders, we introduce three general certification techniques of independent interest for higher-dimensional Stiefel $\ell_1$-minimax problems:
+\begin{enumerate}
+  \item \textbf{Lifted Doubly Nonnegative (\texttt{B\&B-DNN}) + 96-bit \texttt{flint.arb} Cholesky Dual Certification}, which embeds exact rational quadratic cuts from the all-$m$ codimension-$1$ lemmas and certifies every pruned branch-and-bound node independently in rigorous ball arithmetic;
+  \item \textbf{Exact Taylor-Free Coupled Sharp-Minimum Forbidden Ball}, coupling Frobenius and $\Gamma^*$-norm bounds without $\Gamma^{*-1/2}$ blowup to exclude $0 < \norm{U - U^*}_F \le 0.0440$ across all six off-support zeros simultaneously;
+  \item \textbf{Fold-Free Split-Linearity Global Uniqueness and Krawczyk Interval-Newton Annulus Closure}, combined with exact rational Gram-matrix local pruning and witnessed $S_5 \times B_4$ orbit reductions, which closes all $13$ low-DOF $U^*$-annulus subsets and both $6\mathrm{D}$ annulus sign patterns of $S_2$ (all $48$ embeddings of $U^*$) in $9.5\text{ s}$.
+\end{enumerate}
+Every one of the $5{,}795$ competing strata is certified eliminated with $0$ unresolved leaves and independently audited by \texttt{verify\_certs.py} and \texttt{audit\_table.py}.
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================================
+\section{Main Theorem and Context}
+\label{sec:main}
+% ============================================================================
+
+For integers $1 \le m \le n$, the Generalized Prince Rupert Problem asks for the largest edge length $f(m, n)$ of an isometric copy of the $m$-cube $Q_m = [-\tfrac{1}{2}, \tfrac{1}{2}]^m$ contained in $Q_n = [-\tfrac{1}{2}, \tfrac{1}{2}]^n$. Equivalently,
+\begin{equation}\label{eq:primal}
+  M^*(m, n) := \frac{1}{f(m, n)} = \min_{U \in V_m(\R^n)} F(U), \qquad F(U) := \max_{1 \le i \le n} \norm{u_i}_1,
+\end{equation}
+where $V_m(\R^n) = \{U \in \R^{n \times m} : U^T U = I_m\}$ is the compact Stiefel manifold and $u_i^T$ denotes the $i$-th row of $U$. The group $B_n \times B_m$ of signed row and column permutations acts isometrically on $V_m(\R^n)$ and preserves $F(U)$. We set $\lambda^*(m, n) := f(m, n)^2 = M^*(m, n)^{-2}$.
+
+Previously, unconditional zero-assumption global optimality was established for all $n \ge m$ with $m \in \{1, 2, 3\}$ (including the frustrated codimension-$1$ case $(3, 4)$ of degree $4$ and $(3, 7)$ of degree $8$, plus all crystallized $m = 3$ rays) and for all divisible pairs $m \mid n$ ($\lambda^*(m, qm) = q$). Every pair with $m \ge 4$ and $m \nmid n$ had only certified sharp local optima (\texttt{EXACT\_LOCAL\_CERTIFIED}). The present work proves the first non-divisible global theorem in dimension $m \ge 4$:
+
+\begin{theorem}[Unconditional Global Optimality for $(4, 5)$]\label{thm:main45}
+Over the entire Stiefel manifold $V_4(\R^5)$, without any symmetry or active-row assumptions, the global minimum of $F(U) = \max_{1 \le i \le 5} \norm{u_i}_1$ is attained uniquely up to $B_5 \times B_4$ symmetry at the rigid codimension-$1$ staircase matrix $U^* = \mathrm{Codim1Staircase}(4)$, with sign pattern (in the canonical $w > 0$ complement-vector orientation)
+\begin{equation}\label{eq:Sstar}
+  S^* = \begin{pmatrix}
+     0 &  0 &  0 &  1 \\
+     0 &  0 &  1 & -1 \\
+     0 &  1 & -1 & -1 \\
+     1 & -1 & -1 & -1 \\
+    -1 & -1 & -1 & -1
+  \end{pmatrix}.
+\end{equation}
+Its optimal squared side length $\lambda^*(4, 5) = 1 / M^*(4, 5)^2$ is the unique root in $[1.001679, 1.001680]$ of the $\Q$-irreducible degree-$14$ polynomial
+\begin{align}\label{eq:Plam45}
+  P_\lambda(k) &= 16384\,k^{14} - 311296\,k^{13} + 1953792\,k^{12} - 5911552\,k^{11} + 9990656\,k^{10} \nonumber\\
+               &\quad - 9787648\,k^{9} + 5277456\,k^{8} - 1401760\,k^{7} + 560248\,k^{6} - 705736\,k^{5} \nonumber\\
+               &\quad + 375249\,k^{4} - 50488\,k^{3} + 6296\,k^{2} - 21600\,k + 10000,
+\end{align}
+with $P_M(M) = M^{28} P_\lambda(1/M^2)$ also $\Q$-irreducible of degree $28$, and numerical values
+\begin{align*}
+  M^*(4, 5)       &= 0.9991612572206421456615966000625211785427847640554\ldots,\\
+  \lambda^*(4, 5) &= 1.0016795983897292494276253723346748653135566374443\ldots,\\
+  f(4, 5)         &= 1.0008394468582681530392342685360871019091314266301\ldots.
+\end{align*}
+\end{theorem}
+
+\subsection{Why $(4, 5)$ Required a New Proof Architecture}
+In $m = 3$, the dual KKT matrix $\Gamma \in \mathcal{S}^3_+$ has only $5$ independent degrees of freedom after $\tr(\Gamma) = 1$, enabling direct $B = \Gamma^{-1}$ interval box exclusion (\texttt{path\_a\_v51}). At $m = 4$, $\Gamma \in \mathcal{S}^4_+$ has $9$ degrees of freedom, and direct Gr\"obner elimination (\texttt{msolve}) over $\Q$ times out on $23$- to $26$-variable strata of combinatorial degree of freedom $\ge 2$ (as verified empirically across all $64$ strata with $\mathrm{comb\_dof} \in \{2, 3\}$). Moreover, $M^*(4, 5) \approx 0.99916126$ sits within $8.4 \times 10^{-4}$ of the trivial ceiling $1$, and $U^*$ lies on the boundary of $52$ higher-dimensional competing strata (including $48$ distinct oriented embeddings inside the $20$-variable full-support stratum $S_2$). Overcoming these obstacles forced a shift from pure symbolic elimination to a hybrid convex-algebraic certification architecture that requires zero floating-point trust.
+
+% ============================================================================
+\section{All-$m$ Codimension-$1$ Foundations and Zero-Assumption Cascade}
+\label{sec:cascade}
+% ============================================================================
+
+For any $U \in V_m(\R^{m+1})$, let $w \in S^m \subset \R^{m+1}$ be a unit orthogonal complement vector ($U^T w = 0$, $\norm{w}_2 = 1$). Then $U U^T + w w^T = I_{m+1}$, so every row satisfies $\norm{u_i}_2^2 = 1 - w_i^2$. By flipping row signs, we may assume $w_i \ge 0$ for all $i$ (the canonical \emph{$w \ge 0$ orientation}). We briefly recall the all-$m$ codimension-$1$ structural theorems proved without assumptions in \texttt{all\_active\_higher\_m\_proof.tex}:
+
+\begin{theorem}[All-$m$ Codimension-$1$ Structural Laws]\label{thm:codim1}
+Let $m \ge 2$ and let $U \in V_m(\R^{m+1})$ satisfy $F(U) = M < 1$ (which holds for every global minimizer since $\lambda^*(m, m+1) > 1$). Then:
+\begin{enumerate}
+  \item \textbf{All-Activity (Theorem~B for Codimension~1):} Every global minimizer of $(m, m+1)$ is all-active ($\norm{u_i}_1 = M$ for all $1 \le i \le m+1$, i.e., $|\cJ| = 0$).
+  \item \textbf{Dominant-Column \& Twin Structure:} Every row satisfies $w_i^2 \ge 1 - M^2 > 0$ and has a unique strictly dominant column $\pi(i) \in \{1, \dots, m\}$ with $|u_{i,\pi(i)}| > 1 - w_i^2 > M/2$. Exactly one column $c_{\mathrm{twin}}$ is dominant in two rows (the \emph{twin rows} $t_1, t_2$), while the remaining $m - 1$ columns are each dominant in a unique \emph{singleton row}. The combined twin complement mass satisfies
+  \[
+    S := w_{t_1}^2 + w_{t_2}^2 > 2 - \sqrt{2} \approx 0.585786 \quad (\text{sharpened for } M \le 0.9992 \text{ to } S \ge 0.586917),
+  \]
+  and every singleton row satisfies $w_r^2 \le 1 - S \le 0.413083$ and $|u_{r,\pi(r)}| \ge 0.587387$.
+  \item \textbf{Two-Full-Row \& Twin-Full-Row Bound:} At least two rows have full support $|\supp(u_i)| = m$, and at least one of the two twin rows has full support.
+  \item \textbf{Zero-Edge Contraction \& Hessenberg DAG:} Define $\Phi(i) := |w_i| / |u_{i,\pi(i)}|$. Whenever $u_{i,\pi(j)} = 0$ ($i \ne j$), exact orthogonality forces the strict contraction $\Phi(i) < \tfrac{1}{2}\Phi(j)$, equivalently
+  \begin{equation}\label{eq:zeroedge}
+    w_j |u_{i,\pi(i)}| - 2 w_i |u_{j,\pi(j)}| > 0.
+  \end{equation}
+  In particular, the directed zero-graph $G_\pi$ (with edge $i \to j$ whenever $u_{i,\pi(j)} = 0$, $i \ne j$) is necessarily acyclic (a strict DAG).
+  \item \textbf{Exact Sign Locks ($w > 0$ orientation):} Writing $u_{i,c} = s_{i,c} y_{i,c}$ with $s_{i,c} \in \{-1, 0, +1\}$ and $y_{i,c} = |u_{i,c}| \ge 0$:
+  \begin{itemize}
+    \item \emph{Twin-Opposite-Sign Lemma:} $s_{t_1, c_{\mathrm{twin}}} \cdot s_{t_2, c_{\mathrm{twin}}} = -1$.
+    \item \emph{Universal Cross-Term Sign Lock:} For every pair of rows $i \ne j$ with $\pi(i) \ne \pi(j)$,
+    \begin{equation}\label{eq:crosslock}
+      u_{i,\pi(i)} u_{j,\pi(i)} + u_{i,\pi(j)} u_{j,\pi(j)} < 0.
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact Canonical Enumeration and 9-Stage Cascade for $(4, 5)$}
+Up to $B_5 \times B_4$ symmetry, there are exactly $5{,}796$ canonical all-active sign-matrix strata for $(4, 5)$ ($1$ winning stratum $\mathrm{Codim1Staircase}(4)$ and $5{,}795$ competing strata). Applying Theorem~\ref{thm:codim1} together with Farkas feasibility on the $w > 0$ row-sign orientations $\varepsilon \in \{\pm 1\}^5$, column orthogonality sign-feasibility, codimension-$1$ KKT balance ($S^T \nu = 0$), and exact low-DOF elimination yields a verified cascade (runtime $69.21\text{ s}$ on \texttt{spencer}) that reduces the $5{,}796$ strata step-by-step:
+\[
+  5{,}796 \;\longrightarrow\; 291 \;\longrightarrow\; 223 \;\longrightarrow\; 188 \;\longrightarrow\; 174 \;\longrightarrow\; 144 \;\longrightarrow\; 140 \;\longrightarrow\; 131 \;\longrightarrow\; 119 \;\longrightarrow\; 92 \text{ open competing strata}.
+\]
+In particular, all $29$ competing rigid vertices ($\mathrm{comb\_dof} = 0$) and all $\mathrm{comb\_dof} = 1$ strata are eliminated, leaving exactly $92$ open competing strata (archived in \texttt{strata\_004\_005\_open\_92.json}, SHA-256 verified), partitioned cleanly by whether $U^*$ lies in their topological closure:
+\begin{itemize}
+  \item \textbf{$40$ disjoint strata} (closure does not contain any $B_5 \times B_4$ copy of $U^*$);
+  \item \textbf{$51$ super-strata} with $\mathrm{comb\_dof} \in \{2, 3, 4, 5\}$ whose closures contain $U^*$;
+  \item \textbf{$1$ full-support stratum} $S_2$ (\texttt{sid = 139}, weights $(4, 4, 4, 4, 4)$, $\mathrm{comb\_dof} = 6$).
+\end{itemize}
+
+% ============================================================================
+\section{General Certification Method I: Lifted B\&B-DNN + 96-Bit \texttt{flint.arb} Cholesky}
+\label{sec:dnn}
+% ============================================================================
+
+For any fixed sign stratum $S \in \{-1, 0, +1\}^{5 \times 4}$, $w > 0$ row orientation $\varepsilon \in \{\pm 1\}^5$ (setting $S_\varepsilon = \diag(\varepsilon) S$), and valid dominant-column assignment $\pi : \{1, \dots, 5\} \to \{1, \dots, 4\}$, let $\cS = \{(i, c) : (S_\varepsilon)_{i,c} \ne 0\}$ with $d = |\cS| \le 20$. Define the nonnegative lifted vector of dimension $N = d + 7$:
+\[
+  v := \bigl(1,\; (y_{i,c})_{(i,c) \in \cS},\; w_1, \dots, w_5,\; M\bigr)^T \in \R_{\ge 0}^N, \qquad X := v v^T \in \mathcal{DNN}_N := \{X \in \mathcal{S}^N : X \succeq 0,\; X \ge 0\}.
+\]
+Any feasible $U \in V_4(\R^5)$ in closure$(S, \varepsilon, \pi)$ with $F(U) = M \le M_{\mathrm{cap}}$ yields a rank-$1$ matrix $X = v v^T \in \mathcal{DNN}_N$ satisfying exact rational linear matrix equalities $\ip{A_k}{X} = 0$ and inequalities $\ip{B_\ell}{X} \ge 0$:
+\begin{itemize}
+  \item \textbf{Exact Stiefel \& Complement Equalities ($\ip{A_k}{X} = 0$):} $X_{0,0} = 1$, $\sum_{i=1}^5 w_i^2 = 1$, $U^T U = I_4$ ($10$ quadratic equalities), $U U^T + w w^T = I_5$ ($15$ quadratic equalities), $U^T w = 0$ ($4$ equalities), and the full RLT-lifted row-sum identities $(\sum_{c : (i,c) \in \cS} y_{i,c} - M)\, v_q = 0$ for all $i \in \{1,\dots,5\}$ and $q \in \{0,\dots,N-1\}$.
+  \item \textbf{Exact Rational Codimension-$1$ Cuts ($\ip{B_\ell}{X} \ge 0$):} Full RLT lifts of $M_{\min} \le M \le M_{\mathrm{cap}}$ ($M_{\min} = 0.894427$), dominance $y_{i,\pi(i)} \ge y_{i,c}$, row margin $M_{\mathrm{cap}} y_{i,\pi(i)} + w_i^2 - 1 \ge 0$, quadratic slack $w_i^2 + M^2 - 1 + 2 y_{i,\pi(i)}^2 - 2 M y_{i,\pi(i)} \ge 0$, twin mass $w_{t_1}^2 + w_{t_2}^2 \ge 0.586917$, singleton bounds $w_r^2 \le 0.413083$ and $y_{r,\pi(r)} \ge 0.587387$, zero-edge contractions \eqref{eq:zeroedge}, cross-term sign locks \eqref{eq:crosslock}, plus RLT-lifted branching box bounds $l_k \le v_k \le u_k$ (and quadratic bound $(v_k - l_k)(u_k - v_k) \ge 0$).
+\end{itemize}
+Furthermore, every feasible rank-$1$ matrix $X = v v^T$ with $M \le M_{\mathrm{cap}}$ satisfies the exact trace upper bound
+\begin{equation}\label{eq:traceub}
+  \tr(X) = 1 + \norm{U}_F^2 + \norm{w}_2^2 + M^2 = 1 + 4 + 1 + M^2 = 6 + M^2 \le 6 + M_{\mathrm{cap}}^2.
+\end{equation}
+
+\begin{theorem}[Zero-Trust Dual Cholesky Certificate]\label{thm:dualcert}
+Let $C_{\mathrm{obj}} = e_M e_M^T$ so $\ip{C_{\mathrm{obj}}}{X} = M^2$. Suppose there exist $\mu_0 \in \R$, $\mu \in \R^{m_{\mathrm{eq}}}$, $\lambda \in \R_{\ge 0}^{m_{\mathrm{in}}}$, an entrywise nonnegative symmetric matrix $N_{\mathrm{mat}} \in \mathcal{S}^N_{\ge 0}$, and $\delta \ge 0$ such that
+\begin{equation}\label{eq:dualspd}
+  M_{\mathrm{rem}} + \delta I_N \;\succ\; 0, \qquad
+  M_{\mathrm{rem}} := C_{\mathrm{obj}} - \mu_0 E_{00} - \sum_k \mu_k A_k - \sum_\ell \lambda_\ell B_\ell - N_{\mathrm{mat}}.
+\end{equation}
+Then every feasible $U$ in the node's domain with $F(U) = M \le M_{\mathrm{cap}}$ satisfies
+\begin{equation}\label{eq:dualbound}
+  M^2 \;\ge\; \mu_0 - \delta\,(6 + M_{\mathrm{cap}}^2).
+\end{equation}
+In particular, if $\mu_0 - \delta(6 + M_{\mathrm{cap}}^2) > M_{\mathrm{cap}}^2$, then the node contains \emph{no} feasible matrix with $M \le M_{\mathrm{cap}}$.
+\end{theorem}
+
+\begin{proof}
+For any feasible $X = v v^T \in \mathcal{DNN}_N$ with $M \le M_{\mathrm{cap}}$, we have $\ip{E_{00}}{X} = 1$, $\ip{A_k}{X} = 0$, $\ip{B_\ell}{X} \ge 0$, $\ip{N_{\mathrm{mat}}}{X} \ge 0$, and $\ip{M_{\mathrm{rem}} + \delta I_N}{X} > 0$. Expanding the last inequality and using $\tr(X) \le 6 + M_{\mathrm{cap}}^2$ from \eqref{eq:traceub} yields $M^2 - \mu_0 + \delta(6 + M_{\mathrm{cap}}^2) > 0$.
+\end{proof}
+
+\paragraph{Implementation without floating-point trust.}
+At each branch-and-bound node, a fast float64 ADMM solver produces candidate dual variables $(\mu_0, \mu, \lambda, N_{\mathrm{mat}})$ in milliseconds. Whenever the float64 estimate exceeds $M_{\mathrm{cap}}^2$, the candidate duals are converted to exact dyadic rational \texttt{flint.arb} balls at $96$-bit precision, $M_{\mathrm{rem}}$ is assembled from the \emph{exact rational} constraint matrices $A_k, B_\ell \in \mathcal{S}^N(\Q)$ (after clamping $\lambda \ge 0$ and $N_{\mathrm{mat}} \ge 0$), and both $M_{\mathrm{rem}} + \delta I_N \succ 0$ (via outward-rounded $96$-bit \texttt{flint.arb} Cholesky factorization) and $\mu_0 - \delta(6 + M_{\mathrm{cap}}^2) > M_{\mathrm{cap}}^2$ are rigorously verified. If the check fails, the node is never pruned and is branched on the coordinate maximizing relaxed variance $X_{k,k} - X_{0,k}^2$.
+
+% ============================================================================
+\section{General Certification Method II: Exact Taylor-Free Coupled Sharp-Minimum Ball}
+\label{sec:sharpball}
+% ============================================================================
+
+For any super-stratum containing an oriented copy of $U^*$ in its closure, $\inf M = M^*$ is attained on the boundary, so convex relaxations alone cannot separate $M$ from $M^*$ near $U^*$. We instead prove two \emph{exact global identities} (zero Taylor remainder) around $U^*$.
+
+\subsection{Exact Primal and KKT Identities}
+Let $U^* \in V_4(\R^5)$ be the canonical $w > 0$ staircase matrix \eqref{eq:Sstar} with support $\cS_0 = \supp(U^*)$ ($|\cS_0| = 14$) and off-support zero set $\mathcal{Z}_0 = \{(0,0), (0,1), (0,2), (1,0), (1,1), (2,0)\}$ ($|\mathcal{Z}_0| = 6$). Let $(\Gamma^*, \mu^*) \in \mathcal{S}^4_{++} \times \R^5_{>0}$ be its unique KKT multipliers ($\tr(\Gamma^*) = 1$, $\sum_{i=1}^5 \mu_i^* = 1$) satisfying the full subgradient matrix $S_{\mathrm{full}} := \diag(M^* / \mu^*)\, U^* \Gamma^*$, which agrees with $S^*$ on $\cS_0$ and satisfies $|(S_{\mathrm{full}})_{i,c}| \le 0.2584 < 1$ on $\mathcal{Z}_0$.
+
+For any all-active matrix $U \in V_4(\R^5)$ with $\norm{u_i}_1 = M$ ($1 \le i \le 5$), let $D := U - U^*$ and write $u_{i,c} = \sigma_{i,c} z_{i,c}$ ($z_{i,c} = |u_{i,c}| \ge 0$, $\sigma_{i,c} \in \{\pm 1\}$) on $\mathcal{Z}_0$.
+
+\begin{lemma}[Exact Global Quadratic Energy Identity]\label{lem:exact_energy}
+For every $U \in V_4(\R^5)$ whose support entries agree in sign with $S^*$ on $\cS_0$ and whose rows satisfy $\norm{u_i}_1 = M$,
+\begin{equation}\label{eq:exact_energy}
+  M - M^* \;=\; L(z) \;-\; \frac{M^*}{2}\,\tr(D \Gamma^* D^T), \qquad
+  L(z) := \sum_{(i,c) \in \mathcal{Z}_0} w_{i,c,\sigma_{i,c}}\, z_{i,c},
+\end{equation}
+where $w_{i,c,\sigma} := \mu_i^*\bigl(1 - (S_{\mathrm{full}})_{i,c}\,\sigma\bigr) > 0$. In particular, whenever $M \le M^*$,
+\begin{equation}\label{eq:L_le_G}
+  L(z) \;\le\; \frac{M^*}{2}\,\norm{D}_{\Gamma^*}^2 \;\le\; \frac{M^*}{2}\,\lambda_{\max}(\Gamma^*)\,\norm{D}_F^2,
+  \qquad \norm{D}_{\Gamma^*} := \sqrt{\tr(D \Gamma^* D^T)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $U^T U = (U^*)^T U^* = I_4$, we have $2\ip{U^* \Gamma^*}{D} = \tr\bigl(\Gamma^* ((U^*)^T D + D^T U^*)\bigr) = -\tr(\Gamma^* D^T D) = -\tr(D \Gamma^* D^T)$. Multiplying by $M^*$ and using $M^* U^* \Gamma^* = \diag(\mu^*) S_{\mathrm{full}}$ together with $\sum_i \mu_i^* \norm{u_i}_1 = M$ and $\sum_i \mu_i^* \norm{u_i^*}_1 = M^*$ gives
+\[
+  M - M^* = \sum_{i=1}^5 \mu_i^* \bigl(\norm{u_i}_1 - \norm{u_i^*}_1\bigr)
+          = \sum_{(i,c) \in \mathcal{Z}_0} \mu_i^*\bigl(1 - (S_{\mathrm{full}})_{i,c}\sigma_{i,c}\bigr) z_{i,c}
+            + \sum_{i,c} \mu_i^* (S_{\mathrm{full}})_{i,c} D_{i,c}
+          = L(z) - \frac{M^*}{2}\tr(D \Gamma^* D^T),
+\]
+because on $\cS_0$, $(S_{\mathrm{full}})_{i,c} D_{i,c} = |u_{i,c}| - |u^*_{i,c}|$ identically.
+\end{proof}
+
+\begin{lemma}[Exact Stiefel Inversion and Coupled Perturbation Bounds]\label{lem:coupled}
+Let $J^* \in \R^{15 \times 15}$ be the scaled Jacobian of the $15 \times 15$ primal system $\bigl(\svec(U^T U - I_4) = 0,\; \norm{u_i}_1 - M = 0\bigr)$ with respect to $(y_{\cS_0}, M)$ at $U^*$, where off-diagonal Stiefel entries are scaled by $\sqrt{2}$ so that $\norm{\svec(E)}_2 = \norm{E}_F$. For every all-active $U \in V_4(\R^5)$ matching $S^*$ on $\cS_0$, the exact identity
+\begin{equation}\label{eq:exact_D_decomp}
+  D \;=\; D_{\mathrm{lin}}(z) \;+\; D_{\mathrm{quad}}(D^T D)
+\end{equation}
+holds globally, where $D_{\mathrm{lin}}(z) = \sum_{e \in \mathcal{Z}_0} z_e D^{(1)}_{e,\sigma_e}$ is linear in $z$ and $D_{\mathrm{quad}}(E)$ maps $E \in \mathcal{S}^4$ linearly to $\Delta y_{\cS_0} = -(J^*)^{-1}_{[:14,:10]} \svec(E)$ (zero on $\mathcal{Z}_0$). Setting
+\[
+  L_{qF} := \norm{(J^*)^{-1}_{[:14,:10]}}_2, \qquad
+  L_{qGF} := \sup_{\norm{E}_F = 1} \norm{D_{\mathrm{quad}}(E)}_{\Gamma^*}, \qquad
+  C_F := \max_{e,\sigma} \frac{\norm{D^{(1)}_{e,\sigma}}_F}{w_{e,\sigma}}, \qquad
+  C_G := \max_{e,\sigma} \frac{\norm{D^{(1)}_{e,\sigma}}_{\Gamma^*}}{w_{e,\sigma}},
+\]
+every all-active $U$ with $M \le M^*$ satisfies the coupled exact inequalities (with $x := \norm{D}_F$ and $y := \norm{D}_{\Gamma^*}$):
+\begin{equation}\label{eq:coupled_xy}
+  y \;\le\; \frac{M^* C_G}{2}\,y^2 + L_{qGF}\,x^2, \qquad
+  x \;\le\; \frac{M^* C_F}{2}\,y^2 + L_{qF}\,x^2, \qquad
+  y \;\le\; \sqrt{\lambda_{\max}(\Gamma^*)}\,x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding $(U^* + D)^T(U^* + D) = I_4$ gives $(U^*)^T D + D^T U^* = -D^T D$, and the $5$ row-sum equations give $\sum_{c \in \cS_0(i)} \Delta y_{i,c} - \Delta M = -\sum_{c \in \mathcal{Z}_0(i)} z_{i,c}$. Inverting $J^*$ yields \eqref{eq:exact_D_decomp} identically. Applying the triangle inequality in the Frobenius and $\Gamma^*$-norms together with $\norm{D^T D}_F \le \norm{D}_F^2$ and \eqref{eq:L_le_G} yields \eqref{eq:coupled_xy}.
+\end{proof}
+
+\begin{remark}[Avoiding $\Gamma^{*-1/2}$ Blowup]
+Bounding $\norm{D_{\mathrm{quad}}(D^T D)}_{\Gamma^*}$ in terms of $\norm{D}_F^2$ (via $L_{qGF} \approx 5.933$) rather than $\norm{D}_{\Gamma^*}^2$ (which would incur $\lambda_{\min}(\Gamma^*)^{-1} \approx 233$ blowup, giving $L_{\mathrm{quad},G} \approx 21.86$) triples the certified universal forbidden ball radius from $0.0155$ to $0.0440$.
+\end{remark}
+
+\begin{theorem}[Certified Universal Forbidden Ball for $(4, 5)$]\label{thm:forb_ball}
+In $96$-bit \texttt{flint.arb} interval-Newton and Cholesky arithmetic, $(U^*, M^*)$ is certified to radius $< 10^{-22}$ with:
+\[
+  \lambda_{\max}(\Gamma^*) \le 0.830550, \qquad
+  L_{qF} \le 7.20191, \qquad
+  L_{qGF} \le 5.93340, \qquad
+  C_F \le 138.515, \qquad
+  C_G \le 35.358.
+\]
+Setting $r_{\mathrm{forb}} = 44/1000 = 0.0440$, at $x = r_{\mathrm{forb}}$ the discriminant $1 - 4 a_G L_{qGF} x^2$ (with $a_G = M^* C_G / 2$, $a_F = M^* C_F / 2$) is strictly positive, $\sqrt{\lambda_{\max}(\Gamma^*)}\,r_{\mathrm{forb}} < y_+(r_{\mathrm{forb}})$, and $a_F y_-(r_{\mathrm{forb}})^2 + L_{qF} r_{\mathrm{forb}}^2 < r_{\mathrm{forb}}$. By monotonicity of $y_-(x)/x^2$, \emph{no} all-active $U \in V_4(\R^5) \setminus \{U^*\}$ matching $S^*$ on $\cS_0$ with $F(U) \le M^*$ exists anywhere in the punctured ball
+\begin{equation}\label{eq:forb_ball}
+  0 \;<\; \norm{U - U^*}_F \;\le\; 0.0440.
+\end{equation}
+\end{theorem}
+
+% ============================================================================
+\section{General Certification Method III: Global Uniqueness and Krawczyk Annulus Closure}
+\label{sec:krawczyk}
+% ============================================================================
+
+To bridge the annulus $r_{\mathrm{forb}} \le \norm{U - U^*}_F \le R_F$ without first-order ADMM stalls, we treat the off-support entries $z \in \R_{\ge 0}^k$ ($k \in \{2, 3\}$ on the final $10$ strata; $k = 6$ on $S_2$) as parameters and solve the $15 \times 15$ primal system $F(x; z) = 0$ for $x = (y_{\cS_0}, M)$ via $96$-bit \texttt{flint.arb} Krawczyk Interval-Newton. A rigorous exclusion on a $z$-box requires proving that no \emph{second} branch $x'$ exists inside the target ball $\norm{U - U^*}_F \le R_F$.
+
+\begin{theorem}[Global Uniqueness and Split-Linearity Criterion]\label{thm:uniqueness}
+For any $D \in \R^{5 \times 4}$, let $B_{\mathrm{sym}}(D) : \R^{14} \to \R^{10}$ be the linear operator $\Delta y_{\cS_0} \mapsto \svec(D^T \Delta U + \Delta U^T D)$, and set $T(D) := (J^*)^{-1}_{[:14,:10]} B_{\mathrm{sym}}(D) \in \R^{14 \times 14}$. Let $M_T \in \R^{196 \times 20}$ be the matrix representing $D \mapsto \operatorname{vec}(T(D))$, with certified $96$-bit \texttt{flint.arb} operator norm
+\[
+  c_T := \norm{M_T}_2 \;\le\; 11.31308 \qquad \bigl(\text{so } 1 / c_T > 0.08839\bigr).
+\]
+Then for any two all-active solutions $U_1, U_2 \in V_4(\R^5)$ sharing the same off-support vector $z$, setting $\bar{D} := \tfrac{1}{2}(U_1 + U_2) - U^*$ and $\Delta y := y^{(2)}_{\cS_0} - y^{(1)}_{\cS_0}$ yields $\Delta y = -T(\bar{D})\,\Delta y$. Consequently, $U_1 = U_2$ whenever either:
+\begin{enumerate}
+  \item \emph{Ball uniqueness:} $c_T \cdot \tfrac{1}{2}\bigl(\norm{U_1 - U^*}_F + \norm{U_2 - U^*}_F\bigr) < 1$ (holding automatically throughout $\norm{U - U^*}_F \le R_F$ for any $R_F \le 0.08$), or
+  \item \emph{Split-linearity uniqueness (around a Krawczyk box $U_2 \in U_m \pm r_U$ with $\norm{U_1 - U^*}_F \le R_F$):}
+  \[
+    \frac{1}{2}\Bigl(c_T R_F + \norm{T(U_m - U^*)}_F + c_T \norm{r_U}_F\Bigr) < 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Exact Rational Pre-Prunes and Fold-Free Radius $R_F = 0.065$.}
+Given any $k$-dimensional rational box $Z = \prod_{j=1}^k [z_j^{\mathrm{lo}}, z_j^{\mathrm{hi}}]$ for $z$, we apply four exact pre-prunes before calling Krawczyk:
+\begin{enumerate}
+  \item \texttt{L\_ub}: $L(z^{\mathrm{lo}}) > \tfrac{1}{2} M^*_{\mathrm{ub}} \lambda_{\max}(\Gamma^*) R_F^2$ (impossible by \eqref{eq:L_le_G});
+  \item \texttt{forb\_ball}: $\norm{D_{\mathrm{lin}}(Z)}_F^{\mathrm{hi}} \le r_{\mathrm{forb}}(1 - L_{qF} r_{\mathrm{forb}})$ (forces $\norm{D}_F \le r_{\mathrm{forb}}$, excluded by Theorem~\ref{thm:forb_ball});
+  \item \texttt{gt\_dlin\_max}: $\norm{D_{\mathrm{lin}}(Z)}_F^{\mathrm{lo}} > R_F + L_{qF} R_F^2$ (impossible for $\norm{D}_F \le R_F$ by \eqref{eq:exact_D_decomp});
+  \item \texttt{L\_local}: using the exact rational Gram matrix $(Q_G)_{a,b} = \tr(D^{(1)}_a \Gamma^* (D^{(1)}_b)^T)$ and local radius bound $r_{\mathrm{ub}} \le R_F$ from $r - L_{qF} r^2 \le \norm{D_{\mathrm{lin}}(Z)}_F^{\mathrm{hi}}$ (valid since $2 L_{qF} R_F < 1$ at $R_F = 0.065$), prune whenever
+  \[
+    L(z^{\mathrm{lo}}) \;>\; \frac{M^*_{\mathrm{ub}}}{2} \min\!\Bigl(\lambda_{\max}(\Gamma^*)\,r_{\mathrm{ub}}^2,\;\bigl(\norm{D_{\mathrm{lin}}(Z)}_{\Gamma^*}^{\mathrm{hi}} + L_{qGF} r_{\mathrm{ub}}^2\bigr)^2\Bigr).
+  \]
+\end{enumerate}
+On Stratum~$S_2$, activating $(0, 2)$ with sign $-1$ encounters a Jacobian fold at $z_{0,2} \approx -0.00406$ ($\norm{D}_F \approx 0.081$). Choosing the unified split radius $R_F = 65/1000 = 0.065$ caps $z_{0,2} \le 0.00308$ strictly below the fold, shrinks the $6\mathrm{D}$ simplex volume by $12\times$, and guarantees $c_T R_F \le 0.7354 < 1$ and $2 L_{qF} R_F \le 0.9362 < 1$. Whenever a surviving box contracts rigorously under $96$-bit \texttt{flint.arb} Krawczyk and satisfies Theorem~\ref{thm:uniqueness}, it is pruned if $M_{\mathrm{lo}} > M^*_{\mathrm{ub}}$ (\texttt{M\_gt\_Mstar}), any $(y_k)_{\mathrm{hi}} < 0$ (\texttt{neg\_y}), $\norm{D}_F^{\mathrm{lo}} > R_F$ (\texttt{gt\_R}), or $\norm{D}_F^{\mathrm{hi}} < r_{\mathrm{forb}}$ (\texttt{lt\_forb}).
+
+% ============================================================================
+\section{Complete Audited Closure Ledger for $(4, 5)$}
+\label{sec:ledger}
+% ============================================================================
+
+Combining the zero-assumption cascade with the three $96$-bit \texttt{flint.arb} certification engines closes all $5{,}795$ competing strata with $0$ unresolved items. For the final full-support stratum $S_2$ (\texttt{sid = 139}), exact $S_5 \times B_4$ symmetry verification (explicit isomorphism witnesses recorded in \texttt{stratum2\_closure\_v2\_cert.json} and \texttt{far0\_k2\_065\_cert.json}) partitions its $324$ valid $(\pi, \varepsilon)$ pairs into $308$ non-$U^*$ pairs and $16$ $U^*$-containing pairs ($48$ oriented embeddings of $U^*$). Under $S_5 \times B_4$, all $48$ embeddings collapse to just $2$ unique $6\mathrm{D}$ sign patterns (\texttt{Pattern\_0} and \texttt{Pattern\_1}), and all $16$ far domains ($\ip{U^{*(j)}}{U} \le 4 - \tfrac{1}{2} R_F^2$ for all $j$) collapse to $2$ orbits:
+\begin{itemize}
+  \item \texttt{FarOrbit\_1\_k6} (orbit size $4$, $k = 6$ copies of $U^*$): representative $\pi = (0, 3, 2, 1, 0)$, $\varepsilon = (1, 1, 1, 1, -1)$, admitting an exact order-$6$ $S_3$ automorphism permuting rows $(1, 2, 3)$ with columns $(3, 2, 1)$, allowing exact WLOG symmetry breaking $w_1 \ge w_2 \ge w_3$.
+  \item \texttt{FarOrbit\_0\_k2} (orbit size $12$, $k = 2$ copies of $U^*$): representative $\pi = (0, 1, 2, 3, 0)$, $\varepsilon = (1, -1, 1, -1, -1)$, admitting an exact order-$2$ automorphism swapping rows $1 \leftrightarrow 3$ and columns $1 \leftrightarrow 3$, allowing exact WLOG symmetry breaking $w_1 \ge w_3$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Complete Zero-Gap Closure Ledger for All $5{,}796$ Canonical All-Active Strata of $(4, 5)$.}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Proof Stage & Strata & Subproblems / Units & Boxes / Nodes & Verdict \\
+\midrule
+Winning vertex: $\mathrm{Codim1Staircase}(4)$ & $1$ & $1$ rigid vertex & $\deg P_\lambda = 14$ & \texttt{REGIME\_A\_SHARP\_VERTEX} \\
+Zero-assumption cascade (Thm.~\ref{thm:codim1}, Farkas, KKT) & $5{,}703$ & $9$-stage filter & $69.2\text{ s}$ & \texttt{ELIMINATED\_EXACT} \\
+Disjoint strata (whole-stratum \texttt{B\&B-DNN}) & $39$ & $39$ strata & $96$-bit Cholesky & \texttt{ELIMINATED\_DNN\_ARB} \\
+Pair-parallel non-$U^*$ (\texttt{sid=137} + $41$ super-strata) & $42$ & $500$ $(\pi,\varepsilon)$ pairs & $86.7\text{ s}$ wall & \texttt{ELIMINATED\_ARB} \\
+Final $10$ $U^*$-boundary strata ($R_F = 0.08$): & $10$ & & & \\
+\quad \emph{Far regions} ($\norm{U - U^{*(j)}}_F \ge 0.08$) & & $19$ pairs & $559$ max nodes & \texttt{ELIMINATED\_ARB} \\
+\quad \emph{Annuli} ($[0.044, 0.08]$, $13$ unique $2\mathrm{D}/3\mathrm{D}$ subsets) & & $25$ embeddings & $4{,}610$ boxes & \texttt{ELIMINATED\_KRAWCZYK\_ARB} \\
+Stratum \#2 $S_2$ (\texttt{sid=139}, $R_F = 0.065$): & $1$ & & & \\
+\quad \emph{Non-$U^*$ pairs} & & $308$ pairs & $96$-bit Cholesky & \texttt{ELIMINATED\_ARB} \\
+\quad \emph{$6\mathrm{D}$ Annuli} (\texttt{Pattern\_0} + \texttt{Pattern\_1}, $48$ emb.) & & $2$ unique patterns & $19{,}806$ boxes ($9.5\text{ s}$) & \texttt{ELIMINATED\_KRAWCZYK\_ARB} \\
+\quad \emph{\texttt{FarOrbit\_1\_k6}} (size $4$, $S_3$: $w_1 \ge w_2 \ge w_3$) & & $14$ leaves ($19$ pre) & $534$ nodes ($5.8\text{ m}$) & \texttt{ELIMINATED\_ARB} \\
+\quad \emph{\texttt{FarOrbit\_0\_k2}} (size $12$, $C_2$: $w_1 \ge w_3$) & & $14$ leaves ($37$ pre) & $872$ nodes ($11.1\text{ m}$) & \texttt{ELIMINATED\_ARB} \\
+\midrule
+\textbf{Total Audited Canonical Strata} & $\mathbf{5{,}796}$ & \textbf{$0$ unresolved} & \textbf{$0$ gaps} & \texttt{EXACT\_GLOBAL\_PROVEN} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Archival Artifacts and Independent Verification}
+\label{sec:audit}
+% ============================================================================
+
+The proof is archived and independently audited across two layers:
+\begin{itemize}
+  \item \textbf{Canonical Repository Certificate:} \texttt{Exploration/Global/rupert\_004\_005/global\_004\_005.json} and \texttt{summary\_004\_005.txt}. Passing \texttt{verify\_certs.py} independently verifies SymPy primitivity and $\Q$-irreducibility of $P_\lambda(k)$ ($\deg 14$) and $P_M(M)$ ($\deg 28$), exact divisibility $P_M \mid M^{28} P_\lambda(1/M^2)$, exact rational root isolation, and $100$-dps witness residuals ($\le 1.142 \times 10^{-50}$). Running \texttt{audit\_table.py} confirms $0$ invariant violations across all $212$ \texttt{Global/} certificates and all $2{,}200$ \texttt{Local/} certificates ($1 \le m \le 25$, $m \le n \le 100$).
+  \item \textbf{Raw Machine-Checkable Proof Bundle:} \texttt{RupertData/archives/rupert\_004\_005\_global\_proof\_bundle.tar.gz} ($102\text{ KB}$, SHA-256 \texttt{24f42d5ca6441f808bd5fe95aeacfb95ab11aeecf02f1a69dfc3ca1e283a57e6}), containing the $92$-stratum open manifest, all \texttt{B\&B-DNN} and Krawczyk JSONL/JSON certificates, exact symmetry witnesses, and all $96$-bit \texttt{flint.arb} certification scripts.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main45}]
+By Theorem~\ref{thm:codim1}(1), any global minimizer $U \in V_4(\R^5)$ is all-active and thus belongs (up to $B_5 \times B_4$ symmetry) to one of the $5{,}796$ canonical all-active sign strata. The zero-assumption cascade eliminates $5{,}703$ competing strata. For each of the remaining $92$ competing strata, every valid dominant-column and $w > 0$ orientation pair $(\pi, \varepsilon)$ is partitioned into regions strictly separated from all embedded copies of $U^*$ (eliminated via Theorem~\ref{thm:dualcert} in $96$-bit \texttt{flint.arb} Cholesky arithmetic with $M > M_{\mathrm{cap}} > M^*$) and neighborhoods $\norm{U - U^{*(j)}}_F \le R_F$ (eliminated for $0 < \norm{U - U^{*(j)}}_F \le 0.0440$ by Theorem~\ref{thm:forb_ball} and for $0.0440 \le \norm{U - U^{*(j)}}_F \le R_F$ by Theorem~\ref{thm:uniqueness} and $96$-bit \texttt{flint.arb} Krawczyk Interval-Newton). Hence no competing stratum contains any matrix with $F(U) \le M^*(4, 5)$ other than $B_5 \times B_4$-equivalent copies of $U^* = \mathrm{Codim1Staircase}(4)$ itself.
+\end{proof}
+
+\end{document}

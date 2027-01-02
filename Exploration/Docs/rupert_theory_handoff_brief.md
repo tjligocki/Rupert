@@ -241,3 +241,15 @@ The following six problems connect the completed $m \le 3$ theory directly to th
 ## Appendix: Compute Fleet & Living Documentation Reference
 
 Computational infrastructure specifications, host-specific guardrails (MacBook Pro, `spencer`, `ravioli`, and `tjl-pi-pharm`), SSH connectivity topology, and the two-tier Living State + Rolling Session Log continuity workflow are maintained in **`Docs/rupert_compute_fleet.md`** and **`Docs/session_log_2026_12.md`**.
+
+---
+
+<!-- JAN_1_2027_R45_GLOBAL_UPDATE -->
+## Update (January 1, 2027) — Unconditional Codimension-1 Theory & Global Proof of `(4, 5)`
+
+* **All-$m$ Codimension-1 All-Activity & Structure (All $m \ge 2$):** Every global minimizer of $(m, m+1)$ is all-active ($|\mathcal{J}| = 0$) without KKT assumptions; every $U \in V_m(\mathbb{R}^{m+1})$ with $F(U) < 1$ has a unique twin column ($S = w_{t_1}^2 + w_{t_2}^2 > 2 - \sqrt{2}$), at least two full-support rows, acyclic zero-graph $G_\pi$ (zero-edge contraction $\Phi(i) < \frac{1}{2}\Phi(j)$ explaining Hessenberg emergence), twin-opposite dominant signs, and universal cross-term sign locks $u_{i,\pi(i)} u_{j,\pi(i)} + u_{i,\pi(j)} u_{j,\pi(j)} < 0$.
+* **Unconditional Global Optimality of `(4, 5)` (`Docs/rupert_45_global_proof.{tex,pdf}`):** All `5,795` competing canonical all-active sign strata (`5,703` cascade + `92` post-cascade) are eliminated unconditionally in 96-bit `flint.arb` arithmetic, establishing `Codim1Staircase(4)` ($\deg P_\lambda = 14$, $\deg P_M = 28$) as the unique global optimum of $(4, 5)$ up to $B_5 \times B_4$ symmetry (`Global/rupert_004_005/`).
+* **Three General Higher-$m$ Certification Methods:**
+  1. *Lifted Doubly Nonnegative (`B&B-DNN`) + 96-bit `flint.arb` Cholesky Dual Verification* (zero float64 solver trust; rational quadratic Codimension-1 cuts).
+  2. *Exact Taylor-Free Coupled Sharp-Minimum Forbidden Ball* (coupling $\|D\|_F$ and $\|D\|_{\Gamma^*}$ via $L_{qF} \le 7.20191$ and $L_{qGF} \le 5.93340$ without $\Gamma^{*-1/2}$ blowup, proving $0 < \|U - U^*\|_F \le 0.0440$ universally).
+  3. *Split-Linearity Global Uniqueness ($c_T \le 11.31308$) + Fold-Free Krawczyk Interval-Newton Annulus Closure* (at $R_F = 0.08$ on the final 10 low-DOF strata and fold-free $R_F = 0.065$ on Stratum #2 $S_2$, with exact rational Gram-matrix `L_local` pruning and witnessed $S_5 \times B_4$ / $S_3$ / $C_2$ orbit reductions).

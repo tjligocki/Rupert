@@ -1,0 +1,488 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ones}{\mathbf{1}}
+
+\title{\textbf{Generalized Prince Rupert Problem:}\\
+All-$m$ Inactive-Row Obstructions, Universal All-Activity\\
+and Hessenberg Rigidity in Codimension~$1$,\\
+and Canonical Reduction of $(4,5)$}
+\author{Generalized Rupert Problem Theory Notes}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $1 \le m \le n$, the Generalized Prince Rupert Problem seeks the minimal $\ell_\infty \to \ell_\infty$ operator norm $M^*(m,n) = \min_{U \in V_m(\R^n)} \max_{1 \le i \le n} \|u_i\|_1$ over the Stiefel manifold $V_m(\R^n)$, with $\lambda^*(m,n) = 1/M^*(m,n)^2$. A central bottleneck in extending zero-assumption global optimality proofs beyond $m \le 3$ has been \emph{Universal Theorem~B}---the assertion that every global minimizer is all-active ($\cJ = \{i : \|u_i\|_1 < M^*\} = \emptyset$).
+
+In this note we establish a suite of dimension-independent theorems valid for all $m \ge 2$ with zero symmetry assumptions:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{General Codimension (Section~\ref{sec:general}):} All-$m$ Rank-$1$ Dual Elimination ($|\cJ| \le m - 2$ for $r \in \{0,1\}$, Theorem~\ref{thm:rank1}), Universal Active-Row Sparsity ($|\supp(u_i^*)| \le m - p$ for all $1 \le m \le n$, Theorem~\ref{thm:sparsity}), and the Rank-$1$ Complement Concavity Lemma (Lemma~\ref{lem:concavity}).
+  \item \textbf{Complete Codimension-$1$ Theory for All $m \ge 2$ (Section~\ref{sec:codim1}):} Using the Dominant-Column Structure Lemma (Lemma~\ref{lem:domcol}) and the Zero-Edge Contraction Lemma ($\Phi(i) < \frac{1}{2}\Phi(j)$, Lemma~\ref{lem:zeroedge}), we prove unconditionally for \textbf{every $m \ge 2$} that:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item every global minimizer of $(m,m+1)$ is all-active (\textbf{Universal Theorem~B for Codimension~$1$}, Theorem~\ref{thm:codim1_thmB});
+    \item every $U \in V_m(\R^{m+1})$ with $\|U\|_{\infty\to\infty} < 1$ has at least two full-support rows (\textbf{Two-Full-Row Theorem}, Theorem~\ref{thm:twofull}), and its zero-graph is a strict directed acyclic graph---recovering the upper Hessenberg / triangular staircase geometry observed empirically across $(m, m+1)$;
+    \item the two twin dominant entries have opposite signs (Lemma~\ref{lem:twin_opp}) and every pair of rows with distinct dominant columns satisfies a dominant cross-term sign lock (Lemma~\ref{lem:cross_sign}).
+  \end{itemize}
+  \item \textbf{Canonical Reduction of $(4,5)$ (Section~\ref{sec:45}):} Applying these zero-assumption theorems to $V_4(\R^5)$ collapses the $5{,}796$ canonical $(4,5)$ strata down to $143$ all-active strata (eliminating $5{,}653$ strata without numerical elimination), leaves \texttt{Codim1Staircase(4)} as the \emph{unique} surviving rigid vertex ($\mathrm{comb\_dof} = 0$), and reduces the sole remaining weight-$(4,4,4,4,4)$ stratum via an exact $4 \times 4$ Hadamard rotation to a $4$-variable symmetric matrix square-root system.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+% ============================================================================
+\section{Formulation and Variational Preliminaries}\label{sec:prelim}
+% ============================================================================
+
+For integers $1 \le m \le n$, write $n = mq + r$ with $q = \lfloor n/m \rfloor \ge 1$ and $r \in \{0,1,\dots,m-1\}$. Let $V_m(\R^n) = \{U \in \R^{n \times m} : U^T U = I_m\}$ be the real Stiefel manifold, and denote the rows of $U$ by $u_1^T, \dots, u_n^T \in \R^m$. The Generalized Prince Rupert constant $f(m,n) = 1/M^*(m,n)$ and its square $\lambda^*(m,n) = f(m,n)^2$ are given by
+\begin{equation}\label{eq:primal}
+  M^*(m,n) = \min_{U \in V_m(\R^n)} F(U), \quad
+  F(U) := \|U\|_{\infty \to \infty} = \max_{1 \le i \le n} \|u_i\|_1, \quad
+  \lambda^*(m,n) = \frac{1}{M^*(m,n)^2}.
+\end{equation}
+Equivalently, setting $v_i := \sqrt{\lambda}\, u_i \in \R^m$ with $\lambda = 1/F(U)^2$, the feasibility conditions become
+\begin{equation}\label{eq:frame}
+  \sum_{i=1}^n v_i v_i^T \;=\; \lambda I_m, \qquad \|v_i\|_1 \le 1 \quad (i = 1,\dots,n).
+\end{equation}
+For any $U \in V_m(\R^n)$ with $M = F(U)$, define the active and strictly inactive row sets
+\[
+  \cI(U) \;:=\; \{i \in \{1,\dots,n\} : \|u_i\|_1 = M\}, \qquad
+  \cJ(U) \;:=\; \{i \in \{1,\dots,n\} : \|u_i\|_1 < M\}.
+\]
+We recall the zero-assumption first-order optimality conditions established in the foundational variational framework (Theorems~1 and~A of the $m \le 3$ theory).
+
+\begin{proposition}[Clarke KKT Conditions and Kernel Lock]\label{prop:kkt}
+Let $U \in V_m(\R^n)$ be a local minimizer of $F$ with $M = F(U)$ and $\lambda = 1/M^2$, and set $v_i = \sqrt{\lambda}\, u_i$. Then there exist a symmetric matrix $\Gamma \in \cS^m$ with $\tr(\Gamma) = 1$, nonnegative row weights $\mu_1,\dots,\mu_n \ge 0$ with $\sum_{i=1}^n \mu_i = 1$ and $\mu_i = 0$ for all $i \in \cJ(U)$, and subgradients $s_i \in \partial \|v_i\|_1$ such that
+\begin{equation}\label{eq:kkt}
+  \Gamma v_i \;=\; \lambda \mu_i s_i \qquad \Longleftrightarrow \qquad \Gamma u_i \;=\; \frac{\mu_i}{M} s_i \qquad \forall\, i \in \{1,\dots,n\}.
+\end{equation}
+In particular:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{(Kernel Lock)} Every inactive row $j \in \cJ(U)$ satisfies $v_j \in \ker(\Gamma)$.
+  \item \emph{(Theorem~A)} The inactive rows $\{u_j : j \in \cJ(U)\}$ are linearly independent, so
+  \begin{equation}\label{eq:thmA}
+    |\cJ(U)| \;\le\; \dim \ker(\Gamma) \;=\; m - \rank(\Gamma) \;\le\; m - 1.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}
+Recall that $s_i \in \partial \|v_i\|_1$ means $\|s_i\|_\infty \le 1$, with $s_{ij} = \operatorname{sgn}(v_{ij})$ whenever $v_{ij} \neq 0$ and $s_{ij} \in [-1,1]$ whenever $v_{ij} = 0$. In particular, $s_i^T v_i = \|v_i\|_1$, and $\|s_i\|_\infty = 1$ for every nonzero row $v_i \neq 0$.
+\end{remark}
+
+We begin with a short, self-contained proof that $\lambda^*(m, mq+1) > q$ for all $m \ge 2$ and $q \ge 1$, ensuring that all subsequent theorems require no external numerical witness.
+
+\begin{lemma}[Strict Excess for $r = 1$ in All Dimensions]\label{lem:strict_r1}
+For every $m \ge 2$, there exists $U \in V_m(\R^{m+1})$ with $\|U\|_{\infty\to\infty} < 1$ possessing at least one pure (weight-$1$) row. Consequently, $\lambda^*(m, m+1) > 1$ for all $m \ge 2$, and $\lambda^*(m, mq+1) > q$ for all $m \ge 2$ and $q \ge 1$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $m \ge 2$. For $m = 2$, Nieuwland's classical matrix
+\[
+  U_{2,3} \;=\;
+  \begin{pmatrix}
+    \frac{2\sqrt{2}}{3} & 0 \\[3pt]
+    \frac{1}{3\sqrt{2}} & \frac{1}{\sqrt{2}} \\[3pt]
+    \frac{1}{3\sqrt{2}} & -\frac{1}{\sqrt{2}}
+  \end{pmatrix}
+  \in V_2(\R^3)
+\]
+satisfies $U_{2,3}^T U_{2,3} = I_2$, $\|U_{2,3}\|_{\infty\to\infty} = \frac{2\sqrt{2}}{3} < 1$, and has pure first row $(\frac{2\sqrt{2}}{3}, 0)$.
+
+For the inductive step, assume $U \in V_{m-1}(\R^m)$ satisfies $\|U\|_{\infty\to\infty} \le M < 1$ with pure first row $u_1 = (a, 0, \dots, 0)$, where $0 < a \le M < 1$. Embed $U$ into $V_m(\R^{m+1})$ as
+\[
+  U_0 \;=\; \begin{pmatrix} U & 0 \\ 0^T & 1 \end{pmatrix}.
+\]
+For $\theta \in (0, \pi/4)$, define $\phi(\theta) := \arctan(a\tan\theta)$ and $s(\theta) := \sqrt{\cos^2\theta + a^2\sin^2\theta} < 1$, so that $\cos\phi = (\cos\theta)/s(\theta)$ and $\sin\phi = (a\sin\theta)/s(\theta)$. Let $R(\theta) \in SO(m+1)$ rotate rows $(1, m+1)$ by $\theta$ (with $(1,1),(m+1,m+1)$ entries $\cos\theta$, $(1,m+1)$ entry $-\sin\theta$, $(m+1,1)$ entry $\sin\theta$) and let $Q(\phi) \in SO(m)$ rotate columns $(1, m)$ by $\phi$ (with $(1,1),(m,m)$ entries $\cos\phi$, $(1,m)$ entry $\sin\phi$, $(m,1)$ entry $-\sin\phi$). Set $\widetilde{U}(\theta) := R(\theta) U_0 Q(\phi(\theta)) \in V_m(\R^{m+1})$.
+
+Inspecting row $m+1$ of $\widetilde{U}(\theta)$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item For $2 \le k \le m-1$, the $(m+1,k)$ entry is $\sin\theta \cdot u_{1,k} = 0$.
+  \item The $(m+1,1)$ entry is $a\sin\theta\cos\phi - \cos\theta\sin\phi = 0$.
+  \item The $(m+1,m)$ entry is $a\sin\theta\sin\phi + \cos\theta\cos\phi = \frac{a^2\sin^2\theta + \cos^2\theta}{s(\theta)} = s(\theta) < 1$.
+\end{itemize}
+Hence row $m+1$ is a pure row of $\ell_1$-norm $s(\theta) < 1$ for every $\theta \in (0,\pi/4)$. Meanwhile, rows $1,\dots,m$ of $\widetilde{U}(\theta)$ depend continuously on $\theta$ and satisfy $\|\tilde{u}_i(0)\|_1 \le M < 1$, so choosing $\theta > 0$ sufficiently small ensures $\|\tilde{u}_i(\theta)\|_1 < 1$ for all $1 \le i \le m+1$. Permuting row $m+1$ to row $1$ and column $m$ to column $1$ completes the induction, proving $\lambda^*(m, m+1) > 1$.
+
+Finally, for any $q \ge 1$, let $U_1 \in V_m(\R^{m+1})$ achieve $\lambda_1 = \lambda^*(m,m+1) > 1$ with $M_1 = 1/\sqrt{\lambda_1} < 1$, and stack $c\,U_1$ with $q-1$ copies of $c M_1 I_m$, where $c = (1 + (q-1)M_1^2)^{-1/2}$. This matrix lies in $V_m(\R^{mq+1})$ and has row $\ell_1$-norm $c M_1$, giving
+\[
+  \lambda^*(m, mq+1) \;\ge\; \frac{1}{c^2 M_1^2} \;=\; \frac{1}{M_1^2} + (q - 1) \;=\; \lambda_1 + (q - 1) \;>\; q. \qedhere
+\]
+\end{proof}
+
+% ============================================================================
+\section{General All-\texorpdfstring{$m$}{m} Structural Theorems (Arbitrary Codimension)}\label{sec:general}
+% ============================================================================
+
+The three results in this section hold for arbitrary codimension $n - m \ge 0$ without symmetry assumptions.
+
+\begin{theorem}[All-$m$ Rank-$1$ Dual Elimination]\label{thm:rank1}
+Let $m \ge 2$ and $n = mq + r$ with $q \ge 1$ and $r \in \{0,1\}$. No global minimizer $U \in V_m(\R^n)$ of $F$ can simultaneously satisfy $|\cJ(U)| \ge 1$ and $\rank(\Gamma) = 1$ for a KKT multiplier $\Gamma$ in Proposition~\ref{prop:kkt}. In particular,
+\[
+  |\cJ(U)| \;\le\; m - 2
+\]
+holds unconditionally at every global minimizer for all $m \ge 2$ and all $n \equiv 0, 1 \pmod m$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that a global minimizer $U \in V_m(\R^n)$ has $|\cJ(U)| \ge 1$ and admits a KKT multiplier $(\Gamma,\mu,S)$ with $\rank(\Gamma) = 1$. Work in the rescaled frame $v_i = \sqrt{\lambda}\,u_i$ ($\lambda = \lambda^*(m,n) = 1/M^2$), so $\sum_{i=1}^n v_i v_i^T = \lambda I_m$, $\|v_i\|_1 = 1$ for $i \in \cI$, $\|v_i\|_1 < 1$ for $i \in \cJ$, and $\Gamma v_i = \lambda \mu_i s_i$.
+
+\medskip\noindent\textbf{Step 1: Exact $\ell_\infty$ lock on active rows.}
+Since $\Gamma \in \cS^m$ has $\rank(\Gamma) = 1$ and $\tr(\Gamma) = 1$, its unique nonzero eigenvalue is $1$, so $\Gamma = v v^T$ for a unit vector $v \in \R^m$ ($\|v\|_2 = 1$). Let $\cI_+ := \{i \in \cI : v^T v_i \neq 0\}$ and $p := |\cI_+|$. For every $i \in \cI_+$, \eqref{eq:kkt} reads $(v^T v_i)\, v = \lambda \mu_i s_i$. Since $v^T v_i \neq 0$, we have $\mu_i > 0$ and $v_i \neq 0$, hence $\|s_i\|_\infty = 1$ and $s_i^T v_i = \|v_i\|_1 = 1$. Taking the inner product with $v_i$ gives $(v^T v_i)^2 = \lambda \mu_i$, while taking $\|\cdot\|_\infty$ gives $|v^T v_i|\,\|v\|_\infty = \lambda \mu_i$. Dividing by $|v^T v_i| > 0$ yields $|v^T v_i| = \|v\|_\infty$ for all $i \in \cI_+$. Because $v^T v_i = 0$ for $i \notin \cI_+$,
+\begin{equation}\label{eq:lam_p_vinf}
+  \lambda \;=\; v^T \!\left(\sum_{i=1}^n v_i v_i^T\right) v \;=\; \sum_{i \in \cI_+} (v^T v_i)^2 \;=\; p \|v\|_\infty^2.
+\end{equation}
+
+\medskip\noindent\textbf{Step 2: Support collapse of $v$ onto $S_{\max}$.}
+Define $S_{\max} := \{j \in \{1,\dots,m\} : |v_j| = \|v\|_\infty\}$ and $t := |S_{\max}| \in \{1,\dots,m\}$. For each $i \in \cI_+$ and $j \notin S_{\max}$,
+\[
+  |s_{ij}| \;=\; \frac{|v^T v_i|\,|v_j|}{\lambda \mu_i} \;=\; \frac{|v_j|}{\|v\|_\infty} \;<\; 1,
+\]
+forcing $v_{ij} = 0$, so $\supp(v_i) \subseteq S_{\max}$. For any $z \in \R^m$ supported on $S_{\max}^c$, $z^T v_i = 0$ on $\cI_+$ and $v^T v_i = 0$ outside $\cI_+$, giving
+\[
+  \lambda\,(v^T z) \;=\; \sum_{i=1}^n (v^T v_i)(z^T v_i) \;=\; 0.
+\]
+Hence $v_j = 0$ for all $j \notin S_{\max}$, so $1 = \|v\|_2^2 = t \|v\|_\infty^2$ and \eqref{eq:lam_p_vinf} becomes the exact rational identity
+\begin{equation}\label{eq:lam_p_over_t}
+  \lambda \;=\; \frac{p}{t}.
+\end{equation}
+
+\medskip\noindent\textbf{Step 3: Strict trace contradiction for $r \in \{0,1\}$.}
+Because $|\cJ(U)| \ge 1$, summing $\|v_i\|_2^2 \le \|v_i\|_1^2 \le 1$ (strict on $\cJ$) yields $m \lambda = \sum_{i=1}^n \|v_i\|_2^2 < n = mq + r$. Substituting \eqref{eq:lam_p_over_t} gives $p < tq + tr/m$. Since $p, t, q \in \Z$ and $1 \le t \le m$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item If $r = 0$, then $p \le tq - 1 \implies \lambda = p/t < q = \lambda^*(m, mq)$, contradiction.
+  \item If $r = 1$, then $t/m \le 1 \implies p \le tq \implies \lambda = p/t \le q < \lambda^*(m, mq+1)$ by Lemma~\ref{lem:strict_r1}, contradiction.
+\end{itemize}
+Finally, by \eqref{eq:thmA}, $|\cJ(U)| = m - 1$ forces $\rank(\Gamma) = 1$, which is impossible; thus $|\cJ(U)| \le m - 2$.
+\end{proof}
+
+\begin{theorem}[Universal Active-Row Sparsity]\label{thm:sparsity}
+Let $1 \le m \le n$. Among all global minimizers $U \in V_m(\R^n)$ of $F$, choose $U^*$ maximizing the inactive count $p := |\cJ(U^*)|$, and set $K := \Span\{u_j^* : j \in \cJ(U^*)\}$ (so $\dim K = p$ by Proposition~\ref{prop:kkt}). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item For every active row $i \in \cI(U^*)$ and every nonzero $y \in K$, $\supp(y) \not\subseteq \supp(u_i^*)$.
+  \item Every active row $i \in \cI(U^*)$ has at least $p$ zero entries:
+  \begin{equation}\label{eq:sparsity}
+    |\supp(u_i^*)| \;\le\; m - p \qquad \forall\, i \in \cI(U^*).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), suppose some $i \in \cI(U^*)$ and nonzero $y \in K$ satisfy $\supp(y) \subseteq \supp(u_i^*)$. Write $y = (U^*)^T c$ with $\supp(c) \subseteq \cJ(U^*)$ and $\|c\|_2 = 1$; since $i \notin \cJ(U^*)$, $e_i \perp c$. Left-multiplying $U^*$ by the planar rotation $R(\theta) \in SO(n)$ in $\Span(e_i, c)$ leaves every active row $k \in \cI(U^*) \setminus \{i\}$ unchanged, keeps every inactive row $j \in \cJ(U^*)$ strictly inactive for small $|\theta|$, and maps row $i$ to $u_i(\theta) = (\cos\theta) u_i^* + (\sin\theta) y$. Because $\supp(y) \subseteq \supp(u_i^*)$, for sufficiently small $|\theta| > 0$ row $i$ preserves its zero entries and nonzero sign vector $\tau_i$, giving
+\[
+  \|u_i(\theta)\|_1 \;=\; \tau_i^T u_i(\theta) \;=\; M^* \cos\theta + (\sin\theta)(\tau_i^T y).
+\]
+Choosing small $\theta \neq 0$ with $(\sin\theta)(\tau_i^T y) \le 0$ yields $\|u_i(\theta)\|_1 \le M^*\cos\theta < M^*$, producing a global minimizer with $|\cJ(U(\theta))| = p + 1$, contradicting the maximality of $p$.
+
+For (2), let $Z_i := \{1,\dots,m\} \setminus \supp(u_i^*)$. By (1), the coordinate restriction $\pi_{Z_i} : K \to \R^{Z_i}$ is injective, so $p = \dim K \le |Z_i| = m - |\supp(u_i^*)|$.
+\end{proof}
+
+\begin{lemma}[Rank-$1$ Complement Concavity Lemma]\label{lem:concavity}
+Suppose two rows $r_1, r_2 \in \R^m$ of $U \in V_m(\R^n)$ are the only rows supported in some column $c$ ($r_{1,c}^2 + r_{2,c}^2 = 1$), and write $r_1 = (r_{1,c}, a_1)$, $r_2 = (r_{2,c}, a_2)$ with $a_1, a_2 \in \R^{m-1}$. Then there exists $v \in \R^{m-1}$ such that $a_1 = -r_{2,c} v$, $a_2 = r_{1,c} v$, and $a_1 a_1^T + a_2 a_2^T = v v^T$. Moreover, if $\max(\|r_1\|_1, \|r_2\|_1) \le M < 1$, then $\|v\|_1 \le \sqrt{2}\,M - 1 < \sqrt{2} - 1$ (strictly whenever $\max(\|r_1\|_1, \|r_2\|_1) < M$).
+\end{lemma}
+
+\begin{proof}
+Orthogonality of column $c$ to all other columns gives $r_{1,c} a_1 + r_{2,c} a_2 = 0$; combined with $r_{1,c}^2 + r_{2,c}^2 = 1$, this forces $(a_{1,j}, a_{2,j})^T = v_j(-r_{2,c}, r_{1,c})^T$. Writing $|r_{1,c}| = \cos\phi$, $|r_{2,c}| = \sin\phi$ with $\phi \in [0,\pi/4]$ (after swapping rows if needed), $\|v\|_1 \ge 1$ would force $\|r_2\|_1 = \sin\phi + \|v\|_1\cos\phi \ge 1 > M$, impossible. Hence $\|v\|_1 < 1$, so $\max(\|r_1\|_1, \|r_2\|_1) = g(\phi) := \cos\phi + \|v\|_1\sin\phi$. Since $g''(\phi) = -g(\phi) < 0$ on $[0,\pi/4]$, $g$ attains its minimum at an endpoint: $M \ge \min(1, (1 + \|v\|_1)/\sqrt{2}) = (1 + \|v\|_1)/\sqrt{2}$.
+\end{proof}
+
+% ============================================================================
+\section{Complete Codimension-\texorpdfstring{$1$}{1} Theory: Universal All-Activity, Two-Full-Row Theorem, and Hessenberg Rigidity (All \texorpdfstring{$m \ge 2$}{m >= 2})}\label{sec:codim1}
+% ============================================================================
+
+We now specialize to codimension $1$ ($n = m + 1$). Any $U \in V_m(\R^{m+1})$ is determined up to right $O(m)$ rotation by its unit orthogonal complement $w = (w_1,\dots,w_{m+1})^T \in S^m$:
+\begin{equation}\label{eq:codim1}
+  U U^T \;=\; I_{m+1} - w w^T, \qquad U^T w \;=\; 0, \qquad \|w\|_2 = 1.
+\end{equation}
+We first record three immediate consequences of $F(U) < 1$.
+
+\begin{lemma}[Codimension-$1$ Structural Rigidity]\label{lem:codim1_basic}
+Let $m \ge 2$ and let $U \in V_m(\R^{m+1})$ satisfy $F(U) = M < 1$, with complement vector $w \in S^m$ as in \eqref{eq:codim1}. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item Every entry of $w$ lies strictly in $(-1,1) \setminus \{0\}$: $w_i^2 = 1 - \|u_i\|_2^2 \in [1 - M^2, 1)$ for all $1 \le i \le m+1$ (in particular, no row vanishes).
+  \item \emph{(Linear independence of $\le m$ rows)} Any subset of at most $m$ rows of $U$ is linearly independent.
+  \item \emph{(Mandatory pairwise overlap)} For all $i \neq j$, $u_i^T u_j = -w_i w_j \neq 0$, hence $\supp(u_i) \cap \supp(u_j) \neq \emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Diagonal entries of \eqref{eq:codim1} give $w_i^2 = 1 - \|u_i\|_2^2 \ge 1 - \|u_i\|_1^2 \ge 1 - M^2 > 0$. If any $w_i^2 = 1$, then $\|w\|_2 = 1$ forces $w_k = 0$ for all $k \neq i$, contradicting $w_k^2 > 0$; this proves (1). Since $\ker(U^T) = \Span(w)$ and $\supp(w) = \{1,\dots,m+1\}$, no nonzero $c \in \ker(U^T)$ has $\le m$ nonzeros, proving (2). Off-diagonal entries of \eqref{eq:codim1} give $u_i^T u_j = -w_i w_j \neq 0$, proving (3).
+\end{proof}
+
+The heart of the entire codimension-$1$ theory rests on the next two elementary all-$m$ lemmas.
+
+\begin{lemma}[Universal Dominant-Column Structure]\label{lem:domcol}
+Let $m \ge 2$ and $U \in V_m(\R^{m+1})$ satisfy $F(U) < 1$, with complement vector $w \in S^m$. For each row $i \in \{1,\dots,m+1\}$, set $a_i := \|u_i\|_\infty = \max_{1 \le c \le m} |u_{i,c}|$ and choose a dominant column $\pi(i) \in \{1,\dots,m\}$ attaining $|u_{i,\pi(i)}| = a_i$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item $a_i > 1 - w_i^2 > 0$ for every $i = 1,\dots,m+1$.
+  \item Up to row and column permutations, $\pi(i) = i$ for $i = 1,\dots,m$ and $\pi(m+1) = m$; that is, exactly one \emph{twin column} $c^* = m$ has two dominant rows $\{m, m+1\}$, while the remaining $m-1$ \emph{singleton columns} each have exactly one dominant row.
+  \item The combined complement mass of the two twin rows satisfies
+  \begin{equation}\label{eq:S_bound}
+    S \;:=\; w_m^2 + w_{m+1}^2 \;>\; 2 - \sqrt{2} \;\approx\; 0.585786.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), since $\|u_i\|_1 < 1$ and $u_i \neq 0$,
+\[
+  1 - w_i^2 \;=\; \|u_i\|_2^2 \;=\; \sum_{c=1}^m u_{i,c}^2 \;\le\; \|u_i\|_\infty \|u_i\|_1 \;<\; a_i.
+\]
+For (2) and (3), suppose $k \ge 2$ distinct rows $i_1,\dots,i_k$ share the same dominant column $c$. Because column $c$ has unit $\ell_2$-norm, Cauchy--Schwarz and (1) give
+\[
+  1 \;\ge\; \sum_{r=1}^k u_{i_r, c}^2 \;>\; \sum_{r=1}^k (1 - w_{i_r}^2)^2 \;\ge\; \frac{1}{k}\left(k - \sum_{r=1}^k w_{i_r}^2\right)^2.
+\]
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item If $k = 2$, this yields $(2 - (w_{i_1}^2 + w_{i_2}^2))^2 < 2 \implies w_{i_1}^2 + w_{i_2}^2 > 2 - \sqrt{2}$.
+  \item If $k \ge 3$, then since $\sum_{r=1}^k w_{i_r}^2 < \|w\|_2^2 = 1$, we obtain $1 > \frac{1}{k}(k - 1)^2 \ge \frac{4}{3}$, contradiction.
+  \item If two distinct columns each had two dominant rows, their four distinct rows would satisfy $1 > \sum_{r=1}^4 w_{i_r}^2 > 2(2 - \sqrt{2}) = 4 - 2\sqrt{2} \approx 1.1716 > 1$, contradiction.
+\end{itemize}
+Thus $\pi : \{1,\dots,m+1\} \to \{1,\dots,m\}$ has every fiber size $\le 2$ and at most one fiber of size $2$. By the pigeonhole principle, exactly one column has fiber size $2$ and the remaining $m - 1$ columns have fiber size $1$.
+\end{proof}
+
+\begin{lemma}[Zero-Edge Contraction]\label{lem:zeroedge}
+Under the hypotheses of Lemma~\ref{lem:domcol}, set $b_j := \|u_j\|_1 - a_j = \sum_{k \neq \pi(j)} |u_{j,k}|$ and define the positive ratio
+\[
+  \Phi(i) \;:=\; \frac{|w_i|}{a_i} \;>\; 0 \qquad (i = 1,\dots,m+1).
+\]
+Then $b_j < w_j^2 / (2 a_j)$ for every $j = 1,\dots,m+1$. Consequently, whenever $i \neq j$ and row $i$ has a zero entry in row $j$'s dominant column ($u_{i,\pi(j)} = 0$),
+\begin{equation}\label{eq:contraction}
+  \Phi(i) \;<\; \frac{1}{2}\,\Phi(j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix any $j \in \{1,\dots,m+1\}$ and let $c := \pi(j)$. Because $a_j + b_j = \|u_j\|_1 < 1$ and $\sum_{k \neq c} u_{j,k}^2 \le b_j^2$,
+\[
+  1 - w_j^2 \;=\; \|u_j\|_2^2 \;\le\; a_j^2 + b_j^2 \;=\; (a_j + b_j)^2 - 2 a_j b_j \;<\; 1 - 2 a_j b_j \implies b_j \;<\; \frac{w_j^2}{2 a_j}.
+\]
+Now suppose $i \neq j$ and $u_{i,c} = 0$. Using $u_i^T u_j = -w_i w_j$ from \eqref{eq:codim1},
+\[
+  |w_i|\,|w_j| \;=\; \left|\sum_{k \neq c} u_{i,k} u_{j,k}\right| \;\le\; \|u_i\|_\infty \sum_{k \neq c} |u_{j,k}| \;=\; a_i b_j \;<\; a_i \cdot \frac{w_j^2}{2 a_j}.
+\]
+Dividing both sides by $|w_j|\, a_i > 0$ yields $\Phi(i) < \frac{1}{2}\Phi(j)$.
+\end{proof}
+
+\begin{remark}[Emergence of the Upper Hessenberg / Triangular Staircase Geometry]\label{rem:hessenberg}
+Define the directed \emph{zero-graph} $G_\pi$ on vertices $\{1,\dots,m+1\}$ with a directed edge $i \to j$ whenever $i \neq j$ and $u_{i,\pi(j)} = 0$. Lemma~\ref{lem:zeroedge} implies that $\Phi$ strictly doubles along every directed edge ($\Phi(j) > 2\Phi(i)$), so \textbf{$G_\pi$ is necessarily a strict directed acyclic graph (DAG)}---immediately ruling out all directed zero-cycles of any length $k \ge 2$ (and subsuming the weight-$2$ $k$-cycle obstruction $2^k < 1$).
+
+Ordering the $m - 1$ singleton columns $1, \dots, m - 1$ so that $\Phi(1) \le \Phi(2) \le \dots \le \Phi(m-1)$ and placing the twin column $m$ last forces every zero entry $u_{i,c} = 0$ on the singleton rows $1 \le i \le m-1$ to satisfy $c > i$ (if $\Phi(c) > 2\Phi(i)$). In particular, a \emph{maximal} acyclic zero pattern places zeros in all positions $(i, c)$ with $1 \le i < c \le m$ and leaves rows $m, m+1$ full-support---producing an $(m+1) \times m$ lower-triangular staircase whose transpose $U^T \in \R^{m \times (m+1)}$ is in exact \textbf{upper Hessenberg form} (row weights $1, 2, 3, \dots, m-1, m, m$). Thus Lemmas~\ref{lem:domcol}--\ref{lem:zeroedge} derive from first principles, with zero ansatz assumptions, the exact upper Hessenberg staircase structure discovered empirically for all $(m, m+1)$ through fixed-point iterations decades ago, together with the geometric contraction mechanism behind its $9^{-m}$ decay.
+\end{remark}
+
+We now prove our two flagship all-$m$ codimension-$1$ theorems. Remarkably, neither theorem requires KKT multipliers at all.
+
+\begin{theorem}[Universal Theorem~B for Codimension~$1$, All $m \ge 2$]\label{thm:codim1_thmB}
+For every $m \ge 2$, every global minimizer $U^* \in V_m(\R^{m+1})$ of $F(U) = \|U\|_{\infty \to \infty}$ is all-active: $\cJ(U^*) = \emptyset$.
+\end{theorem}
+
+\begin{proof}
+Choose a global minimizer $U^* \in V_m(\R^{m+1})$ maximizing $p := |\cJ(U^*)|$, and suppose for contradiction that $p \ge 1$. By Lemma~\ref{lem:strict_r1}, $F(U^*) < 1$. Because at least one row attains $F(U^*)$, we have $p \le m$; hence by Lemma~\ref{lem:codim1_basic}(2), the $p$ inactive rows are linearly independent and span a $p$-dimensional subspace $K$. Theorem~\ref{thm:sparsity} (whose proof uses only $\dim K = p$ and Stiefel rotations, without KKT) therefore guarantees that every active row $i \in \cI(U^*)$ has zero set $Z_i := \{1,\dots,m\} \setminus \supp(u_i^*)$ of size $|Z_i| \ge p$. Since no row vanishes (Lemma~\ref{lem:codim1_basic}(1)), this forces $p \le m - 1$.
+
+Permute rows and columns per Lemma~\ref{lem:domcol} so $\pi(i) = i$ for $1 \le i \le m$ and $\pi(m+1) = m$, with $S = w_m^2 + w_{m+1}^2 > 2 - \sqrt{2}$. Define a bijection $\operatorname{rep} : \{1,\dots,m\} \to R \subset \{1,\dots,m+1\}$ by $\operatorname{rep}(c) = c$ for $1 \le c \le m-1$, while $\operatorname{rep}(m)$ is an active row in $\{m, m+1\}$ if at least one exists (choosing $\operatorname{rep}(m) = m$ if both are active or both are inactive). Partition $R = R_A \sqcup R_J$ into active representatives $R_A := R \cap \cI(U^*)$ and inactive representatives $R_J := R \cap \cJ(U^*)$.
+
+\medskip\noindent\textbf{Case 1: At least one of the twin rows $\{m, m+1\}$ is inactive.}
+Whether one or both of $\{m, m+1\}$ lie in $\cJ(U^*)$, exactly one inactive row is omitted from $R$, so $|R_J| = p - 1$ and $|R_A| = m - p + 1 \ge 2$. Pick $i^* \in R_A$ maximizing $\Phi$ over $R_A$. Since $i^*$ is active, $|Z_{i^*}| \ge p > |R_J|$, so some column $c \in Z_{i^*}$ has $j := \operatorname{rep}(c) \in R_A$. Because $|u_{i^*,\pi(i^*)}| > 0$, we have $c \neq \pi(i^*)$, hence $j \neq i^*$ and $u_{i^*,\pi(j)} = u_{i^*, c} = 0$. Lemma~\ref{lem:zeroedge} gives
+\[
+  \Phi(i^*) \;<\; \tfrac{1}{2}\,\Phi(j) \;\le\; \tfrac{1}{2}\,\Phi(i^*),
+\]
+contradiction.
+
+\medskip\noindent\textbf{Case 2: Both twin rows $m$ and $m+1$ are active.}
+Then $R_J = \cJ(U^*) \subseteq \{1,\dots,m-1\}$ has $|R_J| = p$, and $m = \operatorname{rep}(m) \in R_A$. Pick $i^* \in R_A$ maximizing $\Phi$ over $R_A$. By the exact same argument as Case~1, no column $c \in Z_{i^*}$ can satisfy $\operatorname{rep}(c) \in R_A$; hence $\operatorname{rep}(Z_{i^*}) \subseteq R_J$. Since $|Z_{i^*}| \ge p = |R_J|$, we must have $Z_{i^*} = R_J$, and Lemma~\ref{lem:zeroedge} yields
+\[
+  \Phi(m) \;\le\; \Phi(i^*) \;<\; \tfrac{1}{2}\,\Phi(r) \qquad \forall\, r \in R_J.
+\]
+For row $m+1$ (also active, so $|Z_{m+1}| \ge p$ and $m \notin Z_{m+1}$): either some $c \in Z_{m+1}$ lies in $R_A$ (giving $\Phi(m+1) < \frac{1}{2}\Phi(c) \le \frac{1}{2}\Phi(i^*) < \frac{1}{4}\Phi(r)$), or $Z_{m+1} \subseteq R_J$ (forcing $Z_{m+1} = R_J$ and $\Phi(m+1) < \frac{1}{2}\Phi(r)$). Thus both $\Phi(m) < \frac{1}{2}\Phi(r)$ and $\Phi(m+1) < \frac{1}{2}\Phi(r)$ hold for every $r \in R_J$.
+
+Pick $r_0 \in R_J$ minimizing $w_r^2$. Since $R_J \cap \{m, m+1\} = \emptyset$ and $\sum_{i=1}^{m+1} w_i^2 = 1$,
+\[
+  w_{r_0}^2 \;\le\; \frac{1}{p}\sum_{r \in R_J} w_r^2 \;\le\; \frac{1 - S}{p} \;\le\; 1 - S, \qquad
+  a_{r_0} \;>\; 1 - w_{r_0}^2 \;\ge\; S.
+\]
+Squaring $\Phi(m), \Phi(m+1) < \frac{1}{2}\Phi(r_0)$, multiplying by $u_{m,m}^2$ and $u_{m+1,m}^2$ respectively, summing, and using $u_{m,m}^2 + u_{m+1,m}^2 \le 1$, we obtain
+\[
+  S \;=\; w_m^2 + w_{m+1}^2 \;<\; \frac{u_{m,m}^2 + u_{m+1,m}^2}{4}\,\Phi(r_0)^2 \;\le\; \frac{w_{r_0}^2}{4 a_{r_0}^2} \;<\; \frac{1 - S}{4 S^2}.
+\]
+Rearranging gives $4 S^3 + S - 1 < 0$. However, $h(S) := 4S^3 + S - 1$ is strictly increasing on $(0,\infty)$ and satisfies
+\begin{equation}\label{eq:cubic_S}
+  h(2 - \sqrt{2}) \;=\; 81 - 57\sqrt{2} \;>\; 0 \qquad (81^2 = 6561 > 6498 = 2 \cdot 57^2),
+\end{equation}
+contradicting $S > 2 - \sqrt{2}$ from \eqref{eq:S_bound}.
+\end{proof}
+
+\begin{theorem}[Universal Two-Full-Row Theorem for Codimension~$1$, All $m \ge 2$]\label{thm:twofull}
+For every $m \ge 2$, every Stiefel matrix $U \in V_m(\R^{m+1})$ with $F(U) < 1$ satisfies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{(Twin-Zero Obstruction)} At least one of the two twin rows $\{m, m+1\}$ has full support (zero $0$-entries).
+  \item \emph{(Two-Full-Row Property)} $U$ possesses at least two full-support rows.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (2), repeat the proof of Theorem~\ref{thm:codim1_thmB} with $p = 1$, replacing ``active rows'' by ``sparse rows'' ($|Z_i| \ge 1$) and ``inactive rows'' by ``full-support rows'' ($Z_i = \emptyset$). If $U$ had zero full-support rows, $R$ would contain $m$ sparse rows (Case~1 contradiction). If $U$ had exactly one full-support row $r_0$, then either $r_0 \in \{m, m+1\}$ (so $R$ contains $m$ sparse rows by choosing $\operatorname{rep}(m)$ to be the sparse twin, Case~1 contradiction) or $r_0 \in \{1,\dots,m-1\}$ (so both twins are sparse, Case~2 contradiction $4S^3 + S - 1 < 0$).
+
+For (1), suppose both twin rows $m, m+1$ have $|Z_m|, |Z_{m+1}| \ge 1$. For any $i \in \{m, m+1\}$, the singleton column $c \in Z_i \subseteq \{1,\dots,m-1\}$ satisfies $w_c^2 \le 1 - S$ and $a_c > 1 - w_c^2 \ge S$, so Lemma~\ref{lem:zeroedge} gives $\Phi(i)^2 < \frac{1}{4}\Phi(c)^2 < \frac{1-S}{4S^2}$. Multiplying by $u_{m,m}^2$ and $u_{m+1,m}^2$ and summing yields $S < (1 - S)/(4S^2) \implies 4S^3 + S - 1 < 0$, again contradicting \eqref{eq:cubic_S}.
+\end{proof}
+
+Two additional all-$m$ sign-lock lemmas follow from the exact same dominant-column bounds. Fix the row signs so that $w_i > 0$ for all $i = 1,\dots,m+1$ (the \emph{$w > 0$ orientation}).
+
+\begin{lemma}[Twin-Opposite-Sign Lemma, All $m \ge 2$]\label{lem:twin_opp}
+Let $m \ge 2$ and $U \in V_m(\R^{m+1})$ satisfy $F(U) < 1$ in its $w > 0$ orientation, normalized as in Lemma~\ref{lem:domcol}. Then the two twin dominant entries $u_{m,m}$ and $u_{m+1,m}$ have opposite signs: $u_{m,m}\, u_{m+1,m} < 0$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $u_{m,m}$ and $u_{m+1,m}$ have the same sign; flipping column $m$ if necessary, assume both are positive. By Lemma~\ref{lem:domcol}(1), $u_{m,m} > 1 - w_m^2 > 1 - S$ and $u_{m+1,m} > 1 - w_{m+1}^2 > 1 - S$, so
+\[
+  w_m u_{m,m} + w_{m+1} u_{m+1,m} \;>\; (w_m + w_{m+1})(1 - S) \;>\; \sqrt{w_m^2 + w_{m+1}^2}\,(1 - S) \;=\; \sqrt{S}(1 - S).
+\]
+On the other hand, $(U^T w)_m = 0$ together with Lemma~\ref{lem:zeroedge} ($b_r < w_r^2/(2 a_r) < w_r^2/(2S)$ for every singleton row $r \le m-1$) and the $\ell_3 \le \ell_2$ norm inequality yields
+\[
+  w_m u_{m,m} + w_{m+1} u_{m+1,m} \;=\; -\sum_{r=1}^{m-1} w_r u_{r,m} \;\le\; \sum_{r=1}^{m-1} w_r b_r \;<\; \frac{1}{2S}\sum_{r=1}^{m-1} w_r^3 \;\le\; \frac{(1 - S)^{3/2}}{2S}.
+\]
+Dividing by $1 - S = \sum_{r=1}^{m-1} w_r^2 > 0$ and squaring gives $4S^3 < 1 - S \iff 4S^3 + S - 1 < 0$, contradicting \eqref{eq:cubic_S}.
+\end{proof}
+
+\begin{lemma}[Universal Cross-Term Sign Lock, All $m \ge 2$]\label{lem:cross_sign}
+Let $m \ge 2$ and $U \in V_m(\R^{m+1})$ satisfy $F(U) < 1$ in its $w > 0$ orientation. For every pair of rows $i \neq j$ with distinct dominant columns $\pi(i) \neq \pi(j)$,
+\[
+  u_{i,\pi(i)}\, u_{j,\pi(i)} + u_{i,\pi(j)}\, u_{j,\pi(j)} \;<\; 0;
+\]
+in particular, at least one of the two dominant cross-terms $u_{i,\pi(i)} u_{j,\pi(i)}$ or $u_{i,\pi(j)} u_{j,\pi(j)}$ is strictly negative.
+\end{lemma}
+
+\begin{proof}
+For $m = 2$, $\{\pi(i), \pi(j)\} = \{1, 2\}$, so the sum equals $u_i^T u_j = -w_i w_j < 0$. Assume $m \ge 3$. Since $\pi(i) \neq \pi(j)$, at least one of $i, j$ (say $j$) is a singleton row, so $w_j^2 < 1 - S$ and $a_j > 1 - w_j^2 > S$. For row $i$, $b_i < 1 - a_i < w_i^2$, while for row $j$, Lemma~\ref{lem:zeroedge} gives $b_j < w_j^2/(2 a_j) < w_j^2/(2S)$. Because $w_i < 1$ and $w_j < \sqrt{1 - S}$, the non-dominant tail satisfies
+\[
+  \left|\sum_{k \notin \{\pi(i), \pi(j)\}} u_{i,k} u_{j,k}\right|
+  \;\le\; b_i b_j
+  \;<\; w_i^2 \cdot \frac{w_j^2}{2S}
+  \;=\; w_i w_j \cdot \frac{w_i w_j}{2S}
+  \;<\; w_i w_j \cdot \frac{\sqrt{1 - S}}{2S}
+  \;<\; w_i w_j,
+\]
+where the last inequality holds because $4S^2 + S - 1$ is strictly increasing on $(0,\infty)$ and at $S = 2 - \sqrt{2}$ equals $25 - 17\sqrt{2} > 0$ ($25^2 = 625 > 578 = 2 \cdot 17^2$). Since $u_i^T u_j = -w_i w_j$, subtracting the tail proves $u_{i,\pi(i)} u_{j,\pi(i)} + u_{i,\pi(j)} u_{j,\pi(j)} < 0$.
+\end{proof}
+
+% ============================================================================
+\section{Canonical All-Active Reduction of \texorpdfstring{$(4,5)$}{(4,5)} (\texorpdfstring{$5{,}796 \to 143$}{5,796 -> 143} Strata)}\label{sec:45}
+% ============================================================================
+
+We now apply the zero-assumption theorems of Sections~\ref{sec:general}--\ref{sec:codim1} to the $5 \times 4$ Stiefel manifold $V_4(\R^5)$. Modulo the hyperoctahedral symmetry group $B_5 \times B_4$, the $40$ nonzero sign types in $\{-1,0,1\}^4 / \{\pm 1\}$ generate $5{,}796$ canonical sign-feasible strata (comprising $5{,}505$ inactive-row strata with $1 \le |\cJ| \le 3$ and $291$ all-active strata).
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-assumption canonical pruning cascade for $(4,5)$ modulo $B_5 \times B_4$.}
+\label{tab:cascade45}
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X r r @{}}
+\toprule
+\textbf{Proven Zero-Assumption Filter} & \textbf{Surviving Strata} & \textbf{Eliminated} \\
+\midrule
+Canonical sign-feasible $(4,5)$ strata ($|\cJ| \le 3$) & $5{,}796$ & --- \\
+Theorem~\ref{thm:codim1_thmB} (Universal Theorem~B for $(m, m+1)$: $|\cJ| = 0$) & $291$ & $5{,}505$ \\
+Lemma~\ref{lem:codim1_basic}(3) ($w > 0$ orientation: $U^T w = 0$, $u_i^T u_j < 0$) & $223$ & $68$ \\
+Theorem~\ref{thm:twofull}(2) (Two-Full-Row Theorem: $\ge 2$ weight-$4$ rows) & $188$ & $35$ \\
+Lemmas~\ref{lem:domcol}--\ref{lem:zeroedge} + Theorem~\ref{thm:twofull}(1) (acyclic $G_\pi$ + twin-zero) & $177$ & $11$ \\
+Lemmas~\ref{lem:twin_opp}--\ref{lem:cross_sign} (Twin-Opposite-Sign + Cross-Term Sign Lock) & $174$ & $3$ \\
+Theorem~C (No-Duplicate-Mixed-Row, all $m \ge 2$) & $144$ & $30$ \\
+Proposition~\ref{prop:44444}(1) (KKT balance kills $(4,4,4,4,4)$ Stratum~\#1) & $\mathbf{143}$ & $1$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:cascade45} summarizes the exact combinatorial reduction, and Table~\ref{tab:weights45} breaks down the $143$ surviving strata by row-weight profile and combinatorial degree of freedom $\mathrm{comb\_dof} := \sum_{i=1}^5 (|\supp(u_i)| - 1) - 9$. Notably, \textbf{all $29$ competing rigid vertices ($\mathrm{comb\_dof} = 0$) are eliminated purely combinatorially}, leaving \texttt{Codim1Staircase(4)} (weights $(1,2,3,4,4)$, $\deg P_\lambda = 14$) as the unique surviving rigid stratum.
+
+\begin{table}[htbp]
+\centering
+\caption{Row-weight breakdown of the $143$ surviving canonical all-active $(4,5)$ strata.}
+\label{tab:weights45}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.34\textwidth} c r >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Row Weights} & $\mathrm{comb\_dof}$ & \textbf{Count} & \textbf{Status / Remarks} \\
+\midrule
+$(1,2,3,4,4)$ & $0$ & $1$ & \textbf{Unique rigid vertex:} \texttt{Codim1Staircase(4)} ($\deg 14$) \\
+$(1,2,4,4,4)$, $(1,3,3,4,4)$, $(2,2,3,4,4)$ & $1$ & $10$ & $1 + 4 + 5$ strata \\
+$(1,3,4,4,4)$, $(2,2,4,4,4)$, $(2,3,3,4,4)$ & $2$ & $36$ & $4 + 5 + 27$ strata \\
+$(1,4,4,4,4)$, $(2,3,4,4,4)$, $(3,3,3,4,4)$ & $3$ & $54$ & $4 + 25 + 25$ strata \\
+$(2,4,4,4,4)$, $(3,3,4,4,4)$ & $4$ & $31$ & $9 + 22$ strata \\
+$(3,4,4,4,4)$ & $5$ & $10$ & --- \\
+$(4,4,4,4,4)$ & $6$ & $1$ & Stratum~\#1 killed; Stratum~\#2 reduced (Prop.~\ref{prop:44444}) \\
+\midrule
+\textbf{Total} & & $\mathbf{143}$ & Down from $5{,}796$ ($97.5\%$ eliminated) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Finally, multiplying the KKT relation $U \Gamma = \diag(\mu / M)\, S$ on the left by $w^T$ (using $w^T U = 0$) yields the exact codimension-$1$ KKT balance equation
+\begin{equation}\label{eq:kkt_balance}
+  S^T \nu \;=\; 0, \qquad \nu_i \;:=\; w_i \mu_i \;\ge\; 0 \quad (i = 1,\dots,m+1), \quad \nu \neq 0.
+\end{equation}
+On full-support strata $(4,4,4,4,4)$, every entry of $S \in \{\pm 1\}^{5 \times 4}$ is fixed, which immediately collapses both top-dimensional strata.
+
+\begin{proposition}[Analytical Reduction of the $(4,4,4,4,4)$ Strata]\label{prop:44444}
+Among the $144$ strata surviving Theorem~C in Table~\ref{tab:cascade45}, exactly two have full support $(4,4,4,4,4)$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Stratum~\#1} with rows $(1,-1,-1,-1)$, $(1,-1,-1,1)$, $(1,-1,1,-1)$, $(1,-1,1,1)$, $(1,1,-1,-1)$ admits \textbf{no} strict-interior KKT stationary point with $F(U) < 1$.
+  \item \emph{Stratum~\#2}, oriented with $w > 0$ as rows $s_0 = (1,-1,-1,-1)$ and $s_1,\dots,s_4$ forming the $4 \times 4$ Hadamard matrix
+  \[
+    H_4 \;=\;
+    \begin{pmatrix}
+      -1 &  1 &  1 & -1 \\
+      -1 &  1 & -1 &  1 \\
+      -1 & -1 &  1 &  1 \\
+       1 &  1 &  1 &  1
+    \end{pmatrix},
+  \]
+  necessarily has $\rank(\Gamma) = 4$ and $\nu = \alpha(2,1,1,1,1)^T$ ($\alpha > 0$). Under the orthogonal rotation $Q = \frac{1}{2} H_4 \in O(4)$, its $20$-variable KKT system collapses to the $4$-variable symmetric matrix square-root system in $w_{1:4} = (w_1,w_2,w_3,w_4)^T > 0$ ($w_0 = \sqrt{1 - \|w_{1:4}\|_2^2}$, $r_i := w_i^2$):
+  \begin{equation}\label{eq:hadamard_K}
+    K^2 \;=\; \diag(r) - r r^T, \qquad
+    \diag(K) \;=\; \frac{M}{2}\, w_{1:4}, \qquad
+    \ones^T K \ones \;=\; M w_0,
+  \end{equation}
+  where $K = K^T \in \R^{4\times 4}$ and $U = \bigl[-\frac{1}{w_0}(K\ones)^T;\; W_4^{-1} K\bigr] Q$ ($W_4 = \diag(w_{1:4})$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), $\ker(S^T)$ is $1$-dimensional and spanned by $(1,-1,-1,1,0)^T$. Equation~\eqref{eq:kkt_balance} therefore forces $\nu_4 = w_4 \mu_4 = 0$, hence $\mu_4 = 0$ and $u_4 \in \ker(\Gamma)$. Since the remaining four rows all satisfy $(s_i)_0 + (s_i)_1 = 0$, equation~\eqref{eq:kkt} forces $\im(\Gamma) \subseteq \{x \in \R^4 : x_0 + x_1 = 0\}$. By symmetry of $\Gamma$, $\ker(\Gamma) = \im(\Gamma)^\perp \supseteq \Span((1,1,0,0)^T)$. Because $\mu_0,\dots,\mu_3 > 0$ and rows $0,\dots,3$ span a $3$-dimensional subspace, $\rank(\Gamma) = 3$ and $\ker(\Gamma) = \Span((1,1,0,0)^T)$. Thus $u_4 \in \Span((1,1,0,0)^T)$, contradicting $|\supp(u_4)| = 4$.
+
+For (2), $\ker(S_2^T) = \Span((2,1,1,1,1)^T)$, so \eqref{eq:kkt_balance} forces $\nu = \alpha(2,1,1,1,1)^T$ with $\alpha > 0$, hence $\mu_i = \alpha / w_i > 0$ for $i = 1,\dots,4$ and $\mu_0 = 2\alpha / w_0 > 0$. Since $H_4$ is invertible and $\Gamma u_i = (\mu_i/M) s_i$, we have $\rank(\Gamma) = 4$, so $B := \Gamma^{-1}$ exists. Setting $Q = \frac{1}{2} H_4 \in O(4)$, $\widetilde{B} = Q B Q^T$, and $\widetilde{u}_i = Q u_i$, we compute $S_2 Q^T = [-\ones^T;\; 2 I_4]$. For $i = 1,\dots,4$, $\widetilde{u}_i = \frac{2\mu_i}{M} \widetilde{B} e_i = \frac{2\alpha}{M w_i} \widetilde{B} e_i$; letting $R \in \R^{4\times 4}$ have rows $\widetilde{u}_1^T,\dots,\widetilde{u}_4^T$, the matrix $K := W_4 R = \frac{2\alpha}{M}\widetilde{B}$ is symmetric. Row orthogonality $R R^T = I_4 - w_{1:4} w_{1:4}^T$ becomes $W_4^{-1} K^2 W_4^{-1} = I_4 - w_{1:4} w_{1:4}^T$, which rearranges to $K^2 = \diag(r) - r r^T$. Active $\ell_1$-saturation on rows $1,\dots,4$ gives $M = (Q s_i)^T \widetilde{u}_i = 2 R_{ii} = 2 K_{ii}/w_i$, i.e.\ $\diag(K) = \frac{M}{2} w_{1:4}$. Finally, $U^T w = 0$ gives $w_0 \widetilde{u}_0 = -R^T w_{1:4} = -K\ones$, and active saturation on row $0$ gives $M = -\ones^T \widetilde{u}_0 = \frac{1}{w_0}\ones^T K \ones$.
+\end{proof}
+
+\begin{remark}[Boundary Containment of \texttt{Codim1Staircase(4)} and Path to Global Closure]
+Notice that \texttt{Codim1Staircase(4)} sits on the boundary of Stratum~\#2 (with $6$ entries vanishing), while on the symmetric slice $w_1 = \dots = w_4 = w$ of \eqref{eq:hadamard_K}, the unique algebraic root with $M < 1$ ($w = \frac{4}{17}$) violates the $S_2$ orthant signs and gives row $\ell_1$-norms $1.0588 > 1$. Closing $(4,5)$ globally now requires certifying that no strict-interior KKT stationary point beats \texttt{Codim1Staircase(4)} ($M^* \approx 0.999161$) across Stratum~\#2 and the remaining $141$ strata of $\mathrm{comb\_dof} \in \{1,\dots,5\}$, where the codimension-$1$ balance \eqref{eq:kkt_balance} and dominant-column bounds $a_r > S > 2 - \sqrt{2}$ sharply localize the feasible domain in $4$-dimensional $w$-space.
+\end{remark}
+
+\end{document}

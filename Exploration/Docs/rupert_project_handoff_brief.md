@@ -176,3 +176,11 @@ The `Rupert` campaign spans four independent, non-shared-disk compute environmen
 * **`tjl-pi-pharm` (`tjl-4B-4GB-001..024`, 96 `aarch64` cores, 85.3 GB Slurm RAM [`2500 MB` on `001`, `3600 MB` on `002–024`], 1.8 TB `/shared` NFSv4, full root/Ansible):** Dedicated Slurm + Open MPI cluster outfitted with C-FLINT `3.1.0` and `/shared/ligocki/venv_rupert` (`python-flint 0.9.0`, `scipy`, `sympy`, `mpmath`, `gmpy2`, `mpi4py`). Measured `2,115.1 Mops/s` aggregate 60-bit modular burn (max `42.8C`, `throttled=0x0`); keep worker scratch strictly in node-local `/dev/shm` (`~2,200x` faster small-file I/O than `/shared` NFSv4 `sync`).
 
 See **`Docs/rupert_compute_fleet.md`** for full specifications, SSH tunnel commands, and workflow safeguards, and **`Docs/session_log_2026_12.md`** for the chronological milestone log.
+
+---
+
+<!-- JAN_1_2027_R45_GLOBAL_UPDATE -->
+## Snapshot Addendum (January 1, 2027)
+
+* **`Local/` Archive ($1 \le m \le 25,\; m \le n \le 100$):** `2,200 / 2,200` 100-dps certified (`0` audit violations), **`1,922 / 2,200` (`87.36%`)** exact minimal polynomials, `157` verified external blobs in `data_manifest.json` (plus `(14, 43)` deg `24,576` non-split staged on `tjl-pi-pharm`, and `(10, 91)` deg `130,816` in multi-wave cluster CRT).
+* **`Global/` Archive:** **`212`** unconditional zero-assumption global proofs (`m = 1`: `100`, `m = 2`: `99`, `m = 3`: `12` + `126/126` cores, **`m = 4`: `(4, 5)`** via `Global/rupert_004_005/` and `Docs/rupert_45_global_proof.{tex,pdf}`).

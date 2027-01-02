@@ -1,0 +1,29 @@
+========================================================================
+Generalized Prince Rupert Global Proof: (m=4, n=5) [004_005]
+========================================================================
+Engine        : bb_dnn_krawczyk_arb_96bit (96-bit flint.arb Cholesky + Krawczyk)
+Status        : EXACT_GLOBAL_PROVEN (zero symmetry assumptions)
+Inactive Rows : |J| = 0 unconditionally (Codimension-1 All-Activity Theorem)
+Strata Audited: 5,796 / 5,796 canonical sign strata (1 winner + 5,795 eliminated)
+  - Zero-assumption cascade (Theorem C, Farkas, DAG, rank/diag) : 5,703
+  - Disjoint whole-stratum B&B-DNN + 96-bit flint.arb Cholesky  :    39
+  - Pair-parallel non-U* B&B-DNN + 96-bit flint.arb Cholesky    :    42
+  - Final 10 U*-boundary strata (R_F=0.08, Krawczyk + B&B-DNN)  :    10
+  - Stratum #2 sid=139 (R_F=0.065, S_5xB_4 + 6D Krawczyk + DNN) :     1
+Unresolved    : 0 (0 gaps across all 5,795 competing strata)
+
+--- Global Optimum: Codim1Staircase(4) ---
+lambda = f(4,5)^2 = 1.00167959838972924942762537233467486531355663744431172057564334373382741483477154912873779776461788806321
+M      = 1/f(4,5) = 0.999161257220642145661596600062521178542784764055402323739693745811138692135221757451911135009443398436913
+f(4,5)            = 1.0008394468593497794728364169714041054248809814453
+
+P_lambda(k) [deg 14, irred=True]:
+  SymPy      : 16384*k**14 - 311296*k**13 + 1953792*k**12 - 5911552*k**11 + 9990656*k**10 - 9787648*k**9 + 5277456*k**8 - 1401760*k**7 + 560248*k**6 - 705736*k**5 + 375249*k**4 - 50488*k**3 + 6296*k**2 - 21600*k + 10000
+  Mathematica: 16384*k^14 - 311296*k^13 + 1953792*k^12 - 5911552*k^11 + 9990656*k^10 - 9787648*k^9 + 5277456*k^8 - 1401760*k^7 + 560248*k^6 - 705736*k^5 + 375249*k^4 - 50488*k^3 + 6296*k^2 - 21600*k + 10000
+
+P_M(M)      [deg 28, irred=True]:
+  SymPy      : 10000*M**28 - 21600*M**26 + 6296*M**24 - 50488*M**22 + 375249*M**20 - 705736*M**18 + 560248*M**16 - 1401760*M**14 + 5277456*M**12 - 9787648*M**10 + 9990656*M**8 - 5911552*M**6 + 1953792*M**4 - 311296*M**2 + 16384
+
+Raw Proof Bundle Archive:
+  RupertData/archives/rupert_004_005_global_proof_bundle.tar.gz
+  SHA-256: 24f42d5ca6441f808bd5fe95aeacfb95ab11aeecf02f1a69dfc3ca1e283a57e6

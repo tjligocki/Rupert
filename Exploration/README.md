@@ -42,3 +42,11 @@ All analysis and plotting scripts resolve blobs transparently via `poly_io.py`.
 * **Living handoff briefs, fleet appendix & session log:** `Docs/rupert_project_handoff_brief.md`, `Docs/rupert_theory_handoff_brief.md`, `Docs/rupert_master_roadmap.md`, `Docs/rupert_compute_fleet.md`, `Docs/session_log_2026_12.md`
 * **Complete $m \le 3$ global proofs, all-$m$ codim-1 resultant proof & $m \le 7$ atlas:** `Docs/generalized_rupert_m1.pdf`, `Docs/generalized_rupert_m2.pdf`, `Docs/rupert_m3_summary.pdf`, `Docs/m3_milestone1..4.pdf`, `Docs/codim1_staircase_degree_proof.{tex,pdf}`, `Docs/rupert_m1_to_m7_atlas.pdf`
 * **925-pair archival catalog & figures:** `Local/rupert_m1_to_m25_n50_archival.csv`, `Local/audit_m1_to_m25_n50_complete.txt`, `Docs/rupert_m1_to_m25_n50_tables.pdf`, `Docs/tables/*.tex`, `Docs/rupert_poly_degree_map.pdf` ($m \le 25$), `Docs/rupert_poly_degree_map_m13.pdf` ($m \le 13$), `Docs/rupert_lambda_by_mr_*.pdf`
+
+<!-- JAN_1_2027_R45_GLOBAL_UPDATE -->
+## January 1, 2027 Update — Unconditional Global Proof of `(4, 5)`
+
+* **First Non-Divisible $m \ge 4$ Global Proof (`Global/rupert_004_005/`):** `Codim1Staircase(4)` ($\deg P_\lambda = 14$, $M^* \approx 0.999161257221$, $\lambda^* \approx 1.001679598390$) is unconditionally proven globally optimal over $V_4(\mathbb{R}^5)$ (`5,795 / 5,795` competing canonical all-active strata eliminated via zero-assumption cascade + lifted `B&B-DNN` 96-bit `flint.arb` Cholesky + Taylor-free coupled sharp-minimum forbidden ball $r_{\mathrm{forb}} = 0.0440$ + fold-free Krawczyk Interval-Newton; `0` unresolved; verified by `verify_certs.py` and `audit_table.py`).
+* **Global Archive Count:** **`212`** base certificates (`m = 1`: `100`, `m = 2`: `99`, `m = 3`: `12`, `m = 4`: `1` at `(4, 5)`) + `126 / 126` $m = 3$ residual cores (`0` violations).
+* **Local Exact Archive ($m \le n \le 100$):** **`1,922 / 2,200` (`87.36%`)** exact minimal polynomials, `157` verified external blobs in `data_manifest.json`.
+* **Formal Proof & Raw Bundle:** `Docs/rupert_45_global_proof.{tex,pdf}`; raw machine-checkable bundle archived in `RupertData/archives/rupert_004_005_global_proof_bundle.tar.gz`.

@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "m": 4,
+  "n": 5,
+  "status": "EXACT_GLOBAL_PROVEN",
+  "engine": "bb_dnn_krawczyk_arb_96bit",
+  "assumptions": {
+    "symmetry_reduced": false,
+    "imposed_equalities": []
+  },
+  "manifest": {
+    "total_strata": 5796,
+    "winning_strata": 1,
+    "competing_strata": 5795,
+    "inactive_policy": "All-Activity Theorem for Codimension 1 (|J|=0 unconditionally proven for all (m, m+1), m >= 2)",
+    "post_cascade_open_manifest": "RupertData/rupert_45_global/strata_004_005_open_92.json",
+    "post_cascade_open_sha256": "b9b40d5bed059fc6b2652428f58f7ebe6b9eb34132ff38c4453da6578b80afdb",
+    "archive_bundle": "RupertData/archives/rupert_004_005_global_proof_bundle.tar.gz",
+    "archive_bundle_sha256": "24f42d5ca6441f808bd5fe95aeacfb95ab11aeecf02f1a69dfc3ca1e283a57e6"
+  },
+  "coverage": {
+    "manifest_total_strata": 5796,
+    "loaded_unique_strata": 5796,
+    "stratum_status_counts": {
+      "WINNING_VERTEX_CODIM1_STAIRCASE": 1,
+      "ELIMINATED_ZERO_ASSUMPTION_CASCADE": 5703,
+      "ELIMINATED_DISJOINT_DNN_ARB_96BIT": 39,
+      "ELIMINATED_PAIR_PARALLEL_NON_USTAR_ARB_96BIT": 42,
+      "ELIMINATED_SUPER_STRATA_USTAR_KRAWCZYK_AND_DNN_ARB_96BIT": 10,
+      "ELIMINATED_STRATUM2_SID139_ORBIT_KRAWCZYK_AND_DNN_ARB_96BIT": 1
+    }
+  },
+  "candidate_summary": {
+    "total_surviving_from_strata": 1,
+    "certified_local_optima": 1,
+    "pruned_suboptimal_exact": 5795,
+    "rejected_nonoptimal": 0,
+    "inconclusive_or_error": 0
+  },
+  "global_optimum": {
+    "lambda_exact_str": "1.00167959838972924942762537233467486531355663744431172057564334373382741483477154912873779776461788806321",
+    "M_exact_str": "0.999161257220642145661596600062521178542784764055402323739693745811138692135221757451911135009443398436913",
+    "M_box_exact": [
+      "0.99916125722064214566159660006252117854278476405539",
+      "0.99916125722064214566159660006252117854278476405541"
+    ],
+    "lambda_box_exact": [
+      "574337693143083674478671892036097590520057083195241471568045646297651768417021453820454326129538242859231/573374653997517877902705223825521735199141247292070280934397209846730719022121202017504638277531421638656",
+      "2297350772572334697914687568144390362080228332780965886272182585190607073668085815281817304518152971436927/2293498615990071511610820895302086940796564989168281123737588839386922876088484808070018553110125686554624"
+    ],
+    "poly_lambda": {
+      "variable": "k",
+      "degree": 14,
+      "irreducible": true,
+      "coeffs_asc": [
+        "10000",
+        "-21600",
+        "6296",
+        "-50488",
+        "375249",
+        "-705736",
+        "560248",
+        "-1401760",
+        "5277456",
+        "-9787648",
+        "9990656",
+        "-5911552",
+        "1953792",
+        "-311296",
+        "16384"
+      ],
+      "expr_sympy": "16384*k**14 - 311296*k**13 + 1953792*k**12 - 5911552*k**11 + 9990656*k**10 - 9787648*k**9 + 5277456*k**8 - 1401760*k**7 + 560248*k**6 - 705736*k**5 + 375249*k**4 - 50488*k**3 + 6296*k**2 - 21600*k + 10000",
+      "expr_mathematica": "16384*k^14 - 311296*k^13 + 1953792*k^12 - 5911552*k^11 + 9990656*k^10 - 9787648*k^9 + 5277456*k^8 - 1401760*k^7 + 560248*k^6 - 705736*k^5 + 375249*k^4 - 50488*k^3 + 6296*k^2 - 21600*k + 10000"
+    },
+    "poly_M": {
+      "variable": "M",
+      "degree": 28,
+      "irreducible": true,
+      "coeffs_asc": [
+        "16384",
+        "0",
+        "-311296",
+        "0",
+        "1953792",
+        "0",
+        "-5911552",
+        "0",
+        "9990656",
+        "0",
+        "-9787648",
+        "0",
+        "5277456",
+        "0",
+        "-1401760",
+        "0",
+        "560248",
+        "0",
+        "-705736",
+        "0",
+        "375249",
+        "0",
+        "-50488",
+        "0",
+        "6296",
+        "0",
+        "-21600",
+        "0",
+        "10000"
+      ],
+      "expr_sympy": "10000*M**28 - 21600*M**26 + 6296*M**24 - 50488*M**22 + 375249*M**20 - 705736*M**18 + 560248*M**16 - 1401760*M**14 + 5277456*M**12 - 9787648*M**10 + 9990656*M**8 - 5911552*M**6 + 1953792*M**4 - 311296*M**2 + 16384",
+      "expr_mathematica": "10000*M^28 - 21600*M^26 + 6296*M^24 - 50488*M^22 + 375249*M^20 - 705736*M^18 + 560248*M^16 - 1401760*M^14 + 5277456*M^12 - 9787648*M^10 + 9990656*M^8 - 5911552*M^6 + 1953792*M^4 - 311296*M^2 + 16384"
+    },
+    "num_optimal_solutions": 1,
+    "num_distinct_magnitude_orbits": 1,
+    "solutions": [
+      {
+        "stratum_id": 0,
+        "solution_id": 0,
+        "family": "Codim1Staircase(4)",
+        "certification_type": "REGIME_A_SHARP_VERTEX",
+        "U_exact_str": [
+          [
+            "0.9991612572206421456615966000625211785427847640554",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0.0040399295424943724893816484379586128732801714857496",
+            "0",
+            "0",
+            "-0.99512132767814777317221495162456256566950459256965"
+          ],
+          [
+            "0.011375512702899628053522666952661165067929664384045",
+            "0",
+            "-0.96024395751648795612726338490855036415644323230057",
+            "0.027541787001254561480810548201309649318411867370787"
+          ],
+          [
+            "0.027668201507358895798257042152889821217912719131176",
+            "0.70710678118654752440084436210484903928483593768847",
+            "0.19739749498546489060543305748846638972136589880838",
+            "0.066988779541270834857062138316315928318670208427372"
+          ],
+          [
+            "0.027668201507358895798257042152889821217912719131176",
+            "-0.70710678118654752440084436210484903928483593768847",
+            "0.19739749498546489060543305748846638972136589880838",
+            "0.066988779541270834857062138316315928318670208427372"
+          ]
+        ],
+        "stiefel_max_residual": "1.14172e-50",
+        "row_l1_max_residual": "4.32374e-51"
+      }
+    ]
+  },
+  "suboptimal_certified_local_minima": [],
+  "global_proof_blockers": [],
+  "winning_stratum_id": 0,
+  "winning_minimal_polynomial": {
+    "variable": "k",
+    "definition": "lambda = f(4,5)^2 = 1/M^2",
+    "degree": 14,
+    "coeffs_asc": [
+      "10000",
+      "-21600",
+      "6296",
+      "-50488",
+      "375249",
+      "-705736",
+      "560248",
+      "-1401760",
+      "5277456",
+      "-9787648",
+      "9990656",
+      "-5911552",
+      "1953792",
+      "-311296",
+      "16384"
+    ],
+    "extraction_method": "msolve_exact_number_field_krylov",
+    "isolating_interval_fraction": [
+      "574337693143083674478671892036097590520057083195241471568045646297651768417021453820454326129538242859231/573374653997517877902705223825521735199141247292070280934397209846730719022121202017504638277531421638656",
+      "2297350772572334697914687568144390362080228332780965886272182585190607073668085815281817304518152971436927/2293498615990071511610820895302086940796564989168281123737588839386922876088484808070018553110125686554624"
+    ],
+    "derivative_nonzero_on_interval": true
+  },
+  "proof_pipeline": {
+    "precision_bits_arb": 96,
+    "ustar_sharp_minimum_bundle": {
+      "M_cap_super": "99916126/100000000",
+      "lam_max_Gamma_ub": "0.830550",
+      "L_qF_ub": "7.20191",
+      "L_qGF_ub": "5.93340",
+      "global_uniqueness_c_T_ub": "11313077/1000000",
+      "universal_coupled_forbidden_ball_r_forb": "11/250",
+      "R_split_final10": "2/25",
+      "R_split_stratum2": "13/200"
+    },
+    "stage_counts": {
+      "disjoint_whole_dnn_arb": 39,
+      "pair_parallel_dnn_arb_tasks": 500,
+      "final_subproblems_dnn_arb_tasks": 331,
+      "final10_krawczyk_unique_subsets": 13,
+      "final10_krawczyk_total_boxes": 4826,
+      "stratum2_6d_krawczyk_patterns": 2,
+      "stratum2_6d_krawczyk_total_boxes": 19806,
+      "stratum2_far_orbit1_k6_nodes": 534,
+      "stratum2_far_orbit0_k2_nodes": 872,
+      "unresolved_total": 0
+    },
+    "artifact_sha256": {
+      "strata_004_005_open_92.json": "b9b40d5bed059fc6b2652428f58f7ebe6b9eb34132ff38c4453da6578b80afdb",
+      "dnn_results_45.jsonl": "ba67419a5554b8516a45c2cd2de099866dfb62b33b9aedee48f6a2624b43850f",
+      "dnn_pairs_45.jsonl": "fb10971bf09eac60863416e82e230f2ca53fb6ce35de04613f424851a6957bb3",
+      "final_subproblems_45.jsonl": "792ced104612c7e7bc2b919ef10422d4a5d568515302d3d54a39be4e5227099f",
+      "final10_closure_cert.json": "08700e8f0102264d7cf41ec874d95ac4a37db8dfd4f4839043c23dbd392503a8",
+      "stratum2_closure_v2_cert.json": "6349b80e8b4f68f7f7570eb759f735bae335dea738e74cb441d3748599eaef25",
+      "far0_k2_065_cert.json": "e2e337d6741de8e6a0aadc7cb4798840d0aa9d64cd2af379a501337c36e090f0"
+    }
+  }
+}
